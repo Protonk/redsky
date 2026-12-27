@@ -37,6 +37,18 @@ async function run() {
         r.advance(2 / 15);
         r.controls({ rates: { sun: 40, weather: 2 }, forcing: { wind: 4 } });
         r.advance(3 / 15);
+        const sky = r.inspect(.61, .28);
+        const pool = r.inspect(.5, .86);
+        if (!sky.clouds.every((step) => Number.isFinite(step.opticalDepth))) throw Error('Invalid ray');
+        if (pool.water?.bedHit) {
+          const { weight, reflection, transmittedOrScattered } = pool.water;
+          const error = Math.max(
+            ...pool.radiance.map((l, i) =>
+              Math.abs(l - weight * reflection[i] - (1 - weight) * transmittedOrScattered[i])
+            ),
+          );
+          if (error > 1e-4) throw Error('Fresnel balance');
+        }
         const a = r.capture();
         r.replay(a.mark);
         const b = r.capture();

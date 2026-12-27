@@ -6,6 +6,10 @@ uniform sampler2D sky, land, mirror, pool, relief;
 uniform sampler3D detail;
 uniform vec4 waves[32], ripples[8];
 uniform float seaLevel;
+#ifdef READ_RAY
+uniform vec2 probe;
+vec4 surfaceData=vec4(0),reflectedData=vec4(0),throughData=vec4(0),hitData=vec4(0);
+#endif
 const float eye=1.15;
 float rand(vec2 p){return texture(detail,vec3(p,.374)).r;}
 vec3 distant(vec3 d){
@@ -39,7 +43,7 @@ vec2 gradient(vec2 p) {
 }
 vec3 tide(vec3 p,vec3 d) {
   vec4 fluid=waterAt(p.xz);
-  vec2 s=gradient(p.xz);
+  vec2 base=gradient(p.xz), s=base;
   float breeze=clamp(length(fluid.ba)*130.,0.,1.);
   mat2 curvature=mat2(0.);
   for(int i=0;i<8;i++){
@@ -63,14 +67,21 @@ vec3 tide(vec3 p,vec3 d) {
   vec3 env=diffuse()+texture(sky,vec2(.5,.3)).rgb*.29;
   vec3 beam=direct(0.,sun.y)*texture(sky,address(sun)).a;
   vec2 ex=vec2(.08,0.);
-  float lap=(gradient(p.xz+ex).x+gradient(p.xz+ex.yx).y-s.x-s.y)/.08;
+  float lap=(gradient(p.xz+ex).x+gradient(p.xz+ex.yx).y-base.x-base.y)/.08;
   // Small-slope Jacobian of the refracted pencil on a local horizontal bed.
   mat2 map=mat2(1.)+.25*depth*(curvature+mat2(.5*lap));
   float focus=clamp(1./max(.2,abs(determinant(map))),.25,4.);
   vec3 lit=stone*(env*(.19+.76*max(0.,a.y)) + .25*beam*focus*max(0.,dot(a,sun)));
   vec3 trans=exp(-vec3(2.8,1.68,1.39)*depth*1.63);
   float fres=.021+.979*pow(1.-max(0.,dot(-d,n)),5.);
-  return mix(lit*trans+.063*env*(1.-trans),reflected,fres);
+  vec3 fromBed=lit*trans+.063*env*(1.-trans);
+#ifdef READ_RAY
+  surfaceData=vec4(n,1.);
+  reflectedData=vec4(reflected,fres);
+  throughData=vec4(fromBed,focus);
+  hitData=vec4(hit.x,floor.x,hit.y,depth);
+#endif
+  return mix(fromBed,reflected,fres);
 }
 vec3 openSea(vec3 d,vec3 dir,vec4 solid) {
   float z=(seaLevel-eye)/dir.y;
@@ -104,6 +115,12 @@ vec3 openSea(vec3 d,vec3 dir,vec4 solid) {
   vec3 scatter=vec3(.067,.19,.21)*(diffuse()+.21*texture(sky,vec2(.5,.37)).rgb);
   float rough=smoothstep(.16,3.8,footprint);
   reflection=mix(reflection,distant(vec3(r.x,.18,r.z)),.45*rough);
+#ifdef READ_RAY
+  surfaceData=vec4(n,2.);
+  reflectedData=vec4(reflection,fres*(1.-.29*rough));
+  throughData=vec4(scatter,rough);
+  hitData=vec4(p,0.);
+#endif
   vec3 L=mix(scatter,reflection,fres*(1.-.29*rough));
   float glitter=pow(max(dot(r,sun),0.),2400.);
   L+=glitter*direct(0.,sun.y)*texture(sky,address(sun)).a*1.8;
@@ -119,9 +136,14 @@ vec3 openSea(vec3 d,vec3 dir,vec4 solid) {
   return mix(L,horizon,1.-exp(-z*.0012*haze));
 }
 void main(){
-  vec3 dir=vec3((uv-center)*size,1.);
+#ifdef READ_RAY
+  vec2 image=probe;
+#else
+  vec2 image=uv;
+#endif
+  vec3 dir=vec3((image-center)*size,1.);
   vec3 d=normalize(dir);
-  vec4 solid=texture(land,uv);
+  vec4 solid=texture(land,image);
   vec3 L;
   if(d.y>=0.) {
     L=solid.a>.1?solid.rgb:distant(dir);
@@ -133,5 +155,10 @@ void main(){
     else if(z<5.2 && z>2. && abs(p.x)<2.56 && waterAt(p.xz).g>.012) L=tide(p,d);
     else L=openSea(d,dir,solid);
   }
+#ifdef READ_RAY
+  int i=int(gl_FragCoord.x);
+  frag=i==0?surfaceData:i==1?reflectedData:i==2?throughData:hitData;
+#else
   frag=vec4(L,1.);
+#endif
 }`;

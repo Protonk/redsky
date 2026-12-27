@@ -1,0 +1,128 @@
+# Studio
+
+[Open a paused study](https://protonk.github.io/redsky/?dev&paused) and use the JavaScript console. The ordinary URL exposes no instrument panel. The source uses ES modules with relative paths. GitHub Pages serves the contents of `site/` after the headless checks pass.
+
+## Time and light
+
+The solver clock ticks 30 times per simulated second. The tree integrator uses 1/30 s and the pool 1/60 s. The sea evaluates analytic phases, the atmosphere advances in 4 s steps with interpolation, and the solar position follows the accumulated solar clock. The painter takes one exposure every two solver ticks. A browser refresh can present the last canvas again. A slow device accrues `lag` instead of increasing a physics step or discarding paint history. Hiding the tab suspends the clocks. A viewport change re-frames the seat and starts a fresh canvas. Replay assumes unchanged dimensions.
+
+The air runs for 48 seconds before the coupled warm-up. Wave amplitudes start near wind equilibrium. The coupled world runs for four seconds, then the brush takes five exposures spanning a further third of a second. Public time zero begins there. Reloading returns to the same initial conditions.
+
+```js
+redsky.stats()
+redsky.advance(2)
+redsky.inspect(.61, .28)
+redsky.raw(true)
+redsky.raw(false)
+redsky.world.pool.read(996)
+redsky.world.sea.sample(0, 20)
+redsky.world.weather.wind(-4, 7, 12)
+redsky.painter.film.account()
+redsky.pause(false)
+```
+
+`advance` pauses and rounds to the nearest 1/15 second. `inspect` takes unit coordinates from the top left. It reads linear radiance, direction, solar transmission at the seat, and a direct sample of the solid buffer with depth in metres. Its clear and cloudy sky readings follow the view slope, clamped to the horizon below it. They are not the reflected ray. Sky alpha is residual transmittance. For a deeper reading, try the following in a landscape window.
+
+```js
+const pool = redsky.inspect(.50,.86)
+pool.water
+console.table(redsky.inspect(.61,.28).clouds)
+```
+
+When water is visible, the water reading gives a normal, reflected RGB, weight and transmitted or scattered RGB. For the pool, the weighted blend recovers the light before the brush. The sea has additional glitter, foam and haze. The cloud table reruns the sky integrand along the nearest map ray, following the reflected direction at water. It lists distance, height, incremental optical depth, depth towards the sun, solar beam before cloud shadow, incoming view transmittance and added RGB. The sky may be occluded by the stand. These readings remain on the optical side of the easel.
+
+The pool cell is a candidate from the resting plane, valid only inside the wet mask. Use `pool.read(x+64*z)` to see the reconstructed currents in m/s. Water volumes are in m³. `redsky.world`, `redsky.optics` and `redsky.painter` expose the live modules to an experiment.
+
+| URL parameter | Default | Meaning |
+|---|---|---|
+| `dev` or `toys`, `paused` | absent | Expose the console, optionally begin paused |
+| `seed`, `elev` | 61, −3 | Initial seed and solar elevation in degrees |
+| `wind`, `humidity` | 5.8, 0 | Base m/s and additive reservoir saturation fraction |
+| `fetch`, `exchange` | 14000, absent | Fetch in m and optional inlet |
+| `haze`, `opacity` | 1, 3.3 | Aerosol multiplier and cloud extinction scale |
+| `weather`, `trees`, `sea`, `pool`, `sun`, `paint` | 1 each | Relative clock rates, with 0 for a hold |
+| `speed` | 1 | Requested wall-clock multiplier for the whole sitting, limited by throughput |
+| `painter` | B | A, B or C |
+| `stock` | See [Film](../site/paint.js) | Eight comma-separated site-equivalent amounts per canvas site, in palette order |
+| `pitch`, `grain`, `gain` | 2.9, 1, 1 | Contact spacing in buffer pixels, surface texture and exposure multiplier |
+| `raw`, `resolution` | absent, 1440 | Show the unpainted reference, longest buffer side in pixels |
+
+Use [a faster sun](https://protonk.github.io/redsky/?sun=90) to look through dawn in roughly twelve seconds. This changes the relative rate explicitly. Ordinary time remains available at [the root](https://protonk.github.io/redsky/).
+
+## Repeat an intervention
+
+```js
+redsky.pause()
+redsky.controls({rates:{sun:80,weather:3},forcing:{wind:4.5},exchange:true})
+redsky.advance(3)
+const first = redsky.capture()
+redsky.controls({opacity:1.2,gain:1.08})
+redsky.advance(1)
+redsky.replay(first.mark)
+const again = redsky.capture()
+first.png === again.png
+```
+
+The bookmark stores initial settings, frame count, dimensions and changes through `controls`. Replay resimulates from the beginning. Work grows with elapsed time. Arbitrary direct edits of a typed array or a resize are outside the recording. `capture` returns the bookmark, clock and water readings, pigment account, PNG data URL and the most recent linear RGBA buffer read as floats, bottom row first. GPU arithmetic can differ across devices. Repeatability was tested within each browser.
+
+## One optical history
+
+For an economical comparison use [this small canvas](https://protonk.github.io/redsky/?dev&paused&resolution=640&sun=130&weather=4). A recording starts a separate morning at time zero with the current rates and forcing. The running experiment remains paused. Stride is in 1/30 s solver ticks. Only the light samples and the elapsed paint intervals go to the painters. A sparse recording omits the intervening contacts deliberately. It is a new experiment.
+
+```js
+const tape = redsky.record(19,20)
+const middle = redsky.compare(tape,9)
+const last = redsky.compare(tape,18)
+console.table(last.C.account.rows)
+const picture = new Image()
+picture.src = last.B.png
+console.log(picture)
+```
+
+Each result contains `reference` as a PNG data URL and `A`, `B` and `C` with `png` and `account` fields. Pass a third argument to `compare` to vary C's stock. Each frame costs 16 bytes per pixel in memory. The published example uses 960 × 600, or about 167 MiB for the tape. No tape is retained by ordinary playback.
+
+| Final optical sample | [Fresh A](stills/film-A.json) | [Persistent B](stills/film-B.json) | [Limited C](stills/film-C.json) |
+|---|---|---|---|
+| [![Reference](stills/film-reference.png)](stills/film-reference.png) | [![A](stills/film-A.png)](stills/film-A.png) | [![B](stills/film-B.png)](stills/film-B.png) | [![C](stills/film-C.png)](stills/film-C.png) |
+
+The column links above open the material ledgers. The experiment spans 12 painter seconds, 48 weather seconds and 26 solar minutes. A made 68,724 contacts on the last fresh ground. B and C each made 1,069,445 contacts across the sequence. C drew 207,746 nominal site volumes from recovery wells.
+
+## Headless checks and stills
+
+Run from the repository root with Node 24. Deno also runs the first two files. The browser test needs Playwright only for the developer. It intercepts requests at a private origin and serves this checkout in memory.
+
+```sh
+node experiments/check.mjs
+node experiments/hour.mjs
+npm install --no-save --package-lock=false playwright@1.62.1
+npx playwright install webkit chromium
+node experiments/browser.cjs '' before.png
+node experiments/browser.cjs raw light.png
+W=960 H=600 TAPE=19,20 node experiments/browser.cjs 'sun=130&weather=4' film.png
+ENGINE=chromium W=480 H=975 CHECK=1 node experiments/browser.cjs '' phone.png
+```
+
+`SECONDS_RUN` advances the live painter before the still. `INDEX` selects a zero-based tape exposure. `CHECK=1` also runs a short intervention, tests equality after replay and visits the silent root. It changes the rates for the intervention, so run the still experiment separately. The optional `POSTER` path exports the fallback JPEG.
+
+The one-hour run tests the solvers with the inlet enabled, independently of display and painting. At seed 61 it started at 1.07642794774 m³ and admitted 0.00007593947 m³. There was no outflow in this run. The maximum absolute inventory error at one-second observations was 4.32 × 10⁻¹⁵ m³ or less. The shorter test explicitly exercises both discharge signs. These figures concern this grid and these initial conditions.
+
+## Lean
+
+Use a separate checkout of A pulso. From its root, with `REDSKY` set to the absolute path of this repository, run
+
+```sh
+lake build Water
+lake env lean -DwarningAsError=true --run examples/EmitWater.lean
+cmp site/motion.js "$REDSKY/site/vendor/motion.js"
+lake env lean -DwarningAsError=true "$REDSKY/formal/Face.lean"
+```
+
+The source snapshot for reuse was 345a532. The available proof build for the checks was 8bdb10b, with identical `Water.lean`, `EmitWater.lean` and `motion.js`. The printer check and the new statements passed in that environment.
+
+## Browser measurements
+
+Run `python3 experiments/benchmark.py` and open the printed loopback URL in the browser being tested. Keep the page visible for twelve seconds. The test posts frame counts, dimensions, solver readings and WebGL status to that one-shot local process. The public site sends no benchmark data. A separate `experiments/safari.py` is available on machines already configured for Safari WebDriver.
+
+An early build on Apple M5, Safari 27.2, 1440 × 743, delivered 180 new canvases in 12.034 visible seconds, with zero WebGL errors. A later measurement ended in a hidden tab and is unsuitable for a throughput estimate. WebKit and Chromium reproduced short edited histories within each browser. A WebKit phone viewport is a layout test. Physical iPhone and sustained thermal performance are still unmeasured.
+
+Safari here exposed WebGPU. The first sitting uses WebGL 2 because floating-point targets, 3D texture filtering and ordinary fragment shaders cover this optical path. A compute implementation could keep pigment transfers and metering on the GPU and remove readback stalls. It would have to preserve the sequential brush transfer and accounting tests. No comparative WebGPU benchmark has been run.

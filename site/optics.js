@@ -146,6 +146,63 @@ export class Optics {
     gpu.draw(this.view, this.light, env);
     return this.light;
   }
+  // Compile the same integrands with additional readouts only on demand.
+  trace(u, v) {
+    const { gpu, env, light } = this;
+    if (!this.meters) {
+      const program = (source) =>
+        gpu.program(source.replace('#version 300 es', '#version 300 es\n#define READ_RAY'));
+      this.meters = {
+        water: program(water),
+        clouds: program(clouds),
+        ray: gpu.target(4, 1, 'RGBA32F'),
+        path: gpu.target(52, 3, 'RGBA32F'),
+      };
+    }
+    const meters = this.meters;
+    const center = (t, n) => (Math.max(0, Math.min(n - 1, Math.floor(n * t))) + .5) / n;
+    const probe = [center(u, light.w), center(1 - v, light.h)];
+    gpu.draw(meters.water, meters.ray, { ...env, probe });
+    const data = gpu.read(meters.ray);
+    const vector = (i) => Array.from(data.slice(i, i + 3));
+    const direction = [(probe[0] - env.center[0]) * env.size[0], (probe[1] - env.center[1]) * env.size[1], 1];
+    const result = {};
+    if (data[3]) {
+      const normal = vector(0);
+      const along = normal.reduce((s, x, i) => s + x * direction[i], 0);
+      for (let i = 0; i < 3; i++) direction[i] -= 2 * along * normal[i];
+      result.water = {
+        normal,
+        reflection: vector(4),
+        weight: data[7],
+        transmittedOrScattered: vector(8),
+        ...(data[3] === 1
+          ? { bedHit: vector(12), focus: data[11], depth: data[15] }
+          : { surfacePoint: vector(12), roughness: data[11] }),
+      };
+    }
+    // Nearest sky-map ray, including the reflected direction for water.
+    const { w, h } = env.sky;
+    const z = Math.max(.1, direction[2]);
+    const st = [center(.5 + direction[0] / (3.2 * z), w), center(Math.abs(direction[1]) / (1.54 * z), h)];
+    gpu.draw(meters.clouds, meters.path, { ...env, probe: st, pixels: [w, h] });
+    const path = gpu.read(meters.path);
+    result.skyUV = st;
+    result.clouds = [];
+    for (let k = 0; k < 208; k += 4) {
+      if (!path[k + 2]) continue;
+      result.clouds.push({
+        km: path[k],
+        altitudeKm: path[k + 1],
+        opticalDepth: path[k + 2],
+        sunDepth: path[k + 3],
+        beam: Array.from(path.slice(k + 208, k + 211)),
+        before: path[k + 211],
+        added: Array.from(path.slice(k + 416, k + 419)),
+      });
+    }
+    return result;
+  }
   probe(u, v) {
     const { gpu, env, light } = this;
     const read = (t, x, y) =>
@@ -162,6 +219,7 @@ export class Optics {
     const a = .5 + sx / 3.2, b = Math.max(0, sy / 1.54);
     const sky = read(env.sky, a, b);
     return {
+      ...this.trace(u, v),
       direction: [sx, sy, 1],
       radiance: read(light, u, 1 - v).slice(0, 3),
       terrainAndDepth: read(env.land, u, 1 - v),

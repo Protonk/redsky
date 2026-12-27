@@ -61,6 +61,9 @@ export const clouds = header + shared + `
 uniform sampler3D vapor, detail;
 uniform vec2 displacement[20];
 uniform float opacity;
+#ifdef READ_RAY
+uniform vec2 probe;
+#endif
 uniform vec2 pixels;
 float mass(vec3 p){
   vec3 q=p.xzy/vec3(19.8,19.8,9.)+vec3(.51136,.51136,0.);
@@ -77,15 +80,25 @@ float mass(vec3 p){
   return max(0.,a*(1.+2.72*(grain-1.))-.032)*opacity;
 }
 void main(){
-  vec3 ray=skyDir(uv);
-  vec3 background=texture(clearLight,uv).rgb;
+#ifdef READ_RAY
+  vec2 image=probe;
+  vec4 sampleData=vec4(0.);
+#else
+  vec2 image=uv;
+#endif
+  vec3 ray=skyDir(image);
+  vec3 background=texture(clearLight,image).rgb;
   float c=dot(ray,sun);
   float sunspot=1.-smoothstep(.003,.008,length(ray-sun));
   background+=direct(0.,sun.y)*sunspot*19.;
   vec3 L=vec3(0);
   float T=1.;
   float maxDist=min(48.,9./ray.y);
+#ifdef READ_RAY
+  float grain=texture(detail,vec3(image*pixels/64.,.13)).r;
+#else
   float grain=texture(detail,vec3(gl_FragCoord.xy/64.,.13)).r;
+#endif
   vec3 ambient=diffuse();
   for(int i=0;i<52;i++){
     float f=(float(i)+.415+.17*grain)/52.;
@@ -109,9 +122,21 @@ void main(){
     vec3 lit=sky*(.64+.36*exp(-tau*.45))+bounce*exp(-tau*.38)
       +beam*(.66*phase(.58,c)+.034)*exp(-tau);
     vec3 veil=exp(-(beta+.009*haze)*t);
-    L+=T*(1.-trans)*mix(background,lit,veil);
+    vec3 added=T*(1.-trans)*mix(background,lit,veil);
+#ifdef READ_RAY
+    if(i==int(gl_FragCoord.x)){
+      int row=int(gl_FragCoord.y);
+      sampleData=row==0?vec4(t,p.y,rho*ds,tau):
+        row==1?vec4(beam,T):vec4(added,trans);
+    }
+#endif
+    L+=added;
     T*=trans;
     if(T<.008) break;
   }
+#ifdef READ_RAY
+  frag=sampleData;
+#else
   frag=vec4(L+T*background,T);
+#endif
 }`;
