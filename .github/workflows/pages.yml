@@ -26,9 +26,10 @@ jobs:
         with:
           node-version: 24
       - run: node experiments/check.mjs
+      - run: node experiments/pages.mjs
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: site
+          path: dist
 
   deploy:
     needs: build

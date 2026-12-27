@@ -9,6 +9,8 @@ async function run() {
   const type = process.env.ENGINE === 'chromium' ? chromium : webkit;
   const browser = await type.launch(type === webkit ? {} : { args: ['--enable-unsafe-swiftshader'] });
   const errors = [];
+  const published = !!process.env.PAGES;
+  const versions = new Set();
   try {
     const page = await browser.newPage({
       viewport: { width: Number(process.env.W || 1280), height: Number(process.env.H || 800) },
@@ -23,8 +25,10 @@ async function run() {
     await page.route('**/*', (route) => {
       const url = new URL(route.request().url());
       if (url.origin !== 'https://redsky.test') return route.abort();
+      if (published && url.pathname.endsWith('.js')) versions.add(url.searchParams.get('v'));
+      const file = url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname;
       return route.fulfill({
-        path: path.join(__dirname, '../site', url.pathname === '/' ? 'index.html' : url.pathname),
+        path: path.join(__dirname, published ? '../dist' : '../site', file),
       });
     });
     const file = process.argv[3] || 'redsky.png';
@@ -115,14 +119,29 @@ async function run() {
     }
     if (process.env.CHECK) {
       await page.goto('https://redsky.test/');
-      await page.waitForFunction(() => !!document.querySelector('canvas')?.width);
+      await page.waitForFunction(() => document.querySelector('canvas')?.width > 300);
       assert.ok(
         await page.evaluate(() =>
           !globalThis.redsky && !document.body.innerText.trim() &&
           document.querySelectorAll('canvas').length === 1
         ),
       );
+      // A stale module can show the right title while rendering the wrong world.
+      for (const [id, elevation] of [['monkeys-birthday', 35], ['firline', -3]]) {
+        await page.goto('https://redsky.test/profiles/');
+        await page.locator('nav a[href="../' + id + '/"]').click();
+        await page.waitForFunction(() => document.querySelector('canvas')?.width > 300);
+        assert.equal(page.url(), 'https://redsky.test/' + id + '/');
+        for (const link of [page.url() + '?', 'https://redsky.test/?profile=' + id + '&']) {
+          await page.goto(link + 'dev&paused');
+          await page.waitForFunction(() => !!globalThis.redsky);
+          const actual = await page.evaluate(() => [redsky.world.profile.id, redsky.world.sun.angle]);
+          assert.equal(actual[0], id);
+          assert.ok(Math.abs(actual[1] - elevation) < 1e-8);
+        }
+      }
     }
+    if (published) assert.ok(versions.size === 1 && !versions.has(null), 'Mixed or unversioned modules');
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();

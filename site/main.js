@@ -1,4 +1,4 @@
-import { getProfile } from './profiles.js';
+import { pageProfile } from './profiles.js';
 import { GPU } from './gpu.js';
 import { proportional, tick, World } from './world.js';
 import { Optics } from './optics.js';
@@ -12,7 +12,7 @@ const num = (key, fallback, lo = -Infinity, hi = Infinity) => {
 };
 const dev = query.has('dev') || query.has('toys');
 const mode = ['A', 'B', 'C'].includes(query.get('painter')) ? query.get('painter') : 'B';
-const profile = getProfile(query.get('profile'));
+const profile = pageProfile();
 const settings = {
   profile: profile.id,
   seed: num('seed', profile.seed),

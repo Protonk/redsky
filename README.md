@@ -2,9 +2,9 @@
 
 [Choose a painting](https://protonk.github.io/redsky/profiles/) · [See the unpainted light](https://protonk.github.io/redsky/?raw) · [Visit the studio](docs/studio.md)
 
-| [firline](https://protonk.github.io/redsky/?profile=firline) | [monkey's birthday](https://protonk.github.io/redsky/?profile=monkeys-birthday) |
+| [firline](https://protonk.github.io/redsky/firline/) | [monkey's birthday](https://protonk.github.io/redsky/monkeys-birthday/) |
 |---|---|
-| [![Firline before sunrise](site/before.jpg)](https://protonk.github.io/redsky/?profile=firline) | [![Monkey's birthday on the reef](site/monkeys-birthday.jpg)](https://protonk.github.io/redsky/?profile=monkeys-birthday) |
+| [![Firline before sunrise](site/before.jpg)](https://protonk.github.io/redsky/firline/) | [![Monkey's birthday on the reef](site/monkeys-birthday.jpg)](https://protonk.github.io/redsky/monkeys-birthday/) |
 
 **firline** opens three degrees before sunrise. The observer sits 1.15 metres above a small tide pool. At the latitude of this study it takes about eighteen minutes for the sun to come up. This is the [original view](https://protonk.github.io/redsky/).
 

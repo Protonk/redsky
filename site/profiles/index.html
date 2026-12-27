@@ -32,7 +32,7 @@
   import { profiles } from '../profiles.js'
   for (const profile of Object.values(profiles)) {
     const link = document.createElement('a')
-    link.href = '../?profile=' + profile.id
+    link.href = '../' + profile.id + '/'
     const image = new Image()
     image.src = '../' + profile.poster
     image.alt = ''

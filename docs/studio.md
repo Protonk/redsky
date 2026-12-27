@@ -1,12 +1,12 @@
 # Studio
 
-[Open a paused study](https://protonk.github.io/redsky/?dev&paused) and use the JavaScript console. The ordinary URL exposes no instrument panel. The source uses ES modules with relative paths. GitHub Pages serves the contents of `site/` after the headless checks pass.
+[Open a paused study](https://protonk.github.io/redsky/?dev&paused) and use the JavaScript console. The ordinary URL exposes no instrument panel. The source uses ES modules with relative paths. After the headless checks pass, `node experiments/pages.mjs` copies the site to `dist/` and adds an import map to each page. It gives every module a URL keyed to the same release so a cached simulation from an earlier visit cannot override the chosen painting.
 
 ## Profiles
 
-[Choose a profile](https://protonk.github.io/redsky/profiles/) or link directly to [firline](https://protonk.github.io/redsky/?profile=firline) or [monkey's birthday](https://protonk.github.io/redsky/?profile=monkeys-birthday). The root stays on firline. Use the browser's Back action to return to the chooser.
+[Choose a profile](https://protonk.github.io/redsky/profiles/) or link directly to [firline](https://protonk.github.io/redsky/firline/) or [monkey's birthday](https://protonk.github.io/redsky/monkeys-birthday/). The root stays on firline and still accepts bookmarks such as `?profile=monkeys-birthday`. Each dedicated path fixes the profile. Use the browser's Back action to return to the chooser.
 
-[profiles.js](../site/profiles.js) holds the starting values. Query parameters can override them. The developer console, raw view and recording tools work in both profiles. For example, [pause over the reef](https://protonk.github.io/redsky/?profile=monkeys-birthday&dev&paused) or [inspect the incoming light](https://protonk.github.io/redsky/?profile=monkeys-birthday&raw). A bookmark includes the profile. The painter sees the same interface for either view.
+[profiles.js](../site/profiles.js) holds the starting values. Query parameters can override them. The developer console, raw view and recording tools work in both profiles. For example, [pause over the reef](https://protonk.github.io/redsky/monkeys-birthday/?dev&paused) or [inspect the incoming light](https://protonk.github.io/redsky/monkeys-birthday/?raw). A bookmark includes the profile. The painter sees the same interface for either view.
 
 The defaults and numerical checks below describe firline. See [the island study](model.md#island-study) for the other seat.
 
@@ -110,7 +110,7 @@ W=960 H=600 TAPE=19,20 node experiments/browser.cjs 'sun=130&weather=4' film.png
 ENGINE=chromium W=480 H=975 CHECK=1 node experiments/browser.cjs '' phone.png
 ```
 
-`SECONDS_RUN` advances the live painter before the still. `INDEX` selects a zero-based tape exposure. `CHECK=1` also runs a short intervention, tests equality after replay and visits the silent root. It changes the rates for the intervention, so run the still experiment separately. The optional `POSTER` path exports the fallback JPEG.
+`SECONDS_RUN` advances the live painter before the still. `INDEX` selects a zero-based tape exposure. `CHECK=1` also runs a short intervention, tests equality after replay and checks the silent root, both chooser links and the original query links. To test the packaged site, run `node experiments/pages.mjs` first and set `PAGES=1` to verify that all modules use one release key. It changes the rates for the intervention, so run the still experiment separately. The optional `POSTER` path exports the fallback JPEG.
 
 The one-hour run tests the solvers with the inlet enabled, independently of display and painting. At seed 61 it started at 1.07642794774 m³ and admitted 0.00007593947 m³. There was no outflow in this run. The maximum absolute inventory error at one-second observations was 4.32 × 10⁻¹⁵ m³ or less. The shorter test explicitly exercises both discharge signs. These figures concern this grid and these initial conditions.
 

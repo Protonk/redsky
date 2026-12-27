@@ -49,3 +49,10 @@ export function getProfile(name = '') {
   const key = (name || '').toLowerCase().trim().replace(/['’]/g, '').replace(/[ _]+/g, '-');
   return Object.hasOwn(profiles, key) ? profiles[key] : profiles.firline;
 }
+
+// A dedicated page fixes the view. Keep the root's original query links working.
+export function pageProfile() {
+  return getProfile(
+    document.documentElement.dataset.profile || new URLSearchParams(location.search).get('profile'),
+  );
+}
