@@ -1,0 +1,122 @@
+// Optional test dependency: Playwright with WebKit or Chromium.
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const fs = require('node:fs');
+const { webkit, chromium } = require('playwright');
+const save = (file, url) => fs.writeFileSync(file, Buffer.from(url.split(',')[1], 'base64'));
+
+async function run() {
+  const type = process.env.ENGINE === 'chromium' ? chromium : webkit;
+  const browser = await type.launch(type === webkit ? {} : { args: ['--enable-unsafe-swiftshader'] });
+  const errors = [];
+  try {
+    const page = await browser.newPage({
+      viewport: { width: Number(process.env.W || 1280), height: Number(process.env.H || 800) },
+    });
+    page.on('pageerror', (e) => {
+      errors.push(e.message);
+      console.error(e);
+    });
+    page.on('console', (m) => {
+      if (m.type() === 'error') errors.push(m.text());
+    });
+    await page.route('**/*', (route) => {
+      const url = new URL(route.request().url());
+      if (url.origin !== 'https://redsky.test') return route.abort();
+      return route.fulfill({
+        path: path.join(__dirname, '../site', url.pathname === '/' ? 'index.html' : url.pathname),
+      });
+    });
+    const file = process.argv[3] || 'redsky.png';
+    await page.goto('https://redsky.test/?dev&paused&' + (process.argv[2] || ''));
+    await page.waitForFunction(() => globalThis.redsky, null, { timeout: 15000 });
+    const result = await page.evaluate(({ seconds, check, tape, index }) => {
+      const r = globalThis.redsky;
+      const png = () => document.querySelector('canvas').toDataURL();
+      const checkReplay = () => {
+        r.advance(2 / 15);
+        r.controls({ rates: { sun: 40, weather: 2 }, forcing: { wind: 4 } });
+        r.advance(3 / 15);
+        const a = r.capture();
+        r.replay(a.mark);
+        const b = r.capture();
+        return {
+          pixels: a.png === b.png,
+          accounts: JSON.stringify(a.account) === JSON.stringify(b.account),
+          light: a.rgb.every((x, i) => Number.isFinite(x) && x === b.rgb[i]),
+        };
+      };
+      const replay = check ? checkReplay() : null;
+      const start = performance.now();
+      r.advance(seconds);
+      const elapsed = performance.now() - start;
+      const image = png();
+      const trial = tape ? r.compare(r.record(...tape), index) : null;
+      return {
+        elapsed,
+        image,
+        trial,
+        replay,
+        account: r.painter.film.account(),
+        stats: r.stats(),
+        error: r.gpu.gl.getError(),
+      };
+    }, {
+      seconds: Number(process.env.SECONDS_RUN || 0),
+      check: !!process.env.CHECK,
+      tape: process.env.TAPE?.split(',').map(Number),
+      index: process.env.INDEX ? Number(process.env.INDEX) : undefined,
+    });
+    const { image, trial, replay, account, elapsed, stats, error } = result;
+    console.log({
+      elapsed,
+      frames: stats.frames,
+      angle: stats.sun.angle,
+      waterError: stats.water.error,
+      replay,
+      error,
+    });
+    assert.equal(error, 0);
+    if (replay) assert.ok(replay.accounts && replay.light && replay.pixels);
+    const balanced = (book) =>
+      assert.ok(book.rows.every((row) => Math.abs(row.error) < 1e-5 && row.stock >= 0 && row.deposited >= 0));
+    balanced(account);
+    save(file, image);
+    if (process.env.POSTER) {
+      save(
+        process.env.POSTER,
+        await page.evaluate(() => document.querySelector('canvas').toDataURL('image/jpeg', .92)),
+      );
+    }
+    if (trial) {
+      const prefix = file.replace(/\.png$/, '');
+      save(prefix + '-reference.png', trial.reference);
+      for (const mode of ['A', 'B', 'C']) {
+        const { png, account } = trial[mode];
+        save(prefix + '-' + mode + '.png', png);
+        balanced(account);
+        fs.writeFileSync(prefix + '-' + mode + '.json', JSON.stringify(account, null, 2) + '\n');
+        console.log(mode, account.strokes, account.picked, account.reused);
+      }
+      assert.notEqual(trial.A.png, trial.B.png);
+      assert.notEqual(trial.C.png, trial.B.png);
+    }
+    if (process.env.CHECK) {
+      await page.goto('https://redsky.test/');
+      await page.waitForFunction(() => !!document.querySelector('canvas')?.width);
+      assert.ok(
+        await page.evaluate(() =>
+          !globalThis.redsky && !document.body.innerText.trim() &&
+          document.querySelectorAll('canvas').length === 1
+        ),
+      );
+    }
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+  }
+}
+run().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

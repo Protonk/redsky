@@ -1,0 +1,81 @@
+{
+  "mode": "A",
+  "time": 11.999999999999996,
+  "strokes": 68724,
+  "picked": 0,
+  "reused": 0,
+  "rows": [
+    {
+      "name": "flake white",
+      "initial": 0,
+      "added": 32089.74612663389,
+      "deposited": 32089.74612663389,
+      "cup": 0,
+      "stock": 0,
+      "error": 0
+    },
+    {
+      "name": "ivory black",
+      "initial": 0,
+      "added": 14990.49074916848,
+      "deposited": 14990.49074916848,
+      "cup": 0,
+      "stock": 0,
+      "error": 0
+    },
+    {
+      "name": "vermilion",
+      "initial": 0,
+      "added": 3576.787567189838,
+      "deposited": 3576.787567189838,
+      "cup": 0,
+      "stock": 0,
+      "error": 0
+    },
+    {
+      "name": "yellow ochre",
+      "initial": 0,
+      "added": 6238.872997600443,
+      "deposited": 6238.872997600443,
+      "cup": 0,
+      "stock": 0,
+      "error": 0
+    },
+    {
+      "name": "rose madder",
+      "initial": 0,
+      "added": 5354.459293191036,
+      "deposited": 5354.459293191036,
+      "cup": 0,
+      "stock": 0,
+      "error": 0
+    },
+    {
+      "name": "cobalt blue",
+      "initial": 0,
+      "added": 2198.342247571837,
+      "deposited": 2198.342247571837,
+      "cup": 0,
+      "stock": 0,
+      "error": 0
+    },
+    {
+      "name": "Prussian blue",
+      "initial": 0,
+      "added": 2092.4853531269405,
+      "deposited": 2092.4853531269405,
+      "cup": 0,
+      "stock": 0,
+      "error": 0
+    },
+    {
+      "name": "viridian",
+      "initial": 0,
+      "added": 38.16111210211254,
+      "deposited": 38.16111210211254,
+      "cup": 0,
+      "stock": 0,
+      "error": 0
+    }
+  ]
+}

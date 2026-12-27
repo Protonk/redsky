@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#19212e">
+<title>Red Sky</title>
+<link rel="icon" href="data:,">
+<style>
+  * { margin: 0 }
+  html, body { height: 100%; background: #19212e; overflow: hidden }
+  canvas { display: block; width: 100%; height: 100% }
+</style>
+<canvas aria-label="Red Sky, a moving painting of daybreak at the edge of a maritime forest"></canvas>
+<script type="module">
+  import('./main.js').catch(error => {
+    console.error(error)
+    const still = new Image()
+    still.alt = 'Red Sky at first light, still image'
+    still.style = 'width:100%; height:100%; object-fit:cover'
+    still.src = './before.jpg'
+    document.querySelector('canvas').replaceWith(still)
+  })
+</script>
+</html>

@@ -1,0 +1,141 @@
+import {
+  clock,
+  crossWeight,
+  fast,
+  meanStep,
+  middle,
+  shearStep,
+  slow,
+  surfaceVelocity,
+} from './vendor/motion.js';
+
+export const nx = 64, nz = 40, ds = 0.08, poolStep = 1 / 60;
+const area = ds * ds;
+const cells = () => new Float64Array(nx * nz);
+
+// Linear long waves on a staggered grid. East and seaward faces are stored
+// with their left and near cells. A missing connection is a reflecting wall.
+export class Pool {
+  constructor(shore) {
+    this.ripples = new Float32Array(32);
+    for (let j = 0; j < 8; j++) {
+      const k = 18 + j * 6.81, a = 0.74 * Math.sin(41 * j) - 0.39;
+      this.ripples.set([k * Math.cos(a), k * Math.sin(a), 0, j * 3.1], 4 * j);
+    }
+    this.depth = cells();
+    this.eta = cells();
+    this.mx = cells();
+    this.mz = cells();
+    this.sx = cells();
+    this.sz = cells();
+    this.windX = cells();
+    this.windZ = cells();
+    this.wet = [];
+    this.inlet = 0;
+    this.incoming = 0;
+    this.outgoing = 0;
+    this.time = 0;
+    for (let z = 1; z < nz - 1; z++) {
+      for (let x = 1; x < nx - 1; x++) {
+        const i = x + z * nx, X = (x + 0.5) * ds - 2.56, Z = 2 + (z + 0.5) * ds;
+        const d = -shore.height(X, Z);
+        if (d < 0.025 || shore.edge(X, Z) > 0) continue;
+        this.depth[i] = d;
+        this.wet.push(i);
+        if (Math.abs(X - 0.45) < 0.25 && i > this.inlet) this.inlet = i;
+      }
+    }
+    this.initial = this.volume();
+  }
+  volume() {
+    let sum = 0;
+    for (const i of this.wet) sum += this.depth[i] + this.eta[i];
+    return sum * area;
+  }
+  inspect() {
+    const volume = this.volume();
+    return {
+      volume,
+      initial: this.initial,
+      incoming: this.incoming,
+      outgoing: this.outgoing,
+      error: volume - this.initial - this.incoming + this.outgoing,
+      range: [Math.min(...this.eta), Math.max(...this.eta)],
+    };
+  }
+  read(i) {
+    const h = this.depth[i];
+    if (!h) return null;
+    const x = (this.mx[i] + this.mx[i - 1]) / (2 * h), z = (this.mz[i] + this.mz[i - nx]) / (2 * h);
+    const a = (this.sx[i] + this.sx[i - 1]) / (2 * h), b = (this.sz[i] + this.sz[i - nx]) / (2 * h);
+    return {
+      height: h + this.eta[i],
+      upper: [x + a, z + b],
+      lower: [x - a, z - b],
+      surface: [surfaceVelocity(x, a), surfaceVelocity(z, b)],
+    };
+  }
+  stress(weather) {
+    const [ux, uz] = weather.wind(0, 3, 0.5);
+    for (let i = 0; i < 32; i += 4) {
+      const k = Math.hypot(this.ripples[i], this.ripples[i + 1]);
+      const speed = (ux * this.ripples[i] + uz * this.ripples[i + 1]) / k;
+      const target = Math.min(.017, Math.max(0, speed) * .006) / k;
+      this.ripples[i + 2] += (target - this.ripples[i + 2]) * .042;
+    }
+    // Piecewise bilinear gust reconstruction from a 0.32 m lattice.
+    for (let z = 0; z < nz; z += 4) {
+      for (let x = 0; x < nx; x += 4) {
+        const [u, w] = weather.wind(x * ds - 2.56, z * ds + 2, 0.42);
+        const f = 0.000008 * Math.hypot(u, w);
+        const i = x + nx * z;
+        this.windX[i] = f * u;
+        this.windZ[i] = f * w;
+      }
+    }
+    for (const wind of [this.windX, this.windZ]) {
+      for (const i of this.wet) {
+        const x = i % nx, z = i / nx | 0, l = Math.min(x & ~3, nx - 8), m = Math.min(z & ~3, nz - 8);
+        const k = l + nx * m, a = Math.min(1, (x - l) / 4), b = Math.min(1, (z - m) / 4);
+        wind[i] = (1 - b) * ((1 - a) * wind[k] + a * wind[k + 4]) +
+          b * ((1 - a) * wind[k + 4 * nx] + a * wind[k + 4 * nx + 4]);
+      }
+    }
+  }
+  faces(offset, m, s, wind) {
+    const { eta, depth } = this;
+    for (const i of this.wet) {
+      const j = i + offset;
+      if (!depth[j]) continue;
+      const h = 0.5 * (depth[i] + depth[j]);
+      const kick = wind[i] * poolStep;
+      const M = m[i] + kick - 9.81 * poolStep * h * (eta[j] - eta[i]) / ds;
+      const S = s[i] + kick;
+      const t = clock(0.0026, poolStep, h), a = slow(t), b = fast(t);
+      const c = middle(a, b), d = crossWeight(a, b);
+      m[i] = meanStep(c, d, M, S);
+      s[i] = shearStep(c, d, M, S);
+    }
+  }
+  step(seaHead = null) {
+    this.faces(1, this.mx, this.sx, this.windX);
+    this.faces(nx, this.mz, this.sz, this.windZ);
+    for (const i of this.wet) {
+      this.eta[i] += poolStep / ds * (this.mx[i - 1] - this.mx[i] + this.mz[i - nx] - this.mz[i]);
+    }
+    if (seaHead !== null) {
+      const i = this.inlet;
+      const volume = poolStep * 0.018 *
+        (Math.max(0, seaHead - 0.008) ** 1.5 - Math.max(0, this.eta[i] - 0.008) ** 1.5);
+      this.eta[i] += volume / area;
+      this.incoming += Math.max(0, volume);
+      this.outgoing += Math.max(0, -volume);
+    }
+    for (let i = 0; i < 32; i += 4) {
+      const k = Math.hypot(this.ripples[i], this.ripples[i + 1]);
+      this.ripples[i + 3] = (this.ripples[i + 3] - poolStep * Math.sqrt(9.81 * k + .000074 * k ** 3)) %
+        (2 * Math.PI);
+    }
+    this.time += poolStep;
+  }
+}

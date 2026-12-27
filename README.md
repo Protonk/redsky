@@ -1,0 +1,33 @@
+# Red Sky
+
+[Watch the morning](https://protonk.github.io/redsky/) · [See the unpainted light](https://protonk.github.io/redsky/?raw) · [Visit the studio](docs/studio.md)
+
+A moving painting of a forest coming down to the sea. The observer sits 1.15 metres above a small tide pool. The sun starts three degrees below the horizon. At the latitude of this study it takes about eighteen minutes to come up.
+
+[![Red Sky before sunrise](site/before.jpg)](https://protonk.github.io/redsky/)
+
+The page has no controls or sound. Each visit begins with the same weather. The public painter keeps working on the same wet canvas. The painter receives only an image of the incident light and the interval since its last pass.
+
+## First sitting
+
+[Field notes, choices and open problems](docs/sitting.md) · [Model and proof notes](docs/model.md) · [Reproduce the experiments](docs/studio.md)
+
+| Fresh paint | Persistent canvas | Limited supply |
+|---|---|---|
+| [![A](docs/stills/film-A.png)](docs/stills/film-A.png) | [![B](docs/stills/film-B.png)](docs/stills/film-B.png) | [![C](docs/stills/film-C.png)](docs/stills/film-C.png) |
+
+All three saw the same nineteen exposures through an accelerated sunrise. [Their final exposure](docs/stills/film-reference.png) is available before painting.
+
+## Local viewing
+
+Serve the contents of `site/` from any static host. For example, from this checkout run
+
+```sh
+python3 -m http.server 8617 --bind 127.0.0.1 --directory site
+```
+
+Open [the painting](http://127.0.0.1:8617/) in a browser with WebGL 2 and floating-point render targets. A still from the calculation stands in if initialization fails. There are no runtime packages, network data feeds or server-side computations.
+
+Run the solver tests with `node experiments/check.mjs` on Node 24 or `deno run experiments/check.mjs`.
+
+The pool uses [A pulso](https://github.com/Protonk/a-pulso)'s generated column calculation, preserved with its [MIT license](site/vendor/LICENSE). The isolated coast, the surrounding fluid solver and the brush have different mathematical status. See [the distinction](docs/model.md#what-is-proved).
