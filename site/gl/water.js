@@ -6,6 +6,10 @@ uniform sampler2D sky, land, mirror, pool, relief;
 uniform sampler3D detail;
 uniform vec4 waves[32], ripples[8];
 uniform float seaLevel;
+uniform vec2 poolShift;
+#ifdef ISLAND
+uniform sampler2D solarPath;
+#endif
 #ifdef READ_RAY
 uniform vec2 probe;
 vec4 surfaceData=vec4(0),reflectedData=vec4(0),throughData=vec4(0),hitData=vec4(0);
@@ -18,10 +22,18 @@ vec3 distant(vec3 d){
   float x=d.x/d.z, y=d.y/d.z;
   float f=rand(vec2(x*.074,.26))+.43*rand(vec2(x*.27,.06))+.18*rand(vec2(x*.87,.5))+.088*rand(vec2(x*2.7,.3));
   float r=.029+.083*smoothstep(.29,1.02,x)+.1*smoothstep(.18,.98,-x);
+#ifdef ISLAND
+  float shelf=smoothstep(-.84,-.35,x)*(1.-smoothstep(.18,.59,x));
+  float cliff=shelf*(.009+.016*f+.006*sin(x*17.)+.005*rand(vec2(1.2*x,.34)))-.013;
+  float back=smoothstep(y-.001,y+.001,cliff);
+  float near=smoothstep(y-.001,y+.001,.54*cliff-.009+.009*rand(vec2(.4*x,.146)));
+  return mix(light,vec3(.14,.36,.46)*light,.46*back+.27*near);
+#else
   float cliff=r*max(0.,f-.26)-.019;
   float back=smoothstep(y-.001,y+.001,cliff);
   float near=smoothstep(y-.001,y+.001,.66*cliff-.018+.018*rand(vec2(.4*x,.146)));
   return mix(light,diffuse()*.25,.24*back+.23*near);
+#endif
 }
 vec3 environment(vec3 p, vec3 d,float level) {
   // Project the reflected ray from the mirrored eye, correcting for parallax at 12 m.
@@ -35,7 +47,7 @@ vec3 bed(vec2 xz) {
   vec4 r=texture(relief,(xz*vec2(32,40)+vec2(256.5,.5))/513.);
   return r.rgb;
 }
-vec2 basin(vec2 xz) {return (xz-vec2(-2.56,2.))/vec2(5.12,3.2);}
+vec2 basin(vec2 xz) {return (xz-poolShift-vec2(-2.56,2.))/vec2(5.12,3.2);}
 vec4 waterAt(vec2 xz){return texture(pool,basin(xz));}
 vec2 gradient(vec2 p) {
   vec2 h=vec2(.047,0.);
@@ -65,7 +77,12 @@ vec3 tide(vec3 p,vec3 d) {
     smoothstep(.19,1.5,rand(hit*.34)+.5*rand(hit*.073)+.37*rand(hit*.85)));
   vec3 a=normalize(vec3(floor.y,1.,floor.z));
   vec3 env=diffuse()+texture(sky,vec2(.5,.3)).rgb*.29;
+#ifdef ISLAND
+  stone*=vec3(.29,.54,.44);
+  vec3 beam=direct(0.,sun.y)*texture(solarPath,vec2(.5)).a;
+#else
   vec3 beam=direct(0.,sun.y)*texture(sky,address(sun)).a;
+#endif
   vec2 ex=vec2(.08,0.);
   float lap=(gradient(p.xz+ex).x+gradient(p.xz+ex.yx).y-base.x-base.y)/.08;
   // Small-slope Jacobian of the refracted pencil on a local horizontal bed.
@@ -113,6 +130,12 @@ vec3 openSea(vec3 d,vec3 dir,vec4 solid) {
   vec3 reflection=environment(p,r,seaLevel);
   float fres=.021+.979*pow(1.-clamp(dot(n,-d),0.,1.),5.);
   vec3 scatter=vec3(.067,.19,.21)*(diffuse()+.21*texture(sky,vec2(.5,.37)).rgb);
+#ifdef ISLAND
+  float access=texture(solarPath,vec2(.5)).a;
+  vec3 shallow=vec3(.001,.068,.075)*(.34+.66*access);
+  scatter+=shallow*exp(-.043*z)+vec3(.001,.004,.011);
+  fres*=.46;
+#endif
   float rough=smoothstep(.16,3.8,footprint);
   reflection=mix(reflection,distant(vec3(r.x,.18,r.z)),.45*rough);
 #ifdef READ_RAY
@@ -130,6 +153,9 @@ vec3 openSea(vec3 d,vec3 dir,vec4 solid) {
     float a=rand(q*.035)+.4*rand(q*.19);
     float breaker=1.-smoothstep(.04,.43,depth+.17*(1.-a)-.6*crest);
     vec3 light=diffuse()+.4*texture(sky,vec2(.5,.17)).rgb;
+#ifdef ISLAND
+    light+=.13*direct(0.,sun.y)*texture(solarPath,vec2(.5)).a;
+#endif
     L=mix(L,light*.91,breaker*smoothstep(.37,1.25,a));
   }
   vec3 horizon=texture(sky,vec2(.5+dir.x/3.2,.001)).rgb;
@@ -152,7 +178,7 @@ void main(){
     vec3 p=dir*z;
     p.y=0.;
     if (solid.a>.1 && solid.a<z) L=solid.rgb;
-    else if(z<5.2 && z>2. && abs(p.x)<2.56 && waterAt(p.xz).g>.012) L=tide(p,d);
+    else if(z-poolShift.y<5.2 && z-poolShift.y>2. && abs(p.x-poolShift.x)<2.56 && waterAt(p.xz).g>.012) L=tide(p,d);
     else L=openSea(d,dir,solid);
   }
 #ifdef READ_RAY

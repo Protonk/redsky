@@ -1,10 +1,10 @@
-// Spherical Earth. East-facing view at equinox, latitude 49 degrees N.
+// Equinox. Latitude in degrees, camera bearing offset in radians.
 const rad = Math.PI / 180;
-export function sun(seconds, elevation = -3) {
-  const lat = 49 * rad;
+export function sun(seconds, elevation = -3, latitude = 49, bearing = .29) {
+  const lat = latitude * rad;
   const h = Math.asin(Math.sin(elevation * rad) / Math.cos(lat)) + seconds * Math.PI / 43200;
   const e = Math.asin(Math.cos(lat) * Math.sin(h));
-  const a = Math.atan2(Math.sin(lat) * Math.sin(h), Math.cos(h)) + 0.29;
+  const a = Math.atan2(Math.sin(lat) * Math.sin(h), Math.cos(h)) + bearing;
   return { angle: e / rad, vector: [Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)] };
 }
 // Optical distance in km along the sun ray, integrated through two

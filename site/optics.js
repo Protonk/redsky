@@ -4,16 +4,19 @@ import { seaLevel } from './shore.js';
 import { H, interval, N } from './weather.js';
 import { transmission, transmittanceTable } from './light.js';
 import { clearSky, clouds } from './gl/light.js';
-import { landFragment, landVertex } from './gl/land.js';
+import { landFragment, landVertex, shadowFragment } from './gl/land.js';
 import { water } from './gl/water.js';
 
+// Keep the first eight metres at full pool resolution. Extend the
+// sand and vegetation into the distance with an expanding grid.
 function relief(shore) {
   const f = new Float32Array(513 * 513 * 4);
   for (let j = 0; j <= 512; j++) {
     for (let i = 0; i <= 512; i++) {
-      const x = (i - 256) / 32, z = j / 40, k = (j * 513 + i) * 4;
+      const t = shore.material ? Math.max(0, (j - 320) / 192) ** 2 : 0;
+      const x = (i - 256) / 32 * (1 + 5 * t), z = j / 40 + 36 * t, k = (j * 513 + i) * 4;
       f[k] = shore.height(x, z);
-      f[k + 3] = shore.n(x * 2, z * 3);
+      f[k + 3] = shore.material ? shore.material(x, z) : shore.n(x * 2, z * 3);
     }
   }
   for (let k = 513 * 4; k < f.length - 513 * 4; k += 4) {
@@ -66,18 +69,32 @@ export class Optics {
     this.gpu = gpu;
     this.haze = haze;
     this.opacity = opacity;
-    this.clear = gpu.program(clearSky);
-    this.cloud = gpu.program(clouds);
-    this.land = gpu.program(landFragment, landVertex);
-    this.view = gpu.program(water);
+    const profile = world.profile;
+    const island = profile.id === 'monkeys-birthday';
+    this.shader = (source) =>
+      island ? source.replace('#version 300 es', '#version 300 es\n#define ISLAND') : source;
+    this.clear = gpu.program(this.shader(clearSky));
+    this.cloud = gpu.program(this.shader(clouds));
+    this.land = gpu.program(this.shader(landFragment), this.shader(landVertex));
+    this.view = gpu.program(this.shader(water));
+    if (island) {
+      this.cast = gpu.program(
+        shadowFragment,
+        this.shader(landVertex).replace('#define ISLAND', '#define ISLAND\n#define CAST'),
+      );
+    }
     const rng = random(world.seed + 43);
-    const width = Math.max(1.12, Math.min(2.58, w / h * 1.16));
+    const width = Math.max(1.12, Math.min(2.58, w / h * profile.field));
     const size = [width, width * h / w];
     const light = gpu.texture(256, 128, transmittanceTable(haze));
     const f = world.forest;
     this.env = {
       columns: light,
-      center: [.5 + .15 * Math.max(0, 1 - w / h), .44],
+      center: [.5 + profile.portraitShift * Math.max(0, 1 - w / h), profile.horizon],
+      shadowMap: island ? gpu.target(768, 768, 'RGBA16F', true) : null,
+      poolShift: world.pool.shift,
+      solarPath: island ? gpu.target(1, 1) : null,
+      towardSun: false,
       size,
       pixels: [w, h],
       detail: gpu.texture(64, 64, Uint8Array.from({ length: 64 ** 3 }, () => rng() * 256), 'R8', 64, true),
@@ -128,8 +145,18 @@ export class Optics {
     gpu.upload(env.pool, this.waterData);
     gpu.draw(this.clear, env.clearLight, env);
     gpu.draw(this.cloud, env.sky, env);
+    if (env.solarPath) {
+      gpu.draw(this.cloud, env.solarPath, { ...env, towardSun: true });
+    }
     g.enable(g.DEPTH_TEST);
     g.depthFunc(g.LEQUAL);
+    if (this.cast) {
+      gpu.bind(env.shadowMap);
+      g.clearColor(-2, 0, 0, 0);
+      g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
+      gpu.draw(this.cast, env.shadowMap, { ...env, wood: false }, this.terrain);
+      gpu.draw(this.cast, env.shadowMap, { ...env, wood: true }, this.limbs);
+    }
     for (const target of [env.land, env.mirror]) {
       gpu.bind(target);
       g.clearColor(0, 0, 0, 0);
@@ -151,7 +178,7 @@ export class Optics {
     const { gpu, env, light } = this;
     if (!this.meters) {
       const program = (source) =>
-        gpu.program(source.replace('#version 300 es', '#version 300 es\n#define READ_RAY'));
+        gpu.program(this.shader(source).replace('#version 300 es', '#version 300 es\n#define READ_RAY'));
       this.meters = {
         water: program(water),
         clouds: program(clouds),
@@ -215,7 +242,7 @@ export class Optics {
           1,
         ),
       );
-    const sx = (u - env.center[0]) * env.size[0], sy = (.56 - v) * env.size[1];
+    const sx = (u - env.center[0]) * env.size[0], sy = (1 - env.center[1] - v) * env.size[1];
     const a = .5 + sx / 3.2, b = Math.max(0, sy / 1.54);
     const sky = read(env.sky, a, b);
     return {
@@ -228,7 +255,12 @@ export class Optics {
       opticalDepth: -Math.log(sky[3]),
       solarDirection: env.sun,
       sunTransmission: transmission(0, env.sun[1], env.haze),
-      poolCell: sy < 0 ? [Math.floor((2.56 - 1.15 * sx / sy) / ds), Math.floor((-1.15 / sy - 2) / ds)] : null,
+      poolCell: sy < 0
+        ? [
+          Math.floor((2.56 - env.poolShift[0] - 1.15 * sx / sy) / ds),
+          Math.floor((-1.15 / sy - 2 - env.poolShift[1]) / ds),
+        ]
+        : null,
     };
   }
 }

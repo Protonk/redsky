@@ -12,12 +12,16 @@
 </style>
 <canvas aria-label="Red Sky, a moving painting of daybreak at the edge of a maritime forest"></canvas>
 <script type="module">
+  import { getProfile } from './profiles.js'
+  const profile = getProfile(new URLSearchParams(location.search).get('profile'))
+  document.title = 'Red Sky · ' + profile.name
+  document.querySelector('canvas').setAttribute('aria-label', profile.description)
   import('./main.js').catch(error => {
     console.error(error)
     const still = new Image()
-    still.alt = 'Red Sky at first light, still image'
+    still.alt = profile.description + ', still image'
     still.style = 'width:100%; height:100%; object-fit:cover'
-    still.src = './before.jpg'
+    still.src = './' + profile.poster
     document.querySelector('canvas').replaceWith(still)
   })
 </script>

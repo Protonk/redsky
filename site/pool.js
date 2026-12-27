@@ -17,6 +17,7 @@ const cells = () => new Float64Array(nx * nz);
 // with their left and near cells. A missing connection is a reflecting wall.
 export class Pool {
   constructor(shore) {
+    this.shift = shore.shift ?? [0, 0];
     this.ripples = new Float32Array(32);
     for (let j = 0; j < 8; j++) {
       const k = 18 + j * 6.81, a = 0.74 * Math.sin(41 * j) - 0.39;
@@ -38,8 +39,9 @@ export class Pool {
     for (let z = 1; z < nz - 1; z++) {
       for (let x = 1; x < nx - 1; x++) {
         const i = x + z * nx, X = (x + 0.5) * ds - 2.56, Z = 2 + (z + 0.5) * ds;
-        const d = -shore.height(X, Z);
-        if (d < 0.025 || shore.edge(X, Z) > 0) continue;
+        const east = X + this.shift[0], north = Z + this.shift[1];
+        const d = -shore.height(east, north);
+        if (d < 0.025 || shore.edge(east, north) > 0) continue;
         this.depth[i] = d;
         this.wet.push(i);
         if (Math.abs(X - 0.45) < 0.25 && i > this.inlet) this.inlet = i;
@@ -76,7 +78,7 @@ export class Pool {
     };
   }
   stress(weather) {
-    const [ux, uz] = weather.wind(0, 3, 0.5);
+    const [ux, uz] = weather.wind(this.shift[0], 3 + this.shift[1], 0.5);
     for (let i = 0; i < 32; i += 4) {
       const k = Math.hypot(this.ripples[i], this.ripples[i + 1]);
       const speed = (ux * this.ripples[i] + uz * this.ripples[i + 1]) / k;
@@ -86,7 +88,7 @@ export class Pool {
     // Piecewise bilinear gust reconstruction from a 0.32 m lattice.
     for (let z = 0; z < nz; z += 4) {
       for (let x = 0; x < nx; x += 4) {
-        const [u, w] = weather.wind(x * ds - 2.56, z * ds + 2, 0.42);
+        const [u, w] = weather.wind(x * ds - 2.56 + this.shift[0], z * ds + 2 + this.shift[1], 0.42);
         const f = 0.000008 * Math.hypot(u, w);
         const i = x + nx * z;
         this.windX[i] = f * u;

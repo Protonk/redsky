@@ -1,3 +1,4 @@
+import { getProfile } from './profiles.js';
 import { GPU } from './gpu.js';
 import { proportional, tick, World } from './world.js';
 import { Optics } from './optics.js';
@@ -11,19 +12,21 @@ const num = (key, fallback, lo = -Infinity, hi = Infinity) => {
 };
 const dev = query.has('dev') || query.has('toys');
 const mode = ['A', 'B', 'C'].includes(query.get('painter')) ? query.get('painter') : 'B';
+const profile = getProfile(query.get('profile'));
 const settings = {
-  seed: num('seed', 61),
-  elevation: num('elev', -3, -15, 30),
+  profile: profile.id,
+  seed: num('seed', profile.seed),
+  elevation: num('elev', profile.elevation, -15, 40),
   exchange: query.has('exchange'),
   rates: Object.fromEntries(
     Object.entries(proportional).map(([key, r]) => [key, num(key, r, 0, key === 'sun' ? 600 : 32)]),
   ),
-  forcing: { wind: num('wind', 5.8, 0, 14), humidity: num('humidity', 0, -.6, .4) },
-  fetch: num('fetch', 14000, 100, 100000),
-  opacity: num('opacity', 3.3, 0, 24),
-  haze: num('haze', 1, 0, 6),
-  gain: num('gain', 1, .01, 100),
-  pitch: num('pitch', 2.9, 1, 15),
+  forcing: { wind: num('wind', profile.wind, 0, 14), humidity: num('humidity', profile.humidity, -.6, .4) },
+  fetch: num('fetch', profile.fetch, 100, 100000),
+  opacity: num('opacity', profile.opacity, 0, 24),
+  haze: num('haze', profile.haze, 0, 6),
+  gain: num('gain', profile.gain, .01, 100),
+  pitch: num('pitch', profile.pitch, 1, 15),
   grain: num('grain', 1, 0, 5),
   speed: num('speed', 1, 0, 16),
   mode,
@@ -99,6 +102,7 @@ function advance(seconds = paintStep) {
 }
 function stats() {
   return {
+    profile: profile.id,
     frames,
     lag,
     lastCost,

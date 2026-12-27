@@ -147,3 +147,16 @@ near(world.clocks.trees, 1);
 near(world.clocks.weather, 2);
 near(world.pool.inspect().error, 0);
 console.log('Weather, branches, waves, bounded water, light, pigments and clocks passed.');
+
+const island = new World({ profile: "monkey's birthday" });
+assert.equal(island.profile.id, 'monkeys-birthday');
+assert.equal(world.profile.id, 'firline');
+near(island.sun.angle, 35);
+assert.ok(island.pool.wet.length > 100 && island.pool.inlet > 0);
+assert.ok(Math.max(...island.pool.depth) * 9.81 * (poolStep / ds) ** 2 < .5);
+for (let j = 0; j < 180; j++) island.step();
+near(island.pool.inspect().error, 0);
+assert.ok(island.forest.members.slice(1).every((m) => Number.isFinite(m.u)));
+assert.ok(island.forest.members.slice(1).some((m) => Math.abs(m.u) > .005));
+assert.ok(island.weather.volume().some((x) => x > 0));
+console.log('Island profile, translated basin and canopy passed.');

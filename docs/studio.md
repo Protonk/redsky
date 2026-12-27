@@ -2,6 +2,14 @@
 
 [Open a paused study](https://protonk.github.io/redsky/?dev&paused) and use the JavaScript console. The ordinary URL exposes no instrument panel. The source uses ES modules with relative paths. GitHub Pages serves the contents of `site/` after the headless checks pass.
 
+## Profiles
+
+[Choose a profile](https://protonk.github.io/redsky/profiles/) or link directly to [firline](https://protonk.github.io/redsky/?profile=firline) or [monkey's birthday](https://protonk.github.io/redsky/?profile=monkeys-birthday). The root stays on firline. Use the browser's Back action to return to the chooser.
+
+[profiles.js](../site/profiles.js) holds the starting values. Query parameters can override them. The developer console, raw view and recording tools work in both profiles. For example, [pause over the reef](https://protonk.github.io/redsky/?profile=monkeys-birthday&dev&paused) or [inspect the incoming light](https://protonk.github.io/redsky/?profile=monkeys-birthday&raw). A bookmark includes the profile. The painter sees the same interface for either view.
+
+The defaults and numerical checks below describe firline. See [the island study](model.md#island-study) for the other seat.
+
 ## Time and light
 
 The solver clock ticks 30 times per simulated second. The tree integrator uses 1/30 s and the pool 1/60 s. The sea evaluates analytic phases, the atmosphere advances in 4 s steps with interpolation, and the solar position follows the accumulated solar clock. The painter takes one exposure every two solver ticks. A browser refresh can present the last canvas again. A slow device accrues `lag` instead of increasing a physics step or discarding paint history. Hiding the tab suspends the clocks. A viewport change re-frames the seat and starts a fresh canvas. Replay assumes unchanged dimensions.

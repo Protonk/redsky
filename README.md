@@ -1,10 +1,14 @@
 # Red Sky
 
-[Watch the morning](https://protonk.github.io/redsky/) · [See the unpainted light](https://protonk.github.io/redsky/?raw) · [Visit the studio](docs/studio.md)
+[Choose a painting](https://protonk.github.io/redsky/profiles/) · [See the unpainted light](https://protonk.github.io/redsky/?raw) · [Visit the studio](docs/studio.md)
 
-A moving painting of a forest coming down to the sea. The observer sits 1.15 metres above a small tide pool. The sun starts three degrees below the horizon. At the latitude of this study it takes about eighteen minutes to come up.
+| [firline](https://protonk.github.io/redsky/?profile=firline) | [monkey's birthday](https://protonk.github.io/redsky/?profile=monkeys-birthday) |
+|---|---|
+| [![Firline before sunrise](site/before.jpg)](https://protonk.github.io/redsky/?profile=firline) | [![Monkey's birthday on the reef](site/monkeys-birthday.jpg)](https://protonk.github.io/redsky/?profile=monkeys-birthday) |
 
-[![Red Sky before sunrise](site/before.jpg)](https://protonk.github.io/redsky/)
+**firline** opens three degrees before sunrise. The observer sits 1.15 metres above a small tide pool. At the latitude of this study it takes about eighteen minutes for the sun to come up. This is the [original view](https://protonk.github.io/redsky/).
+
+**monkey's birthday** looks across a reef and a curve of pale sand. The morning sun is high enough to cast the shadows of the grove on the beach. The composition draws on [Vyacheslav Argenberg’s photograph of Shaheed Island, Andaman Islands](https://commons.wikimedia.org/wiki/File:Shaheed_Island,_Andaman_Islands,_Tropical_beach.jpg), 14 December 2009. The painting gives the sea a wider opening. The photograph is a visual reference. All the geometry, motion and light are computed in the browser.
 
 The page has no controls or sound. Each visit begins with the same weather. The public painter keeps working on the same wet canvas. The painter receives only an image of the incident light and the interval since its last pass.
 

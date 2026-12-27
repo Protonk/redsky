@@ -3,7 +3,7 @@ import { mix, noise, random } from './math.js';
 // Two transverse coordinates per member. The reaction of each branch spring
 // acts on its support, weighted by the attachment's share of tip motion.
 export class Forest {
-  constructor(seed) {
+  constructor(seed, plant) {
     const rng = random(seed + 708);
     const range = (a, b) => mix(a, b, rng());
     this.members = [{ x: 0, y: 0, z: 0, u: 0, v: 0, du: 0, dv: 0 }];
@@ -37,6 +37,11 @@ export class Forest {
       l();
       h();
       point(X - a * R, Y - b * R, z, shade, id, end);
+    }
+    if (plant) {
+      plant({ seed, member, point, limb, rng, range });
+      this.geometry = new Float32Array(mesh);
+      return;
     }
     function spray(x, y, z, span, drop, shade, id, w, count) {
       // Irregular, split tips and small gaps between shoots.

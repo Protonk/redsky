@@ -61,6 +61,9 @@ export const clouds = header + shared + `
 uniform sampler3D vapor, detail;
 uniform vec2 displacement[20];
 uniform float opacity;
+#ifdef ISLAND
+uniform bool towardSun;
+#endif
 #ifdef READ_RAY
 uniform vec2 probe;
 #endif
@@ -72,12 +75,20 @@ float mass(vec3 p){
   float h=clamp(p.y/.45-.5,0.,18.999);
   vec2 offset=mix(displacement[int(h)],displacement[int(h)+1],fract(h));
   vec3 r=vec3(p.xz-offset,p.y);
+#ifdef ISLAND
+  r*=vec3(.85,.94,.69);
+  vec3 warp=vec3(texture(detail,r*.023).r,texture(detail,r*.027+.45).r,texture(detail,r*.034+.71).r)-.5;
+  r+=1.25*warp;
+  float grain=texture(detail,r*.063).r+.46*texture(detail,r*.152).r+.24*texture(detail,r*.325).r;
+  return max(0.,a*(.93+1.21*(grain-.85))-.084)*opacity;
+#else
   r.y+=.21*r.x;
   r*=vec3(1.,1.4,1.75);
   r+=.81*(vec3(texture(detail,r*.033).r,texture(detail,r*.036+.5).r,texture(detail,r*.04-.4).r)-.5);
   float grain=texture(detail,r*.045).r;
   grain+=.53*texture(detail,r*.113).r+.28*texture(detail,r*.269).r+.14*texture(detail,r*.67).r;
   return max(0.,a*(1.+2.72*(grain-1.))-.032)*opacity;
+#endif
 }
 void main(){
 #ifdef READ_RAY
@@ -87,6 +98,9 @@ void main(){
   vec2 image=uv;
 #endif
   vec3 ray=skyDir(image);
+#ifdef ISLAND
+  if(towardSun)ray=sun;
+#endif
   vec3 background=texture(clearLight,image).rgb;
   float c=dot(ray,sun);
   float sunspot=1.-smoothstep(.003,.008,length(ray-sun));
@@ -121,6 +135,11 @@ void main(){
     vec3 bounce=direct(p.y+.65,mu+.014)*.026;
     vec3 lit=sky*(.64+.36*exp(-tau*.45))+bounce*exp(-tau*.38)
       +beam*(.66*phase(.58,c)+.034)*exp(-tau);
+#ifdef ISLAND
+    // Broad forward scattering and an approximation to repeated scattering
+    // in optically thick, sunlit maritime cumulus.
+    lit=sky*1.46+beam*(.13*exp(-tau*.19)+.102*exp(-tau*1.15));
+#endif
     vec3 veil=exp(-(beta+.009*haze)*t);
     vec3 added=T*(1.-trans)*mix(background,lit,veil);
 #ifdef READ_RAY

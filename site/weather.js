@@ -6,18 +6,18 @@ export const N = 44, H = 20, dx = 450, interval = 4;
 const plane = N * N, size = H * plane;
 const field = () => new Float32Array(size);
 const fields = () => Array.from({ length: 6 }, field);
-const saturation = (y, temp) => {
-  const T = 14 - 0.0064 * y + temp;
+const saturation = (y, temp, surface = 14) => {
+  const T = surface - 0.0064 * y + temp;
   return 380160 / (101325 * Math.exp(-y / 8190)) * Math.exp(17.67 * T / (T + 243.5));
 };
-export function phase(y, temp, vapor, water, dt) {
-  const qs = saturation(y, temp);
+export function phase(y, temp, vapor, water, dt, surface = 14) {
+  const qs = saturation(y, temp, surface);
   // Approximate thermal feedback during saturation adjustment.
   return Math.max(-water, (vapor - qs) * (1 - Math.exp(-dt / 11)) / (1 + 0.17 * qs));
 }
 export class Weather {
   constructor(seed, forcing = {}) {
-    this.forcing = { wind: 5.8, humidity: 0, ...forcing };
+    this.forcing = { wind: 5.8, humidity: 0, temperature: 14, ...forcing };
     this.time = 0;
     this.a = fields();
     this.b = fields();
@@ -52,8 +52,8 @@ export class Weather {
           w[i] = b + this.noise(z / 6 + 12, j / 6 + x / 9) * 2;
           v[i] = j === H - 1 ? 0 : this.noise(x / 5 + j, z / 5);
           t[i] = 0.7 * this.noise(x / 4 - j / 3, z / 7);
-          const total = saturation(y, 0) * this.reservoir(x, z, j, 0);
-          c[i] = Math.max(0, total - saturation(y, t[i])) * 0.55;
+          const total = saturation(y, 0, this.forcing.temperature) * this.reservoir(x, z, j, 0);
+          c[i] = Math.max(0, total - saturation(y, t[i], this.forcing.temperature)) * 0.55;
           r[i] = total - c[i];
         }
       }
@@ -73,6 +73,13 @@ export class Weather {
     z -= w * time / dx;
     const band = j < 4 ? 0 : j < 12 ? 1 : 2;
     const f = this.noise(x / 5.3 + 26 * band, z / 4.8 + j / 9) + 0.54 * this.noise(x / 2.3 + j / 3, z / 1.8);
+    if (this.forcing.temperature > 22) {
+      // Vertically correlated moist plumes above a warm boundary layer.
+      const plumes = this.noise(x / 3.95 + 8, z / 3.7) + .38 * this.noise(x / 1.66, z / 2.23);
+      const low = Math.exp(-(((j - 3.3) / 2.48) ** 2));
+      const high = Math.exp(-(((j - 15) / 1.7) ** 2));
+      return .61 + .19 * f + (.38 + .27 * plumes) * low + .36 * high + this.forcing.humidity;
+    }
     const layer = 0.36 * Math.exp(-(((j - 1.7) / 1.15) ** 2)) +
       0.36 * Math.exp(-(((j - 6.2) / 2.4) ** 2)) + 0.42 * Math.exp(-(((j - 16) / 1.45) ** 2));
     return 0.66 + layer + f * 0.19 + this.forcing.humidity;
@@ -105,10 +112,10 @@ export class Weather {
             );
           }
           const supply = this.reservoir(x, z, j, this.time);
-          r[i] += (saturation(y, 0) * supply - r[i] - c[i]) * dt / 420;
+          r[i] += (saturation(y, 0, this.forcing.temperature) * supply - r[i] - c[i]) * dt / 420;
           r[i] = Math.max(0, r[i]);
           t[i] += (-0.0028 * v[i] - t[i] / 250) * dt;
-          const d = phase(y, t[i], r[i], c[i], dt);
+          const d = phase(y, t[i], r[i], c[i], dt, this.forcing.temperature);
           r[i] -= d;
           c[i] += d;
           t[i] += 2.48 * d;

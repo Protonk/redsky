@@ -4,6 +4,9 @@ export const landVertex = `#version 300 es
 precision highp float;
 precision highp sampler2D;
 uniform vec2 size,center;
+#ifdef CAST
+uniform vec3 sun;
+#endif
 uniform float eye;
 uniform sampler2D joints, relief;
 uniform bool wood;
@@ -21,12 +24,30 @@ void main(){
     int i=gl_VertexID%513, j=gl_VertexID/513;
     vec4 r=texelFetch(relief,ivec2(i,j),0);
     p=vec3((float(i)-256.)/32.,r.r,float(j)/40.);
+#ifdef ISLAND
+    float reach=pow(max(0.,(float(j)-320.)/192.),2.);
+    p.x*=1.+5.*reach;
+    p.z+=36.*reach;
+#endif
     normal=vec3(r.g,1.,r.b);
     pigment=r.a;
   }
+#ifdef CAST
+  vec2 projected=p.xz-p.y*sun.xz/max(.05,sun.y);
+  gl_Position=vec4(2.*(projected+vec2(4,0))/vec2(16,22)-1.,-p.y/18.,1.);
+#else
   vec2 screen=vec2(p.x,p.y-eye)/size;
   gl_Position=vec4(2.*screen+(center*2.-1.)*p.z,.981*p.z-.6,p.z);
+#endif
 }`;
+
+// At each point on the horizontal plane keep the highest intercepted
+// surface along the solar ray. Moving joints participate in both passes.
+export const shadowFragment = `#version 300 es
+precision highp float;
+in vec3 p;
+out vec4 frag;
+void main(){frag=vec4(p.y,0.,0.,1.);}`;
 
 export const landFragment = `#version 300 es
 precision highp float;
@@ -38,6 +59,13 @@ out vec4 frag;
 uniform bool wood;
 uniform sampler3D detail;
 uniform sampler2D sky;
+#ifdef ISLAND
+uniform sampler2D solarPath, shadowMap;
+float shadeAt(vec2 uv,float height){
+  float covered=texture(shadowMap,uv).r-height;
+  return smoothstep(.042,.11,covered);
+}
+#endif
 ` + shared + `
 void main(){
   vec3 env=texture(sky,vec2(.48,.37)).rgb*.38+diffuse()*.85;
@@ -45,6 +73,59 @@ void main(){
   float t=1.-exp(-.006*max(0.,p.z-6.));
   vec3 fog=texture(sky,vec2(.5+p.x/(3.2*p.z),.015)).rgb;
   vec3 L;
+#ifdef ISLAND
+  // Sunlight filtered by the column along the off-camera solar direction.
+  vec3 key=direct(0.,sun.y)*(.16+.84*texture(solarPath,vec2(.5)).a);
+  vec3 fill=texture(sky,vec2(.36,.34)).rgb*1.78+diffuse()*.82;
+  vec2 shadowUV=(p.xz-p.y*sun.xz/max(.05,sun.y)+vec2(4,0))/vec2(16,22);
+  float cover=0.;
+  if(all(greaterThan(shadowUV,vec2(0))) && all(lessThan(shadowUV,vec2(1)))){
+    vec2 edge=vec2(.0013,0.);
+    cover=.25*(shadeAt(shadowUV+edge,p.y)+shadeAt(shadowUV-edge,p.y)
+      +shadeAt(shadowUV+edge.yx,p.y)+shadeAt(shadowUV-edge.yx,p.y));
+  }
+  if(wood){
+    float v=abs(pigment);
+    vec3 bark=mix(vec3(.078,.053,.041),vec3(.48,.39,.261),smoothstep(.35,2.12,v));
+    vec3 leaf=mix(vec3(.012,.047,.018),vec3(.21,.31,.036),smoothstep(.44,2.3,v));
+    vec3 albedo=pigment<0.?bark:leaf;
+    float exposed=clamp(.10+.39*v+.09*texture(detail,p*.16).r,0.,1.);
+    L=albedo*(fill*.66+key*.34*exposed*(1.-.84*cover))*(.33+.51*v);
+    t*=.59;
+  }else{
+    vec3 a=normalize(normal);
+    vec3 q=p*vec3(1.,1.8,1.);
+    float noise=texture(detail,q*.035).r+.54*texture(detail,q*.14).r+.3*texture(detail,q*.61).r;
+    float porosity=texture(detail,q*.35).r;
+    float sand=smoothstep(.05,.86,pigment);
+    float lichen=texture(detail,p*.024).r;
+    vec3 reef=mix(vec3(.054,.042,.038),vec3(.194,.173,.098),lichen);
+    reef*=.24+.87*noise;
+    reef+=vec3(.41,.345,.22)*smoothstep(.76,.98,porosity);
+    if(pigment<-.1)reef=vec3(.41,.35,.22)*noise;
+    vec3 beach=vec3(.87,.70,.528)*(.93+.077*noise);
+    float grains=texture(detail,q*vec3(.35,.17,.25)).r;
+    float grit=smoothstep(.73,.955,grains)*smoothstep(.35,.91,porosity);
+    float dune=texture(detail,p*.016).r;
+    beach*=.95+.1*dune;
+    // Shell fragments, seaweed and drying sand at the high-water mark.
+    float speck=texture(detail,q*vec3(.115,.081,.18)).r;
+    float dry=1.-smoothstep(.061,.142,p.y);
+    beach*=1.-.34*dry*(.57+.43*dune);
+    beach*=1.-.79*smoothstep(.73,.93,speck)*smoothstep(.35,.76,grains);
+    float flotsam=texture(detail,vec3(p.x*.164,p.z*.29,.6)).r;
+    beach*=1.-.82*smoothstep(.792,.87,flotsam)*smoothstep(.42,.68,noise);
+    beach*=1.-grit*.79;
+    float wrack=smoothstep(2.41,4.63,p.x);
+    beach*=1.-wrack*(.23+.47*texture(detail,p*.12).r);
+    float shadow=1.-.94*cover;
+    vec3 albedo=mix(reef,beach,sand);
+    float directSun=mix(max(0.,dot(sun,a)),max(.0,sun.y),sand);
+    L=albedo*(fill*(.33+.55*a.y)*(1.-.41*cover)+.35*directSun*key*shadow);
+    if(pigment<-.1)L*=.68;
+    t*=.52;
+  }
+#else
   if(wood){
     float v=abs(pigment)*(.56+.44*smoothstep(.2,6.,p.y));
     vec3 albedo=pigment<0.?vec3(.107,.074,.062):vec3(.067,.114,.089);
@@ -73,5 +154,6 @@ void main(){
     float barnacle=texture(detail,p*1.19).r;
     L+=env*vec3(.31,.28,.22)*smoothstep(.65,.94,barnacle)*wet*smoothstep(.36,.9,vein);
   }
+#endif
   frag=vec4(mix(L,fog,t),p.z);
 }`;
