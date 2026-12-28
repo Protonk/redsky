@@ -1,4 +1,4 @@
-// node experiments/precision.mjs [--long] [--seed=0x51e7] [--browser] [--rows]
+// node experiments/precision.mjs [--long] [--seed=0x51e7] [--browser [--history]] [--rows]
 // Requires Python ≥3.9 (standard library). See docs/precision.md.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -22,8 +22,11 @@ async function browserTrials(options) {
     await page.route('**/*', (route) => {
       const { origin: host, pathname } = new URL(route.request().url());
       if (host !== origin) return route.abort();
-      if (pathname === '/experiments/face-trials.mjs') {
-        return route.fulfill({ path: path('face-trials.mjs'), contentType: 'text/javascript' });
+      if (['/experiments/face-trials.mjs', '/experiments/prehistory.mjs'].includes(pathname)) {
+        return route.fulfill({
+          path: path(pathname.slice('/experiments/'.length)),
+          contentType: 'text/javascript',
+        });
       }
       if (!pathname.startsWith('/site/')) return route.abort();
       return route.fulfill({
@@ -32,10 +35,19 @@ async function browserTrials(options) {
     });
     await page.goto(origin + '/site/firline/?dev&paused&resolution=640');
     await page.waitForFunction(() => !!globalThis.redsky?.soundings);
-    return await page.evaluate(async (options) => {
+    const result = await page.evaluate(async (options) => {
       const { cases, crossing } = await import(new URL('/experiments/face-trials.mjs', location.href).href);
       return { samples: [...cases(options)], pair: crossing() };
     }, options);
+    if (values.history) {
+      const { exchange } = await import('./prehistory.mjs');
+      const inputs = await page.evaluate(async () => {
+        const { record } = await import(new URL('/experiments/prehistory.mjs', location.href).href);
+        return record();
+      });
+      result.history = exchange(assert, inputs, result.pair, crossing());
+    }
+    return result;
   } finally {
     await browser.close();
   }
@@ -147,11 +159,15 @@ const { values } = parseArgs({
     seed: { type: 'string', default: '0x51e7' },
     long: { type: 'boolean' },
     browser: { type: 'boolean' },
+    history: { type: 'boolean' },
     rows: { type: 'boolean' },
   },
 });
 const options = { seed: Number(values.seed), count: values.long ? 512 : 48 };
-const { samples, pair } = values.browser
+if (values.history && (!values.browser || values.rows)) {
+  throw Error('Use --history with --browser and the summary output');
+}
+const { samples, pair, history } = values.browser
   ? await browserTrials(options)
   : { samples: [...cases(options)], pair: crossing() };
 assert.equal(samples.length, 3 * options.count);
@@ -189,6 +205,7 @@ if (values.rows) {
       ...options,
       ...summary(rows.slice(0, -2)),
       nodeReplay: replay(rows),
+      history,
       crossing: rows.slice(-2).map(({ row, comparison }) => ({
         offset: row.offset,
         at: collision(row),

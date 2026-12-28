@@ -138,10 +138,13 @@ function atRank(n) {
   return n < 0 ? -x : x;
 }
 
+export function shift(s, offset) {
+  return atRank(rank(s) + BigInt(offset));
+}
 function perturb(s, h, n, rng) {
   if (n % 4 < 2) {
     const offset = (n % 4 ? -1 : 1) * 2 ** (n < 4 ? 0 : Math.floor(rng() * 40));
-    return { r: atRank(rank(s) + BigInt(offset)), kind: 'steps', offset };
+    return { r: shift(s, offset), kind: 'steps', offset };
   }
   const delta = (rng() < .5 ? 1 : -1) * h * 2 ** (-8 - Math.floor(35 * rng()));
   if (n % 4 === 2 && s !== 0) return { r: -s, kind: 'reverse' };
@@ -229,7 +232,7 @@ export function crossing() {
       equal(head, null);
       if (++step !== 25) return;
       for (const offset of [9003, 9004]) {
-        const r = atRank(rank(s) + BigInt(offset));
+        const r = shift(s, offset);
         pair.push(trial(pool, edge, step, { r, kind: 'steps', offset }));
       }
     },

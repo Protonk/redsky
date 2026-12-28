@@ -47,7 +47,22 @@ The last column overlaps the others. No step reversed the signal. The largest di
 
 In Node the first equality fell at the wind kick twice, the weighted contribution five times, the discharge 107 times, the divergence 13 times and the final addition 26 times. In Firline trial 235 the discharge already tied, although rounding each real height only once would distinguish the pair. In trial 8 the real heights round together, yet the stored heights differ. Intermediate rounding can work in either direction.
 
-**The browser starts with slightly different water.** On the two extra offsets, WebKit distinguished both pairs and Chromium tied both. Replaying the exact face inputs from each browser in Node reproduced both of those decisions. Across the other 1,536 pairs per browser, the replay changed at least one height in four WebKit pairs and five Chromium pairs, without changing a single tie decision. Here the different counts travel with the inputs. We have not located the first upstream disagreement.
+**The browser starts with slightly different water.** On the two extra offsets, WebKit distinguished both pairs and Chromium tied both. Replaying the exact face inputs from each browser in Node reproduced both of those decisions. Across the other 1,536 pairs per browser, the replay changed at least one height in four WebKit pairs and five Chromium pairs, without changing a single tie decision. Here the different counts travel with the inputs.
+
+## How did the water get there?
+
+For the two Firline offsets we [replayed the preparation](../experiments/prehistory.mjs) as well. Every engine had the same depths. We took both stress arrays on each of 143 weather ticks, from the first tick of preparation up to and including the stress for step 25. Each of the 286 arrays differed somewhere from its Node counterpart in both browsers. We also recorded the two exponential decay factors at every active face. Of 3,622 distinct arguments, WebKit gave a different last value from Node at 53, Chromium at 44.
+
+In the table each entry describes offsets 9,003 and 9,004 in that order. A **step** is a difference of one representable height. Each run starts from rest and uses the same Node basin code. The offset is relative to the contrast reached in that run.
+
+| Browser supplying the history | Both inputs from Node | Substitute browser stress | Substitute browser decays | Substitute both |
+|---|---|---|---|---|
+| WebKit | tie, step | step, step | tie, tie | step, step |
+| Chromium | tie, step | step, step | step, step | tie, tie |
+
+In the Chromium row either substitution alone makes both changes distinguishable. Combining them loses both distinctions. A single comparison at the end could easily lead us to blame the wrong operation.
+
+The replay reads the stored wind fields in place of new forcing. During the synchronous Node replay only, it answers the generated calls to `Math.exp` from the table of measured arguments and restores the function on exit. Unrecorded arguments fail the run. With both inputs replaced we recovered the browser's entering mean and contrast, the old height and the three stored heights exactly. That check covers the observed face on this step. It does not establish equality of every field or explain why the two upstream histories differ.
 
 ## Repeat
 
@@ -58,8 +73,8 @@ node experiments/precision.mjs
 node experiments/precision.mjs --long
 node experiments/precision.mjs --long --rows > /tmp/faces.jsonl
 node experiments/pages.mjs
-node experiments/precision.mjs --browser --long
-ENGINE=chromium node experiments/precision.mjs --browser --long
+node experiments/precision.mjs --browser --long --history
+ENGINE=chromium node experiments/precision.mjs --browser --long --history
 ```
 
 The short check on each build takes the first 48 trials per seat plus the two offsets. Pass `--seed=1228` for another draw. With `--rows` each line retains the full pair and inputs. In Node, `shrink(row)` from the sampler bisects just the contrast distance, preserving the first collision by default. A reduced witness need not be minimal. Use the originating engine for a collision that depends on its arithmetic.
