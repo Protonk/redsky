@@ -3,6 +3,8 @@ const { webkit, chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
+const { execFileSync } = require('node:child_process');
+const edition = '19e4767c4a89c1bae9f2b96f1c5ca48f0f82be36';
 async function run() {
   const type = process.env.ENGINE === 'chromium' ? chromium : webkit;
   const browser = await type.launch(type === webkit ? {} : { args: ['--enable-unsafe-swiftshader'] });
@@ -16,6 +18,14 @@ async function run() {
     await page.route('**/*', (route) => {
       const u = new URL(route.request().url());
       if (u.origin !== 'https://redsky.test') return route.abort();
+      // The old plates have their own optical history. Load the exact
+      // archived modules from local Git only for the pixel provenance check.
+      if (u.pathname.startsWith('/edition/')) {
+        const file = u.pathname.slice('/edition/'.length);
+        assert.match(file, /^[a-z0-9/-]+\.js$/);
+        const body = execFileSync('git', ['show', edition + ':site/' + file], { cwd: __dirname });
+        return route.fulfill({ contentType: 'text/javascript', body });
+      }
       if (u.pathname.endsWith('.js')) versions.add(u.searchParams.get('v'));
       return route.fulfill({ path: path.join(__dirname, '../dist', u.pathname) });
     });
@@ -51,7 +61,7 @@ async function run() {
     await record(205);
     if (plates) {
       const picture = await page.evaluate(async () => {
-        const { clearing, windowRect } = await import('./clearing-lab.js');
+        const { clearing, windowRect } = await import('/edition/studies/clearing-lab.js');
         const canvas = document.createElement('canvas');
         const lab = clearing(canvas, 'both', [['visit', 'ordinary']]);
         const reference = document.querySelector('#coat');

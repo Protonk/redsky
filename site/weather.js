@@ -1,5 +1,17 @@
 import { clamp, mix, noise, random, tau } from './math.js';
-import { backtrace, dx, field, H, interval, N, phase, plane, saturation, size } from './air-grid.js';
+import {
+  backtrace,
+  dx,
+  field,
+  H,
+  interval,
+  N,
+  phase,
+  plane,
+  saturation,
+  size,
+  sounding,
+} from './air-grid.js';
 import { Circulation } from './circulation.js';
 import { Gusts, localFlow } from './gusts.js';
 export { dx, H, interval, N, phase };
@@ -69,16 +81,7 @@ export class Weather {
     z -= w * time / dx;
     const band = j < 4 ? 0 : j < 12 ? 1 : 2;
     const f = this.noise(x / 5.3 + 26 * band, z / 4.8 + j / 9) + 0.54 * this.noise(x / 2.3 + j / 3, z / 1.8);
-    if (this.forcing.temperature > 22) {
-      // Vertically correlated moist plumes above a warm boundary layer.
-      const plumes = this.noise(x / 3.95 + 8, z / 3.7) + .38 * this.noise(x / 1.66, z / 2.23);
-      const low = Math.exp(-(((j - 3.3) / 2.48) ** 2));
-      const high = Math.exp(-(((j - 15) / 1.7) ** 2));
-      return .61 + .19 * f + (.38 + .27 * plumes) * low + .36 * high + this.forcing.humidity;
-    }
-    const layer = 0.36 * Math.exp(-(((j - 1.7) / 1.15) ** 2)) +
-      0.36 * Math.exp(-(((j - 6.2) / 2.4) ** 2)) + 0.42 * Math.exp(-(((j - 16) / 1.45) ** 2));
-    return 0.66 + layer + f * 0.19 + this.forcing.humidity;
+    return sounding((j + .5) * dx) + f * .19 + this.forcing.humidity;
   }
   step() {
     this.previous.set(this.flow);

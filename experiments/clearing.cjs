@@ -1,9 +1,10 @@
-// Run from the repository root, with Playwright WebKit. --record regenerates the public study.
+// Run from the repository root, with Playwright WebKit. --record writes a separate trial.
 const { webkit } = require('playwright'),
   path = require('node:path'),
   fs = require('node:fs'),
   assert = require('node:assert/strict');
-const record = process.argv.includes('--record'), out = path.resolve('site/studies/records');
+const record = process.argv.includes('--record'),
+  out = path.resolve(process.env.STILLS || 'dist/clearing-trial');
 const long = record || process.argv.includes('--long');
 const times = long ? [30, 60, 120, 450] : [1, 2];
 (async () => {

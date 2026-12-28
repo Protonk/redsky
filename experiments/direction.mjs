@@ -149,6 +149,6 @@ for (const f of [.25, .4, .5, .6, .75]) {
   console.log('Layer fraction', f, 'weighted cosine between vertical modes', o.cosine);
 }
 assert.ok(!passes(1, -2, 1, 2)); // Both squared readings alone pass.
-for (const profile of ['firline', 'monkeys-birthday']) {
+for (const profile of ['firline', 'monkeys-birthday', 'the-ledge']) {
   inspect(profile, process.argv.includes('--long') ? 120 : 1);
 }

@@ -1,3 +1,4 @@
+import { firs } from './firs.js';
 import { getProfile } from './profiles.js';
 import { beach, grove } from './island.js';
 import { bluff, headland } from './ledge.js';
@@ -16,9 +17,9 @@ export const tick = 1 / 30;
 export const paintStep = 2 * tick;
 export const proportional = { weather: 1, trees: 1, pool: 1, sea: 1, sun: 1, paint: 1 };
 const landscapes = {
-  coast: { shore: coast },
+  coast: { shore: coast, plant: firs },
   bluff: { shore: bluff, plant: headland, marine: 1, wash: true },
-  desert: { shore: desert, plant: flowering, marine: .009, dry: true, substeps: 4 },
+  desert: { shore: desert, plant: flowering, marine: .009, dry: true },
   island: { shore: beach, plant: grove },
 };
 
@@ -30,7 +31,6 @@ export function vegetation(profile, seed = profile.seed, shore) {
     seed,
     landscape.plant,
     shore ?? landscape.shore(seed, profile.view.eye),
-    landscape.substeps,
   );
 }
 

@@ -36,7 +36,7 @@ function observe({ pool, weather, forest }, dx, dz) {
   };
 }
 
-for (const profile of ['firline', 'monkeys-birthday']) {
+for (const profile of ['firline', 'monkeys-birthday', 'the-ledge']) {
   const world = new World({ profile, pollen: false });
   world.prepare();
   const offsets = [[0, 0], [1, 0], [0, 1], [1, 1]];

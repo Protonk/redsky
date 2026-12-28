@@ -5,7 +5,24 @@ import { contactGrid, exposureAt, paintOptions } from '../site/instrument.js';
 import { profiles } from '../site/profiles.js';
 import { settingsFrom } from '../site/settings.js';
 import { tick, World } from '../site/world.js';
-import { interval } from '../site/weather.js';
+import { interval, Weather } from '../site/weather.js';
+
+// Straddle the former 22 °C switch on the very next update. The tiny
+// perturbation changes saturation but must not replace the supply profile.
+for (const weatherModel of ['historical', 'coupled']) {
+  const air = () => new Weather(221, { temperature: 22, weatherModel });
+  const a = air(), b = air();
+  b.forcing.temperature += .001;
+  a.step();
+  b.step();
+  let largest = 0;
+  for (const j of [4, 5]) {
+    for (let i = 0; i < a.a[j].length; i++) {
+      largest = Math.max(largest, Math.abs(a.a[j][i] - b.a[j][i]));
+    }
+  }
+  assert.ok(largest > 0 && largest < .005, weatherModel + ' water jump ' + largest);
+}
 
 const views = Object.values(profiles);
 assert.equal(views.length, 4);

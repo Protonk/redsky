@@ -11,9 +11,7 @@ uniform vec2 poolShift;
 #ifdef POLLEN
 uniform sampler2D pollen;
 #endif
-#if defined(ISLAND) || defined(DESERT)
 uniform sampler2D solarPath;
-#endif
 #ifdef READ_RAY
 uniform vec2 probe;
 vec4 reflectedRay=vec4(0);
@@ -183,12 +181,12 @@ vec3 tide(vec3 p,vec3 d) {
   float plane=texture(relief,(hit*vec2(32,40)+vec2(256.5,.5))/513.).a;
   stone=shale(vec3(hit.x,floor.x,hit.y),plane)*vec3(.67,.65,.56);
   env=overcast();
-  vec3 beam=direct(0.,sun.y)*texture(sky,address(sun)).a;
+  vec3 beam=direct(0.,sun.y)*texture(solarPath,vec2(.5)).a;
 #elif defined(ISLAND)
   stone*=vec3(.29,.54,.44);
   vec3 beam=direct(0.,sun.y)*texture(solarPath,vec2(.5)).a;
 #else
-  vec3 beam=direct(0.,sun.y)*texture(sky,address(sun)).a;
+  vec3 beam=direct(0.,sun.y)*texture(solarPath,vec2(.5)).a;
 #endif
   vec2 ex=vec2(.08,0.);
   float lap=(gradient(p.xz+ex).x+gradient(p.xz+ex.yx).y-base.x-base.y)/.08;
@@ -303,7 +301,7 @@ vec3 openSea(vec3 d,vec3 dir,vec4 solid) {
 #endif
   vec3 L=mix(scatter,reflection,weight);
   float glitter=pow(max(dot(r,sun),0.),2400.);
-  vec3 glint=glitter*direct(0.,sun.y)*texture(sky,address(sun)).a*1.8;
+  vec3 glint=glitter*direct(0.,sun.y)*texture(solarPath,vec2(.5)).a*1.8;
   L+=glint;
   vec2 q=p.xz;
 #ifdef DESERT

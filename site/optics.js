@@ -129,7 +129,7 @@ export class Optics {
       overhead: desert ? gpu.target(640, 512, 'R16F', true) : null,
       shadowMap: island || desert ? gpu.target(768, 768, 'RGBA16F', true) : null,
       poolShift: world.pool?.shift,
-      solarPath: island || desert ? gpu.target(1, 1) : null,
+      solarPath: gpu.target(1, 1),
       towardSun: false,
       size,
       pixels: [w, h],

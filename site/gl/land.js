@@ -78,16 +78,15 @@ in float pigment;
 out vec4 frag;
 uniform bool wood;
 uniform sampler3D detail;
-uniform sampler2D sky;
+uniform sampler2D sky,solarPath;
 #ifdef MARINE
 uniform float eye;
 #endif
 #ifdef DESERT
-uniform sampler2D solarPath;
 uniform sampler3D fogField;
 #endif
 #ifdef ISLAND
-uniform sampler2D solarPath, shadowMap;
+uniform sampler2D shadowMap;
 float shadeAt(vec2 uv,float height){
   float covered=texture(shadowMap,uv).r-height;
   return smoothstep(.042,.11,covered);
@@ -96,7 +95,7 @@ float shadeAt(vec2 uv,float height){
 ` + shared + coastal + hills + `
 void main(){
   vec3 env=texture(sky,vec2(.48,.37)).rgb*.38+diffuse()*.85;
-  vec3 beam=direct(max(0.,p.y*.001),sun.y)*texture(sky,address(sun)).a;
+  vec3 beam=direct(max(0.,p.y*.001),sun.y)*texture(solarPath,vec2(.5)).a;
   float t=1.-exp(-.006*max(0.,p.z-6.));
   vec3 fog=texture(sky,vec2(.5+p.x/(3.2*p.z),.015)).rgb;
   vec3 L;

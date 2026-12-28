@@ -5,6 +5,7 @@ import { getProfile, profiles } from '../site/profiles.js';
 import { settingsFrom, validateChange } from '../site/settings.js';
 import { H, N, phase, Weather } from '../site/weather.js';
 import { Forest } from '../site/forest.js';
+import { firs } from '../site/firs.js';
 import { ds, nx, Pool, poolStep } from '../site/pool.js';
 import { coast } from '../site/shore.js';
 import { Sea } from '../site/sea.js';
@@ -50,7 +51,7 @@ assert.notDeepEqual(initial, air.volume());
 assert.ok(air.volume().every((x) => x >= 0 && Number.isFinite(x)));
 assert.notDeepEqual(air.wind(0, 0), air.wind(15, 0));
 
-const forest = new Forest(seed);
+const forest = new Forest(seed, firs, coast(seed));
 const gust = { wind: () => [8, -1] }, calm = { wind: () => [0, 0] };
 forest.step(1 / 30, gust);
 const branch = forest.members.find((n) => n.parent > 0 && n.area > .1);

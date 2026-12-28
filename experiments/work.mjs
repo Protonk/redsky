@@ -128,4 +128,4 @@ function audit(profile) {
   }
 }
 
-for (const profile of ['firline', 'monkeys-birthday']) audit(profile);
+for (const profile of ['firline', 'monkeys-birthday', 'the-ledge']) audit(profile);

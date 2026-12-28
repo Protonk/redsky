@@ -16,8 +16,6 @@ export const profiles = {
     humidity: 0,
     temperature: 14,
     fetch: 14000,
-    opacity: 3.3,
-    haze: 1,
     view: { eye: 1.15, field: 1.16, minWidth: 1.12, horizon: .44, portraitShift: .15, portraitLift: 0 },
   },
   'monkeys-birthday': {
@@ -35,8 +33,6 @@ export const profiles = {
     humidity: -.038,
     temperature: 27,
     fetch: 7300,
-    opacity: 4.6,
-    haze: .63,
     view: { eye: 1.15, field: 1.13, minWidth: 1.05, horizon: .37, portraitShift: .08, portraitLift: .12 },
   },
   'the-ledge': {
@@ -54,8 +50,6 @@ export const profiles = {
     humidity: .04,
     temperature: 13,
     fetch: 20200,
-    opacity: 3.6,
-    haze: 1.3,
     view: { eye: 2.14, field: 1.03, minWidth: .70, horizon: .769, portraitShift: -.32, portraitLift: -.15 },
   },
   flor: {
@@ -73,8 +67,6 @@ export const profiles = {
     humidity: -.045,
     temperature: 17,
     fetch: 22000,
-    opacity: 2.8,
-    haze: 1.3,
     view: {
       eye: 100,
       field: .957,

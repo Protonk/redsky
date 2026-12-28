@@ -152,4 +152,4 @@ function paired(profile) {
   }
 }
 
-for (const profile of ['firline', 'monkeys-birthday']) paired(profile);
+for (const profile of ['firline', 'monkeys-birthday', 'the-ledge']) paired(profile);

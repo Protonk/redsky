@@ -1,15 +1,7 @@
 import { backtrace, dx, field, H, interval, N, phase, plane, saturation, size } from './air-grid.js';
 import { mix, random } from './math.js';
 
-// Only the height dependence of the initial humidity sounding survives
-// as a target. The interior gets the same tendency everywhere in a layer.
-function sounding(j, temperature) {
-  if (temperature > 22) {
-    return .61 + .38 * Math.exp(-(((j - 3.3) / 2.48) ** 2)) + .36 * Math.exp(-(((j - 15) / 1.7) ** 2));
-  }
-  return .66 + .36 * Math.exp(-(((j - 1.7) / 1.15) ** 2)) +
-    .36 * Math.exp(-(((j - 6.2) / 2.4) ** 2)) + .42 * Math.exp(-(((j - 16) / 1.45) ** 2));
-}
+import { sounding } from './air-grid.js';
 
 // At the seams of the periodic box, exchange air with an external atmosphere.
 // Independent innovations for two wind components, heat and moisture, smooth
@@ -183,7 +175,7 @@ export class Circulation {
       const y = (j + .5) * dx;
       const [U, W] = air.prevailing(j);
       const qs = saturation(y, 0, temperature);
-      const q0 = qs * Math.max(0, sounding(j, temperature) + humidity);
+      const q0 = qs * Math.max(0, sounding(y) + humidity);
       target.push({ U, W, q0, qs });
       let mean = 0;
       for (let i = j * plane; i < (j + 1) * plane; i++) mean += r[i] + c[i];
