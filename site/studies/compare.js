@@ -1,3 +1,4 @@
+import { shoreOf } from '../world.js';
 import { position, release } from './column.js';
 import { seat, showError } from './seat.js';
 import { pigments, stride } from '../paint.js';
@@ -93,7 +94,7 @@ function measure(rig) {
   const { world, optics, exposure, light, painter: b, gpu } = rig;
   const ticks = Number(el('ticks').value), contrast = Number(el('contrast').value);
   el('time').textContent = ticks + ' / 60 s';
-  const { initial, pair, now, prediction } = release(world.shore, ticks, contrast);
+  const { initial, pair, now, prediction } = release(shoreOf(world), ticks, contrast);
   profiles(now);
   const metric = (label, fn) => row(label, ...now.map(fn));
   const cm = (v) => (100 * v).toFixed(4);

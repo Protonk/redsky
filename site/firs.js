@@ -1,6 +1,13 @@
+import { ridge } from './survey.js';
 import { noise } from './math.js';
 
 export function firs({ seed, member, point, limb, range, rng }) {
+  const distant = noise(seed + 53);
+  ridge(point, 1900, (x) => {
+    const rise = .032 + .089 * Math.min(1, x * x * 2);
+    return 1900 *
+      (rise * (.62 + .36 * distant(6 * x, 2) + .16 * distant(21 * x, 7) + .05 * distant(80 * x, 1)) - .019);
+  }, -.46);
   function spray(x, y, z, span, drop, shade, id, w, count) {
     // Irregular, split tips and small gaps between shoots.
     for (let j = 0; j < count; j++) {

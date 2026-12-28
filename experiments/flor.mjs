@@ -1,17 +1,16 @@
 import assert from 'node:assert/strict';
-import { coastline } from '../site/flor.js';
 import { getProfile } from '../site/profiles.js';
 import { settingsFrom } from '../site/settings.js';
-import { World } from '../site/world.js';
+import { shoreOf, World } from '../site/world.js';
 
 const defaults = settingsFrom(getProfile('Flor'));
 const a = new World(defaults);
-assert.equal(a.profile.landscape, 'desert');
+assert.equal(a.view.eye, 100);
 assert.equal(a.pool, undefined);
 assert.equal(a.wash, undefined);
-assert.ok(a.shore.coast(-332, 1790)[0] > 90);
-assert.ok(a.shore.coast(115, 630)[0] < -8);
-assert.ok(coastline(a.shore).every(Number.isFinite));
+assert.ok(shoreOf(a).coast(-332, 1790)[0] > 90);
+assert.ok(shoreOf(a).coast(115, 630)[0] < -8);
+assert.ok(a.terrain.relief.every(Number.isFinite));
 assert.ok(a.forest.geometry.every(Number.isFinite));
 
 const positions = (w) => w.forest.members.map(({ u, v }) => [u, v]);

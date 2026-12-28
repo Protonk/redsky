@@ -1,7 +1,5 @@
 import { mix, random } from './math.js';
 import { ds, nx, nz } from './pool.js';
-import { coastline } from './flor.js';
-import { seaLevel } from './shore.js';
 import { H, interval, N } from './weather.js';
 import { transmission, transmittanceTable } from './light.js';
 import { clearSky, clouds } from './gl/light.js';
@@ -11,33 +9,6 @@ import { fogSky } from './gl/marine.js';
 import { levels, side } from './marine.js';
 import { height as washHeight, width as washWidth } from './wash.js';
 
-// Keep the first eight metres at full pool resolution. Extend the
-// sand and vegetation into the distance with an expanding grid.
-function relief(shore) {
-  const f = new Float32Array(513 * 513 * 4);
-  for (let j = 0; j <= 512; j++) {
-    for (let i = 0; i <= 512; i++) {
-      const t = shore.material ? Math.max(0, (j - 320) / 192) ** 2 : 0;
-      const x = (i - 256) / 32 * (1 + 5 * t), z = j / 40 + 36 * t, k = (j * 513 + i) * 4;
-      f[k] = shore.height(x, z);
-      f[k + 3] = shore.material ? shore.material(x, z) : shore.n(x * 2, z * 3);
-    }
-  }
-  for (let k = 513 * 4; k < f.length - 513 * 4; k += 4) {
-    f[k + 1] = (f[k - 4] - f[k + 4]) * 16;
-    f[k + 2] = (f[k - 2052] - f[k + 2052]) * 20;
-    // The grid widens at the bluff. Transform both derivatives back to metres.
-    if (shore.inclined) {
-      const j = Math.floor(k / 2052);
-      const r = Math.max(0, j - 320) / 192;
-      const slope = 2 * r / 192;
-      f[k + 1] /= 1 + 5 * r * r;
-      const dx = 5 * slope * ((k / 4) % 513 - 256) / 32;
-      f[k + 2] = (f[k + 2] / 40 - dx * f[k + 1]) / (.025 + 36 * slope);
-    }
-  }
-  return f;
-}
 function terrain(gpu) {
   const g = gpu.gl;
   const vao = gpu.create('VertexArray');
@@ -82,19 +53,13 @@ export class Optics {
     this.gpu = gpu;
     this.haze = haze;
     this.opacity = opacity;
-    const profile = world.profile;
-    const marine = !!world.fog;
-    const island = profile.landscape === 'island';
     const coupled = world.weather.coupled;
     const pollen = !!world.pool?.pollen;
-    const desert = this.desert = profile.landscape === 'desert';
-    this.shader = (source) => {
-      const define = island ? 'ISLAND' : desert ? 'MARINE\n#define DESERT' : marine ? 'MARINE' : '';
-      const code = define ? source.replace('#version 300 es', '#version 300 es\n#define ' + define) : source;
-      if (pollen && source === water) {
+    this.shader = (code) => {
+      if (pollen && code === water) {
         return code.replace('#version 300 es', '#version 300 es\n#define POLLEN');
       }
-      return coupled && source === clouds
+      return coupled && code === clouds
         ? code.replace('#version 300 es', '#version 300 es\n#define COUPLED')
         : code;
     };
@@ -102,14 +67,14 @@ export class Optics {
     this.cloud = gpu.program(this.shader(clouds));
     this.land = gpu.program(this.shader(landFragment), this.shader(landVertex));
     this.view = gpu.program(this.shader(water));
-    if (island || desert) {
-      this.cast = gpu.program(
-        shadowFragment,
-        this.shader(landVertex).replace('#version 300 es', '#version 300 es\n#define CAST'),
-      );
-    }
+
+    this.cast = gpu.program(
+      shadowFragment,
+      this.shader(landVertex).replace('#version 300 es', '#version 300 es\n#define CAST'),
+    );
+    this.fogSky = gpu.program(fogSky);
     const rng = random(world.seed + 43);
-    const { eye, minWidth, field, horizon, portraitShift, portraitLift } = profile.view;
+    const { eye, minWidth, field, horizon, portraitShift, portraitLift } = world.view;
     const portrait = Math.max(0, 1 - w / h);
     const width = Math.max(minWidth, Math.min(2.58, w / h * field));
     const size = [width, width * h / w];
@@ -122,13 +87,26 @@ export class Optics {
     // half-float increment. Preserve the filtering used by the brush.
     const precision = world.elevation < -5 && gpu.linear ? 'RGBA32F' : 'RGBA16F';
     const f = world.forest;
+    const { relief, matter, finishes, depthChart, widthChart } = world.terrain;
+    const clearance = Math.max(.25, eye - world.datum);
     this.env = {
+      depthChart,
+      widthChart,
+      shadowFrame: [0, 4 * clearance, 7 * clearance, world.datum],
+      hasPool: !!world.pool,
+      hasFog: !!world.fog,
+      lowTravel: [0, 0],
+      ripples: new Float32Array(32),
+      wash: world.wash ? gpu.texture(washWidth, washHeight, null, 'RG16F') : gpu.texture(1, 1, null, 'RG16F'),
+      fogField: world.fog
+        ? gpu.texture(side, side, null, 'RG16F', levels, 'sides')
+        : gpu.texture(1, 1, null, 'RG16F', 1),
       columns: light,
       eye,
-      center: [.5 + portraitShift * portrait, mix(level, profile.view.groundShare ?? level, extra)],
-      overhead: desert ? gpu.target(640, 512, 'R16F', true) : null,
-      shadowMap: island || desert ? gpu.target(768, 768, 'RGBA16F', true) : null,
-      poolShift: world.pool?.shift,
+      center: [.5 + portraitShift * portrait, mix(level, world.view.groundShare ?? level, extra)],
+      overhead: gpu.target(640, 512, 'R16F', true),
+      shadowMap: gpu.target(768, 768, 'R16F', true),
+      poolShift: world.pool?.shift ?? [0, 0],
       solarPath: gpu.target(1, 1),
       towardSun: false,
       size,
@@ -136,27 +114,23 @@ export class Optics {
       detail: gpu.texture(64, 64, Uint8Array.from({ length: 64 ** 3 }, () => rng() * 256), 'R8', 64, true),
       vapor: gpu.texture(N, N, null, coupled ? 'RGBA16F' : 'R16F', H, 'sides'),
       clearLight: gpu.target(256, 164, precision),
-      sky: gpu.target(Math.min(1024, w), Math.min(600, h), precision),
-      joints: gpu.texture(f.members.length, 1, null, desert ? 'RGBA32F' : 'RG32F'),
-      relief: gpu.texture(513, 513, desert ? coastline(world.shore) : relief(world.shore), 'RGBA32F'),
-      pool: world.pool ? gpu.texture(nx, nz, null, 'RGBA16F') : null,
+      sky: gpu.target(320, 168, precision),
+      upper: gpu.target(Math.min(1024, w), Math.min(600, h), precision),
+      joints: gpu.texture(f.members.length, 1, null, 'RGBA32F'),
+      relief: gpu.texture(513, 513, relief, 'RGBA32F'),
+      matter: gpu.texture(513, 513, matter, 'RGBA8'),
+      finishes: gpu.texture(finishes.length / 4, 1, finishes, 'RGBA32F'),
+      pool: world.pool ? gpu.texture(nx, nz, null, 'RGBA16F') : gpu.texture(1, 1),
       pollen: pollen ? gpu.texture(nx, nz, null, 'R32F') : null,
       land: gpu.target(w, h, precision, true),
       mirror: gpu.target(w, h, precision, true),
-      seaLevel: desert ? 0 : seaLevel,
+      seaLevel: world.seaLevel,
     };
-    if (world.fog) {
-      this.fogSky = gpu.program(this.shader(fogSky));
-      this.env.upper = this.env.sky;
-      this.env.sky = gpu.target(320, 168, precision);
-      this.env.fogField = gpu.texture(side, side, null, 'RG16F', levels, 'sides');
-      if (world.wash) this.env.wash = gpu.texture(washWidth, washHeight, null, 'RG16F');
-    }
     this.light = gpu.target(w, h, precision);
     this.limbs = forest(gpu, f.geometry);
     this.terrain = terrain(gpu);
     this.waterData = new Float32Array(nx * nz * 4);
-    this.joints = new Float32Array(f.members.length * (desert ? 4 : 2));
+    this.joints = new Float32Array(f.members.length * 4);
     this.offsets = new Float32Array(H * 2);
   }
   render(world, irradiance = 1) {
@@ -171,65 +145,42 @@ export class Optics {
     env.haze = this.haze;
     env.opacity = this.opacity;
     env.waves = world.sea.modes;
-    env.ripples = world.pool?.ripples;
     gpu.upload(env.vapor, air.coupled ? air.circulation.texture(air.clock / interval) : air.volume());
     for (let i = 0; i < this.offsets.length; i++) {
       this.offsets[i] = mix(air.previous[i], air.flow[i], air.clock / interval) * .001;
     }
     env.displacement = this.offsets;
     world.forest.members.forEach((m, i) => {
-      const k = (this.desert ? 4 : 2) * i;
+      const k = 4 * i;
       this.joints[k] = m.u;
       this.joints[k + 1] = m.v;
-      if (this.desert) {
-        const a = world.forest.members[m.parent ?? 0];
-        this.joints[k + 2] = a.u * (m.f ?? 0);
-        this.joints[k + 3] = a.v * (m.f ?? 0);
-      }
+      const a = world.forest.members[m.parent ?? 0];
+      this.joints[k + 2] = a.u * (m.f ?? 0);
+      this.joints[k + 3] = a.v * (m.f ?? 0);
     });
     gpu.upload(env.joints, this.joints);
     gpu.draw(this.clear, env.clearLight, env);
-    gpu.draw(this.cloud, env.upper ?? env.sky, env);
-    if (this.fogSky) {
+    gpu.draw(this.cloud, env.upper, env);
+    gpu.draw(this.cloud, env.solarPath, { ...env, towardSun: true });
+    if (world.fog) {
       env.lowTravel = Array.from(world.fog.lowTravel);
       gpu.upload(env.fogField, world.fog.volume());
-      if (world.wash) gpu.upload(env.wash, world.wash.volume());
-      gpu.draw(this.fogSky, env.sky, env);
     }
-    if (env.solarPath) {
-      gpu.draw(this.cloud, env.solarPath, { ...env, towardSun: true });
-    }
+    if (world.wash) gpu.upload(env.wash, world.wash.volume());
+    gpu.draw(this.fogSky, env.sky, env);
     g.enable(g.DEPTH_TEST);
     g.depthFunc(g.LEQUAL);
-    if (this.cast) {
-      gpu.bind(env.shadowMap);
-      g.clearColor(-2, 0, 0, 0);
-      g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
-      if (!this.desert) gpu.draw(this.cast, env.shadowMap, { ...env, wood: false }, this.terrain);
-      gpu.draw(this.cast, env.shadowMap, { ...env, wood: true }, this.limbs);
-      if (env.overhead) {
-        gpu.bind(env.overhead);
-        g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
-        gpu.draw(this.cast, env.overhead, { ...env, sun: [0, 1, 0], wood: true }, this.limbs);
-      }
-    }
-    for (const target of [env.land, env.mirror]) {
+    const geometry = (program, target, pass, clear) => {
       gpu.bind(target);
-      g.clearColor(0, 0, 0, 0);
+      g.clearColor(clear, 0, 0, 0);
       g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
-      // With the high seat, most reflected slopes would be above the
-      // ordinary frame. Put its horizon at the complementary height.
-      const pass = target === env.land
-        ? env
-        : { ...env, eye: -env.eye, center: this.fogSky ? [env.center[0], 1 - env.center[1]] : env.center };
-      if (target === env.land || this.fogSky) {
-        pass.wood = false;
-        gpu.draw(this.land, target, pass, this.terrain);
-      }
-      if (this.desert && target === env.mirror) continue;
-      pass.wood = true;
-      gpu.draw(this.land, target, pass, this.limbs);
-    }
+      gpu.draw(program, target, { ...pass, mesh: false }, this.terrain);
+      gpu.draw(program, target, { ...pass, mesh: true }, this.limbs);
+    };
+    geometry(this.cast, env.shadowMap, env, -600);
+    geometry(this.cast, env.overhead, { ...env, sun: [0, 1, 0] }, -600);
+    geometry(this.land, env.land, env, 0);
+    geometry(this.land, env.mirror, { ...env, eye: -env.eye, center: [env.center[0], 1 - env.center[1]] }, 0);
     g.disable(g.DEPTH_TEST);
     return this.waterPass(world.pool);
   }
@@ -262,7 +213,7 @@ export class Optics {
       this.meters = {
         water: program(water),
         clouds: program(clouds),
-        ray: gpu.target(env.fogField ? 11 : env.pollen ? 7 : 6, 1, 'RGBA32F'),
+        ray: gpu.target(11, 1, 'RGBA32F'),
         path: gpu.target(52, 3, 'RGBA32F'),
       };
     }
@@ -276,13 +227,13 @@ export class Optics {
       ? vector(20)
       : [(probe[0] - env.center[0]) * env.size[0], (probe[1] - env.center[1]) * env.size[1], 1];
     const result = {};
-    if (env.fogField) result.fog = { added: vector(28), through: data[31], metres: data[32] };
+    result.fog = { added: vector(28), through: data[31], metres: data[32] };
     if (data[3]) {
       result.water = {
         normal: vector(0),
         reflectedDirection: direction,
         mirrorHit: !!data[23],
-        ...(this.desert ? { reflectedLandFraction: data[23] } : {}),
+        reflectedLandFraction: data[23],
         reflection: vector(4),
         weight: data[7],
         transmittedOrScattered: vector(8),
@@ -298,7 +249,7 @@ export class Optics {
           : { surfacePoint: vector(12), roughness: data[11] }),
       };
     }
-    if (env.fogField && result.water) {
+    if (result.water) {
       result.water.fog = { added: vector(36), through: data[39] };
       if (!result.water.bedHit) {
         result.water.glint = vector(33);
@@ -306,7 +257,7 @@ export class Optics {
       }
     }
     // Nearest sky-map ray, including the reflected direction for water.
-    const { w, h } = env.upper ?? env.sky;
+    const { w, h } = env.upper;
     const z = Math.max(.01, direction[2]);
     const sx = direction[0] / z;
     const sy = (data[3] ? Math.abs(direction[1]) : Math.max(0, direction[1])) / z;
@@ -366,7 +317,7 @@ export class Optics {
       directSkyOpticalDepth: -Math.log(sky[3]),
       solarDirection: env.sun,
       source: env.irradiance,
-      beamTransmission: env.solarPath ? read(env.solarPath, .5, .5)[3] : null,
+      beamTransmission: read(env.solarPath, .5, .5)[3],
       sunTransmission: transmission(0, env.sun[1], env.haze),
       poolCell: point
         ? [

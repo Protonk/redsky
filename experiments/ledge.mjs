@@ -16,7 +16,7 @@ assert.equal(opts.rates.sea, .35);
 const a = new World(opts), b = new World(opts);
 a.prepare();
 b.prepare();
-assert.equal(a.profile.id, 'the-ledge');
+assert.deepEqual(a.view, profile.view);
 assert.ok(a.pool.wet.length > 400 && a.pool.initial > .3);
 assert.ok(a.pool.wet.includes(a.pool.inlet));
 assert.ok(a.pool.wet.every((i) => i % nx > 0 && i % nx < nx - 1 && i >= nx && i < (nz - 1) * nx));

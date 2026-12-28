@@ -44,7 +44,7 @@ function observe() {
       series[k].push(...row.map((x) => (x - mean) * (k === 0 ? 100 / mean : 1)));
     }
   }
-  const horizon = 1 - world.profile.view.horizon;
+  const horizon = 1 - world.view.horizon;
   const depths = [.03, .5, .97].map((x) => inspect(x, horizon).fog);
   const near = inspect(.55, .60), far = inspect(.93, .355);
   if (!near.water?.bedHit || !far.water?.foam) throw Error('Missing surface');
@@ -144,7 +144,7 @@ async function run() {
         series.push(a.series);
         edges.push(a.edge);
         for (const ray of a.depths) {
-          assert.equal(ray.metres, 1800);
+          assert.equal(ray.metres, 7400);
           assert.ok(ray.through < .0002 && ray.through >= 0 && ray.added.every((v) => v > 0));
           rays.push(ray.through);
         }

@@ -162,8 +162,9 @@ near(world.pool.inspect().error, 0);
 console.log('Weather, branches, waves, bounded water, light, pigments and clocks passed.');
 
 const island = new World({ profile: "monkey's birthday" });
-assert.equal(island.profile.id, 'monkeys-birthday');
-assert.equal(world.profile.id, 'firline');
+assert.equal(getProfile("monkey's birthday").id, 'monkeys-birthday');
+assert.equal(getProfile().id, 'firline');
+assert.ok(!('profile' in island || 'profile' in world));
 near(island.sun.angle, 35);
 assert.ok(island.pool.wet.length > 100 && island.pool.inlet > 0);
 assert.ok(Math.max(...island.pool.depth) * 9.81 * (poolStep / ds) ** 2 < .5);

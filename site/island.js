@@ -1,3 +1,4 @@
+import { blend, edge as grade, ridge, shelf, survey, tint } from './survey.js';
 import { clamp, mix, noise, tau } from './math.js';
 
 // The shelf is exposed at low tide. The narrow basin lies in the rock to
@@ -38,20 +39,37 @@ export function beach(seed) {
     const wall = Math.max(bed, .27 * d);
     return d < 0 ? wall : mix(wall, rim, clamp(d / .36));
   }
-  return {
-    height,
-    edge,
-    n,
-    shift,
-    material(x, z) {
-      return stone(x, z) > .01 ? -1 : sand(x, z);
-    },
-  };
+  function sample(x, z) {
+    const y = height(x, z);
+    const pores = n(x * 22, z * 24), grain = n(x * 7, z * 13);
+    const reef = blend([.054, .042, .038], [.194, .173, .098], .5 + .5 * n(x * 1.7, z * 1.6));
+    const coral = tint(reef, 1 + .52 * grain + .36 * pores + grade(.62, .96, pores));
+    if (stone(x, z) > .01) return [y, tint([.41, .35, .22], .86 + .3 * pores)];
+    const wrack = grade(2.41, 4.63, x) * (.45 + .27 * grain);
+    const shell = grade(.48, .93, n(x * 11, z * 19)) * grade(-.28, .35, pores);
+    const strand = tint(
+      [.87, .70, .528],
+      (1 - wrack) * (1 - .78 * shell) * (.96 + .043 * grain + .04 * n(x, z)),
+    );
+    return [y, blend(coral, strand, grade(.05, .86, sand(x, z)))];
+  }
+  function material(m) {
+    if (m < 0) return blend([.078, .053, .041], [.48, .39, .261], grade(.35, 2.12, -m));
+    const leaf = blend([.012, .047, .018], [.21, .31, .036], grade(.44, 2.3, m));
+    return tint(leaf, .42 + .43 * m, .36);
+  }
+  return { height, edge, n, shift, survey: () => survey(shelf, sample, material) };
 }
 
 // Geometry expressed in metres at each tree's depth. The far tree line and
 // the tufts at the foot of the bank share the same springs as the large trees.
 export function grove({ seed, member, point, limb, rng, range }) {
+  const hills = noise(seed + 53);
+  ridge(point, 2300, (x) => {
+    const rise = grade(-.84, -.35, x) * (1 - grade(.18, .59, x));
+    return 2300 *
+      (rise * (.022 + .008 * hills(9 * x, 1) + .003 * hills(47 * x, 2) + .006 * Math.sin(x * 17)) - .013);
+  }, .83);
   const n = noise(seed + 113);
   function leaf(x, y, z, dx, dy, r, tint, id, w) {
     const mag = Math.hypot(dx, dy) || 1;

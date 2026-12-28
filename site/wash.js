@@ -1,5 +1,4 @@
 import { clamp, mix } from './math.js';
-import { seaLevel } from './shore.js';
 
 // Foam fraction and damp rock on a 24 × 18 m patch. The moving surface
 // remains the 32-mode sea. Only long crests feed this slower memory.
@@ -7,8 +6,9 @@ export const width = 120, height = 90;
 const dx = .2, dt = 1 / 12, modes = 14;
 const cells = width * height;
 export class Wash {
-  constructor(shore, sea) {
+  constructor(shore, seaLevel) {
     this.depth = new Float32Array(cells);
+    this.slope = new Float32Array(cells);
     this.phase = new Float32Array(2 * cells * modes);
     this.a = new Float32Array(2 * cells);
     this.b = new Float32Array(2 * cells);
@@ -17,12 +17,21 @@ export class Wash {
     for (let i = 0; i < cells; i++) {
       const x = (i % width + .5) * dx - 12, z = (Math.floor(i / width) + .5) * dx + 5;
       this.depth[i] = seaLevel - shore.height(x, z);
+      const left = shore.height(x - .5 * dx, z), right = shore.height(x + .5 * dx, z);
+      const back = shore.height(x, z - .5 * dx), front = shore.height(x, z + .5 * dx);
+      this.slope[i] = clamp(Math.hypot(right - left, front - back) / dx);
+    }
+  }
+  attach(sea) {
+    for (let i = 0; i < cells; i++) {
+      const x = (i % width + .5) * dx - 12, z = (Math.floor(i / width) + .5) * dx + 5;
       for (let j = 0; j < modes; j++) {
         const phi = x * sea.modes[4 * j] + z * sea.modes[4 * j + 1];
         this.phase[2 * (i * modes + j)] = Math.cos(phi);
         this.phase[2 * (i * modes + j) + 1] = Math.sin(phi);
       }
     }
+    return this;
   }
   advance(time, sea) {
     this.clock += time;
@@ -33,10 +42,12 @@ export class Wash {
   }
   step(sea, behind) {
     const { a, b, depth, phase } = this;
+    let variance = 0;
     const waves = new Float64Array(4 * modes);
     for (let j = 0; j < modes; j++) {
       const k = j * 4, w = sea.modes;
       const omega = sea.seeds[j].omega, p = w[k + 3] + omega * behind;
+      variance += .5 * w[k + 2] ** 2;
       waves[k] = w[k + 2] * Math.cos(p);
       waves[k + 1] = -w[k + 2] * Math.sin(p);
       waves[k + 2] = 9.81 * w[k] / omega;
@@ -59,7 +70,8 @@ export class Wash {
       const flooded = h + depth[i] > 0;
       // Depth-limited breaking proxy. Retain aeration for a few seconds
       // as the crest runs on. Rock dries more slowly after exposure.
-      const source = flooded ? clamp((.12 + h - .34 * Math.max(0, depth[i])) * 6) : 0;
+      const energyHeight = Math.sqrt(variance) * (1 + .42 * this.slope[i]);
+      const source = flooded ? clamp((energyHeight + h - .34 * Math.max(0, depth[i])) * 6) : 0;
       const remain = foam * Math.exp(-dt / 2.9);
       b[i * 2] = remain + (1 - remain) * source * (1 - Math.exp(-dt / .25));
       b[i * 2 + 1] = flooded ? 1 : a[i * 2 + 1] * Math.exp(-dt / 22);

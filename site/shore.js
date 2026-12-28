@@ -1,7 +1,7 @@
+import { blend, edge as grade, shelf, survey, tint } from './survey.js';
 import { clamp, mix, noise } from './math.js';
 
 // Heights relative to the pool. One relief for the solver, refraction and the visible rim.
-export const seaLevel = -0.31;
 export function coast(seed) {
   const n = noise(seed + 731);
   const stones = [
@@ -41,5 +41,17 @@ export function coast(seed) {
     }
     return surround;
   }
-  return { height, edge, n };
+  function sample(x, z) {
+    const y = height(x, z);
+    const seam = n(x * 1.7 + z * .46, y * 7 - x * 1.6 + z * 3.7);
+    const grain = n(x * 2, z * 3) + .5 * n(x * 8, z * 9) + .27 * n(x * 19, z * 27);
+    const stone = blend([.064, .058, .079], [.31, .22, .151], grade(-.74, .92, grain));
+    return [y, tint(stone, .88 + .2 * seam + .65 * grade(.73, .96, seam))];
+  }
+  function material(m) {
+    if (m < 0) return tint([.107, .074, .062], -m);
+    if (m > 1.94) return tint([.12, .1, .088], m - 1.8);
+    return tint([.067, .114, .089], m, .26);
+  }
+  return { height, edge, n, survey: () => survey(shelf, sample, material) };
 }

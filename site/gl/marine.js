@@ -5,15 +5,11 @@ import { height, width } from '../wash.js';
 // The texture holds the local extinction per metre and optical thickness
 // to space. The last sample continues upwards as a decaying tail.
 export const transport = `
-#ifdef MARINE
 uniform sampler3D fogField;
 uniform vec2 lowTravel;
 uniform sampler2D upper;
-#ifdef DESERT
+uniform bool hasFog;
 const float limit=7400.;
-#else
-const float limit=1800.;
-#endif
 vec2 mist(vec3 p){
   // Lift the column with the unresolved, wind-carried relief of the
   // inversion. Translate both the local value and its integral.
@@ -27,50 +23,40 @@ vec2 mist(vec3 p){
   a.y+=a.x*max(0.,7.-h);
   return a*exp(-max(0.,h-${dz * (levels - .5)}.)/54.);
 }
-// Relative radiance under the overcast. Treat repeated scattering as
-// diffuse transmission through the local overhead column. Cold water
-// returns less red light into the lowest few metres.
+// Quadrature on the actual path in metres. The background upper sky
+// already includes the clear column. Only finite targets need airlight.
 vec4 airPath(vec3 origin,vec3 ray,float distanceM){
-  vec3 down=direct(.18,sun.y)*max(0.,sun.y)*.31831;
-  vec3 high=.25*(texture(upper,vec2(.39,.83)).rgb+texture(upper,vec2(.87,.54)).rgb+
-    texture(upper,vec2(.13,.55)).rgb+texture(upper,vec2(.59,.38)).rgb);
-#ifdef DESERT
-  vec3 source=.42*down+1.25*diffuse()+.61*high;
-#else
-  vec3 source=.32*down+1.5*diffuse()+.55*high;
-#endif
   vec3 added=vec3(0);
-  float through=1.;
-  float stop=min(limit,distanceM);
-  float last=0.;
-#ifdef DESERT
-  int steps=stop<2.?1:16;
-  for(int i=1;i<=16;i++){
-    float f=float(i)/float(steps);
-    float next=stop*f*(.62+.38*f);
-#else
-  for(int i=1;i<=32;i++){
-    float f=float(i)/32.;
-    float next=min(stop,limit*f*f*f);
-#endif
-    vec3 p=origin+ray*(.5*(last+next));
-    vec2 m=mist(p);
-    float transmission=exp(-m.x*(next-last));
-    vec3 fill=mix(vec3(.7,.865,1.),vec3(1.),1.-exp(-p.y*.044));
-#ifdef DESERT
-    float flux=1./(1.+1.6*m.y);
-#else
-    float flux=.94/(1.+.54*m.y)+2.86*exp(-.43*m.y);
-#endif
-    vec3 lit=source*fill*flux;
-    added+=through*(1.-transmission)*lit;
-    through*=transmission;
-    if(next>=stop||through<.00001)break;
-    last=next;
+  float stop=min(limit,distanceM),through=1.;
+  if(hasFog){
+    vec3 down=direct(.18,sun.y)*max(0.,sun.y)*.31831;
+    vec3 high=.25*(texture(upper,vec2(.39,.83)).rgb+texture(upper,vec2(.87,.54)).rgb+
+      texture(upper,vec2(.13,.55)).rgb+texture(upper,vec2(.59,.38)).rgb);
+    vec3 source=.35*down+1.4*diffuse()+.57*high;
+    float last=0.;
+    for(int i=1;i<=24;i++){
+      float f=float(i)/24.;
+      float next=stop*f*f*f;
+      vec3 p=origin+ray*(.5*(last+next));
+      vec2 m=mist(p);
+      float transmission=exp(-m.x*(next-last));
+      vec3 fill=mix(vec3(.7,.865,1.),vec3(1.),1.-exp(-max(0.,p.y)*.044));
+      float flux=1./(1.+.51*m.y)+2.65*exp(-.43*m.y)*(1.-exp(-m.y));
+      added+=through*(1.-transmission)*source*fill*flux;
+      through*=transmission;
+      if(through<.00001)break;
+      last=next;
+    }
   }
   return vec4(added,through);
 }
-#endif
+vec4 toSurface(vec3 origin,vec3 ray,float distanceM){
+  vec4 path=airPath(origin,ray,distanceM);
+  float clear=exp(-.00056*haze*max(0.,distanceM-16.));
+  path.rgb+=path.a*(1.-clear)*texture(upper,address(ray)).rgb;
+  path.a*=clear;
+  return path;
+}
 `;
 
 export const fogSky = header + shared + `
@@ -84,15 +70,44 @@ void main(){
 }`;
 
 export const coastal = `
-#ifdef MARINE
-#ifdef DESERT
-// Share an upper cloud column between land and surf. Estimate slant
-// depth in the marine layer from the local vertical optical thickness.
-float sunFraction(vec3 surface){
-  float tau=texture(fogField,vec3(.5+surface.xz/${side * spacing}.,surface.y/${dz * levels}.)).g;
-  return texture(solarPath,vec2(.5)).a*exp(-tau/max(.05,sun.y));
+uniform sampler2D solarPath, shadowMap, overhead;
+uniform vec4 shadowFrame;
+// Highest depth on the projection normal to the sun, and straight up.
+// A bias of a few texels prevents a face from shadowing itself.
+float castAt(vec3 p){
+  vec2 q=p.xz-(p.y-shadowFrame.w)*sun.xz/max(.05,sun.y);
+  vec2 st=.5+.5*(q-shadowFrame.xy)/shadowFrame.z;
+  if(any(lessThan(st,vec2(0.)))||any(greaterThan(st,vec2(1.))))return 0.;
+  float v=0.;
+  for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){
+    float dz=texture(shadowMap,st+vec2(i,j)/768.).r-(p.y-shadowFrame.w);
+    v+=smoothstep(.003,.011,dz/shadowFrame.z);
+  }
+  return v/9.;
 }
-#endif
+float screening(vec3 p,vec2 d){
+  vec2 st=.5+.5*(p.xz+d-shadowFrame.xy)/shadowFrame.z;
+  if(any(lessThan(st,vec2(0.)))||any(greaterThan(st,vec2(1.))))return 0.;
+  float h=max(0.,texture(overhead,st).r-(p.y-shadowFrame.w)-.002*shadowFrame.z);
+  return h*h/(h*h+dot(d,d));
+}
+float coveredSky(vec3 p){
+  float cover=0.;
+  for(int i=0;i<6;i++){
+    vec2 d=vec2(cos(float(i)*1.0472),sin(float(i)*1.0472))*shadowFrame.z;
+    cover+=max(screening(p,.009*d),screening(p,.033*d));
+  }
+  return cover/6.;
+}
+// All direct light crosses the same off-camera cloud column, then
+// the local marine column and the nearest solid occluders.
+float sunFraction(vec3 p){
+  float depth=hasFog?mist(p).y:0.;
+  return texture(solarPath,vec2(.5)).a*exp(-depth/max(.05,sun.y))*(1.-castAt(p));
+}
+vec3 sunlight(vec3 p){
+  return direct(p.y*.001,sun.y)*sunFraction(p);
+}
 uniform sampler2D wash;
 vec2 surf(vec2 p) {
   vec2 st=(p+vec2(12.,-5.))/vec2(${width * .2}.,${height * .2}.);
@@ -103,18 +118,4 @@ vec3 overcast(){
   return .31*texture(sky,vec2(.82,.34)).rgb+.26*texture(sky,vec2(.23,.48)).rgb
         +.43*texture(sky,vec2(.47,.93)).rgb;
 }
-// Weathered sandstone and dark seams in a common bedding coordinate.
-// Evaluate the same material at the refracted bed hit and the dry face.
-vec3 shale(vec3 p,float plane){
-  float bed=p.y-plane;
-  float beds=texture(detail,vec3(.014*p.x,bed*.098,.015*p.z)).r;
-  float shale=texture(detail,vec3(.052*p.x,bed*.48,.029*p.z)).r;
-  float thin=texture(detail,vec3(.074*p.x,bed*1.21,.07*p.z)).r;
-  float silt=texture(detail,p*.14).r+.37*texture(detail,p*.38).r;
-  float seam=.43*beds+.38*shale+.19*thin;
-  vec3 lith=mix(vec3(.019,.011,.007),vec3(.475,.29,.138),smoothstep(.23,.76,seam));
-  lith*=.39+.79*silt+.37*thin;
-  return lith;
-}
-#endif
 `;

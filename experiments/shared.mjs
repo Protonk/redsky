@@ -49,17 +49,18 @@ for (const query of ['', 'studio']) {
   const [first] = worlds;
   const initial = first.weather.volume().slice();
   const waves = first.sea.modes.slice();
-  for (const world of worlds) {
-    assert.equal(Boolean(world.pool), world.profile.id !== 'flor');
+  for (const [i, world] of worlds.entries()) {
+    assert.equal(Boolean(world.pool), views[i].id !== 'flor');
   }
 
   // Cross a coarse weather step as well as the wave and pool steps.
   for (const seconds of [0, interval + 1]) {
-    for (const world of worlds) {
+    for (const [i, world] of worlds.entries()) {
+      const profile = views[i];
       for (let i = 0; i < seconds / tick; i++) {
         world.step();
       }
-      const { profile, weather, sea, pool } = world;
+      const { weather, sea, pool } = world;
       assert.deepEqual(world.clocks, first.clocks, profile.id);
       assert.equal(weather.coupled, first.weather.coupled, profile.id);
       assert.deepEqual(weather.a, first.weather.a, profile.id);

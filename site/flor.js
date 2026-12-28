@@ -1,3 +1,4 @@
+import { blend, coastRange, edge as grade, survey, tint } from './survey.js';
 import { clamp, mix, noise, tau } from './math.js';
 import { rosette } from './rosette.js';
 
@@ -47,33 +48,27 @@ export function desert(seed, eye) {
       .012 * n(.624 + 11 * a - 6 * b, 4.68 + 4 * a + 8 * b) +
       .008 * n(1.44 + 23 * a + 20 * b, 17.68 - 22 * a + 25 * b);
   }
-  return { n, eye, coast, ground };
-}
-
-// Equal slopes across the view and a geometric progression in depth.
-// Unproject this same chart to sample the submerged beach in the sea pass.
-export function coastline(shore) {
-  const map = new Float32Array(513 * 513 * 4);
-  for (let j = 0; j <= 512; j++) {
-    const z = 90 * 32 ** (j / 512);
-    for (let i = 0; i <= 512; i++) {
-      const x = (i - 256) * z / 160;
-      const [y, sand] = shore.coast(x, z);
-      const k = (j * 513 + i) * 4;
-      map[k] = y;
-      map[k + 3] = sand;
-    }
+  function sample(x, z) {
+    const [y, sand] = coast(x, z);
+    const fold = n(x / 28, z / 16);
+    const grit = .5 * n(x / 4, z / 5) + .21 * n(x / 2, z / 1.5);
+    const rock = tint(blend([.043, .025, .029], [.215, .113, .101], .5 + .5 * fold), .94 + .4 * grit);
+    const gravel = grade(.03, .71, fold * .53 + .47 * grit) * grade(3, 13, y);
+    const strand = tint([.66, .422, .314], (.96 + .11 * fold) * (1 - .54 * gravel));
+    return [y, blend(rock, strand, sand)];
   }
-  for (let j = 1; j < 512; j++) {
-    const z = 90 * 32 ** (j / 512);
-    for (let i = 1; i < 512; i++) {
-      const k = (j * 513 + i) * 4;
-      map[k + 1] = (map[k - 4] - map[k + 4]) * 80 / z;
-      map[k + 2] = (map[k - 2052] - map[k + 2052]) * 256 / (z * Math.log(32)) -
-        map[k + 1] * (i - 256) / 160;
+  function material(m) {
+    if (m < 2) return tint([.24, .136, .116], .24 + .66 * m);
+    if (m < 4) return tint(blend([.009, .023, .013], [.165, .264, .195], (m - 2) ** 2), 1, .11);
+    if (m < 6) {
+      const u = (m - 4) ** 2;
+      return [.004 + .383 * u, .001 + .00058 * u, .003 + .1584 * u, .39];
     }
+    if (m < 8) return tint([.034, .017, .015], (m - 5.9) ** 2 + .2);
+    if (m < 10) return tint([.064, .013, .011], (m - 7.77) ** 1.7);
+    return [.81, .46, .12, 0];
   }
-  return map;
+  return { n, eye, coast, ground, survey: () => survey(coastRange, sample, material) };
 }
 
 export function flowering(tools) {

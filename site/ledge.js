@@ -1,3 +1,4 @@
+import { blend, edge as grade, shelf, survey, tint } from './survey.js';
 import { clamp, mix, noise, tau } from './math.js';
 
 // One family of dipping beds cuts across the promontory, the flooded
@@ -59,7 +60,26 @@ export function bluff(seed) {
     const floor = Math.max(.30 * d, -.182 + joint + .032 * n(x * 4, z * 3) + stone);
     return mix(floor, Math.max(base, .061 + joint * .35), clamp(d / .32));
   }
-  return { n, edge, shift, height, material: bedding, inclined: true };
+  function sample(x, z) {
+    const y = height(x, z);
+    const d = y - bedding(x, z);
+    const seam = .43 * n(x * .71 + z * .7, d * 6) + .38 * n(.9 * z, d * 31) + .19 * n(3 * x, d * 77);
+    const oxide = n(x * 1.1, z * 1.25), grain = n(x * 11, z * 15);
+    const shale = blend([.019, .011, .007], [.475, .29, .138], grade(-.45, .52, seam));
+    const rock = tint(shale, .94 + .38 * oxide + .31 * grain);
+    const cap = y - .084 * (z - 10) + .053 * x;
+    const soil = grade(.18, .57, .624 * z - 4.26 - x + .14 * grain) * grade(.31, .72, cap);
+    const earth = tint([.143, .076, .04], .76 + .28 * oxide + .22 * grain + .16 * n(x * 3, z * 2));
+    return [y, blend(rock, earth, soil)];
+  }
+  function material(m) {
+    if (m >= 3) return [.016, .014, .019, 0].map((c, i) => i === 3 ? 0 : c + .37 * (m - 3) ** 2);
+    if (m > 2) return tint([.56, .255, .009], m - 1.69, .32);
+    if (m < -1) return tint([.076, .067, .043], (-m - 1) ** 1.5);
+    if (m < 0) return tint([.055, .032, .019], -m);
+    return tint([.036, .057, .006], m ** 1.65, .23);
+  }
+  return { n, edge, shift, height, survey: () => survey(shelf, sample, material) };
 }
 
 // Low salt-pruned plants. A woody support carries several lighter shoots.

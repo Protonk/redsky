@@ -1,3 +1,4 @@
+import { shoreOf } from '../world.js';
 import { ds, Pool } from '../pool.js';
 import { seat, showError } from './seat.js';
 
@@ -32,7 +33,7 @@ function measure() {
     optics.render(world, power / 100);
     source = power;
   }
-  const pool = new Pool(world.shore);
+  const pool = new Pool(shoreOf(world));
   const litres = pool.wet.length * ds * ds * level;
   let windowRect;
   const readings = [0, litres].map((add, i) => {

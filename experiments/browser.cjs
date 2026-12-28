@@ -112,7 +112,7 @@ async function checkInstances() {
   delete legacy.version;
   delete legacy.settings.resolution;
   assertRejected(live, legacy, 'Unversioned bookmark');
-  assertRejected(live, { ...live.bookmark(), version: 1 }, 'Legacy bookmark');
+  for (const version of [1, 2]) assertRejected(live, { ...live.bookmark(), version }, 'Legacy bookmark');
   check(current === snapshot(live), 'Rejected bookmark changed state');
   live.replay(JSON.parse(before)[2]);
   check(before === snapshot(live), 'Replaying an earlier frame changed the painting');
@@ -290,7 +290,7 @@ async function run() {
         for (const link of [page.url() + '?', page.url() + '?profile=wrong&']) {
           await page.goto(link + 'dev&paused');
           await page.waitForFunction(() => !!globalThis.redsky);
-          const actual = await page.evaluate(() => [redsky.world.profile.id, redsky.world.sun.angle]);
+          const actual = await page.evaluate(() => [redsky.stats().profile, redsky.world.sun.angle]);
           assert.equal(actual[0], id);
           assert.ok(Math.abs(actual[1] - elevation) < 1e-8);
         }
