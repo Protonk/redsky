@@ -1,3 +1,4 @@
+import { contactGrid, exposureAt, instrument } from './instrument.js';
 import { header } from './gl/light.js';
 import { makeFilm, usesOil } from './studio.js';
 
@@ -113,24 +114,25 @@ export class Painter {
     w,
     h,
     {
-      mode = 'B',
+      mode = instrument.mode,
       budget,
-      grain = 1,
-      pitch = 2.9,
-      exposure = 1,
-      hand = 'historical',
-      reach = 'square',
-      temperature,
-      meterMode = 'instant',
-      raking = 1,
-      prime = 0,
+      grain = instrument.grain,
+      pitch,
+      exposure = instrument.gain,
+      hand = instrument.hand,
+      reach = instrument.reach,
+      temperature = instrument.studioTemperature,
+      meterMode = instrument.meterMode,
+      response = instrument.response,
+      raking = instrument.raking,
+      prime = instrument.prime,
     } = {},
   ) {
     this.gpu = gpu;
     this.pixels = [w, h];
-    this.w = Math.ceil(w / pitch);
-    this.h = Math.ceil(h / pitch);
-    this.grid = [this.w, this.h];
+    this.grid = contactGrid(w, h, pitch);
+    [this.w, this.h] = this.grid;
+    this.response = response;
     this.budget = budget;
     this.grain = grain;
     this.gain = exposure;
@@ -177,7 +179,7 @@ export class Painter {
     const values = gpu.read(this.probes);
     let sum = 0;
     for (let i = 0; i < values.length; i += 4) sum += values[i];
-    return this.gain * .143 / Math.exp(sum * 4 / values.length);
+    return this.gain * exposureAt(Math.exp(sum * 4 / values.length), this.response);
   }
   expose(light, dt) {
     const value = this.measure(light), reading = value / this.gain;

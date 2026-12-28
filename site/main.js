@@ -1,3 +1,4 @@
+import { contactGrid, instrument, paintOptions } from './instrument.js';
 import { GPU } from './gpu.js';
 import { paintStep, tick, World } from './world.js';
 import { validateChange } from './settings.js';
@@ -11,7 +12,7 @@ const owners = new WeakSet();
 export function createPainting(canvas, initial, options = {}) {
   if (owners.has(canvas)) throw Error('Canvas already in use');
   const settings = structuredClone(initial);
-  const { mode, budget, pitch, grain } = settings;
+  const { mode, budget, pitch } = settings;
   const gpu = new GPU(canvas);
   let world = new World(settings), painter, optics;
   let reference = !!options.raw, paused = !!options.paused, disposed = false;
@@ -23,29 +24,18 @@ export function createPainting(canvas, initial, options = {}) {
   function resize(w, h) {
     requireActive();
     if (![w, h].every((n) => Number.isInteger(n) && n > 0)) throw RangeError('Invalid canvas dimensions');
+    const [cols, rows] = contactGrid(w, h, pitch);
     // A tiny CSS resize that preserves both framing and contact grid needs no new exposure.
     if (
       optics && w * canvas.height === h * canvas.width &&
-      Math.ceil(w / pitch) === painter.w && Math.ceil(h / pitch) === painter.h
+      cols === painter.w && rows === painter.h && (pitch || w === canvas.width)
     ) return;
     const opacity = optics?.opacity ?? settings.opacity, exposure = painter?.gain ?? settings.gain;
     gpu.clear();
     canvas.width = w;
     canvas.height = h;
     optics = new Optics(gpu, world, w, h, { haze: settings.haze, opacity });
-    painter = new Painter(gpu, w, h, {
-      mode,
-      budget,
-      grain,
-      pitch,
-      exposure,
-      hand: settings.hand,
-      reach: settings.reach,
-      temperature: settings.studioTemperature,
-      meterMode: settings.meterMode,
-      raking: settings.raking,
-      prime: settings.prime,
-    });
+    painter = new Painter(gpu, w, h, { ...paintOptions(settings), exposure });
     if (!world.prepared) prepare();
     else {
       edits.push({ frame: frames, reset: true });
@@ -138,7 +128,7 @@ export function createPainting(canvas, initial, options = {}) {
   }
   function bookmark() {
     return structuredClone({
-      version: 1,
+      version: instrument.version,
       settings,
       frames,
       edits,
@@ -148,23 +138,11 @@ export function createPainting(canvas, initial, options = {}) {
   }
   function replay(mark = bookmark()) {
     requireActive();
-    // Original bookmarks predate the version field and the explicit resolution cap.
-    const legacy = mark.version === undefined;
+    // Older films depended on different clocks, materials and light. A
+    // revision mismatch cannot be repaired by filling in missing fields.
     const saved = { ...mark.settings };
-    if (legacy) saved.resolution = settings.resolution;
-    const defaults = {
-      hand: 'historical',
-      reach: 'square',
-      meterMode: 'instant',
-      raking: 1,
-      prime: 0,
-      studioTemperature: 19,
-      weatherModel: 'historical',
-      pollen: false,
-    };
-    for (const [k, v] of Object.entries(defaults)) if (k in settings && !(k in saved)) saved[k] = v;
     if (
-      (!legacy && mark.version !== 1) || mark.width !== canvas.width || mark.height !== canvas.height ||
+      mark.version !== instrument.version || mark.width !== canvas.width || mark.height !== canvas.height ||
       // JSON omits settings with undefined values, such as the default pigment budget.
       Object.keys(saved).some((k) => !Object.hasOwn(settings, k)) ||
       Object.keys(settings).some((k) => JSON.stringify(saved[k]) !== JSON.stringify(settings[k]))
@@ -232,7 +210,7 @@ export function createPainting(canvas, initial, options = {}) {
     Object.assign(copy.rates, world.rates);
     Object.assign(copy.weather.forcing, world.weather.forcing);
     copy.exchange = world.exchange;
-    const tape = { w: canvas.width, h: canvas.height, frames: [] };
+    const tape = { version: instrument.version, w: canvas.width, h: canvas.height, frames: [] };
     try {
       for (let i = 0; i < count; i++) {
         if (i) { for (let j = 0; j < stride; j++) copy.step(); }

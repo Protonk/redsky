@@ -1,3 +1,4 @@
+import { instrument } from './instrument.js';
 import { getProfile } from './profiles.js';
 import { proportional } from './world.js';
 import { validStock } from './paint.js';
@@ -38,28 +39,37 @@ export function settingsFrom(profile = getProfile(), query = new URLSearchParams
     fetch: num('fetch', profile.fetch, [100, 100000]),
     opacity: num('opacity', profile.opacity, controls.opacity),
     haze: num('haze', profile.haze, [0, 6]),
-    gain: num('gain', profile.gain, controls.gain),
-    pitch: num('pitch', profile.pitch, [1, 15]),
-    grain: num('grain', 1, [0, 5]),
+    gain: num('gain', instrument.gain, controls.gain),
+    pitch: num('pitch', null, [1, 15]),
+    grain: num('grain', instrument.grain, [0, 5]),
     speed: num('speed', 1, [0, 16]),
-    mode: ['A', 'B', 'C'].includes(painter) ? painter : 'B',
+    mode: ['A', 'B', 'C'].includes(painter) ? painter : instrument.mode,
     budget: amounts && validStock(amounts) ? amounts : undefined,
     resolution: num('resolution', 1440, [320, 3200]),
     hand: select(
       'hand',
       ['looking', 'following', 'historical', 'transfer'],
-      query.has('studio') ? 'following' : profile.hand ?? 'historical',
+      instrument.hand,
     ),
-    meterMode: select('meter', ['instant', 'locked', 'slow'], query.has('studio') ? 'slow' : 'instant'),
+    meterMode: select(
+      'meter',
+      ['instant', 'locked', 'slow'],
+      query.has('studio') ? 'slow' : instrument.meterMode,
+    ),
+    response: select('response', ['partial', 'full'], instrument.response),
     reach: select(
       'reach',
       ['square', 'overlap'],
-      query.has('studio') ? 'overlap' : profile.reach ?? 'square',
+      instrument.reach,
     ),
-    raking: num('rake', 1, [0, 10]),
-    prime: num('prime', profile.prime ?? 0, [0, 50]),
-    studioTemperature: num('room', 19, [0, 40]),
-    weatherModel: select('air', ['historical', 'coupled'], query.has('studio') ? 'coupled' : 'historical'),
+    raking: num('rake', instrument.raking, [0, 10]),
+    prime: num('prime', instrument.prime, [0, 50]),
+    studioTemperature: num('room', instrument.studioTemperature, [0, 40]),
+    weatherModel: select(
+      'air',
+      ['historical', 'coupled'],
+      query.has('studio') ? 'coupled' : instrument.weatherModel,
+    ),
   };
 }
 

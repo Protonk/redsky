@@ -203,7 +203,7 @@ assert.deepEqual(slower.pool.eta, normal.pool.eta);
 assert.deepEqual(slower.pool.ripples, normal.pool.ripples);
 assert.deepEqual(slower.forest.members, normal.forest.members);
 assert.deepEqual(slower.weather.volume(), normal.weather.volume());
-assert.deepEqual(fromURL(''), fromURL('studio&air=historical&meter=instant&hand=historical&reach=square'));
+assert.deepEqual(fromURL(''), fromURL('studio&air=historical&meter=instant'));
 assert.deepEqual(fromURL('studio'), fromURL('air=coupled&meter=slow&hand=following&reach=overlap'));
 assert.deepEqual(
   fromURL('studio&hand=looking'),
@@ -233,8 +233,8 @@ for (
 ) assert.throws(() => validateChange(change));
 validateChange({ forcing: { wind: 0, humidity: -.1 }, rates: { paint: 0 }, exchange: false });
 
-// A new title and initial exposure must not change the island's geometry or its physics.
-profiles.study = { ...profiles['monkeys-birthday'], id: 'study', name: 'study', gain: 1 };
+// A new title must not change the island's geometry or its physics.
+profiles.study = { ...profiles['monkeys-birthday'], id: 'study', name: 'study' };
 const study = new World(settingsFrom(profiles.study));
 delete profiles.study;
 const original = new World(settingsFrom(profiles['monkeys-birthday']));

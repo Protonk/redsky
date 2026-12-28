@@ -83,7 +83,12 @@ export function studyFilm(f, policy, speed) {
 }
 export function clearing(canvas, condition, choices) {
   // Match the recorded sea phases, including their effect on the shared palette.
-  const cfg = settingsFrom(getProfile('monkeys-birthday'), new URLSearchParams('sea=1'));
+  const cfg = settingsFrom(
+    getProfile('monkeys-birthday'),
+    new URLSearchParams(
+      'sea=1&hand=historical&reach=square&prime=0&gain=3.85&pitch=2.45&response=full&opacity=4.6&air=historical',
+    ),
+  );
   const app = createPainting(canvas, cfg, { width: 960, height: 600, paused: true });
   if (condition === 'tree') app.controls({ rates: { trees: 0 } });
   else if (condition === 'sky') {

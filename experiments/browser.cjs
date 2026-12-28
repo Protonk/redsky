@@ -80,8 +80,17 @@ async function checkInstances() {
   ) {
     delete prior.settings[k];
   }
-  second.replay(prior);
-  check(resized === snapshot(second), 'Pre-studio bookmark changed');
+  assertRejected(second, prior, 'Missing material settings');
+  function assertRejected(app, mark, message) {
+    let invalid = false;
+    try {
+      app.replay(mark);
+    } catch {
+      invalid = true;
+    }
+    check(invalid, message);
+  }
+  Object.assign(prior.settings, second.bookmark().settings);
   prior.settings.unknown = 1;
   rejected = false;
   try {
@@ -98,11 +107,15 @@ async function checkInstances() {
   replacement.advance();
   check(step === snapshot(replacement), 'Reused canvas differs from first run');
   replacement.dispose();
+  const current = snapshot(live);
   const legacy = JSON.parse(before)[2];
   delete legacy.version;
   delete legacy.settings.resolution;
-  live.replay(legacy);
-  check(before === snapshot(live), 'Legacy bookmark changed');
+  assertRejected(live, legacy, 'Unversioned bookmark');
+  assertRejected(live, { ...live.bookmark(), version: 1 }, 'Legacy bookmark');
+  check(current === snapshot(live), 'Rejected bookmark changed state');
+  live.replay(JSON.parse(before)[2]);
+  check(before === snapshot(live), 'Replaying an earlier frame changed the painting');
   live.dispose();
 }
 

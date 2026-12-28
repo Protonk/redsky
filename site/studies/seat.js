@@ -1,3 +1,4 @@
+import { paintOptions } from '../instrument.js';
 import { World } from '../world.js';
 import { GPU } from '../gpu.js';
 import { Optics } from '../optics.js';
@@ -11,12 +12,18 @@ export function seat(id = 'firline') {
   const w = 800, h = 500, canvas = document.createElement('canvas');
   canvas.width = w;
   canvas.height = h;
-  const settings = settingsFrom(getProfile(id));
+  // Study II inspects historical Film.mass directly, with a pixel-based grid.
+  const settings = settingsFrom(
+    getProfile(id),
+    new URLSearchParams(
+      'hand=historical&response=full&reach=square&prime=0&pitch=2.9',
+    ),
+  );
   const world = new World(settings);
   world.prepare();
   const gpu = new GPU(canvas);
   const optics = new Optics(gpu, world, w, h, settings);
-  const painter = new Painter(gpu, w, h, { ...settings, exposure: settings.gain });
+  const painter = new Painter(gpu, w, h, paintOptions(settings));
   const light = optics.render(world);
   const exposure = painter.measure(light);
   function project([x, z]) {

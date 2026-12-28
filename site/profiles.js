@@ -1,4 +1,4 @@
-// A profile selects a seat, landscape, initial conditions and instruments.
+// Composition, initial conditions and publishing information.
 // URL arguments can edit a run.
 export const profiles = {
   firline: {
@@ -18,8 +18,6 @@ export const profiles = {
     fetch: 14000,
     opacity: 3.3,
     haze: 1,
-    gain: 1,
-    pitch: 2.9,
     view: { eye: 1.15, field: 1.16, minWidth: 1.12, horizon: .44, portraitShift: .15, portraitLift: 0 },
   },
   'monkeys-birthday': {
@@ -39,8 +37,6 @@ export const profiles = {
     fetch: 7300,
     opacity: 4.6,
     haze: .63,
-    gain: 3.85,
-    pitch: 2.45,
     view: { eye: 1.15, field: 1.13, minWidth: 1.05, horizon: .37, portraitShift: .08, portraitLift: .12 },
   },
   'the-ledge': {
@@ -60,11 +56,6 @@ export const profiles = {
     fetch: 20200,
     opacity: 3.6,
     haze: 1.3,
-    gain: 5.06,
-    pitch: 2.56,
-    prime: 7,
-    hand: 'following',
-    reach: 'overlap',
     view: { eye: 2.14, field: 1.03, minWidth: .70, horizon: .769, portraitShift: -.32, portraitLift: -.15 },
   },
   flor: {
@@ -84,11 +75,6 @@ export const profiles = {
     fetch: 22000,
     opacity: 2.8,
     haze: 1.3,
-    gain: 2.65,
-    pitch: 2.18,
-    prime: 4.35,
-    hand: 'following',
-    reach: 'overlap',
     view: {
       eye: 100,
       field: .957,

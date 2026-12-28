@@ -8,9 +8,8 @@ import { nx, nz } from '../site/pool.js';
 
 const profile = getProfile('The Ledge');
 const opts = settingsFrom(profile);
-assert.equal(opts.prime, 7);
+assert.equal(opts.prime, settingsFrom(getProfile('firline')).prime);
 assert.equal(settingsFrom(profile, new URLSearchParams('prime=0')).prime, 0);
-assert.equal(settingsFrom(getProfile('firline')).prime, 0);
 assert.equal(opts.hand, 'following');
 assert.equal(opts.reach, 'overlap');
 assert.equal(opts.rates.sea, .35);

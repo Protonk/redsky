@@ -1,6 +1,7 @@
 // Put the same offshore conditions over four different shorelines. Compare
 // the shared fields before applying local fog or tracing a ray through them.
 import assert from 'node:assert/strict';
+import { contactGrid, exposureAt, paintOptions } from '../site/instrument.js';
 import { profiles } from '../site/profiles.js';
 import { settingsFrom } from '../site/settings.js';
 import { tick, World } from '../site/world.js';
@@ -8,9 +9,17 @@ import { interval } from '../site/weather.js';
 
 const views = Object.values(profiles);
 assert.equal(views.length, 4);
+assert.deepEqual(contactGrid(1440, 900), contactGrid(960, 600));
+assert.deepEqual(contactGrid(360, 640), contactGrid(810, 1440));
+assert.ok(Math.abs(16 * exposureAt(.016, 'partial') / exposureAt(.001, 'partial') - 2) < 1e-12);
 for (const query of ['', 'studio']) {
+  const tools = paintOptions(settingsFrom(views[0], new URLSearchParams(query)));
   const worlds = views.map((view) => {
     const settings = settingsFrom(view, new URLSearchParams(query));
+    assert.deepEqual(paintOptions(settings), tools, view.id);
+    assert.equal(settings.mode, 'B');
+    assert.equal(settings.hand, 'following');
+    assert.equal(settings.reach, 'overlap');
     const world = new World({
       ...settings,
       seed: 61,
