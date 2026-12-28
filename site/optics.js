@@ -6,6 +6,9 @@ import { transmission, transmittanceTable } from './light.js';
 import { clearSky, clouds } from './gl/light.js';
 import { landFragment, landVertex, shadowFragment } from './gl/land.js';
 import { water } from './gl/water.js';
+import { fogSky } from './gl/marine.js';
+import { levels, side } from './marine.js';
+import { height as washHeight, width as washWidth } from './wash.js';
 
 // Keep the first eight metres at full pool resolution. Extend the
 // sand and vegetation into the distance with an expanding grid.
@@ -22,6 +25,15 @@ function relief(shore) {
   for (let k = 513 * 4; k < f.length - 513 * 4; k += 4) {
     f[k + 1] = (f[k - 4] - f[k + 4]) * 16;
     f[k + 2] = (f[k - 2052] - f[k + 2052]) * 20;
+    // The grid widens at the bluff. Transform both derivatives back to metres.
+    if (shore.inclined) {
+      const j = Math.floor(k / 2052);
+      const r = Math.max(0, j - 320) / 192;
+      const slope = 2 * r / 192;
+      f[k + 1] /= 1 + 5 * r * r;
+      const dx = 5 * slope * ((k / 4) % 513 - 256) / 32;
+      f[k + 2] = (f[k + 2] / 40 - dx * f[k + 1]) / (.025 + 36 * slope);
+    }
   }
   return f;
 }
@@ -70,11 +82,13 @@ export class Optics {
     this.haze = haze;
     this.opacity = opacity;
     const profile = world.profile;
+    const marine = !!world.fog;
     const island = profile.landscape === 'island';
     const coupled = world.weather.coupled;
     const pollen = !!world.pool.pollen;
     this.shader = (source) => {
-      const code = island ? source.replace('#version 300 es', '#version 300 es\n#define ISLAND') : source;
+      const define = island ? 'ISLAND' : marine ? 'LEDGE' : '';
+      const code = define ? source.replace('#version 300 es', '#version 300 es\n#define ' + define) : source;
       if (pollen && source === water) {
         return code.replace('#version 300 es', '#version 300 es\n#define POLLEN');
       }
@@ -124,6 +138,13 @@ export class Optics {
       mirror: gpu.target(w, h, precision, true),
       seaLevel,
     };
+    if (world.fog) {
+      this.fogSky = gpu.program(this.shader(fogSky));
+      this.env.upper = this.env.sky;
+      this.env.sky = gpu.target(320, 168, precision);
+      this.env.fogField = gpu.texture(side, side, null, 'RG16F', levels, 'sides');
+      this.env.wash = gpu.texture(washWidth, washHeight, null, 'RG16F');
+    }
     this.light = gpu.target(w, h, precision);
     this.limbs = forest(gpu, f.geometry);
     this.terrain = terrain(gpu);
@@ -155,7 +176,13 @@ export class Optics {
     });
     gpu.upload(env.joints, this.joints);
     gpu.draw(this.clear, env.clearLight, env);
-    gpu.draw(this.cloud, env.sky, env);
+    gpu.draw(this.cloud, env.upper ?? env.sky, env);
+    if (this.fogSky) {
+      env.lowTravel = Array.from(world.fog.lowTravel);
+      gpu.upload(env.fogField, world.fog.volume());
+      gpu.upload(env.wash, world.wash.volume());
+      gpu.draw(this.fogSky, env.sky, env);
+    }
     if (env.solarPath) {
       gpu.draw(this.cloud, env.solarPath, { ...env, towardSun: true });
     }
@@ -207,7 +234,7 @@ export class Optics {
       this.meters = {
         water: program(water),
         clouds: program(clouds),
-        ray: gpu.target(env.pollen ? 7 : 6, 1, 'RGBA32F'),
+        ray: gpu.target(env.fogField ? 9 : env.pollen ? 7 : 6, 1, 'RGBA32F'),
         path: gpu.target(52, 3, 'RGBA32F'),
       };
     }
@@ -221,6 +248,7 @@ export class Optics {
       ? vector(20)
       : [(probe[0] - env.center[0]) * env.size[0], (probe[1] - env.center[1]) * env.size[1], 1];
     const result = {};
+    if (env.fogField) result.fog = { added: vector(28), through: data[31], metres: data[32] };
     if (data[3]) {
       result.water = {
         normal: vector(0),
@@ -242,7 +270,7 @@ export class Optics {
       };
     }
     // Nearest sky-map ray, including the reflected direction for water.
-    const { w, h } = env.sky;
+    const { w, h } = env.upper ?? env.sky;
     const z = Math.max(.01, direction[2]);
     const sx = direction[0] / z;
     const sy = (data[3] ? Math.abs(direction[1]) : Math.max(0, direction[1])) / z;

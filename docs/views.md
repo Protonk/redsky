@@ -8,7 +8,7 @@ On the design side, two separate tests for the title of the island painting sele
 
 ## Another study of an existing landscape
 
-1. Add a unique entry in [profiles.js](../site/profiles.js). Match the key and `id`. Use `coast` or `island` for the landscape. Add a description, a JPEG from the browser experiment and a horizontal focal point in percent for the preview.
+1. Add a unique entry in [profiles.js](../site/profiles.js). Match the key and `id`. Use `coast`, `island` or `bluff` for the landscape. Add a description, a JPEG from the browser experiment and a horizontal focal point in percent for the preview.
 2. Set the initial conditions, optics and brush spacing. In `view`, eye height is in metres above the pool. The field and minimum width determine the width on the projection plane one metre away. The horizon is measured up from the bottom. Portrait offsets scale with `max(0, 1 − width / height)`.
 3. Run `node experiments/pages.mjs --write` from the repository root. Commit the generated HTML with the profile and poster. The collection and direct links work on a plain static server. The Pages build checks for stale entries, missing posters and incomplete module maps.
 4. Check the [studio experiments](studio.md#headless-checks-and-stills), including the narrowest framing. In portrait the live view can reveal sky or ground beyond the edges of the landscape poster.

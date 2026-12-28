@@ -1,4 +1,5 @@
 import { header, shared } from './light.js';
+import { coastal, transport } from './marine.js';
 
 export const water = header + shared + `
 uniform vec2 size, pixels,center;
@@ -22,10 +23,17 @@ vec4 grainData=vec4(0);
 vec4 surfaceData=vec4(0),reflectedData=vec4(0),throughData=vec4(0),hitData=vec4(0),entryData=vec4(0);
 #endif
 uniform float eye;
+` + transport + coastal + `
+#ifdef LEDGE
+float rangeM=limit;
+#endif
 float rand(vec2 p){return texture(detail,vec3(p,.374)).r;}
 vec3 distant(vec3 d){
   vec2 st=address(d);
   vec3 light=texture(sky,st).rgb;
+#ifdef LEDGE
+  return light;
+#else
   float x=d.x/d.z, y=d.y/d.z;
   float f=rand(vec2(x*.074,.26))+.43*rand(vec2(x*.27,.06))+.18*rand(vec2(x*.87,.5))+.088*rand(vec2(x*2.7,.3));
   float r=.029+.083*smoothstep(.29,1.02,x)+.1*smoothstep(.18,.98,-x);
@@ -40,6 +48,7 @@ vec3 distant(vec3 d){
   float back=smoothstep(y-.001,y+.001,cliff);
   float near=smoothstep(y-.001,y+.001,.66*cliff-.018+.018*rand(vec2(.4*x,.146)));
   return mix(light,diffuse()*.25,.24*back+.23*near);
+#endif
 #endif
 }
 vec3 environment(vec3 p, vec3 d,float level) {
@@ -104,7 +113,13 @@ vec3 tide(vec3 p,vec3 d) {
     smoothstep(.19,1.5,rand(hit*.34)+.5*rand(hit*.073)+.37*rand(hit*.85)));
   vec3 a=normalize(vec3(floor.y,1.,floor.z));
   vec3 env=diffuse()+texture(sky,vec2(.5,.3)).rgb*.29;
-#ifdef ISLAND
+#ifdef LEDGE
+  rangeM=length(p-vec3(0,eye,0));
+  float plane=texture(relief,(hit*vec2(32,40)+vec2(256.5,.5))/513.).a;
+  stone=shale(vec3(hit.x,floor.x,hit.y),plane)*vec3(.67,.65,.56);
+  env=overcast();
+  vec3 beam=direct(0.,sun.y)*texture(sky,address(sun)).a;
+#elif defined(ISLAND)
   stone*=vec3(.29,.54,.44);
   vec3 beam=direct(0.,sun.y)*texture(solarPath,vec2(.5)).a;
 #else
@@ -142,6 +157,9 @@ vec3 tide(vec3 p,vec3 d) {
 }
 vec3 openSea(vec3 d,vec3 dir,vec4 solid) {
   float z=(seaLevel-eye)/dir.y;
+#ifdef LEDGE
+  if(z>=limit)return vec3(0.);
+#endif
   float h=0.;
   vec2 slope=vec2(0.);
   float crest=0.;
@@ -158,6 +176,9 @@ vec3 openSea(vec3 d,vec3 dir,vec4 solid) {
   z+=(h/dir.y);
   if(solid.a>.1 && solid.a<z)return solid.rgb;
   vec3 p=vec3(dir.x*z,seaLevel+h,z);
+#ifdef LEDGE
+  rangeM=z*length(dir);
+#endif
   // Residual roughness in the last retained octave.
   vec2 capillary=vec2(0);
   for(int j=22;j<32;j++){
@@ -170,7 +191,10 @@ vec3 openSea(vec3 d,vec3 dir,vec4 solid) {
   vec3 reflection=environment(p,r,seaLevel);
   float fres=.021+.979*pow(1.-clamp(dot(n,-d),0.,1.),5.);
   vec3 scatter=vec3(.067,.19,.21)*(diffuse()+.21*texture(sky,vec2(.5,.37)).rgb);
-#ifdef ISLAND
+#ifdef LEDGE
+  vec3 ambient=overcast();
+  scatter=ambient*vec3(.041,.137,.139);
+#elif defined(ISLAND)
   // Invert the shelf's expanding z mesh. Beyond the last row we
   // continue its downward slope rather than illuminating a flat card.
   float reach=clamp((sqrt(4.8*4.8+144.*max(0.,z-8.))-4.8)/72.,0.,1.);
@@ -197,6 +221,12 @@ vec3 openSea(vec3 d,vec3 dir,vec4 solid) {
   float glitter=pow(max(dot(r,sun),0.),2400.);
   L+=glitter*direct(0.,sun.y)*texture(sky,address(sun)).a*1.8;
   vec2 q=p.xz;
+#ifdef LEDGE
+  float bubbles=surf(q).r;
+  float froth=rand(q*.043)+.43*rand(q*.175)+.28*rand(q*.39);
+  float foam=smoothstep(.17,1.1,bubbles*(.16+froth)+.93*crest);
+  return mix(L,ambient*(.73+.29*froth),foam);
+#else
   if(z<12. && abs(q.x)<7.95){
     float depth=p.y-bed(q).x;
     float a=rand(q*.035)+.4*rand(q*.19);
@@ -209,6 +239,7 @@ vec3 openSea(vec3 d,vec3 dir,vec4 solid) {
   }
   vec3 horizon=texture(sky,vec2(.5+dir.x/3.2,.001)).rgb;
   return mix(L,horizon,1.-exp(-z*.0012*haze));
+#endif
 }
 void main(){
 #ifdef READ_RAY
@@ -220,8 +251,14 @@ void main(){
   vec3 d=normalize(dir);
   vec4 solid=texture(land,image);
   vec3 L;
+#ifdef LEDGE
+  if(solid.a>.1)rangeM=solid.a*length(dir);
+  if(d.y>=0.) {
+    L=solid.a>.1 ? solid.rgb : texture(upper,address(d)).rgb;
+#else
   if(d.y>=0.) {
     L=solid.a>.1?solid.rgb:distant(dir);
+#endif
   } else {
     float z=-eye/dir.y;
     vec2 b=basin(dir.xz*z);
@@ -237,10 +274,18 @@ void main(){
     else if(nearPool&&all(greaterThan(b,vec2(0.)))&&all(lessThan(b,vec2(1.)))&&waterAt(p.xz).g>.012)L=tide(p,d);
     else L=openSea(d,dir,solid);
   }
+#ifdef LEDGE
+  vec4 path=airPath(d,rangeM);
+  L=path.rgb+path.a*L;
+#endif
 #ifdef READ_RAY
   int i=int(gl_FragCoord.x);
   frag=i==0?surfaceData:i==1?reflectedData:i==2?throughData:i==3?hitData:entryData;
   if(i==5)frag=reflectedRay;
+#ifdef LEDGE
+  if(i==7)frag=path;
+  if(i==8)frag=vec4(rangeM,0.,0.,0.);
+#endif
 #ifdef POLLEN
   if(i==6)frag=grainData;
 #endif

@@ -1,5 +1,5 @@
-// A profile fixes the seat, landscape and initial conditions. Both use the
-// same clocks, instruments and painting process. URL arguments can edit a run.
+// A profile selects a seat, landscape, initial conditions and instruments.
+// URL arguments can edit a run.
 export const profiles = {
   firline: {
     id: 'firline',
@@ -42,6 +42,29 @@ export const profiles = {
     gain: 3.85,
     pitch: 2.45,
     view: { eye: 1.15, field: 1.13, minWidth: 1.05, horizon: .37, portraitShift: .08, portraitLift: .12 },
+  },
+  'the-ledge': {
+    id: 'the-ledge',
+    name: 'the ledge',
+    landscape: 'bluff',
+    poster: 'the-ledge.jpg',
+    focus: 61,
+    description: 'A fold of rock and a narrow pool above the Pacific in fog',
+    seed: 137,
+    elevation: 23,
+    latitude: 35,
+    bearing: -2.46,
+    wind: 4.3,
+    humidity: .04,
+    temperature: 13,
+    fetch: 20200,
+    opacity: 3.6,
+    haze: 1.3,
+    gain: 4.55,
+    pitch: 2.56,
+    hand: 'following',
+    reach: 'overlap',
+    view: { eye: 2.14, field: 1.03, minWidth: .84, horizon: .769, portraitShift: -.23, portraitLift: -.15 },
   },
 };
 

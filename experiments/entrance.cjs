@@ -95,12 +95,22 @@ async function visit(b, width, height, js = true) {
   assert.ok(await p.evaluate(() => !document.body.innerText.trim()));
   await p.goBack();
   await follow('#paintings a', 'paintings/');
-  await watch(2);
+  await watch(width >= 1024 ? 3 : 2);
   await check('paintings');
   await follow('.collection a[href="../monkeys-birthday/"]', 'monkeys-birthday/');
   await watch(1);
   assert.match(await p.title(), /monkey/);
   assert.doesNotMatch(await p.title(), /Studio/);
+  await p.goBack();
+  await follow('.collection a[href="../the-ledge/"]', 'the-ledge/');
+  await watch(1);
+  assert.match(await p.title(), /the ledge/);
+  if (!js) {
+    assert.ok(
+      await p.locator('img').evaluate((img) => img.naturalWidth > 0 && img.src.endsWith('/the-ledge.jpg')),
+    );
+  }
+  await check('ledge');
   await p.goBack();
   await follow('header a', '');
   await follow('#studies a', 'studies/');

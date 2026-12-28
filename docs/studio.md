@@ -22,7 +22,7 @@ The defaults and numerical checks below describe firline. See [the island study]
 
 To repeat the original visit, use [Firline](https://protonk.github.io/redsky/firline/?studio&hand=looking&sea=1) or [the island](https://protonk.github.io/redsky/monkeys-birthday/?studio&hand=looking&sea=1) with `?studio&hand=looking&sea=1`. [Sittings](README.md#third-sitting) pairs the ordinary views with the current studio.
 
-Use [firline](https://protonk.github.io/redsky/firline/?studio&dev&paused) or [monkey’s birthday](https://protonk.github.io/redsky/monkeys-birthday/?studio&dev&paused). The ordinary profile links keep the historical hand, air and exposure. The `studio` flag changes four defaults, each of which can also be set independently.
+Use [firline](https://protonk.github.io/redsky/firline/?studio&dev&paused) or [monkey’s birthday](https://protonk.github.io/redsky/monkeys-birthday/?studio&dev&paused). Those two ordinary views keep the historical hand, air and exposure. [The Ledge](https://protonk.github.io/redsky/the-ledge/?dev&paused) uses the following hand and overlapping territories in both views. Its ordinary air and meter are historical and instant. The `studio` flag changes four defaults, each of which can also be set independently.
 
 | Parameter | Ordinary | With `studio` | Other choice |
 |---|---|---|---|

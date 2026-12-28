@@ -1,5 +1,8 @@
 import { getProfile } from './profiles.js';
 import { beach, grove } from './island.js';
+import { bluff, headland } from './ledge.js';
+import { MarineLayer } from './marine.js';
+import { Wash } from './wash.js';
 import { Weather } from './weather.js';
 import { Forest } from './forest.js';
 import { Sea } from './sea.js';
@@ -13,6 +16,7 @@ export const paintStep = 2 * tick;
 export const proportional = { weather: 1, trees: 1, pool: 1, sea: 1, sun: 1, paint: 1 };
 const landscapes = {
   coast: { shore: coast },
+  bluff: { shore: bluff, plant: headland, marine: true },
   island: { shore: beach, plant: grove },
 };
 
@@ -42,6 +46,10 @@ export class World {
     });
     this.forest = new Forest(seed, landscape.plant);
     this.sea = new Sea(seed, this.weather.wind(0, 0), fetch);
+    if (landscape.marine) {
+      this.fog = new MarineLayer(seed, this.weather);
+      this.wash = new Wash(this.shore, this.sea);
+    }
     this.pool = new Pool(this.shore);
     if (options.pollen) this.pool.pollen = new Pollen(this.pool);
     this.clocks = { weather: 0, trees: 0, pool: 0, sea: 0, sun: 0, paint: 0 };
@@ -75,6 +83,8 @@ export class World {
     for (const key in this.clocks) this.clocks[key] += tick * rates[key];
     this.weather.advance(tick * rates.weather);
     this.sea.advance(tick * rates.sea, this.weather.wind(0, 0));
+    this.fog?.advance(tick * rates.weather, this.weather);
+    this.wash?.advance(tick * rates.sea, this.sea);
     this.credit.trees += tick * rates.trees;
     while (this.credit.trees >= tick) {
       this.forest.step(tick, this.weather);

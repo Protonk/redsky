@@ -143,7 +143,8 @@ async function run() {
           const error = Math.max(
             ...pool.radiance.map((l, i) => {
               const fluid = weight * reflection[i] + (1 - weight) * transmittedOrScattered[i];
-              return Math.abs(l - fluid * (1 - grainCoverage) - (grainRadiance?.[i] ?? 0) * grainCoverage);
+              const surface = fluid * (1 - grainCoverage) + (grainRadiance?.[i] ?? 0) * grainCoverage;
+              return Math.abs(l - (pool.fog?.added[i] ?? 0) - surface * (pool.fog?.through ?? 1));
             }),
           );
           if (error > 1e-4) throw Error('Fresnel balance');
@@ -248,7 +249,7 @@ async function run() {
         ),
       );
       // A stale module can show the right title while rendering the wrong world.
-      for (const [id, elevation] of [['monkeys-birthday', 35], ['firline', -3]]) {
+      for (const [id, elevation] of [['monkeys-birthday', 35], ['firline', -3], ['the-ledge', 23]]) {
         await page.goto('https://redsky.test/paintings/');
         await page.locator('nav a[href="../' + id + '/"]').click();
         await page.waitForFunction(() => document.querySelector('canvas')?.hasAttribute('width'));

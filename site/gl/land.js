@@ -1,4 +1,5 @@
 import { shared } from './light.js';
+import { coastal } from './marine.js';
 
 export const landVertex = `#version 300 es
 precision highp float;
@@ -24,7 +25,7 @@ void main(){
     int i=gl_VertexID%513, j=gl_VertexID/513;
     vec4 r=texelFetch(relief,ivec2(i,j),0);
     p=vec3((float(i)-256.)/32.,r.r,float(j)/40.);
-#ifdef ISLAND
+#if defined(ISLAND) || defined(LEDGE)
     float reach=pow(max(0.,(float(j)-320.)/192.),2.);
     p.x*=1.+5.*reach;
     p.z+=36.*reach;
@@ -66,14 +67,45 @@ float shadeAt(vec2 uv,float height){
   return smoothstep(.042,.11,covered);
 }
 #endif
-` + shared + `
+` + shared + coastal + `
 void main(){
   vec3 env=texture(sky,vec2(.48,.37)).rgb*.38+diffuse()*.85;
   vec3 beam=direct(max(0.,p.y*.001),sun.y)*texture(sky,address(sun)).a;
   float t=1.-exp(-.006*max(0.,p.z-6.));
   vec3 fog=texture(sky,vec2(.5+p.x/(3.2*p.z),.015)).rgb;
   vec3 L;
-#ifdef ISLAND
+#ifdef LEDGE
+  vec3 skyLight=overcast();
+  t=0.; // Integrate the actual view path once in the water pass.
+  if(wood){
+    vec3 albedo;
+    if(pigment>=3.)albedo=vec3(.016,.014,.019)+vec3(.37)*pow(pigment-3.,2.);
+    else if(pigment>2.)albedo=vec3(.68,.29,.002)*(.55+pigment-2.);
+    else if(pigment<-1.)albedo=vec3(.076,.067,.043)*pow(-pigment-1.,1.5);
+    else if(pigment<0.)albedo=vec3(.055,.032,.019)*(-pigment);
+    else albedo=vec3(.036,.057,.006)*pow(pigment,1.65);
+    L=albedo*skyLight*vec3(.97,.82,.64);
+  }else{
+    vec3 a=normalize(normal);
+    float grain=texture(detail,p*.29).r;
+    float fleck=texture(detail,p*.14).r;
+    float soil=smoothstep(.66,.91,p.y-.092*p.z+.91+.14*fleck)*smoothstep(.47,.95,a.y);
+    float grit=texture(detail,p*.042).r+.31*grain+.34*fleck;
+    vec3 earth=vec3(.143,.076,.04)*(.16+.58*grit);
+    float oxide=texture(detail,p*.018).r;
+    earth*=.39+.91*oxide+.24*grain;
+    vec3 rock=shale(p,pigment);
+    rock*=.31+1.16*oxide+.23*fleck;
+    float seam=texture(detail,vec3(p.x*.015,(p.y-pigment)*.18,.02*p.z)).r;
+    rock*=.49+.67*smoothstep(.24,.46,seam);
+    vec3 albedo=mix(rock,earth,soil);
+    float wet=max(surf(p.xz).g,1.-smoothstep(-.09,.105,p.y+.052*grain));
+    float ambient=.045+.76*max(0.,a.y)+.10*max(0.,a.x);
+    float shelter=.43+.57*smoothstep(-.21,.49,p.y+.35*fleck);
+    L=skyLight*albedo*ambient*shelter*(1.-.54*wet);
+    L+=wet*skyLight*.054*pow(max(0.,a.y),6.);
+  }
+#elif defined(ISLAND)
   // Sunlight filtered by the column along the off-camera solar direction.
   vec3 key=direct(0.,sun.y)*(.16+.84*texture(solarPath,vec2(.5)).a);
   vec3 fill=texture(sky,vec2(.36,.34)).rgb*1.78+diffuse()*.82;
