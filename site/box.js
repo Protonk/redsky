@@ -94,6 +94,7 @@ export class Box {
     if (well.v < volume) this.refill(well, Math.max(volume - well.v, this.charge));
     if (well.v <= 0) return;
     const fraction = Math.min(1, volume / well.v);
+    f.transfers?.draw(well.id, fraction);
     for (let j = 0; j < stride; j++) {
       const x = f.tray[well.k + j] * fraction;
       f.load[j] += x;
@@ -111,6 +112,7 @@ export class Box {
   }
   wipe(well, fraction) {
     const f = this.f;
+    f.transfers?.wipe(well.id, fraction);
     for (let j = 0; j < stride; j++) {
       const x = f.load[j] * fraction;
       f.tray[well.k + j] += x;

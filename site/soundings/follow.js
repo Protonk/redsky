@@ -1,0 +1,127 @@
+import { pigments, stride } from '../paint.js';
+import { index, record } from './state.js';
+
+const names = [...Object.keys(pigments), 'linseed oil'];
+
+function component(name) {
+  const j = names.indexOf(name);
+  if (j < 0) throw RangeError('Choose a pigment by name or linseed oil');
+  return j;
+}
+
+function amount(field, i, j) {
+  if (j !== null) return 50 * field[i * stride + j];
+  let v = 0;
+  for (let k = 0; k < stride; k++) v += field[i * stride + k];
+  return 50 * v;
+}
+
+function places(where, w) {
+  const rows = [];
+  for (const [place, map] of Object.entries(where)) {
+    for (const [i, nL] of map) {
+      const location = place === 'mobile' || place === 'set' ? { x: i % w, y: Math.floor(i / w) } : { id: i };
+      rows.push({ place, ...location, nL });
+    }
+  }
+  return rows;
+}
+
+// A tag labels existing volume in nL. The same fractions act on every
+// constituent. In particular, a dip uses the well *after* any refill.
+// No new constituent, binder demand, colour or decision enters the film.
+function tag(source, i, initial, w, limit) {
+  if (!(initial > 0)) throw RangeError('No such material at the source');
+  const journal = record(limit);
+  const at = { mobile: new Map(), set: new Map(), brush: new Map(), well: new Map() };
+  at[source].set(i, initial);
+  function set(map, key, n) {
+    if (n) map.set(key, n);
+    else map.delete(key);
+  }
+  function move(from, a, to, b, f, g, event) {
+    // Simultaneous exchange. A brush cannot pick up its own fresh gift.
+    const u = at[from].get(a) ?? 0, v = at[to].get(b) ?? 0;
+    const out = u * f, back = v * g;
+    if (!out && !back) return;
+    set(at[from], a, u - out + back);
+    set(at[to], b, v - back + out);
+    journal.add({ ...event, from, a, to, b, outNL: out, backNL: back });
+  }
+  const read = Object.freeze({
+    ...journal.read,
+    get count() {
+      return journal.read.count;
+    },
+    where: () => places(at, w),
+    account() {
+      const result = { initialNL: initial };
+      let total = 0;
+      for (const [place, map] of Object.entries(at)) {
+        let value = 0;
+        for (const n of map.values()) value += n;
+        total += value;
+        result[place + 'NL'] = value;
+      }
+      return { ...result, totalNL: total, errorNL: total - initial };
+    },
+  });
+  return { move, read };
+}
+
+export function followers(film, limit, date, ready) {
+  const f = film?.surface, tags = new Set();
+  let heads;
+  function requireOil() {
+    ready();
+    if (!f || !['B', 'C'].includes(f.mode)) throw Error('Follow needs a continuing oil painting (B or C)');
+  }
+  function transfer(kind, from, a, to, b, out, back = 0) {
+    const event = { kind, ...date(), stroke: f.strokes, oilSeconds: f.time };
+    for (const item of tags) item.move(from, a, to, b, out, back, event);
+  }
+  function brush() {
+    const id = heads.get(f.load);
+    if (id === undefined) throw Error('Unidentified brush');
+    return id;
+  }
+  function start(place, i, field, j) {
+    const item = tag(place, i, amount(field, i, j), f.w, limit);
+    if (!heads) {
+      heads = new Map(f.heads.map((head, id) => [head.mass, id]));
+      f.transfers = {
+        contact: (cell, out, back) => transfer('contact', 'brush', brush(), 'mobile', cell, out, back),
+        set: (cell) => transfer('set', 'mobile', cell, 'set', cell, 1),
+        draw: (id, share) => transfer('draw', 'well', id, 'brush', brush(), share),
+        wipe: (id, share) => transfer('wipe', 'brush', brush(), 'well', id, share),
+      };
+    }
+    tags.add(item);
+    return item.read;
+  }
+  return Object.freeze({
+    pigment(x, y, name) {
+      requireOil();
+      return start('mobile', index(x, y, f.w, f.h), f.mass, component(name));
+    },
+    mixture(x, y) {
+      requireOil();
+      return start('mobile', index(x, y, f.w, f.h), f.mass, null);
+    },
+    well(id, name) {
+      requireOil();
+      if (!Number.isInteger(id) || !film.brush.box.wells[id]) throw RangeError('No such well');
+      return start('well', id, f.tray, name === undefined ? null : component(name));
+    },
+    richest(name) {
+      requireOil();
+      const j = name === undefined ? null : component(name);
+      let best = null;
+      for (let i = 0; i < f.n; i++) {
+        const nL = amount(f.mass, i, j);
+        if (nL > (best?.nL ?? 0)) best = { x: i % f.w, y: Math.floor(i / f.w), nL };
+      }
+      return best;
+    },
+  });
+}

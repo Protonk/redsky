@@ -71,7 +71,12 @@ export class Simulation {
     this.ticks = 0;
     this.prepared = true;
   }
-  step(rates = this.rates) {
+  exposure(observer) {
+    this.step(this.rates, observer);
+    this.step(this.rates, observer);
+    return paintStep * this.rates.paint;
+  }
+  step(rates = this.rates, observer) {
     this.ticks++;
     for (const key in this.clocks) this.clocks[key] += tick * rates[key];
     this.weather.advance(tick * rates.weather);
@@ -90,10 +95,12 @@ export class Simulation {
       ? this.sea.sample(0.45 + this.pool.shift[0], 4.65 + this.pool.shift[1]).height + this.seaLevel
       : null;
     while (this.credit.pool >= poolStep) {
+      observer?.beforePool(head);
       this.pool.step(head);
       // Fresh stock on the first pool tick after prehistory, as in tracers.mjs.
       if (this.prepared) this.pool.pollen?.step(this.forest, this.weather);
       this.credit.pool -= poolStep;
+      observer?.afterPool();
     }
   }
 }

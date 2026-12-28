@@ -54,9 +54,8 @@ export function createPainting(canvas, initial, options = {}) {
   }
   function next(expose = true) {
     const start = performance.now();
-    world.step();
-    world.step();
-    if (expose) paint(paintStep * world.rates.paint);
+    const dt = world.exposure();
+    if (expose) paint(dt);
     frames++;
     lastCost = performance.now() - start;
   }
@@ -279,6 +278,9 @@ export function createPainting(canvas, initial, options = {}) {
     throw error;
   }
   return {
+    get showingLight() {
+      return reference;
+    },
     get world() {
       return world;
     },

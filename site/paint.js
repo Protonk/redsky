@@ -151,6 +151,7 @@ export class Film {
     }
   }
   setFilm(i, k = i * stride) {
+    this.transfers?.set(i);
     this.base.set(this.linear.subarray(3 * i, 3 * i + 3), 3 * i);
     this.under[i] = this.direction[i];
     for (let j = k; j < k + stride; j++) {
@@ -246,6 +247,7 @@ export class Film {
     this.distance += travel;
     if (!(give || take)) return false;
     const out = this.loaded ? give / this.loaded : 0, back = old ? take / old : 0;
+    this.transfers?.contact(i, out, back);
     const k = i * stride;
     let h = 0, held = 0;
     for (let j = 0; j < stride; j++) {

@@ -29,6 +29,29 @@ function topIntegral(M, S, Q, t, shift) {
   return Q ? base + Q * (3 * third + 5 * slowMean(25 * t - shift)) : base;
 }
 
+export function pressureKick(eta, i, j, h) {
+  return -9.81 * poolStep * h * (eta[j] - eta[i]) / ds;
+}
+
+// The basin and a single face replaying recorded impulses use this same step.
+export function coastFace(m, s, Q, top, fading, i, h, kick, pressure) {
+  const M = m[i] + kick + pressure;
+  const S = s[i] + kick;
+  const t = clock(columnRate, poolStep, h), a = slow(t), b = fast(t);
+  const c = middle(a, b), d = crossWeight(a, b);
+  // Both observations start from the kicked state.
+  top[i] = topIntegral(M, S, Q[i], t, 0);
+  fading[i] = survival * topIntegral(M, S, Q[i], t, fade);
+  m[i] = meanStep(c, d, M, S);
+  s[i] = shearStep(c, d, M, S);
+  if (Q[i]) {
+    const decay = fifthDecay(t), dm = fifthShift(Q[i], b, decay);
+    m[i] += dm;
+    s[i] = fifthContrast(s[i], dm);
+    Q[i] *= decay;
+  }
+}
+
 // Linear long waves on a staggered grid. East and seaward faces are stored
 // with their left and near cells. A missing connection is a reflecting wall.
 export class Pool {
@@ -162,22 +185,7 @@ export class Pool {
       const j = i + offset;
       if (!depth[j]) continue;
       const h = 0.5 * (depth[i] + depth[j]);
-      const kick = wind[i] * poolStep;
-      const M = m[i] + kick - 9.81 * poolStep * h * (eta[j] - eta[i]) / ds;
-      const S = s[i] + kick;
-      const t = clock(columnRate, poolStep, h), a = slow(t), b = fast(t);
-      const c = middle(a, b), d = crossWeight(a, b);
-      // Both observations start from the kicked state.
-      top[i] = topIntegral(M, S, Q[i], t, 0);
-      fading[i] = survival * topIntegral(M, S, Q[i], t, fade);
-      m[i] = meanStep(c, d, M, S);
-      s[i] = shearStep(c, d, M, S);
-      if (Q[i]) {
-        const decay = fifthDecay(t), dm = fifthShift(Q[i], b, decay);
-        m[i] += dm;
-        s[i] = fifthContrast(s[i], dm);
-        Q[i] *= decay;
-      }
+      coastFace(m, s, Q, top, fading, i, h, wind[i] * poolStep, pressureKick(eta, i, j, h));
     }
   }
   step(seaHead = null) {

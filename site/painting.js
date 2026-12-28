@@ -20,6 +20,7 @@ async function start(canvas, profile) {
   ]);
   const settings = settingsFrom(profile, query);
   const dev = query.has('dev') || query.has('toys');
+  const instruments = dev ? await import('./soundings/browser.js') : null;
   function dimensions() {
     const scale = Math.min(devicePixelRatio, settings.resolution / Math.max(innerWidth, innerHeight));
     return {
@@ -34,10 +35,11 @@ async function start(canvas, profile) {
   });
   const events = new AbortController();
   const { signal } = events;
-  let timer, request;
+  let timer, request, api;
   addEventListener('resize', () => {
     clearTimeout(timer);
     timer = setTimeout(() => {
+      api?.soundings.close();
       const { width, height } = dimensions();
       painting.resize(width, height);
     }, 180);
@@ -45,6 +47,7 @@ async function start(canvas, profile) {
   document.addEventListener('visibilitychange', () => painting.frame(0), { signal });
   canvas.addEventListener('webglcontextlost', (e) => {
     e.preventDefault();
+    api?.soundings.close();
     painting.pause();
   }, { signal });
   canvas.addEventListener('webglcontextrestored', () => location.reload(), { signal });
@@ -61,6 +64,7 @@ async function start(canvas, profile) {
       cancelAnimationFrame(request);
       dispose();
     };
-    globalThis.redsky = painting;
+    api = instruments.install(painting, canvas, settings, signal);
+    globalThis.redsky = api;
   }
 }

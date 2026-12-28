@@ -1,0 +1,163 @@
+// Browser and Node share the same observers, continuations and pool clocks.
+import { poolStep } from '../pool.js';
+import { validateChange } from '../settings.js';
+import { fork, framesFor } from './state.js';
+import { followers } from './follow.js';
+import { watches } from './watch.js';
+import { checkStep, face, replyWind } from './water.js';
+
+export { replyWind };
+
+// A Node caller may bring a prepared Studio and a stream of brush samples.
+// Only the browser host needs a display. Neither path replays from dawn.
+export function open(source, { film: original, samples, display: mount, limit = 2048 } = {}) {
+  if (!source?.prepared) throw Error('Prepare the world first');
+  if (!Number.isSafeInteger(limit) || limit < 1) throw RangeError('Use a positive history limit');
+  if (!mount && original && typeof samples !== 'function') {
+    throw TypeError('Supply brush samples with a film');
+  }
+  const world = fork(source), film = original ? fork(original) : null;
+  const display = mount?.(world, film);
+  let active = true, busy = false, frame = 0, step = 0, hit = null, skip = null, restore;
+  function ready() {
+    if (!active) throw Error('Sounding closed');
+    if (busy) throw Error('Already advancing');
+  }
+  function date() {
+    return { frame, tick: world.ticks, step, poolSeconds: step * poolStep };
+  }
+  function stats() {
+    return {
+      ...date(),
+      clocks: { ...world.clocks },
+      grid: film ? [film.w, film.h] : null,
+      hit: structuredClone(hit),
+    };
+  }
+  function close() {
+    if (!active) return false;
+    active = false;
+    display?.close();
+    return true;
+  }
+  const observers = watches(world, film, display, limit, date, ready, (row) => {
+    hit ??= row;
+  });
+  const follow = followers(film, limit, date, ready);
+  const observer = {
+    beforePool() {
+      step++;
+      if (skip?.at === step) {
+        restore = skip.probe.omit();
+        skip = null;
+      }
+      observers.beforePool();
+    },
+    afterPool() {
+      restore?.();
+      restore = null;
+      observers.afterPool();
+    },
+  };
+  function next() {
+    frame++;
+    const dt = world.exposure(observer);
+    if (display) display.expose(dt);
+    else if (film && dt > 0) film.apply(samples(frame, film.w, film.h), dt);
+    observers.expose();
+  }
+  function start(seconds) {
+    ready();
+    const count = framesFor(seconds);
+    busy = true;
+    hit = null;
+    return count;
+  }
+  function advanceSync(seconds) {
+    const count = start(seconds);
+    try {
+      for (let i = 0; i < count && active && !hit; i++) next();
+      return stats();
+    } catch (error) {
+      close();
+      throw error;
+    } finally {
+      busy = false;
+    }
+  }
+  async function advance(seconds) {
+    const count = start(seconds);
+    try {
+      let startTime = performance.now();
+      for (let i = 0; i < count && !hit; i++) {
+        if (!active) return false;
+        next();
+        if (i + 1 < count && !hit && performance.now() - startTime >= 16) {
+          await new Promise((resolve) => setTimeout(resolve, 0));
+          startTime = performance.now();
+        }
+      }
+      return active ? stats() : false;
+    } catch (error) {
+      close();
+      throw error;
+    } finally {
+      busy = false;
+    }
+  }
+  return Object.freeze({
+    watch: observers.watch,
+    follow,
+    stats,
+    close,
+    advance,
+    advanceSync,
+    get active() {
+      return active;
+    },
+    reply: Object.freeze({
+      wind(x, z, axis, options) {
+        ready();
+        if (skip) throw Error('Finish the pending omission first');
+        return replyWind(world, x, z, axis, options);
+      },
+    }),
+    omit: Object.freeze({
+      wind(x, z, axis, after = 1) {
+        ready();
+        checkStep(after);
+        if (skip) throw Error('Already omitting an impulse');
+        skip = { probe: face(world.pool, x, z, axis), at: step + after };
+      },
+    }),
+    controls(change) {
+      ready();
+      if (change === undefined) {
+        return structuredClone({
+          rates: world.rates,
+          forcing: world.weather.forcing,
+          exchange: world.exchange,
+          ...display?.controls(),
+        });
+      }
+      const values = structuredClone(change);
+      validateChange(values);
+      const { rates, forcing, exchange, gain, opacity } = values;
+      if (!display && (gain !== undefined || opacity !== undefined)) throw Error('No renderer');
+      Object.assign(world.rates, rates);
+      Object.assign(world.weather.forcing, forcing);
+      if (exchange !== undefined) world.exchange = exchange;
+      display?.controls(values);
+    },
+    raw(on = true) {
+      ready();
+      if (!display) throw Error('No renderer');
+      display.raw(on);
+    },
+    png() {
+      ready();
+      if (!display) throw Error('No renderer');
+      return display.png();
+    },
+  });
+}

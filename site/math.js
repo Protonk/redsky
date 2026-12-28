@@ -2,15 +2,17 @@ export const tau = 2 * Math.PI;
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const mix = (a, b, t) => a + (b - a) * t;
 export function random(seed) {
-  return () => {
+  const next = () => {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
     return seed / 4294967296;
   };
+  next.fork = () => random(seed);
+  return next;
 }
 export function noise(seed) {
   const rng = random(seed);
   const values = Float32Array.from({ length: 65536 }, () => rng() * 2 - 1);
-  return (x, y) => {
+  const sample = (x, y) => {
     const i = Math.floor(x), j = Math.floor(y);
     x -= i;
     y -= j;
@@ -22,4 +24,7 @@ export function noise(seed) {
       v,
     );
   };
+  // The lookup table never changes after construction.
+  sample.fork = () => sample;
+  return sample;
 }
