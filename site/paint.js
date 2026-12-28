@@ -1,6 +1,6 @@
 import { historicalSweep } from './historical.js';
 import { clamp, random } from './math.js';
-import { ground, layer, pigments, recipe, validStock } from './palette.js';
+import { ground, layer, pigments, validStock } from './palette.js';
 export { pigments, recipe, reflectance, validStock } from './palette.js';
 
 // Volumes in one 50 µm coat on a 1 mm² site (0.05 µL). The last
@@ -119,15 +119,18 @@ export class Film {
       const k = stride * i;
       this.free[i] *= decay;
       if (this.free[i] > .05 * this.mass[k + oil]) continue;
-      this.base.set(this.linear.subarray(3 * i, 3 * i + 3), 3 * i);
-      this.under[i] = this.direction[i];
-      for (let j = k; j < k + stride; j++) {
-        this.setMass[j] += this.mass[j];
-        this.mass[j] = 0;
-      }
-      this.dry[i] += this.mobile[i];
-      this.mobile[i] = this.free[i] = 0;
+      this.setFilm(i, k);
     }
+  }
+  setFilm(i, k = i * stride) {
+    this.base.set(this.linear.subarray(3 * i, 3 * i + 3), 3 * i);
+    this.under[i] = this.direction[i];
+    for (let j = k; j < k + stride; j++) {
+      this.setMass[j] += this.mass[j];
+      this.mass[j] = 0;
+    }
+    this.dry[i] += this.mobile[i];
+    this.mobile[i] = this.free[i] = 0;
   }
   // A charge belongs to one continuous stroke. At lift-off the remaining
   // mixture goes into a sealed well. No sorting into individual constituents.
