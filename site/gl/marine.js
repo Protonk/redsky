@@ -85,6 +85,14 @@ void main(){
 
 export const coastal = `
 #ifdef MARINE
+#ifdef DESERT
+// Share an upper cloud column between land and surf. Estimate slant
+// depth in the marine layer from the local vertical optical thickness.
+float sunFraction(vec3 surface){
+  float tau=texture(fogField,vec3(.5+surface.xz/${side * spacing}.,surface.y/${dz * levels}.)).g;
+  return texture(solarPath,vec2(.5)).a*exp(-tau/max(.05,sun.y));
+}
+#endif
 uniform sampler2D wash;
 vec2 surf(vec2 p) {
   vec2 st=(p+vec2(12.,-5.))/vec2(${width * .2}.,${height * .2}.);

@@ -3,8 +3,7 @@ import assert from 'node:assert/strict';
 import { interval, Weather } from '../site/weather.js';
 import { inventory } from '../site/circulation.js';
 import { Gusts } from '../site/gusts.js';
-import { Forest } from '../site/forest.js';
-import { grove } from '../site/island.js';
+import { vegetation } from '../site/world.js';
 import { profiles } from '../site/profiles.js';
 
 const duration = process.argv.includes('--long') ? 3600 : 120;
@@ -44,8 +43,7 @@ function bins(series) {
 
 function canopy(profile, air) {
   const { seed } = profile, start = air.gusts.start;
-  const stand = () => new Forest(seed, profile.landscape === 'island' ? grove : undefined);
-  const actual = stand(), frozen = stand();
+  const actual = vegetation(profile), frozen = vegetation(profile);
   // Fixed resolved velocity, gradients, variance and direction. Same
   // renewal streams, with eddy lifetimes still computed from the input.
   const held = new Gusts(seed, start, start);
@@ -108,6 +106,7 @@ function canopy(profile, air) {
         windHeld: pair(full, control),
         windMatchedPackets: pair(full, samePackets),
         canopyHeld: {
+          members: members.length - 1,
           r: xy / Math.sqrt(xx * yy),
           rmsDifference: Math.sqrt(d / samples / (members.length - 1)),
         },

@@ -11,7 +11,7 @@ uniform vec2 poolShift;
 #ifdef POLLEN
 uniform sampler2D pollen;
 #endif
-#ifdef ISLAND
+#if defined(ISLAND) || defined(DESERT)
 uniform sampler2D solarPath;
 #endif
 #ifdef READ_RAY
@@ -88,7 +88,7 @@ vec3 environment(vec3 p, vec3 d,float level) {
 #ifdef DESERT
   // Integrate the reflected headland over the slopes missing at this
   // footprint. Reflection doubles the angular spread. Use the mean
-  // height of the intercepted rays to trace one representative path.
+  // distance of the intercepted rays to trace one representative path.
   float sigma=2.*sqrt(.5*slopeVariance);
   vec4 hits=vec4(0.);
   float count=0.;
@@ -257,7 +257,11 @@ vec3 openSea(vec3 d,vec3 dir,vec4 solid) {
   vec3 n=normalize(vec3(-slope.x,1.,-slope.y));
   vec3 r=reflect(d,n);
   float rough=smoothstep(.16,3.8,footprint);
-#ifdef MARINE
+#ifdef DESERT
+  // The spectrum has already been filtered to the pixel footprint.
+  // Keep every resolved slope. The missing variance broadens the reflection.
+  rough=clamp(4.*sqrt(slopeVariance),0.,1.);
+#elif defined(MARINE)
   // The unresolved slope distribution tends to its mean normal.
   r=normalize(mix(r,vec3(d.x,-d.y,d.z),rough));
 #endif
@@ -282,7 +286,9 @@ vec3 openSea(vec3 d,vec3 dir,vec4 solid) {
   vec3 pass=exp(-vec3(1.05,.19,.115)*depth*(inward+outward));
   scatter+=incoming*mix(vec3(.007,.057,.091),bottom,pass);
 #endif
-#ifdef MARINE
+#ifdef DESERT
+  float weight=fres;
+#elif defined(MARINE)
   // Unresolved roughness approaches the radiance at grazing incidence.
   float weight=mix(fres,.021+.979*pow(1.+d.y,5.),rough);
 #else
@@ -310,8 +316,11 @@ vec3 openSea(vec3 d,vec3 dir,vec4 solid) {
   vec3 bottom=mix(vec3(.088,.047,.032),sand,bedAt.a);
   vec3 pass=exp(-vec3(.85,.30,.21)*depth*2.36);
   scatter=ambient*mix(vec3(.086,.229,.211),bottom,pass);
-  float foam=1.-smoothstep(.35,1.24+.32*bedAt.a,depth-1.2*h);
-  vec3 broken=2.36*ambient;
+  float foam=1.-smoothstep(.19,.71+.17*bedAt.a,depth-1.55*h);
+  // Surface foam catches the direct beam as well as diffuse skylight.
+  float beam=sunFraction(vec3(p.x,0.,p.z));
+  vec3 sunward=direct(0.,sun.y)*max(.0,sun.y)*.31831*beam;
+  vec3 broken=1.12*ambient+.59*sunward;
 #ifdef READ_RAY
   throughData=vec4(scatter,rough);
   sparkle=glint;

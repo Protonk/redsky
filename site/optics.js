@@ -113,6 +113,10 @@ export class Optics {
     const portrait = Math.max(0, 1 - w / h);
     const width = Math.max(minWidth, Math.min(2.58, w / h * field));
     const size = [width, width * h / w];
+    // Allocate the added vertical field on a narrow screen between
+    // ground and sky. Other views keep their original horizon.
+    const level = horizon + portraitLift * portrait;
+    const extra = Math.max(0, 1 - field / size[1]);
     const light = gpu.texture(256, 128, transmittanceTable(haze));
     // A study starting in deep twilight can have radiances below one
     // half-float increment. Preserve the filtering used by the brush.
@@ -121,10 +125,11 @@ export class Optics {
     this.env = {
       columns: light,
       eye,
-      center: [.5 + portraitShift * portrait, horizon + portraitLift * portrait],
+      center: [.5 + portraitShift * portrait, mix(level, profile.view.groundShare ?? level, extra)],
+      overhead: desert ? gpu.target(640, 512, 'R16F', true) : null,
       shadowMap: island || desert ? gpu.target(768, 768, 'RGBA16F', true) : null,
       poolShift: world.pool?.shift,
-      solarPath: island ? gpu.target(1, 1) : null,
+      solarPath: island || desert ? gpu.target(1, 1) : null,
       towardSun: false,
       size,
       pixels: [w, h],
@@ -202,6 +207,11 @@ export class Optics {
       g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
       if (!this.desert) gpu.draw(this.cast, env.shadowMap, { ...env, wood: false }, this.terrain);
       gpu.draw(this.cast, env.shadowMap, { ...env, wood: true }, this.limbs);
+      if (env.overhead) {
+        gpu.bind(env.overhead);
+        g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
+        gpu.draw(this.cast, env.overhead, { ...env, sun: [0, 1, 0], wood: true }, this.limbs);
+      }
     }
     for (const target of [env.land, env.mirror]) {
       gpu.bind(target);
@@ -272,6 +282,7 @@ export class Optics {
         normal: vector(0),
         reflectedDirection: direction,
         mirrorHit: !!data[23],
+        ...(this.desert ? { reflectedLandFraction: data[23] } : {}),
         reflection: vector(4),
         weight: data[7],
         transmittedOrScattered: vector(8),

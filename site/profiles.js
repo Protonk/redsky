@@ -89,7 +89,15 @@ export const profiles = {
     prime: 4.35,
     hand: 'following',
     reach: 'overlap',
-    view: { eye: 100, field: .957, minWidth: .617, horizon: .923, portraitShift: -.016, portraitLift: -.083 },
+    view: {
+      eye: 100,
+      field: .957,
+      minWidth: .722,
+      horizon: .933,
+      portraitShift: -.085,
+      portraitLift: -.06,
+      groundShare: .35,
+    },
   },
 };
 

@@ -36,10 +36,11 @@ assert.deepEqual(a.sea.modes, waves);
 
 // A too-large spring step can look like a missing flower in a perfectly
 // valid GL frame. Check the moving joints directly across many gusts.
+const seconds = process.argv.includes('--hour') ? 3600 : 60;
 for (const w of [new World(defaults), new World({ ...defaults, weatherModel: 'coupled' })]) {
   w.prepare();
   let excursion = 0;
-  for (let t = 0; t < 1800; t++) {
+  for (let t = 0; t < seconds * 30; t++) {
     w.step();
     for (const m of w.forest.members) {
       excursion = Math.max(excursion, Math.hypot(m.u, m.v));
@@ -47,6 +48,6 @@ for (const w of [new World(defaults), new World({ ...defaults, weatherModel: 'co
     }
   }
   assert.ok(excursion > 1e-4 && excursion < .1);
-  console.log('Max excursion in 60 s (mm)', 1000 * excursion);
+  console.log({ coupled: w.weather.coupled, seconds, maxExcursionMm: 1000 * excursion });
 }
 console.log('Flor passed. Relief, stable stems and independent wind, mechanical and wave clocks.');

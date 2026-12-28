@@ -65,7 +65,7 @@ export const clouds = header + shared + `
 uniform sampler3D vapor, detail;
 uniform vec2 displacement[20];
 uniform float opacity;
-#ifdef ISLAND
+#if defined(ISLAND) || defined(DESERT)
 uniform bool towardSun;
 #endif
 #ifdef READ_RAY
@@ -113,7 +113,7 @@ void main(){
   vec2 image=uv;
 #endif
   vec3 ray=skyDir(image);
-#ifdef ISLAND
+#if defined(ISLAND) || defined(DESERT)
   if(towardSun){
     // This ray starts at the seat. An elevated cloud still evaluates
     // the direct beam from its own altitude in the ordinary sky pass.

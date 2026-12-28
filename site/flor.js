@@ -42,8 +42,10 @@ export function desert(seed, eye) {
   }
   // y is relative to the eye on the scree. World elevations are relative to the sea.
   function ground(x, z) {
+    const a = x - .048, b = z - .52;
     return -.375 - .194 * (z - .5) + .034 * x + .034 * n(x * 3, z * 4) +
-      .012 * n(x * 13, z * 9) + .013 * n(x * 30, z * 34);
+      .012 * n(.624 + 11 * a - 6 * b, 4.68 + 4 * a + 8 * b) +
+      .008 * n(1.44 + 23 * a + 20 * b, 17.68 - 22 * a + 25 * b);
   }
   return { n, eye, coast, ground };
 }
@@ -88,33 +90,54 @@ export function flowering(tools) {
     face(a, b, c);
     face(a, c, d);
   }
-  function bed(i, j) {
-    const z = .218 + j * .024;
-    const x = .032 * i;
-    return vertex(x, ground(x, z), z, .45 + .25 * n(x * 25, z * 29));
+  // A run of finer, darker detritus across the slope. The larger
+  // stones are partly buried in it. It thins towards the rim.
+  function fines(x, z) {
+    const w = (z - .37 + .72 * x + .047 * n(5 * x, 5 * z)) / .295;
+    return Math.exp(-w * w) * (.85 + .14 * n(x * 8, z * 8));
   }
-  for (let j = 0; j < 44; j++) {
-    for (let i = -56; i < 56; i++) quad(bed(i, j), bed(i + 1, j), bed(i + 1, j + 1), bed(i, j + 1));
+  // Irregularly spaced vertices keep the soil ridges independent
+  // of the direction of the triangulation, even at our feet.
+  function bed(i, j) {
+    const z = .174 + (j + .23 * n(i + 80, j)) * .015;
+    const x = (i + .23 * n(i, j + 79)) * .018;
+    return vertex(x, ground(x, z), z, (.64 + .19 * n(x * 25, z * 29)) * (1 - .61 * fines(x, z)));
+  }
+  for (let j = 0; j < 73; j++) {
+    for (let i = -88; i < 88; i++) quad(bed(i, j), bed(i + 1, j), bed(i + 1, j + 1), bed(i, j + 1));
   }
   // A chipped rim and a tilted cleavage plane per fragment.
-  function stone(x, z, radius) {
-    const y = ground(x, z) + .05 * radius;
+  function stone(x, z, radius, burial = 1) {
+    const dust = fines(x, z) * burial;
+    const y = ground(x, z) + (.05 - .56 * dust) * radius;
+    radius *= 1 - .50 * dust;
     const count = Math.floor(range(4, 8));
-    const tint = range(.35, 1.44), tilt = range(-.39, .45);
+    const tint = range(.35, 1.44) * (1 - .61 * dust), tilt = range(-.39, .45);
     const angle = range(-1.1, .7), ca = Math.cos(angle), sa = Math.sin(angle);
-    const h = radius * range(.42, 1.15), side = range(.41, 1.1);
-    const top = [], base = [];
+    const h = radius * range(.46, 1.13), side = range(.48, 1.11);
+    const lean = n(12 * x, 21 * z);
+    const top = [], edge = [], base = [];
     for (let i = 0; i < count; i++) {
       const a = (i + range(-.22, .22)) * tau / count;
       const p = radius * Math.cos(a) * range(.74, 1.18), q = radius * side * Math.sin(a);
       const dx = ca * p - sa * q, dz = sa * p + ca * q;
-      const r = range(.65, 1);
-      top.push(vertex(x + r * dx, y + h + tilt * p + radius * range(-.075, .075), z + r * dz, tint));
-      base.push(vertex(x + dx, y - .65 * radius - .018, z + dz, .33 * tint));
+      const r = range(.49, 1);
+      const peak = h + tilt * p + radius * range(-.075, .075);
+      const split = .27 + .51 * r;
+      top.push(vertex(x + r * dx + .41 * radius * lean, y + peak, z + r * dz, tint));
+      if (radius > .018) {
+        edge.push(vertex(x + dx, y + peak * split, z + dz, tint * (.54 + .48 * r)));
+      }
+      base.push(
+        vertex(x + 1.14 * dx - .38 * radius * lean, y - .48 * radius - .009, z + 1.09 * dz, .33 * tint),
+      );
     }
     for (let i = 0; i < count; i++) {
       const j = (i + 1) % count;
-      quad(base[i], base[j], top[j], top[i]);
+      if (edge.length) {
+        quad(base[i], base[j], edge[j], edge[i]);
+        quad(edge[i], edge[j], top[j], top[i]);
+      } else quad(base[i], base[j], top[j], top[i]);
       if (i > 0 && i < count - 1) face(top[0], top[i], top[j]);
     }
   }
@@ -128,7 +151,7 @@ export function flowering(tools) {
   rosette({ ...tools, vertex, face, quad });
   // A spent flower stalk behind the rosette, and sparse dry spines at the rim.
   function spike(x, z, h, w, full) {
-    const y = ground(x, z), sway = full ? .016 : range(-.1, .1);
+    const y = ground(x, z), sway = full ? .008 : range(-.1, .1);
     const r = full ? .010 : .001;
     const axis = (f) => x + sway * f + .006 * Math.sin(f * 6.);
     const stick = (f, width) => vertex(axis(f) + width, y + f * h, z, 7.15);
@@ -163,9 +186,14 @@ export function flowering(tools) {
       );
     }
   }
-  spike(-.279, 1.087, .287, .041, true);
+  spike(-.28, 1.087, .236, .039, true);
   for (let i = 0; i < 29; i++) {
     const x = range(-1.48, 1.5);
     if (Math.abs(x) > .26) spike(x, range(.95, 1.23), range(.04, .174), range(.016, .062), false);
   }
+  // The few larger fragments left in the pocket around the root.
+  stone(-.215, .52, .057, .58);
+  stone(.086, .372, .033);
+  stone(.188, .448, .025);
+  stone(.022, .39, .026);
 }

@@ -2,7 +2,7 @@
 // studio sees only the direction and radiance of the resulting rays.
 export const hills = `
 #ifdef DESERT
-uniform sampler2D shadowMap;
+uniform sampler2D shadowMap, overhead;
 float shelter(){
   float elevation=p.y-eye+.40;
   vec2 projected=p.xz-elevation*sun.xz/max(.15,sun.y);
@@ -15,9 +15,29 @@ float shelter(){
   }
   return v/9.;
 }
+// Elevation of the highest rock or leaf in six bearings at two
+// distances. A skyline at elevation theta screens sin²(theta) of
+// the diffuse sky irradiance on a horizontal receiver.
+float screening(vec2 d,float elevation){
+  vec2 st=.5+.5*(p.xz+d-vec2(0.,.68))/vec2(1.36,.87);
+  float h=max(0.,texture(overhead,st).r-elevation-.003);
+  return h*h/(h*h+dot(d,d));
+}
+float coveredSky(){
+  float z=p.y-eye+.40;
+  float cover=0.;
+  for(int i=0;i<6;i++){
+    vec2 d=vec2(cos(float(i)*1.0472),sin(float(i)*1.0472));
+    cover+=max(screening(.013*d,z),screening(.047*d,z));
+  }
+  return cover/6.;
+}
 vec3 desertLight(){
   vec3 light=overcast();
-  vec3 sunward=direct(.1,sun.y)*max(0.,sun.y)*.31831;
+  float beam=sunFraction(p);
+  vec3 sunward=direct(max(.0,p.y*.001),sun.y)*max(0.,sun.y)*.31831;
+  light+=.28*(1.-beam)*sunward;
+  sunward*=beam;
   vec3 normalToSun=normalize(sun);
 
   if(wood){
@@ -28,7 +48,8 @@ vec3 desertLight(){
     float tooth=texture(detail,p*.47).r+.36*texture(detail,p*1.56).r;
     float factor=.32+.51*max(.0,a.y)+.09*max(0.,-a.x);
     if(m<2.){
-      vec3 grain=mix(vec3(.089,.043,.037),vec3(.42,.226,.194),texture(detail,p*.117).r);
+      vec2 q=mat2(.87,.49,-.49,.87)*p.xz;
+      vec3 grain=mix(vec3(.089,.043,.037),vec3(.42,.226,.194),texture(detail,vec3(q,p.y)*.168).r);
       albedo=grain*(.24+.66*m)*(.24+.98*tooth);
     }else if(m<4.){
       float w=m-2.;
@@ -37,14 +58,21 @@ vec3 desertLight(){
       factor+=.11;
     }else if(m<6.){
       float u=m-4.;
-      albedo=vec3(.383,.001,.165)*pow(u,2.)*vec3(1.,.58,.96)+vec3(.004,.001,.003);
+      // Give the back of the fold more diffuse reflectance than
+      // the throat. Bound the reflectance even at the bud seam.
+      albedo=vec3(.383,.00058,.1584)*u*u+vec3(.004,.001,.003);
+      if(gl_FrontFacing)
+        albedo+=vec3(.061,.013,.019)*exp(-3.*u);
+      albedo=min(vec3(1.),albedo);
       factor=.47+.43*abs(a.y);
     }else if(m<8.){
       albedo=vec3(.034,.017,.015)*pow(m-5.9,2.)+.005;
     }else if(m<10.){
       albedo=vec3(.064,.013,.011)*pow(m-7.77,1.7);
     }else albedo=vec3(.81,.46,.12);
-    return albedo*(light*factor*(1.-.36*shade)+.61*sunward*max(0.,dot(a,normalToSun))*(1.-shade));
+    // Approximate the first return of diffuse light from red stone.
+    vec3 fill=light*((factor+.042)*(1.-.72*coveredSky())+vec3(.061,.029,.018)*max(0.,1.-a.y));
+    return albedo*(fill+.61*sunward*max(0.,dot(a,normalToSun))*(1.-shade));
   }
   vec3 a=normalize(normal);
   float grit=texture(detail,p*.0048).r+.51*texture(detail,p*.012).r;

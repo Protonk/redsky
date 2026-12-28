@@ -82,6 +82,10 @@ uniform sampler2D sky;
 #ifdef MARINE
 uniform float eye;
 #endif
+#ifdef DESERT
+uniform sampler2D solarPath;
+uniform sampler3D fogField;
+#endif
 #ifdef ISLAND
 uniform sampler2D solarPath, shadowMap;
 float shadeAt(vec2 uv,float height){

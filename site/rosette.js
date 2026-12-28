@@ -95,22 +95,23 @@ export function rosette({ member, range, face, quad, vertex, shore }) {
   function corolla(base, r, turn, tilt, phase, open) {
     const [x, y, z] = base.p, id = base.id;
     const st = Math.sin(turn), ct = Math.cos(turn), sa = Math.sin(tilt), ca = Math.cos(tilt);
-    const lobes = Array.from({ length: 5 }, () => range(.88, 1.13));
+    const lobes = Array.from({ length: 5 }, () => range(.82, 1.18));
     function loc(u, v, d, tint) {
       const a = v * ca - d * sa, b = -d * ca - v * sa;
       return vertex(x + r * (u * ct - b * st), y + r * a, z + r * (b * ct + u * st), tint, id, 1);
     }
     sheet(16, 90, (s, t) => {
-      const angle = t * tau + phase;
+      const angle = t * tau + phase + .16 * s * s;
       const v = 5 * t, l = Math.floor(v + .5) % 5, a = tau * v;
       const edge = (.5 + .5 * Math.cos(a)) ** .56;
       const waviness = .032 * Math.sin(3 * a + phase) + .021 * Math.cos(7 * angle);
-      const lip = mix(.62, 1, edge) * lobes[l] + waviness;
+      const lip = mix(.64, .71 + .29 * lobes[l], edge) + waviness;
       const rho = .06 + .22 * s + open * lip * s ** 1.74;
-      const h = .17 * edge * s + .095 * Math.sin(2 * a + phase) * s * s;
+      const h = .22 * edge * s +
+        (.115 * Math.sin(2 * a + phase) + .21 * Math.sin(angle * 2.) + .18 * (lobes[l] - 1) * edge) * s * s;
       const reach = 1.01 * s + .35 * Math.sin(2.58 * s) + h + .096 * Math.sin(a) * s ** 4;
       const tone = .016 +
-        (.84 + .68 * edge + .24 * Math.sin(2 * a)) * Math.min(1, Math.max(0, (s - .48) * 2.3));
+        (.67 + .76 * edge + .26 * Math.sin(2 * a)) * Math.min(1, Math.max(0, (s - .49) * 2.32));
       return loc(rho * Math.cos(angle), rho * Math.sin(angle), reach, 4 + tone);
     });
     for (let j = 0; j < 11; j++) {
@@ -127,13 +128,14 @@ export function rosette({ member, range, face, quad, vertex, shore }) {
   }
   function bud(base, dx, dy, r, opening) {
     const [x, y, z] = base.p;
-    sheet(10, 8, (s, t) => {
-      const w = r * Math.sin(Math.PI * s) ** .61;
+    sheet(12, 21, (s, t) => {
+      const ridge = .81 + .12 * Math.cos(5 * t * tau + .52 * s) + .065 * Math.sin(3 * t * tau);
+      const w = r * ridge * Math.sin(Math.PI * s) ** .79 * (1.15 - .34 * s);
       const d = w * Math.cos(t * tau);
-      const hue = opening && s > .61 ? 4.37 + s : 6.14 + .84 * s;
+      const hue = opening && s > .68 ? 4.37 + s : 6.17 + .68 * s + .23 * ridge;
       return vertex(
-        x + s * dx - d * dy / r * .36,
-        y + s * dy + d * dx / r * .36,
+        x + s * dx - d * dy / r * .29,
+        y + s * dy + d * dx / r * .29 + .003 * Math.sin(s * Math.PI),
         z + w * Math.sin(t * tau),
         hue,
         base.id,
@@ -150,22 +152,22 @@ export function rosette({ member, range, face, quad, vertex, shore }) {
       [.034, -.152, .447],
       [-.001, -.138, .451],
       [-.040, -.149, .459],
-      [-.077, -.165, .469],
-      [-.095, -.186, .46],
+      [-.066, -.169, .469],
+      [-.081, -.198, .469],
     ],
     .0056,
     8,
     3.1,
     2.2,
   );
-  const full = shoot(stem[4], [[.048, -.147, .431], [.057, -.153, .415]], .0044, 5, 3.05, 6);
-  corolla(full.at(-1), .034, -.29, .49, .37, 1);
-  const rear = shoot(stem[4], [[.023, -.153, .436], [.016, -.181, .441]], .0036, 3, 3.1, 4);
-  corolla(rear.at(-1), .019, -.96, 1.02, .51, .64);
-  const side = shoot(stem[6], [[-.066, -.134, .467], [-.089, -.143, .469]], .0029, 3, 3.3, 3);
-  bud(side.at(-1), -.026, -.019, .010, false);
-  bud(stem.at(-1), -.012, -.032, .011, true);
-  bud(stem[7], -.03, -.015, .01, false);
+  const full = shoot(stem[4], [[.055, -.148, .438], [.064, -.16, .418]], .0044, 5, 3.05, 12);
+  corolla(full.at(-1), .036, -.40, .46, .57, 1);
+  const rear = shoot(stem[4], [[.016, -.176, .447], [-.013, -.182, .448]], .0036, 3, 3.1, 4);
+  corolla(rear.at(-1), .018, -1.12, 1.12, .51, .72);
+  const side = shoot(stem[6], [[-.059, -.131, .468], [-.081, -.138, .46]], .0029, 3, 3.3, 3);
+  bud(side.at(-1), -.019, -.023, .008, false);
+  bud(stem.at(-1), -.009, -.031, .011, true);
+  bud(stem[7], -.022, -.022, .008, false);
   const fork = shoot(
     stem[2],
     [[.088, -.24, .481], [.126, -.248, .485], [.149, -.272, .479]],
@@ -174,8 +176,7 @@ export function rosette({ member, range, face, quad, vertex, shore }) {
     3.7,
     3,
   );
-  bud(fork.at(-1), .016, -.027, .009, false);
-  bud(fork[2], .005, -.031, .01, false);
+  bud(fork.at(-1), .009, -.030, .009, false);
   const low = shoot(
     stem[1],
     [[.013, -.259, .474], [-.031, -.249, .465], [-.047, -.261, .455]],

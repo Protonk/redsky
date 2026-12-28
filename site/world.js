@@ -22,6 +22,18 @@ const landscapes = {
   island: { shore: beach, plant: grove },
 };
 
+// The weather experiments and the visitor load the same stand, including
+// its attachments to the shore and its mechanical time step.
+export function vegetation(profile, seed = profile.seed, shore) {
+  const landscape = landscapes[profile.landscape];
+  return new Forest(
+    seed,
+    landscape.plant,
+    shore ?? landscape.shore(seed, profile.view.eye),
+    landscape.substeps,
+  );
+}
+
 export class World {
   constructor(options = {}) {
     const profile = this.profile = getProfile(options.profile);
@@ -46,8 +58,7 @@ export class World {
       temperature: profile.temperature,
       ...forcing,
     });
-    this.forest = new Forest(seed, landscape.plant, this.shore);
-    this.substeps = landscape.substeps ?? 1;
+    this.forest = vegetation(profile, seed, this.shore);
     this.sea = new Sea(seed, this.weather.wind(0, 0), fetch);
     if (landscape.marine) this.fog = new MarineLayer(seed, this.weather, landscape.marine);
     if (landscape.wash) this.wash = new Wash(this.shore, this.sea);
@@ -90,8 +101,7 @@ export class World {
     this.wash?.advance(tick * rates.sea, this.sea);
     this.credit.trees += tick * rates.trees;
     while (this.credit.trees >= tick) {
-      // The short, stiff joints of the succulent need a smaller mechanical step.
-      for (let k = 0; k < this.substeps; k++) this.forest.step(tick / this.substeps, this.weather);
+      this.forest.step(tick, this.weather);
       this.credit.trees -= tick;
     }
     if (!this.pool) return;
