@@ -19,7 +19,7 @@
     <p>A moving painting</p>
   </header>
 
-  <figure class="front">
+  <figure class="front" id="firline">
     <div class="plate" data-painting="firline">
       <img src="./before.jpg" alt="Daybreak over a tide pool at the edge of a maritime forest" style="object-position:35% 50%">
     </div>
@@ -30,16 +30,17 @@
   </figure>
 
   <article>
-    <section id="firline">
-      <h2>0. Firline</h2>
-      <p>The observer is sitting a little over a metre above a tide pool. The sun is three degrees below the horizon. It will rise in about eighteen minutes.</p>
-      <p>There is already some light in the upper atmosphere.</p>
+    <section id="delight-warning">
+      <h2>0. Delight/Warning</h2>
+      <p>Red sky at morning; sailors take warning.<br>
+      Red sky at night, sailors’ delight.</p>
     </section>
 
     <section id="paintings">
-      <h2>1. Red Sky</h2>
+      <h2>1. Paintings</h2>
+      <p>For each painting we model a stretch of coast, choose a place to sit and set the weather in motion. All four share the same calculations for air, water, light and oil paint.</p>
       <p>The wind that moves the branches belongs to the atmosphere in which the clouds form. The surface of the water determines which parts of that atmosphere we can see from the shore.</p>
-      <p>A second calculation concerns oil paint. A painter observes the light arriving from the landscape and works on a persistent canvas. Its brushes carry paint from one place to another. The paint dries.</p>
+      <p>The painter sees the light that reaches our seat and the marks it has already made on the canvas. Each stroke can lay down paint and pick some up. As the paint dries, less of it comes away on the brush.</p>
       <p>The painter does not know what a tree is.</p>
       <p><a href="./paintings/">See the paintings together</a></p>
     </section>
@@ -50,8 +51,14 @@
       <p><a href="./studies/">Visit the studies</a></p>
     </section>
 
+    <section id="soundings">
+      <h2>3. Soundings</h2>
+      <p>To take a sounding we pause a painting and let a copy run on. We can follow a little vermilion from the canvas onto a brush, into the paint box and back to the canvas.</p>
+      <p><a href="https://github.com/Protonk/redsky/blob/main/docs/soundings.md">Soundings in the browser console</a></p>
+    </section>
+
     <section id="lean">
-      <h2>3. Lean</h2>
+      <h2>4. Lean</h2>
       <p>Part of the motion of the tide pool comes from a solution of the Navier–Stokes equations studied in <a href="https://protonk.github.io/a-pulso/"><i>A pulso</i></a>.</p>
       <p>Two columns of water can agree in their layer averages and kinetic energy and still deliver different amounts of water to a neighbouring cell.</p>
       <p>Here is a special case in Lean. Hold the other flows fixed and measure the rise in units that give the current a weight of one.</p>
