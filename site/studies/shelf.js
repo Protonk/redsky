@@ -1,0 +1,148 @@
+import { attendLater } from '../absence.js';
+import { Box, Brushes } from '../box.js';
+import { Following } from '../following.js';
+import { contactGrid, instrument } from '../instrument.js';
+import { Easel, Oil } from '../oil.js';
+import { stride } from '../paint.js';
+import { profiles } from '../profiles.js';
+import { Studio } from '../studio.js';
+
+const schema = 1, key = 'support';
+const [w, h] = contactGrid(640, 420), n = w * h;
+
+function check(ok) {
+  if (!ok) throw Error('Incompatible or incomplete work on the shelf');
+}
+
+// IndexedDB keeps shared references and typed arrays, but loses class methods.
+// Only these six known positions can regain a prototype. Check the graph in
+// place rather than constructing a second full-sized studio to compare it with.
+function support(record, restore) {
+  check(record?.schema === schema && record.version === instrument.version);
+  const { id, frames, leftAt, studio: s } = record;
+  check(typeof id === 'string' && Object.hasOwn(profiles, id));
+  check(Number.isSafeInteger(leftAt) && leftAt >= 0 && Number.isSafeInteger(frames) && frames >= 0);
+  check(Number.isSafeInteger(s?.frames) && s.frames === frames + 5);
+  check(s.mode === 'B' && s.hand === 'following' && s.reach === instrument.reach);
+  const { surface: f, easel: e, mind: m, brush: b } = s;
+  const box = b?.box;
+  const parts = [[s, Studio], [f, Oil], [e, Easel], [m, Following], [b, Brushes], [box, Box]];
+  check(new Set(parts.map(([obj]) => obj)).size === parts.length);
+  for (const [obj, type] of parts) {
+    check(obj && Object.getPrototypeOf(obj) === (restore ? Object : type).prototype);
+    check(Object.keys(obj).every((name) => !(name in type.prototype)));
+  }
+  check([s, f, e, m].every((o) => o.w === w && o.h === h) && f.n === n);
+  check(f.prime === instrument.prime && f.temperature === instrument.studioTemperature);
+  check(!f.transfers && !f.observe && f.contacts > 0 && f.hand);
+  function finite(obj, keys) {
+    for (const k of keys.split(' ')) check(Number.isFinite(obj[k]));
+  }
+  finite(f.hand, 'speed service');
+  finite(f, 'contacts strokes picked reused distance air primerMicrons thermal drySpots');
+  finite(b, 'wipes dips continued failed mixTime blends');
+  if (b.tint) finite(b, 'part');
+  const buffers = new Set();
+  function arrays(obj, type, count, keys) {
+    for (const name of keys.split(' ')) {
+      const a = obj[name];
+      check(a instanceof type && a.length === count && !buffers.has(a.buffer));
+      buffers.add(a.buffer);
+    }
+  }
+  arrays(f, Float64Array, n * stride, 'mass setMass');
+  arrays(f, Float64Array, n * 3, 'base linear');
+  arrays(f, Float64Array, n, 'mobile free dry rate lastSet lastMove');
+  arrays(f, Float32Array, n, 'height tooth');
+  arrays(f, Uint8Array, n, 'direction under visited');
+  arrays(f, Uint8Array, n * 4, 'color previous');
+  arrays(f, Float64Array, stride, 'supplied cup stock initial load');
+  arrays(f, Float64Array, stride - 1, 'mix');
+  arrays(f, Int32Array, 6, 'path');
+  arrays(f, Float64Array, 512 * stride, 'tray');
+  arrays(f, Float64Array, 512, 'reserveFree');
+  arrays(e, Uint8Array, n * 4, 'face');
+  arrays(e, Float32Array, n, 'rake');
+  arrays(m, Uint8ClampedArray, n * 4, 'aim light');
+  arrays(m, Uint8Array, n * 4, 'intent lastFace');
+  arrays(m, Float32Array, n * 4, 'mean recent');
+  arrays(m, Float32Array, n, 'past change lead priority score');
+  arrays(m, Float64Array, n, 'waitUntil lastTried lastMoved');
+  arrays(m, Uint8Array, n, 'visited strength');
+  arrays(m, Int32Array, 6, 'path');
+  arrays(b, Float64Array, 3, 'rgb');
+  arrays(b, Float64Array, stride, 'trial');
+
+  const { wells } = box;
+  check(Array.isArray(wells) && wells.length === 171 && Number.isFinite(box.charge) && box.charge > 0);
+  for (const [i, well] of wells.entries()) {
+    check(well?.id === i && well.k === i * stride);
+    finite(well, 'v returned');
+    arrays(well, Float64Array, 3, 'rgb');
+  }
+  for (const a of [b.loadWell, b.tint, b.returnWell]) check(a === null || (a && wells[a.id] === a));
+  check(Array.isArray(f.heads) && f.heads.length === Math.ceil(w / 8) * Math.ceil(h / 8));
+  const seen = new Uint8Array(n);
+  for (const head of f.heads) {
+    check(head?.well && head.well === wells[head.well.id] && Array.isArray(head.sites));
+    check(Number.isInteger(head.cursor) && Object.hasOwn(head.sites, head.cursor));
+    check(Number.isInteger(head.end) && head.end >= 0 && head.end < n);
+    finite(head, 'volume free spent preparation credit');
+    arrays(head, Float64Array, stride, 'mass');
+    for (const i of head.sites) {
+      check(Number.isInteger(i) && seen[i] === 0);
+      seen[i] = 1;
+    }
+  }
+  check(!seen.includes(0));
+  if (restore) {
+    for (const [obj, type] of parts) Object.setPrototypeOf(obj, type.prototype);
+  }
+  attendLater(s, 0); // Clock, parked brush and mobile film checks, without aging.
+  return { id, frames, leftAt, studio: s };
+}
+
+function access(mode, request) {
+  return new Promise((resolve, reject) => {
+    if (!globalThis.indexedDB) throw Error('Device storage is unavailable');
+    const open = indexedDB.open('redsky-absence', 1);
+    let blocked = false;
+    open.onblocked = () => {
+      blocked = true;
+      reject(Error('Another page is holding the shelf open'));
+    };
+    open.onerror = () => reject(open.error);
+    open.onupgradeneeded = () => open.result.createObjectStore('shelf');
+    open.onsuccess = () => {
+      const db = open.result;
+      try {
+        if (blocked) return;
+        const tx = db.transaction('shelf', mode);
+        const operation = request(tx.objectStore('shelf'));
+        tx.onabort = () => reject(tx.error || Error('Shelf transaction aborted'));
+        tx.oncomplete = () => resolve(operation.result);
+      } catch (error) {
+        reject(error);
+      } finally {
+        db.close();
+      }
+    };
+  });
+}
+
+export async function putAway({ id, frames, leftAt, studio }) {
+  const record = { schema, version: instrument.version, id, frames, leftAt, studio };
+  await access('readwrite', (store) => {
+    support(record, false);
+    return store.put(record, key);
+  });
+}
+
+export async function takeDown() {
+  const record = await access('readonly', (store) => store.get(key));
+  return record === undefined ? null : support(record, true);
+}
+
+export async function clearShelf() {
+  await access('readwrite', (store) => store.delete(key));
+}

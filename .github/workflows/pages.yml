@@ -64,6 +64,7 @@ jobs:
       - run: node experiments/oil.mjs
       - run: node experiments/afterimage.mjs
       - run: node experiments/absence.mjs
+      - run: node experiments/shelf.mjs
       - run: node experiments/yield-window.mjs
       - run: node experiments/exchange.mjs
       - run: node experiments/attention.mjs
