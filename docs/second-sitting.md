@@ -70,6 +70,21 @@ At departure we keep the studio intact. I is left open at 19 °C. In II an ideal
 
 In I the [binding calculation](../site/oil.js) runs once for the whole absence. When the free share falls to five percent of the oil, the top layer sets. It becomes part of the backing at its current colour. All the constituents stay on the support. The colour, thickness and direction sent to the display still agree with II. In the eight-hour trials every mobile layer had set in I. The drying coefficients describe our studio model. Eight hours here says little about an actual tube of oil paint.
 
+### Why so much happens at once
+
+We saved the full minute on the device, closed the tab, reopened it and took the eight-hour interval. In WebKit the recovered departure and the three four-second views matched the separate recordings byte for byte. The account under the picture supplies another reading, the sum of all transfers during the first fifteenth of a second.
+
+| First impression | I laid down | I lifted | II laid down | II lifted |
+|---|---:|---:|---:|---:|
+| Flor | 22.05 µL | 0.00 µL | 4.07 µL | 1.69 µL |
+| Firline | 14.37 µL | 0.00 µL | 1.18 µL | 1.24 µL |
+
+Zero pickup was easy to anticipate. The size of the fresh delivery surprised us.
+
+In [the brush](../site/box.js), the target thickness refers to **mobile paint**. When the hand decides to touch a site, the brush offers enough to fill the gap between that target and what will remain mobile after lifting, limited by its load. Where the whole top layer has set, the brush can offer a full charge over the old mark. The mark still contributes to the colour and relief the hand sees. It no longer counts towards the mobile target.
+
+That choice matters to the look of a return. It leaves a question for another sitting. How much of the sudden freshness would survive if the hand cared more about the total thickness it was leaving behind?
+
 The branches can then acquire different loads, histories and movements. Each is free to prefer a different next mark. The painter receives no cues about any of the places the visitors mentioned.
 
 At The Ledge the open return brought out rusty bands across the bluff at some cost to the even grey of the stone. In Monkey’s birthday a little more light came through under the high crown. I found it harder to hold on to the broad cool shadow there. These observations concern the four-second pictures. The public paintings have the same clocks as before.
