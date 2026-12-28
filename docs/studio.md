@@ -196,7 +196,7 @@ The [catalogue](https://protonk.github.io/redsky/studies/) contains no running e
 
 ### Repeating the new trials
 
-The short Node checks are listed in the [Pages workflow](../.github/workflows/pages.yml). The longer runs below include independent solver controls, an optical comparison and a continuous sunrise. Use Playwright WebKit for the browser scripts. `sitting.cjs` uses the packaged site or, with `LIVE=1`, the deployed pages. `TIMES` lists times to save. It still computes every exposure along the way. `PARAM` takes additional URL parameters.
+The short Node checks are listed in the [Pages workflow](../.github/workflows/pages.yml). The [water comparison](precision.md) also uses Python 3.9 or later with the standard library. The longer runs below include independent solver controls, an optical comparison and a continuous sunrise. Use Playwright WebKit for the browser scripts. `sitting.cjs` uses the packaged site or, with `LIVE=1`, the deployed pages. `TIMES` lists times to save. It still computes every exposure along the way. `PARAM` takes additional URL parameters.
 
 ```sh
 node experiments/pages.mjs

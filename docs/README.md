@@ -8,6 +8,10 @@ These notes keep the paintings, observations and conditions of each visit togeth
 
 [All four under one instrument](common.md) · [What belongs to a painting?](dependencies.md) · [The same morning painted four times](instruments.md) · [One meter on four different mornings](instruments.md#letting-all-four-keep-their-own-light)
 
+## Soundings
+
+[Six visits to two paintings](sittings/soundings.md) · [What held the gap open?](minute.md) · [One more step at a wet face](precision.md) · [The console](soundings.md)
+
 ## Flor
 
 [Visit the hillside](https://protonk.github.io/redsky/flor/) · [Notes from the sitting](sittings/flor.md) · [The plant, the bay and the brush](flor.md)
