@@ -26,17 +26,9 @@ export function seat(id = 'firline') {
   function crop(target, [u, v], width, height) {
     const ctx = target.getContext('2d');
     ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(
-      canvas,
-      Math.round(w * u - width / 2),
-      Math.round(h * v - height / 2),
-      width,
-      height,
-      0,
-      0,
-      target.width,
-      target.height,
-    );
+    const rect = [Math.round(w * u - width / 2), Math.round(h * v - height / 2), width, height];
+    ctx.drawImage(canvas, ...rect, 0, 0, target.width, target.height);
+    return rect;
   }
   return { canvas, w, h, gpu, world, optics, painter, exposure, light, project, crop };
 }

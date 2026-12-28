@@ -25,13 +25,15 @@ async function run() {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 376);
     };
     // The catalogue uses actual observations, independently of the running studies.
-    const plate = async (id, file) => {
-      if (!process.argv.includes('--plates')) return;
-      const png = await page.locator('#' + id).evaluate((c) => c.toDataURL());
+    const plates = process.argv.includes('--plates');
+    const savePlate = (file, png) => {
       fs.writeFileSync(
         path.join(__dirname, '../site/studies/plates', file + '.png'),
         Buffer.from(png.split(',')[1], 'base64'),
       );
+    };
+    const plate = async (id, file) => {
+      if (plates) savePlate(file, await page.locator('#' + id).evaluate((c) => c.toDataURL()));
     };
     await open('swatch');
     await page.selectOption('#stage', '3');
@@ -47,6 +49,33 @@ async function run() {
         n,
       );
     await record(205);
+    if (plates) {
+      const picture = await page.evaluate(async () => {
+        const { clearing, windowRect } = await import('./clearing-lab.js');
+        const canvas = document.createElement('canvas');
+        const lab = clearing(canvas, 'both', [['visit', 'ordinary']]);
+        const reference = document.querySelector('#coat');
+        await reference.decode();
+        lab.advance(120 * 15);
+        lab.show();
+        const [x, y, w, h] = windowRect;
+        const test = document.createElement('canvas');
+        test.width = w;
+        test.height = h;
+        const g = test.getContext('2d');
+        g.drawImage(reference, 0, 0);
+        const expected = g.getImageData(0, 0, w, h).data;
+        g.drawImage(canvas, x, y, w, h, 0, 0, w, h);
+        const actual = g.getImageData(0, 0, w, h).data;
+        const different = actual.reduce((s, c, i) => s + Number(c !== expected[i]), 0);
+        const png = canvas.toDataURL();
+        lab.dispose();
+        return { png, different, windowRect };
+      });
+      console.log('Clearing', picture.windowRect, picture.different);
+      assert.equal(picture.different, 0, 'The full view must reproduce the archived detail');
+      savePlate('island', picture.png);
+    }
     await page.selectOption('#speed', 'fast');
     await record(5);
     await page.selectOption('#rule', 'transfer');
@@ -80,13 +109,41 @@ async function run() {
     assert.ok(witness.marks > 0, 'No consequence for any sampled deposit');
     if (witness.marks) {
       await page.click('#isolate');
-      assert.match(await page.innerText('#pixel'), /Replacing pixel/);
+      assert.match(await page.innerText('#pixel'), /Replacing one light pixel/);
+      const marks = page.locator('.sight:not([hidden])');
+      const outside = (await page.innerText('#pixel')).includes('outside');
+      assert.equal(await marks.count(), outside ? 0 : 2);
+      if (!outside) {
+        const positions = await marks.evaluateAll((ms) =>
+          ms.map((m) => [parseFloat(m.style.left), parseFloat(m.style.top)])
+        );
+        assert.deepEqual(positions[0], positions[1]);
+        assert.ok(positions[0].every((x) => x > 0 && x < 100));
+      }
+      assert.match(await page.textContent('#replacement'), /Pixel \(\d+, \d+\)/);
       console.log(await page.innerText('#pixel'));
+      await page.selectOption('#view', 'paint');
+      assert.equal(await marks.count(), 0);
+      assert.equal(await page.innerText('#pixel'), '');
+      await page.click('#isolate');
+      assert.equal(await marks.count(), 0);
+      await page.selectOption('#view', 'light');
+      assert.equal(await page.textContent('#replacement'), '');
     }
     console.log('Column', step);
     await open('light');
     await plate('before', 'rest');
     await plate('after', 'raised');
+    if (plates) {
+      const picture = await page.evaluate(() => {
+        document.querySelector('#level').value = 0;
+        const { rig } = study;
+        const { windowRect } = study.measure();
+        return { png: rig.canvas.toDataURL(), windowRect };
+      });
+      console.log('Pool', picture.windowRect);
+      savePlate('pool', picture.png);
+    }
     for (const id of ['firline', 'monkeys-birthday']) {
       const result = await page.evaluate((id) => {
         document.querySelector('#profile').value = id;

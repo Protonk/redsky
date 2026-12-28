@@ -36,4 +36,4 @@ Open [Red Sky](http://127.0.0.1:8617/) in a browser with WebGL 2 and floating-po
 
 Run the solver tests with `node experiments/check.mjs` on Node 24 or `deno run experiments/check.mjs`.
 
-The [studio notes](docs/studio.md#headless-checks-and-stills) describe how to repeat measurements. [Adding views](docs/views.md) covers the collection and independent canvases.
+[Working in the studio](docs/README.md#working-in-the-studio) covers the experiments, formal results and adding another view.

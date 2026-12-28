@@ -69,11 +69,25 @@ function isolate(rig, trials, offsets, site) {
   if (before[k] === after[k]) throw Error('Pixel trial failed to reproduce');
   const j = offsets[l] / 4;
   const name = Object.keys(pigments)[k] ?? 'linseed oil';
-  el('pixel').textContent = 'Replacing pixel (' + j % w + ', ' + Math.floor(j / w) +
-    ') from the lower left changes ' + name +
-    ' at that site from ' + (50 * before[k]).toFixed(6) + ' to ' + (50 * after[k]).toFixed(6) +
-    ' nL. This tests two hybrid optical inputs. Both already contain the first ' + l +
-    ' replacements in scan order. Only this one pixel differs between them.';
+  // The input buffer counts from the lower left. The crop starts at
+  // the top left. Mark the sample centre in light only, never on a deposit.
+  const [left, top, width, height] = a.rect;
+  const x = j % w, y = Math.floor(j / w);
+  const u = (x + .5 - left) / width, v = (rig.h - y - .5 - top) / height;
+  const inside = u >= 0 && u < 1 && v >= 0 && v < 1;
+  if (inside && el('view').value === 'light') {
+    for (const mark of document.querySelectorAll('.sight')) {
+      mark.style.left = u * 100 + '%';
+      mark.style.top = v * 100 + '%';
+      mark.hidden = false;
+    }
+  }
+  el('pixel').textContent = 'Replacing one light pixel changes ' + name +
+    ' at one brush site from ' + (50 * before[k]).toFixed(6) + ' to ' + (50 * after[k]).toFixed(6) +
+    ' nL. The test compares two hybrid inputs that differ only there. The pictures show the original pair.' +
+    (inside ? '' : ' The pixel lies outside these enlargements.');
+  el('replacement').textContent = 'Pixel (' + x + ', ' + y +
+    ') from the lower left. Both test inputs already contain the first ' + l + ' replacements in scan order.';
 }
 function measure(rig) {
   const { world, optics, exposure, light, painter: b, gpu } = rig;
@@ -104,8 +118,8 @@ function measure(rig) {
     b.film.apply(samples, 0);
     if (el('view').value === 'paint') b.show();
     else b.reference(light, exposure);
-    rig.crop(target, uv, 160, 70);
-    return { probe, film: b.film, samples, rgb: gpu.read(light) };
+    const rect = rig.crop(target, uv, 160, 70);
+    return { rect, probe, film: b.film, samples, rgb: gpu.read(light) };
   });
   const [a, beta] = trials;
   const offsets = [];
@@ -126,6 +140,8 @@ function measure(rig) {
   }
   const changed = offsets.length;
   el('pixel').textContent = '';
+  el('replacement').textContent = '';
+  for (const mark of document.querySelectorAll('.sight')) mark.hidden = true;
   el('isolate').hidden = !marks;
   el('isolate').onclick = () => {
     try {
@@ -162,13 +178,13 @@ function measure(rig) {
 
 try {
   const rig = seat();
-  function update() {
+  const update = () => {
     try {
       return measure(rig);
     } catch (error) {
       showError(error);
     }
-  }
+  };
   for (const id of ['ticks', 'contrast', 'view']) el(id).oninput = update;
   if (new URLSearchParams(location.search).has('dev')) globalThis.study = { rig, update };
   update();

@@ -1,5 +1,7 @@
 # Studio
 
+[Red Sky](../README.md) · [Sittings](README.md)
+
 [Open a paused study](https://protonk.github.io/redsky/firline/?dev&paused) and use the JavaScript console. The ordinary URL exposes no instrument panel. The source uses ES modules with relative paths. After the headless checks pass, `node experiments/pages.mjs` checks the static entry pages, copies the site to `dist/` and verifies an import map on every painting. Each module URL carries a release key to keep the browser from mixing an old simulation with a new page.
 
 ## Profiles
@@ -17,6 +19,8 @@ The defaults and numerical checks below describe firline. See [the island study]
 [The clearing](https://protonk.github.io/redsky/studies/clearing.html) lets you inspect an archived passage, repeat a brush intervention or run it from scratch. The [visit notes](sittings/clearing.md) give the measurements and corrections.
 
 ## The third sitting
+
+To repeat the original visit, use [Firline](https://protonk.github.io/redsky/firline/?studio&hand=looking&sea=1) or [the island](https://protonk.github.io/redsky/monkeys-birthday/?studio&hand=looking&sea=1) with `?studio&hand=looking&sea=1`. [Sittings](README.md#third-sitting) pairs the ordinary views with the current studio.
 
 Use [firline](https://protonk.github.io/redsky/firline/?studio&dev&paused) or [monkey’s birthday](https://protonk.github.io/redsky/monkeys-birthday/?studio&dev&paused). The ordinary profile links keep the historical hand, air and exposure. The `studio` flag changes four defaults, each of which can also be set independently.
 
@@ -169,6 +173,10 @@ ENGINE=chromium W=480 H=975 CHECK=1 node experiments/browser.cjs '' phone.png
 The headless script accepts `profile=monkeys-birthday` to choose the corresponding page. `SECONDS_RUN` advances the live painter before the still. `INDEX` selects a zero-based tape exposure. `CHECK=1` runs a short intervention, exercises two canvases, tests replay across resizes and checks public links with and without scripting. The intervention changes the rates, so run the still experiment separately. To test the packaged site, run `node experiments/pages.mjs` first and set `PAGES=1` to verify that all modules use one release key. The optional `POSTER` path exports the fallback JPEG.
 
 The one-hour run tests the solvers with the inlet enabled, independently of display and painting. At seed 61 it started at 1.07642794774 m³ and admitted 0.00007593947 m³. There was no outflow in this run. The maximum absolute inventory error at one-second observations was 4.32 × 10⁻¹⁵ m³ or less. The shorter test explicitly exercises both discharge signs. These figures concern this grid and these initial conditions.
+
+The [entrance walk](../experiments/entrance.cjs) checks the desktop with Reduce Motion, a phone and a browser without scripting. The local run hangs duplicate paintings in a temporary second row to check the layout. `LIVE=1` walks the published pages as they are.
+
+The [catalogue](https://protonk.github.io/redsky/studies/) contains no running experiments. To renew its stills, package the site, then use `node experiments/studies.cjs --plates` in WebKit. This also reconstructs the complete island at 120 seconds and checks every pixel of the selected area against the archived painting. The two rectangles come from the island observation window and the resting pool crop. The marks on the page stay separate from the optical and paint calculations. Rebuild the package after changing the plates.
 
 ### Repeating the new trials
 

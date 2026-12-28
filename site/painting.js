@@ -2,6 +2,7 @@ import { getProfile } from './profiles.js';
 
 const query = new URLSearchParams(location.search);
 const profile = getProfile(document.documentElement.dataset.profile);
+if (query.has('studio')) document.title += ' · Studio';
 const canvas = document.querySelector('canvas');
 start(canvas, profile).catch((error) => {
   console.error(error);

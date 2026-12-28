@@ -34,13 +34,14 @@ function measure() {
   }
   const pool = new Pool(world.shore);
   const litres = pool.wet.length * ds * ds * level;
+  let windowRect;
   const readings = [0, litres].map((add, i) => {
     pool.dose(add / 1000);
     optics.waterPass(pool);
     const ray = optics.probe(...uv);
     if (!ray.water?.bedHit) throw Error('The test ray missed the pool');
     painter.reference(light, exposure);
-    rig.crop(el(i ? 'after' : 'before'), uv, 160, 70);
+    windowRect = rig.crop(el(i ? 'after' : 'before'), uv, 160, 70);
     return ray;
   });
   if (gpu.gl.getError()) throw Error('WebGL measurement failed');
@@ -48,7 +49,7 @@ function measure() {
   el('status').textContent = 'With the sun off, all ' + (light.w * light.h).toLocaleString('en') +
     ' pixels return zero in every band. The water account closes to ' +
     Math.abs(pool.inspect().error * 1000).toExponential(1) + ' L.';
-  last = { readings, litres, dark, error: pool.inspect().error };
+  last = { readings, litres, dark, windowRect, error: pool.inspect().error };
   diagram(readings);
   table();
   return last;
