@@ -18,7 +18,7 @@ The open sea in both paintings runs at 35% of the morning’s pace. The tide poo
 
 [Sit in firline](https://protonk.github.io/redsky/firline/?studio) · [Sit on the island](https://protonk.github.io/redsky/monkeys-birthday/?studio) · [Field notes and stills](docs/sittings/morning.md)
 
-These experimental mornings use the same two seats. A brush returns with traces of its previous work, judges the painting under oblique light and chooses from a box that changes with use. The meter takes eight minutes to adapt by one time constant. Near the ground, gusts travel and renew with the air that carries the clouds. Remove `?studio` to use the previous hand and weather.
+These experimental mornings use the same two seats. A brush returns with traces of its previous work, judges the painting under oblique light and chooses from a box that changes with use. The studio brush now [follows changes in light](docs/materials.md#following-light) across neighbouring sites. Append `&hand=looking&sea=1` to repeat the original sitting. The meter takes eight minutes to adapt by one time constant. Near the ground, gusts travel and renew with the air that carries the clouds. Remove `?studio` to use the previous hand and weather.
 
 [Oil and the working palette](docs/materials.md) · [How much does white reveal?](docs/twins.md) · [Wind at two scales](docs/weather.md) · [What the water carries](docs/pollen.md)
 

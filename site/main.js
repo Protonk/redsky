@@ -324,7 +324,7 @@ export function createPainting(canvas, initial, options = {}) {
     dispose,
     deposit(x, y) {
       requireActive();
-      if (!painter.film.inspect) throw Error('Use ?hand=looking for the deposit history');
+      if (!painter.film.inspect) throw Error('Use ?studio or ?hand=looking for the deposit history');
       if (
         !Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x >= painter.w || y >= painter.h
       ) throw RangeError('Outside the brush grid');

@@ -23,8 +23,8 @@ Use [firline](https://protonk.github.io/redsky/firline/?studio&dev&paused) or [m
 | Parameter | Ordinary | With `studio` | Other choice |
 |---|---|---|---|
 | `air` | historical | coupled | |
-| `hand` | historical | looking | transfer |
-| `reach` | square | overlap | Applies to the looking hand |
+| `hand` | historical | following | looking, transfer |
+| `reach` | square | overlap | Applies to looking and following |
 | `meter` | instant | slow | locked |
 
 Additional settings include `room=19` in °C for the oil, `rake=1` for relief under the display light and `pollen` to introduce the optional [tracer](pollen.md). A zero rake leaves the actual surface and the hand’s own view alone. With `air=coupled`, the atmosphere starts with 480 seconds of preparation. The [new hand](materials.md) has about 608 seconds of oil history compressed into its five preparatory exposures. The world and the painter then run with the clock rates below.
@@ -38,9 +38,9 @@ redsky.stats().exposure
 redsky.stats().pollen
 ```
 
-Deposits are indexed in brush sites from the **lower left**. The older `inspect` uses normalized coordinates from the **upper left**. Deposit volumes are nanolitres, height is micrometres, action times are seconds on the oil clock including preparation. Each ledger unit is 50 nL. The looking hand’s `serviceSeconds` sums service across heads, which can work concurrently. Pollen accounts use square metres. The raw view uses the same exposure key without advancing it.
+Deposits are indexed in brush sites from the **lower left**. The older `inspect` uses normalized coordinates from the **upper left**. Deposit volumes are nanolitres, height is micrometres, action times are seconds on the oil clock including preparation. Each ledger unit is 50 nL. The studio hands’ `serviceSeconds` sums service across heads, which can work concurrently. Pollen accounts use square metres. The raw view uses the same exposure key without advancing it.
 
-Bookmarks include the initial settings. For a bookmark from before the slower sea, restore the original `sea=1` or the rate saved in `mark.settings.rates.sea`. To revisit an earlier experimental hand that used square territories, add `&reach=square`. Changing an instrument is a new experiment.
+Bookmarks include the initial settings. For a bookmark from before the slower sea, match `mark.settings.hand` and `mark.settings.rates.sea`. The third sitting used `?studio&hand=looking&sea=1`. To isolate what the [following hand](materials.md#following-light) changes, compare the current studio with [the same sea under the earlier brush](https://protonk.github.io/redsky/firline/?studio&hand=looking). To revisit an earlier experimental hand that used square territories, add `&reach=square`. Changing an instrument is a new experiment.
 
 ## Time and light
 
@@ -185,7 +185,7 @@ node experiments/pollen-grid.mjs --long
 node experiments/pollen-light.cjs --long
 node experiments/reflection.cjs --paint
 node experiments/twins.cjs --overlap --times=120
-SEAT=firline PARAM='resolution=480&sea=1' STILLS=/tmp/morning TIMES=120,400,420,450,750,1050,1100,1200 node experiments/sitting.cjs
+SEAT=firline PARAM='resolution=480&sea=1&hand=looking' STILLS=/tmp/morning TIMES=120,400,420,450,750,1050,1100,1200 node experiments/sitting.cjs
 ```
 
 ## Lean

@@ -93,8 +93,9 @@ async function run() {
         };
       });
       console.log(sample);
+      const expected = new URL(url).searchParams.get('hand') || 'following';
       assert.ok(
-        sample.hand === 'looking' && sample.match && sample.ledger && sample.deposit > 0 &&
+        sample.hand === expected && sample.match && sample.ledger && sample.deposit > 0 &&
           sample.undisturbed && sample.limited && sample.gl === 0,
       );
       for (const t of (process.env.TIMES || '1').split(',').map(Number)) {

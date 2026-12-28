@@ -204,7 +204,11 @@ assert.deepEqual(slower.pool.ripples, normal.pool.ripples);
 assert.deepEqual(slower.forest.members, normal.forest.members);
 assert.deepEqual(slower.weather.volume(), normal.weather.volume());
 assert.deepEqual(fromURL(''), fromURL('studio&air=historical&meter=instant&hand=historical&reach=square'));
-assert.deepEqual(fromURL('studio'), fromURL('air=coupled&meter=slow&hand=looking&reach=overlap'));
+assert.deepEqual(fromURL('studio'), fromURL('air=coupled&meter=slow&hand=following&reach=overlap'));
+assert.deepEqual(
+  fromURL('studio&hand=looking'),
+  fromURL('air=coupled&meter=slow&hand=looking&reach=overlap'),
+);
 assert.equal(fromURL('studio').pollen, false);
 assert.equal(fromURL('studio&pollen&weather=0').rates.weather, 0);
 assert.equal(fromURL('studio&pollen&weather=0').weatherModel, 'coupled');

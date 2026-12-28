@@ -1,10 +1,13 @@
 import { Easel, Oil } from './oil.js';
 import { Brushes } from './box.js';
 import { Attention, overlap } from './attention.js';
+import { Following } from './following.js';
 import { Film } from './paint.js';
 
+export const usesOil = (hand) => hand === 'looking' || hand === 'following';
+
 export function makeFilm(w, h, mode, budget, hand = 'historical', temperature, reach) {
-  if (hand === 'looking') return new Studio(w, h, mode, budget, temperature, reach);
+  if (usesOil(hand)) return new Studio(w, h, mode, budget, temperature, reach, hand);
   const f = new Film(w, h, mode, budget);
   f.hand.requireTransfer = hand === 'transfer';
   return f;
@@ -14,8 +17,9 @@ export function makeFilm(w, h, mode, budget, hand = 'historical', temperature, r
 // visitor never sees these rests. The world and the meter keep their own clocks.
 const rests = [0, 344, 182, 78, 0];
 export class Studio {
-  constructor(w, h, mode = 'B', budget, temperature, reach = 'square') {
+  constructor(w, h, mode = 'B', budget, temperature, reach = 'square', hand = 'looking') {
     this.surface = new Oil(w, h, mode, budget, temperature);
+    this.hand = hand;
     this.reach = reach;
     if (reach === 'overlap') overlap(this.surface);
     this.w = w;
@@ -26,7 +30,8 @@ export class Studio {
   }
   reset() {
     this.brush = new Brushes(this.surface);
-    this.mind = new Attention(this.w, this.h);
+    const Policy = this.hand === 'following' ? Following : Attention;
+    this.mind = new Policy(this.w, this.h);
     this.prehistory = 0;
     this.frames = 0;
   }
@@ -54,7 +59,7 @@ export class Studio {
     const work = rest ? 1.2 : dt;
     f.rest(rest + work);
     this.easel.observe(f);
-    this.mind.see(samples, this.easel, f.time, rest + work, first);
+    this.mind.see(samples, this.easel, f.time, rest + work, first, preparing);
     for (const head of f.heads) {
       this.mind.work(head, this.brush, this.easel, f.time, work, first, preparing);
       if (preparing) head.credit = 0;
@@ -67,7 +72,7 @@ export class Studio {
     const a = this.brush.ledger();
     return {
       ...a,
-      hand: 'looking',
+      hand: this.hand,
       reach: this.reach,
       prehistory: this.prehistory,
       temperature: this.surface.temperature,
@@ -87,6 +92,13 @@ export class Studio {
       lastIntended: Array.from(m.intent.slice(4 * i, 4 * i + 3)),
       lastObserved: Array.from(m.lastFace.slice(4 * i, 4 * i + 3)),
       rememberedLight: Array.from(m.recent.slice(4 * i, 4 * i + 3)),
+      ...(m instanceof Following
+        ? {
+          integratedLight: Array.from(m.light.slice(4 * i, 4 * i + 3)),
+          lightChange: m.change[i],
+          neighbourPriority: m.priority[i],
+        }
+        : {}),
       rakeAtLastLook: this.easel.rake[i],
     };
   }

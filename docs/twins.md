@@ -69,4 +69,4 @@ Repeat with `node experiments/twins.cjs --overlap --times=120`. At 120 seconds, 
 
 The boundary is less conspicuous. Other neighbours disagree more. Some regularity survives, particularly in the vertical direction. The strict double match still yielded two sites with a partner at least three counts away in firline and none on the island. The maximum spread in those groups was 3.69 and 0.25 counts respectively. The locations and the recipes of exceptional pairs depend on how the work is divided.
 
-We chose this arrangement for `?studio`. Append `&reach=square` for the earlier division of labour. The separate `?hand=looking` experiment retains the original squares. Use `?hand=looking&reach=overlap` to isolate the arrangement in the historical atmosphere.
+We chose this arrangement for `?studio`. Use `?studio&hand=looking&reach=square&sea=1` for the earlier division of labour with the original studio brush and clocks. The separate `?hand=looking` experiment retains the original squares. Use `?hand=looking&reach=overlap` to isolate the arrangement in the historical atmosphere.

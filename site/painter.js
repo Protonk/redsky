@@ -1,5 +1,5 @@
 import { header } from './gl/light.js';
-import { makeFilm } from './studio.js';
+import { makeFilm, usesOil } from './studio.js';
 
 // All coordinates in this module are image coordinates. Only incident
 // RGB light, the image dimensions and the painting clock cross the easel.
@@ -140,7 +140,7 @@ export class Painter {
     this.raking = raking;
     this.preview = gpu.program(header + tone + 'void main(){frag=vec4(see(uv),1.);}');
     this.brush = gpu.program(sampleBrush);
-    const oil = hand === 'looking';
+    const oil = usesOil(hand);
     this.display = gpu.program(oil ? depict.replace(header, header + '#define OIL\n') : depict);
     if (oil) this.thickness = gpu.texture(this.w, this.h, null, 'R16F');
     this.meter = gpu.program(

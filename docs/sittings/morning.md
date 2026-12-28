@@ -1,12 +1,12 @@
 # The third sitting
 
-28 December 2026 · [firline](https://protonk.github.io/redsky/firline/?studio&sea=1) · [monkey’s birthday](https://protonk.github.io/redsky/monkeys-birthday/?studio&sea=1)
+28 December 2026 · [firline](https://protonk.github.io/redsky/firline/?studio&sea=1&hand=looking) · [monkey’s birthday](https://protonk.github.io/redsky/monkeys-birthday/?studio&sea=1&hand=looking)
 
-The earlier [clearing](clearing.md) left an awkward question. If the brush could see what it had already done, would a passage of old light survive? We gave it that opportunity, a working palette and more time in the oil. We also changed the air and the rate at which the eye adjusts to daylight. These observations used proportional sea time. Keep `sea=1` to repeat them. The [studio](../studio.md#the-third-sitting) lets us separate these decisions.
+The earlier [clearing](clearing.md) left an awkward question. If the brush could see what it had already done, would a passage of old light survive? We gave it that opportunity, a working palette and more time in the oil. We also changed the air and the rate at which the eye adjusts to daylight. These observations used proportional sea time. Keep `sea=1&hand=looking` to repeat them with the original brush. The [studio](../studio.md#the-third-sitting) lets us separate these decisions.
 
 ## One cloud twice
 
-We chose [seed 93 on the island](https://protonk.github.io/redsky/monkeys-birthday/?studio&seed=93&sea=1) before seeing the result. Luna had already spent time working on the wind and studying the paint in the ordinary views. She looked at the opening and the next two minutes in paint before opening the reference images.
+We chose [seed 93 on the island](https://protonk.github.io/redsky/monkeys-birthday/?studio&seed=93&sea=1&hand=looking) before seeing the result. Luna had already spent time working on the wind and studying the paint in the ordinary views. She looked at the opening and the next two minutes in paint before opening the reference images.
 
 | Arrival | Two minutes |
 |---|---|

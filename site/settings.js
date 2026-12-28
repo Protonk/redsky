@@ -47,8 +47,8 @@ export function settingsFrom(profile = getProfile(), query = new URLSearchParams
     resolution: num('resolution', 1440, [320, 3200]),
     hand: select(
       'hand',
-      ['looking', 'historical', 'transfer'],
-      query.has('studio') ? 'looking' : 'historical',
+      ['looking', 'following', 'historical', 'transfer'],
+      query.has('studio') ? 'following' : 'historical',
     ),
     meterMode: select('meter', ['instant', 'locked', 'slow'], query.has('studio') ? 'slow' : 'instant'),
     reach: select('reach', ['square', 'overlap'], query.has('studio') ? 'overlap' : 'square'),
