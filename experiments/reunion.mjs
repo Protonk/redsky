@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { attendLater } from '../site/absence.js';
 import { paintStep } from '../site/simulation.js';
 import { exchange } from './exchange.mjs';
 import { balance, saveFilm, tape } from './reunion-tape.mjs';
@@ -27,16 +28,10 @@ const labels = rest
 let pause;
 if (rest) {
   const seconds = 60;
-  left.surface.rest(seconds);
-  right.surface.time += seconds;
+  const { boundNL, setSites } = attendLater(left, seconds);
+  attendLater(right, seconds, true);
   assert.equal(left.surface.time, right.surface.time);
   for (const key of ['height', 'direction', 'color']) assert.deepEqual(left[key], right[key]);
-  const f = left.surface, g = right.surface;
-  let boundNL = 0, setSites = 0;
-  for (let i = 0; i < f.n; i++) {
-    boundNL += 50 * (g.free[i] - f.free[i]);
-    if (g.mobile[i] > 0 && !f.mobile[i]) setSites++;
-  }
   pause = { seconds, boundNL, setSites };
 }
 const checkpoint = new Set([0, 1, 15, 60, 150, 450, 900, 1800, 4500, 9000, last]);

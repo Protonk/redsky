@@ -27,7 +27,18 @@ const library = {
     'simulation',
   ],
   optics: ['gl/surface', 'gl/light', 'gl/land', 'gl/marine', 'gl/water', 'gl/canopy', 'optics'],
-  film: ['attention', 'box', 'following', 'historical', 'oil', 'paint', 'palette', 'painter', 'studio'],
+  film: [
+    'absence',
+    'attention',
+    'box',
+    'following',
+    'historical',
+    'oil',
+    'paint',
+    'palette',
+    'painter',
+    'studio',
+  ],
 };
 const allowed = { models: ['material'], optics: ['motion'], film: ['policy'] };
 const modules = new Map();
