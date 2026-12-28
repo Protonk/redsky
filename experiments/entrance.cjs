@@ -72,6 +72,11 @@ async function visit(b, width, height, js = true) {
   await check('studies');
   assert.equal(versions.size, 0);
   assert.equal(await p.locator('input,button,select,canvas,script').count(), 0);
+  assert.equal(await p.locator('a .whole,.whole a').count(), 0);
+  const areas = await p.locator('.whole rect').evaluateAll((rects) =>
+    rects.map((r) => ['x', 'y', 'width', 'height'].map((k) => Number(r.getAttribute(k))))
+  );
+  assert.deepEqual(areas, [[259, 412, 160, 70], [420, 30, 220, 180]]);
   if (js) {
     for (
       const [id, file] of [['paint', 'swatch'], ['water', 'column'], ['light', 'light'], ['hand', 'clearing']]
@@ -95,6 +100,7 @@ async function visit(b, width, height, js = true) {
   await follow('.collection a[href="../monkeys-birthday/"]', 'monkeys-birthday/');
   await watch(1);
   assert.match(await p.title(), /monkey/);
+  assert.doesNotMatch(await p.title(), /Studio/);
   await p.goBack();
   await follow('header a', '');
   await follow('#studies a', 'studies/');
@@ -114,6 +120,12 @@ async function visit(b, width, height, js = true) {
     await watch(4);
     await check('four');
     assert.equal(await p.evaluate(() => document.documentElement.scrollHeight), height);
+  }
+  if (js && width >= 1024) {
+    await p.goto(root + 'firline/?studio');
+    await watch(1);
+    assert.match(await p.title(), /firline .*Studio/);
+    assert.ok(await p.evaluate(() => !globalThis.redsky && !document.body.innerText.trim()));
   }
   assert.deepEqual(errors, []);
   if (js) assert.ok(versions.size === 1 && !versions.has(null));

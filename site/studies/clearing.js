@@ -14,7 +14,7 @@ function describe(d, frame, width, history = false) {
   s += 'Film ' + (50 * film).toFixed(2) + ' μm. Free oil ' + nl(free) + ' nL.';
   return s;
 }
-let record, serial = 0;
+let record, serial = 0, freeSpeed = v('speed');
 function inspect() {
   if (!record) return;
   const x = +v('x'), y = +v('y'), i = x + (20 - y) * 21;
@@ -40,8 +40,11 @@ el('patch').onclick = (e) => {
 el('x').oninput = el('y').oninput = inspect;
 async function change() {
   const id = ++serial, t = +v('time'), base = './records/' + v('condition') + '-' + t + '-';
-  el('speed').disabled = v('condition') !== 'both';
-  if (el('speed').disabled) el('speed').value = 'ordinary';
+  const speed = el('speed'), held = v('condition') !== 'both';
+  if (!speed.disabled) freeSpeed = speed.value;
+  speed.disabled = held;
+  speed.value = held ? 'ordinary' : freeSpeed;
+  el('locked').hidden = !held;
   const tag = base + v('rule') + '-' + v('speed');
   el('reference').src = base + 'light.png';
   el('coat').src = tag + '.png';
@@ -112,7 +115,9 @@ el('rerun').onclick = () => {
     tick = 0;
     stop = +v('end') * 15;
     el('working').hidden = false;
+    el('raw').hidden = false;
     show();
+    if (canvas.getBoundingClientRect().bottom > innerHeight) el('run').scrollIntoView({ block: 'start' });
     resume();
   } catch (e) {
     el('progress').textContent = 'Could not start this WebGL 2 run. ' + e.message;

@@ -83,12 +83,23 @@ async function run() {
     await page.selectOption('#condition', 'sky');
     await record(0);
     assert.equal(await page.locator('#materials tr').count(), 9);
+    assert.ok(await page.isDisabled('#speed') && await page.isVisible('#locked'));
+    assert.equal(await page.inputValue('#speed'), 'ordinary');
+    await page.selectOption('#condition', 'both');
+    await record(386);
+    assert.equal(await page.inputValue('#speed'), 'fast');
+    assert.ok(await page.isHidden('#locked') && await page.isHidden('#raw'));
     await page.fill('#end', '1');
     await page.click('#rerun');
     await page.waitForFunction(() => document.querySelector('#progress').textContent.includes('1.0 / 1 s'));
+    assert.ok(await page.isVisible('#raw'));
+    assert.ok(
+      await page.locator('#live').evaluate((c) => c.getBoundingClientRect().bottom <= innerHeight + 1),
+    );
     await page.click('#live');
     assert.match(await page.innerText('#site'), /μm/);
     await page.click('#raw');
+    assert.equal(await page.getAttribute('#raw', 'aria-pressed'), 'true');
     await open('column');
     const release = (ticks, contrast = '.12') =>
       page.evaluate(([t, c]) => {

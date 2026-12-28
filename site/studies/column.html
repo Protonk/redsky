@@ -11,13 +11,13 @@
 <div class="tag">Study II &nbsp; / &nbsp; Column</div>
 <h1>Two readings of the same water</h1>
 <p>Two columns have the same upper and lower averages and the same kinetic energy. At the very top they flow in opposite directions. Release them beside the same stone and measure the water entering the next cell.</p>
-<div class="controls">
-<label class="slider">Steps at 60 Hz <input type="range" min="0" max="30" value="1" id="ticks"><output for="ticks" id="time"></output></label>
-<label>Initial contrast <select id="contrast"><option value=".12">+12 cm/s</option><option value="-.12">−12 cm/s</option><option value=".002">+0.2 cm/s</option><option value="0">Still</option></select></label>
-</div>
 <div class="grid">
 <figure><canvas id="chart" width="760" height="380" aria-label="Velocity versus depth, two cosines in blue and three in red"></canvas><figcaption>Signed velocity in cm/s from surface to bed. The two layer averages constrain integrals over the top and bottom halves.</figcaption></figure>
 <table><thead><tr><th>Face velocity · cm/s</th><th style="color:#255875">Two</th><th>Three</th></tr></thead><tbody id="readings"></tbody></table>
+</div>
+<div class="controls">
+<label class="slider">Steps at 60 Hz <input type="range" min="0" max="30" value="1" id="ticks"><output for="ticks" id="time"></output></label>
+<label>Initial contrast <select id="contrast"><option value=".12">+12 cm/s</option><option value="-.12">−12 cm/s</option><option value=".002">+0.2 cm/s</option><option value="0">Still</option></select></label>
 </div>
 <p id="prediction" class="small"></p>
 <section>
