@@ -4,6 +4,10 @@
 
 These notes keep the paintings, observations and conditions of each visit together. The instruments continue to change.
 
+## The four paintings
+
+[The same morning painted four times](instruments.md) · [One meter on four different mornings](instruments.md#letting-all-four-keep-their-own-light)
+
 ## Flor
 
 [Visit the hillside](https://protonk.github.io/redsky/flor/) · [Notes from the sitting](sittings/flor.md) · [The plant, the bay and the brush](flor.md)
@@ -39,7 +43,7 @@ Compare a disappearing cloud with the paint it leaves behind. Inspect a square m
 
 [Swatch](https://protonk.github.io/redsky/studies/swatch.html) · [Column](https://protonk.github.io/redsky/studies/column.html) · [Dark pool](https://protonk.github.io/redsky/studies/light.html) · [The three painters](studio.md#second-sitting) · [Methods and limits](studies.md)
 
-Watch a finite brush run out, follow two equally energetic columns into different marks, or add water and follow a refracted ray. The studies use the same film, pool and light calculations as the paintings.
+Watch a finite brush run out, follow two equally energetic columns into different marks, or add water and follow a refracted ray. These studies use the historical film and draw their pool and light examples from Firline and Monkey’s birthday.
 
 ## First sitting
 

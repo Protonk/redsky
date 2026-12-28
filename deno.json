@@ -1,8 +1,26 @@
 {
+  "tasks": {
+    "style": "deno fmt --check && deno lint"
+  },
   "fmt": {
-    "include": ["site/**/*.js", "experiments/*js"],
-    "exclude": ["site/vendor/motion.js", "site/vendor/reading.js"],
+    "include": ["site/**/*.js", "experiments/**/*js", "deno.json"],
+    "exclude": ["site/vendor/"],
     "lineWidth": 110,
     "singleQuote": true
+  },
+  "lint": {
+    "include": ["site/**/*.js", "experiments/**/*js"],
+    "exclude": ["site/vendor/"],
+    "rules": {
+      "include": [
+        "camelcase",
+        "eqeqeq",
+        "no-eval",
+        "no-self-compare",
+        "no-sparse-arrays",
+        "no-throw-literal",
+        "no-useless-rename"
+      ]
+    }
   }
 }

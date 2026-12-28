@@ -155,7 +155,15 @@ The same recording schedule with the revised water optics and oil model generate
 
 At 960 × 600 the array has 1,092 heads. B and C each made 273,740 strokes covering 619,067 contacts, including the prepared ground. The slowest head needed 2.72 seconds to prepare that ground. No head used more than the following 12 paint seconds. The [model notes](studies.md) describe the physical units, material balances and time allocation.
 
+## JavaScript and Node
+
+Run `deno task style` from the root. The [Pages workflow](../.github/workflows/pages.yml) uses Deno 2.9.10 for this step. It checks formatting and lint for browser JavaScript, Node scripts and experiments. The two generated A pulso modules in `site/vendor/` retain their upstream form.
+
+Following [Idiomatic.js](https://github.com/rwaldron/idiomatic.js), use two spaces, consistent names, strict equality and clear control flow. Use braces on new control flow. [EditorConfig](../.editorconfig) and [Deno](../deno.json) cover whitespace, the existing 110-column single-quote format, naming, strict equality and the recommended lint rules. The checks currently allow single-statement bodies without braces. A separate formatting pass can enforce braces without obscuring changes to the calculations.
+
 ## Headless checks and stills
+
+[Comparing the four sets of instruments](instruments.md#repeat-the-comparison) covers the field check, the eight-exposure replay, the upper cloud comparison and a trial meter.
 
 Run from the repository root with Node 24. Deno also runs the first two files. The browser test needs Playwright only for the developer. It intercepts requests at a private origin and serves this checkout in memory.
 

@@ -18,7 +18,7 @@
 
 [Flor](https://protonk.github.io/redsky/paintings/flor/) looks past a flowering succulent to the beach and island at Pan de Azúcar. The composition draws on [*Reserva Nacional Pan de Azucar Flor* by Dulce Redon Molina](https://commons.wikimedia.org/wiki/File:Reserva_Nacional_Pan_de_Azucar_Flor.jpg), 3 September 2017, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The new view widens the coast and brings the blossom into focus. The plant, ground and distant shore are modelled in the browser. No part of the photograph is loaded.
 
-The full views have no controls or sound. Each visit begins with the same weather. The public painter keeps working on the same wet canvas for as long as the framing and brush grid hold. Turning a phone starts a fresh canvas while the morning continues. The painter receives only an image of the incident light and the interval since its last pass.
+The full views have no controls or sound. Each visit begins with the same weather. The public painter keeps working on the same wet canvas for as long as the framing and brush grid hold. Turning a phone starts a fresh canvas while the morning continues. The painter sees incident light, elapsed time and the stage of preparation. Each painting still chooses some of its own instruments. [The same morning painted four times](docs/instruments.md) shows what those choices do.
 
 ## Studies
 
@@ -38,6 +38,6 @@ python3 -m http.server 8617 --bind 127.0.0.1 --directory site
 
 Open [Red Sky](http://127.0.0.1:8617/) in a browser with WebGL 2 and floating-point render targets. A still from the calculation stands in if initialization fails. There are no runtime packages, network data feeds or server-side computations.
 
-Run the solver tests with `node experiments/check.mjs` on Node 24 or `deno run experiments/check.mjs`.
+Run the solver tests with `node experiments/check.mjs` on Node 24 or `deno run experiments/check.mjs`. Compare all four seats with `node experiments/shared.mjs`. Run [the JavaScript style checks](docs/studio.md#javascript-and-node) with `deno task style`.
 
 [Working in the studio](docs/README.md#working-in-the-studio) covers the experiments, formal results and adding another view.

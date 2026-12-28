@@ -45,7 +45,9 @@ function audit(profile) {
     lastEnergy = start,
     maxWindError = 0;
   p.step = (head) => {
-    if (head != null) throw Error('Expected closed basin');
+    if (head !== null && head !== undefined) {
+      throw Error('Expected closed basin');
+    }
     z.set(p.eta);
     for (const f of faces) {
       f.oldM = f.m[f.i];

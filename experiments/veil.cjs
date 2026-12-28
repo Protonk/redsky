@@ -8,7 +8,7 @@ const seconds = Number(process.env.DURATION || 12);
 const stills = process.env.STILLS;
 const engine = process.env.ENGINE === 'chromium' ? chromium : webkit;
 
-async function observe() {
+function observe() {
   const { gpu, optics, painter, world, inspect } = redsky;
   const { w, h } = optics.light;
   const field = gpu.read(optics.light);
@@ -123,7 +123,7 @@ async function run() {
       });
     }
     const root = process.env.LIVE ? 'https://protonk.github.io/redsky/' : 'https://redsky.test/';
-    async function sit(hold) {
+    const sit = async (hold) => {
       await p.goto(root + 'the-ledge/?dev&paused&' + (process.env.PARAM || ''));
       await p.waitForFunction(() => !!globalThis.redsky);
       if (hold) {
@@ -167,7 +167,7 @@ async function run() {
         fs.writeFileSync(path.join(stills, hold ? 'held.json' : 'readings.json'), JSON.stringify(series));
       }
       return series;
-    }
+    };
     const series = await sit(false);
     const result = ranges(series);
     console.log('Relative light (percentage points), diffuse paint (0–255)', result);

@@ -161,10 +161,10 @@ async function run() {
         return r.fulfill({ path: path.join(__dirname, '../site', f, f.endsWith('/') ? 'index.html' : '') });
       });
     }
-    async function open() {
+    const open = async () => {
       await p.goto(root + 'flor/?dev&paused&' + (process.env.PARAM || ''));
       await p.waitForFunction(() => !!globalThis.redsky);
-    }
+    };
     if (process.env.HOLD_LIGHT) {
       await open();
       if (process.env.SEPARATE) await p.evaluate(collectWipes);
@@ -178,7 +178,7 @@ async function run() {
       if (save) fs.writeFileSync(path.join(save, 'fixed.json'), JSON.stringify(results));
       return;
     }
-    async function visit(fixed) {
+    const visit = async (fixed) => {
       await open();
       if (fixed) await p.evaluate(() => redsky.controls({ rates: { trees: 0 } }));
       const optics = await p.evaluate(rays);
@@ -214,7 +214,7 @@ async function run() {
         );
       }
       return rows;
-    }
+    };
     compare(await visit(false), await visit(true), viewport.width);
   } finally {
     await b.close();

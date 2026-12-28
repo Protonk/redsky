@@ -30,7 +30,7 @@ const times = long ? [30, 60, 120, 450] : [1, 2];
         const view = document.createElement('canvas'), [x, y, w, h] = windowRect;
         view.width = w;
         view.height = h;
-        window.snap = (t) => {
+        globalThis.snap = (t) => {
           lab.advance(t * 15 - lab.app.stats().frames);
           function capture(index) {
             lab.show(index);
@@ -42,7 +42,7 @@ const times = long ? [30, 60, 120, 450] : [1, 2];
         return choices.map((c) => c.join('-'));
       }, condition);
       for (const t of times) {
-        const [ref, shots] = await p.evaluate((t) => snap(t), t);
+        const [ref, shots] = await p.evaluate((t) => globalThis.snap(t), t);
         if (record && t >= 60) {
           fs.mkdirSync(out, { recursive: true });
           fs.writeFileSync(path.join(out, condition + '-' + t + '-light.png'), Buffer.from(ref, 'base64'));

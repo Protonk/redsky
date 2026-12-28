@@ -1,5 +1,3 @@
-import { clamp, random } from './math.js';
-
 // Three broad bands, infinite-thickness Kubelka–Munk. Each row gives
 // K/S followed by relative scattering per unit volume. Studio estimates.
 export const pigments = {

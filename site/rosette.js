@@ -26,7 +26,7 @@ export function rosette({ member, range, face, quad, vertex, shore }) {
     const tint = range(.36, 1.1);
     const twist = range(-.52, .52);
     const id = joint(0, [x0 + span * ca, y0 + rise, z0 + span * sa], 24, 3.45, span * width * 3100);
-    function leaf(s, t) {
+    const leaf = (s, t) => {
       const v = 2 * t - 1, dist = span * s;
       const side = width * Math.pow(Math.sin(Math.PI * s), .68) * (.68 + .74 * s) * v;
       const bend = (v * v * .24 + twist * v) * width * Math.sin(Math.PI * s);
@@ -34,7 +34,7 @@ export function rosette({ member, range, face, quad, vertex, shore }) {
       const y = y0 + .94 * rise * s + .026 * Math.sin(2.75 * s) + bend;
       const tone = .13 + (.19 + .76 * s + .21 * Math.abs(v) ** 6) * tint;
       return vertex(x, y, z, 2 + tone, id, s * s);
-    }
+    };
     sheet(12, 6, leaf);
     for (const edge of [0, 1]) {
       const rim = (s) => {
