@@ -30,3 +30,36 @@ The two recipes solve three opaque absorption-to-scattering constraints plus a v
 
 These are computational drawdowns. The coefficients, length scale and accelerated binding time are assumptions. Physical calibration would need weighed films at several thicknesses, reflectance over two grounds, a viewing illuminant and reserved mixtures for validation. See [Kubelka and Munk](https://www.graphics.cornell.edu/~westin/pubs/kubelka.pdf), the [reconstruction of Van Gogh’s palette](https://www.nature.com/articles/s40494-018-0181-6) and [IMPaSTo](https://gamma-web.iacs.umd.edu/IMPASTO/). This model transports paint by contact and has no spontaneous thin-film spreading, evaporation or individual bristle bending.
 
+
+## II · [An extra cosine](https://protonk.github.io/redsky/studies/column.html)
+
+Run `node experiments/column.mjs` for the analytic comparison. Run `node experiments/work.mjs --long` for two minutes of wind work in both basins. With Playwright and its WebKit installed, run `node experiments/pages.mjs` then `node experiments/studies.cjs`. Use `ENGINE=chromium` for the second browser.
+
+### Initial data and observation
+
+The [release](../site/studies/column.js) starts on the east face of cell (24,22) of the firline basin. The receiving cell is centered at (−0.52, 3.80) m. Both copies start with zero elevation perturbations and zero mean flow everywhere. This face alone has nonzero contrast. The default is 0.12 m/s, half the difference between the two layer averages. This is an experimental initial condition, far larger than most of the ordinary wind-driven currents.
+
+The first solution uses a cos(x) + b cos(3x). The alternative adds q (3 cos(3x) + 5 cos(5x)), with q = −3b/17. Both observe the same averages at release. The identity (b + 3q)² + (5q)² = b² gives the same integrated squared velocity. The surface component changes by 8q.
+
+[Water.Fifth](https://github.com/Protonk/a-pulso/blob/345a532/examples/Water/Fifth.lean) proves the equal readings and energy and identifies the later evolution. [Face.lean](../formal/Face.lean) applies the distinction to one receiving height with all other contributions held fixed. For dimensionless time τ the change in mean velocity relative to the ordinary coast is
+
+    δ = 2q (exp(−25τ) − exp(−9τ)) / π
+
+[Pool.faces](../site/pool.js) carries the hidden coordinate hq. It adds hδ to the mean discharge, subtracts (1 + √2)hδ from the contrast discharge and multiplies hq by exp(−25τ). These terms come from [reading.js](../site/vendor/reading.js), a byte-for-byte copy of the A pulso emitter output at [345a532](https://github.com/Protonk/a-pulso/tree/345a532), with its [MIT license](../site/vendor/LICENSE). They use linearity to act on depth-weighted moments. No extra component is injected by the horizontal pressure step or the wind. The ordinary public pools start with q = 0. In the second experimental copy the hidden mode survives the first step and continues to affect the subsequent divergence.
+
+The first observed rise difference is (dt/dx)hδ. With the default release it is approximately 20.141 µm. The surrounding pressure solve soon responds. Lean makes no prediction about the full later water surface, WebGL arithmetic or mark visibility.
+
+### Can one pixel change a deposit?
+
+The optical experiment freezes the atmosphere, sea, illumination, mirrored stand and exposure, comparing two 800 × 500 images without the short wind waves. We inspect a ray through the nominal receiver, then find the deposition site with the largest sum of absolute constituent differences. This site may be elsewhere. The ray and deposit readouts are independent observations.
+
+The **Isolate one pixel** control constructs a stronger test. Replace the differing light samples in scan order. Bisect the list while preserving unequal site inventories at the two endpoints. No monotonicity assumption is necessary. The last two hybrid inputs are rendered again. They differ in exactly one RGB pixel. A fresh painter receives the complete input both times. This establishes a local dependence for this pair of inputs. It does not attribute the entire difference between the original paintings to that pixel. A change can vanish at the texture, brush, or film. If there is no difference in deposits, advance a few steps or try a larger initial contrast.
+
+### Work
+
+The wind impulse J goes into the mean and contrast equally, producing a body force on the upper half. The velocity used for its work is the upper-half average midway through the impulse. Under the layer energy (m² + s²)/(2h) the change is exactly J(m + s + J)/h. [Work.lean](../formal/Work.lean) checks the identity via Water.work, a case where surface and upper-half work have opposite signs, and the pressure remainder on a single face.
+
+[The numerical ledger](../experiments/work.mjs) treats the kick as wind followed by a signed pressure impulse P, then column mixing. It measures the change in two-layer kinetic energy on the faces and gη²/2 in the cells weighted by cell area. Summation by parts on the closed wet graph leaves a splitting term P(m + J + P/2 − m′)/h per face plus g(Δη)²/2 per cell. Here m′ is the final mean discharge. Including this term closes the wind and mixing account in the 120 s test to within 10⁻¹⁸ m⁵/s² per unit density. The fitted profile energy and the surface work are separate comparisons. Net wind work valued at the surface is about 1.85 and 1.83 times the upper-half result in the two ordinary profiles. This tests the interpretation of forcing. The short waves, overflow, air and a proof of global stability are outside this ledger.
+
+The pictures now use a signed displacement for wind-wave phase. Each point integrates D′ = U − D / 0.8 s with the latest reconstructed surface velocity U held constant over the step. This is a local approximation to the shift in short waves of limited persistence. It replaces a boost depending on absolute speed. Wind sets the steepness, capped at 0.007 per mode. The short band tapers toward shallow cells. The approximation omits spatial transport of the wave envelope and its reflection at the rocks.
+

@@ -12,7 +12,7 @@ The defaults and numerical checks below describe firline. See [the island study]
 
 ## Studies
 
-[Swatch](https://protonk.github.io/redsky/studies/) · [Rules, units and limits](studies.md)
+[Swatch](https://protonk.github.io/redsky/studies/) · [Column](https://protonk.github.io/redsky/studies/column.html) · [Rules, units and limits](studies.md)
 
 ## Time and light
 
@@ -130,10 +130,12 @@ Use a separate checkout of A pulso. From its root, with `REDSKY` set to the abso
 lake build Water
 lake env lean -DwarningAsError=true --run examples/EmitWater.lean
 cmp site/motion.js "$REDSKY/site/vendor/motion.js"
+cmp site/freeboard/reading.js "$REDSKY/site/vendor/reading.js"
 lake env lean -DwarningAsError=true "$REDSKY/formal/Face.lean"
+lake env lean -DwarningAsError=true "$REDSKY/formal/Work.lean"
 ```
 
-The source snapshot for reuse was 345a532. The available proof build for the checks was 8bdb10b, with identical `Water.lean`, `EmitWater.lean` and `motion.js`. The printer check and the new statements passed in that environment.
+The source snapshot for reuse was 345a532. The second sitting used an existing A pulso build with matching column, fifth-mode, emitter and emitted sources. The printer check and the new statements passed in that environment.
 
 ## Browser measurements
 

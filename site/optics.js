@@ -137,15 +137,6 @@ export class Optics {
       this.joints[2 * i + 1] = m.v;
     });
     gpu.upload(env.joints, this.joints);
-    for (const i of world.pool.wet) {
-      const p = world.pool;
-      this.waterData[4 * i] = p.eta[i];
-      this.waterData[4 * i + 1] = p.depth[i];
-      const surface = p.read(i).surface;
-      this.waterData[4 * i + 2] = surface[0];
-      this.waterData[4 * i + 3] = surface[1];
-    }
-    gpu.upload(env.pool, this.waterData);
     gpu.draw(this.clear, env.clearLight, env);
     gpu.draw(this.cloud, env.sky, env);
     if (env.solarPath) {
@@ -172,6 +163,20 @@ export class Optics {
       gpu.draw(this.land, target, target === env.land ? env : { ...env, eye: -env.eye }, this.limbs);
     }
     g.disable(g.DEPTH_TEST);
+    return this.waterPass(world.pool);
+  }
+  // The held surroundings can be used for paired measurements.
+  waterPass(p) {
+    const { gpu, env } = this;
+    this.waterData.fill(0);
+    env.ripples = p.ripples;
+    for (const i of p.wet) {
+      this.waterData[4 * i] = p.eta[i];
+      this.waterData[4 * i + 1] = p.depth[i];
+      this.waterData[4 * i + 2] = p.driftX[i];
+      this.waterData[4 * i + 3] = p.driftZ[i];
+    }
+    gpu.upload(env.pool, this.waterData);
     gpu.draw(this.view, this.light, env);
     return this.light;
   }

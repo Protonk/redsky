@@ -1,4 +1,4 @@
-import Water
+import Water.Fifth
 
 /-! Red Sky's staggered face, in real arithmetic. The face carries the
 depth-weighted mean and half-difference, one component at a time.
@@ -37,4 +37,28 @@ theorem contact (film cup heel stock lift retained fresh recovered : ℝ) :
   ring
 
 end
+end RedSky
+
+namespace RedSky
+open APulso Water.Fifth Water.Surface Toromi Toromi.Sobolev Toromi.PeriodicStability
+open Toromi.SuccessorProcedure Toromi.GlobalControl Toromi.TorusSeries Toromi.Lifetime
+
+/-- At fixed face depth h, the equal-energy fifth-mode alternative
+    has the same two initial averages but changes the receiving height
+    after any positive coast, provided the original third mode was present.
+    This concerns one shared face, with the rest of the divergence fixed. -/
+theorem hidden (a b h ratio other t : ℝ) (hb : b ≠ 0) (hh : 0 < h)
+    (hr : 0 < ratio) (ht : 0 < t) :
+    Column.measure (adjusted a b (reflect b)) = Column.moments a b ∧
+    square (adjusted a b (reflect b)) = square (Column.profile a b) ∧
+    other + ratio * h *
+      (Column.measure (PeriodicIVP.flow.value (adjusted a b (reflect b)) t)).1 ≠
+    other + ratio * h *
+      (Column.measure (PeriodicIVP.flow.value (Column.profile a b) t)).1 := by
+  obtain ⟨h₁, h₂⟩ := equal_initial a b
+  refine ⟨h₁, h₂, ?_⟩
+  have hn : ratio * h ≠ 0 := (mul_pos hr hh).ne'
+  simp only [ne_eq, add_right_inj, mul_right_inj' hn, detected a b _ _ ht]
+  simp [reflect, hb]
+
 end RedSky

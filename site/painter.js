@@ -135,11 +135,10 @@ export class Painter {
     for (let i = 0; i < values.length; i += 4) sum += values[i];
     return this.gain * .143 / Math.exp(sum * 4 / values.length);
   }
-  reference(light) {
-    this.gpu.draw(this.preview, null, { light, exposure: this.measure(light) });
+  reference(light, exposure = this.measure(light)) {
+    this.gpu.draw(this.preview, null, { light, exposure });
   }
-  sample(light) {
-    const exposure = this.measure(light);
+  sample(light, exposure = this.measure(light)) {
     this.gpu.draw(this.brush, this.impressions, { light, exposure, grid: this.grid });
     return this.gpu.read(this.impressions);
   }

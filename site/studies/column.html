@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Red Sky · Column</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./studio.css">
+<body>
+<header><a href="../profiles/">Red Sky</a><nav aria-label="Studies"><a href="./">Swatch</a><a href="./column.html" aria-current="page">Column</a></nav></header>
+<main>
+<div class="tag">Study II &nbsp; / &nbsp; A pulso</div>
+<h1>Two readings of the same water</h1>
+<p>Two columns have the same upper and lower averages and the same kinetic energy. At the very top they flow in opposite directions. Release them beside the same stone and measure the water entering the next cell.</p>
+<div class="controls">
+<label class="slider">Steps at 60 Hz <input type="range" min="0" max="30" value="1" id="ticks"><output for="ticks" id="time"></output></label>
+<label>Initial contrast <select id="contrast"><option value=".12">+12 cm/s</option><option value="-.12">−12 cm/s</option><option value=".002">+0.2 cm/s</option><option value="0">Still</option></select></label>
+</div>
+<div class="grid">
+<figure><canvas id="chart" width="760" height="380" aria-label="Velocity versus depth, two cosines in blue and three in red"></canvas><figcaption>Signed velocity in cm/s from surface to bed. The two layer averages constrain integrals over the top and bottom halves.</figcaption></figure>
+<table><thead><tr><th>Face velocity · cm/s</th><th style="color:#255875">Two</th><th>Three</th></tr></thead><tbody id="readings"></tbody></table>
+</div>
+<p id="prediction" class="small"></p>
+<section>
+<div class="tag">From the receiving cell to the canvas</div>
+<h2>Does it reach the painting?</h2>
+<div class="controls">
+<label>View <select id="view"><option value="light">Unpainted light</option><option value="paint">Deposited paint</option></select></label>
+<span class="small">Same weather, exposure and camera</span>
+</div>
+<div class="grid">
+<figure><canvas id="two" width="480" height="210" aria-label="Two-mode view of the pool"></canvas><figcaption>Two cosines &nbsp;·&nbsp; 1, 3</figcaption></figure>
+<figure><canvas id="three" width="480" height="210" aria-label="Three-mode view of the pool"></canvas><figcaption>Three cosines &nbsp;·&nbsp; 1, 3, 5</figcaption></figure>
+</div>
+<p class="small" id="status" aria-live="polite">Measuring both light paths…</p>
+<details open><summary>Ray and deposit measurements</summary><div id="ray"></div></details>
+<button type="button" id="isolate" hidden>Isolate one pixel</button>
+<p class="small" id="pixel" aria-live="polite"></p>
+<p class="small">This is a controlled release on the firline bed. Only one face starts in motion. Wind, exchange and short waves are absent. The world around the basin stays at the opening. Each observation gets fresh paint. The enlargements show a 160 × 70 pixel crop. No differences are amplified.</p>
+<p class="small">The local theorem concerns the first mixing step at one face. Later pressure gradients and neighboring faces belong to the numerical model. A difference may fall below the precision of a pixel or leave no mark.</p>
+</section>
+</main>
+<footer>Red Sky &nbsp; / &nbsp; <a href="https://github.com/Protonk/redsky/blob/main/docs/studies.md">Methods and limits</a> &nbsp; · &nbsp; <a href="../profiles/">Return to the paintings</a></footer>
+<noscript>These experiments need JavaScript.</noscript>
+<script type="module">import './compare.js'</script>
+</body>
+</html>

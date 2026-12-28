@@ -1,7 +1,7 @@
 {
   "fmt": {
     "include": ["site/**/*.js", "experiments/*js"],
-    "exclude": ["site/vendor/motion.js"],
+    "exclude": ["site/vendor/motion.js", "site/vendor/reading.js"],
     "lineWidth": 110,
     "singleQuote": true
   }

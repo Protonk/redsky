@@ -56,12 +56,11 @@ vec2 gradient(vec2 p) {
 vec3 tide(vec3 p,vec3 d) {
   vec4 fluid=waterAt(p.xz);
   vec2 base=gradient(p.xz), s=base;
-  float breeze=clamp(length(fluid.ba)*130.,0.,1.);
   mat2 curvature=mat2(0.);
   for(int i=0;i<8;i++){
     vec4 mode=ripples[i];
-    float a=dot(p.xz,mode.xy)+mode.w;
-    float amp=mode.z*(.35+breeze);
+    float a=dot(p.xz-fluid.ba,mode.xy)+mode.w;
+    float amp=mode.z*smoothstep(.025,.11,fluid.g);
     s+=mode.xy*amp*sin(a);
     curvature+=outerProduct(mode.xy,mode.xy)*amp*cos(a);
   }
