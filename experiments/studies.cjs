@@ -51,7 +51,80 @@ async function run() {
       console.log(await page.innerText('#pixel'));
     }
     console.log('Column', step);
-
+    await open('light');
+    for (const id of ['firline', 'monkeys-birthday']) {
+      const result = await page.evaluate((id) => {
+        document.querySelector('#profile').value = id;
+        document.querySelector('#level').value = 10;
+        document.querySelector('#power').value = 100;
+        const { readings, dark, litres, error } = study.changeSeat();
+        const { world, optics, gpu } = study.rig;
+        const high = readings[1];
+        const test = (level, power) => {
+          document.querySelector('#level').value = level;
+          document.querySelector('#power').value = power;
+          return study.measure().readings[1];
+        };
+        const half = test(10, 50), zero = test(10, 0), tall = test(20, 100);
+        const minHeight = tall.water.surfacePoint[1];
+        const bandError = readings.map(({ water: w, radiance }) =>
+          Math.max(
+            ...radiance.map((x, i) =>
+              Math.abs(x - w.reflection[i] * w.weight - w.transmittedOrScattered[i] * (1 - w.weight)) /
+              Math.max(1e-7, x)
+            ),
+          )
+        );
+        const response = Math.max(
+          ...half.radiance.map((x, i) =>
+            Math.abs(x * 2 - high.radiance[i]) / Math.max(1e-7, high.radiance[i])
+          ),
+        );
+        const transmission = {};
+        if (optics.env.solarPath) {
+          for (const elevation of [-15, -12, -3, -.5, 0, .5, 12, 35]) {
+            world.elevation = elevation;
+            const data = gpu.read(optics.render(world));
+            if (!data.every((x) => Number.isFinite(x) && x >= 0)) throw Error('Bad frame at ' + elevation);
+            transmission[elevation] = gpu.read(optics.env.solarPath)[3];
+          }
+        }
+        return {
+          dark,
+          litres,
+          error,
+          minHeight,
+          zero: zero.radiance,
+          bandError,
+          response,
+          transmission,
+          readings: readings.map(({ radiance, water: { surfacePoint, pathLength, bedHit } }) => ({
+            radiance,
+            surfacePoint,
+            pathLength,
+            bedHit,
+          })),
+          glError: gpu.gl.getError(),
+        };
+      }, id);
+      console.log(id, result);
+      const [low, high] = result.readings;
+      assert.equal(result.glError, 0);
+      assert.equal(result.dark, 0);
+      assert.ok(Math.abs(result.litres - (id === 'firline' ? 62.208 : 36.032)) < 1e-8);
+      assert.deepEqual(result.zero, [0, 0, 0]);
+      assert.ok(result.response < .005 && result.bandError.every((x) => x < .003));
+      assert.ok(Math.abs(result.error) < 1e-12);
+      assert.ok(Math.abs(result.minHeight - .02) < .0001);
+      assert.ok(Math.abs(high.surfacePoint[1] - .01) < .00005);
+      assert.ok(high.surfacePoint[2] < low.surfacePoint[2]);
+      assert.notDeepEqual(high.bedHit, low.bedHit);
+      assert.notEqual(high.pathLength, low.pathLength);
+      assert.notDeepEqual(high.radiance, low.radiance);
+      for (const [angle, x] of Object.entries(result.transmission)) {
+        assert.ok(angle < 0 ? x === 0 : x >= 0 && x <= 1);
+      }
+    }
     assert.deepEqual(errors, []);
     assert.ok(versions.size === 1 && !versions.has(null));
   } finally {

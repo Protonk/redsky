@@ -44,6 +44,7 @@ export class Pool {
     this.inlet = 0;
     this.incoming = 0;
     this.outgoing = 0;
+    this.dosed = 0;
     this.time = 0;
     for (let z = 1; z < nz - 1; z++) {
       for (let x = 1; x < nx - 1; x++) {
@@ -63,6 +64,17 @@ export class Pool {
     for (const i of this.wet) sum += this.depth[i] + this.eta[i];
     return sum * area;
   }
+  // Uniform addition in m³ on the fixed wet mask, independent of the inlet.
+  dose(volume) {
+    if (!Number.isFinite(volume) || !this.wet.length) throw RangeError('Invalid volume');
+    const rise = volume / (area * this.wet.length);
+    if (this.wet.some((i) => this.depth[i] + this.eta[i] + rise <= 0)) {
+      throw RangeError('Dose would dry a cell');
+    }
+    for (const i of this.wet) this.eta[i] += rise;
+    this.dosed += volume;
+    return rise;
+  }
   inspect() {
     const volume = this.volume();
     return {
@@ -70,7 +82,8 @@ export class Pool {
       initial: this.initial,
       incoming: this.incoming,
       outgoing: this.outgoing,
-      error: volume - this.initial - this.incoming + this.outgoing,
+      dosed: this.dosed,
+      error: volume - this.initial - this.incoming + this.outgoing - this.dosed,
       range: [Math.min(...this.eta), Math.max(...this.eta)],
     };
   }

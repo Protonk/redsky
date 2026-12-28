@@ -14,13 +14,17 @@ out vec4 frag;
 
 export const shared = `
 uniform vec3 sun;
+uniform float irradiance;
 uniform float haze;
 uniform sampler2D columns, clearLight;
 const float R=6371.;
 const vec3 beta=vec3(.0058,.0135,.0331);
 const vec3 solar=vec3(1.,.955,.92);
 vec3 direct(float altitude,float mu){
-  return solar*texture(columns,(vec2(mu+.24,sqrt(max(altitude,0.)*.01))*vec2(255,127)+.5)/vec2(256,128)).rgb;
+  // Test the sphere before filtering the lookup across its shadow boundary.
+  float h=max(0.,altitude);
+  if(mu<0. && mu*mu*(R+h)*(R+h)>h*(2.*R+h))return vec3(0.);
+  return irradiance*solar*texture(columns,(vec2(mu+.24,sqrt(h*.01))*vec2(255,127)+.5)/vec2(256,128)).rgb;
 }
 vec3 skyDir(vec2 st){return normalize(vec3((st.x-.5)*3.2,1.54*st.y,1));}
 vec2 address(vec3 d){return vec2(.5,0)+d.xy/max(.01,d.z)/vec2(3.2,1.54);}
@@ -31,7 +35,7 @@ float phase(float g,float c){
 // Direct illumination always goes through the spherical column integral.
 vec3 diffuse(){
   float f=exp(min(0.,sun.y*44.));
-  return vec3(.0036,.0064,.0145)*f + vec3(.011,.014,.017)*max(0.,sun.y);
+  return irradiance*(vec3(.0036,.0064,.0145)*f + vec3(.011,.014,.017)*max(0.,sun.y));
 }
 `;
 
@@ -99,7 +103,12 @@ void main(){
 #endif
   vec3 ray=skyDir(image);
 #ifdef ISLAND
-  if(towardSun)ray=sun;
+  if(towardSun){
+    // This ray starts at the seat. An elevated cloud still evaluates
+    // the direct beam from its own altitude in the ordinary sky pass.
+    if(sun.y<0.){frag=vec4(0.);return;}
+    ray=sun;
+  }
 #endif
   vec3 background=texture(clearLight,image).rgb;
   float c=dot(ray,sun);
@@ -107,7 +116,7 @@ void main(){
   background+=direct(0.,sun.y)*sunspot*19.;
   vec3 L=vec3(0);
   float T=1.;
-  float maxDist=min(48.,9./ray.y);
+  float maxDist=min(48.,9./max(.001,ray.y));
 #ifdef READ_RAY
   float grain=texture(detail,vec3(image*pixels/64.,.13)).r;
 #else

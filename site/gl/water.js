@@ -12,7 +12,7 @@ uniform sampler2D solarPath;
 #endif
 #ifdef READ_RAY
 uniform vec2 probe;
-vec4 surfaceData=vec4(0),reflectedData=vec4(0),throughData=vec4(0),hitData=vec4(0);
+vec4 surfaceData=vec4(0),reflectedData=vec4(0),throughData=vec4(0),hitData=vec4(0),entryData=vec4(0);
 #endif
 uniform float eye;
 float rand(vec2 p){return texture(detail,vec3(p,.374)).r;}
@@ -47,6 +47,24 @@ vec3 bed(vec2 xz) {
   vec4 r=texture(relief,(xz*vec2(32,40)+vec2(256.5,.5))/513.);
   return r.rgb;
 }
+// First crossing of the refracted ray and the sampled relief. The
+// two fixed study beds fit within 0.54 m of travel below the surface.
+float bedDistance(vec3 p,vec3 ray){
+  float lo=0.,hi=0.;
+  for(int i=1;i<=12;i++){
+    hi=float(i)*.045;
+    vec3 q=p+hi*ray;
+    if(q.y<=bed(q.xz).x)break;
+    lo=hi;
+  }
+  for(int i=0;i<9;i++){
+    float t=.5*(lo+hi);
+    vec3 q=p+t*ray;
+    if(q.y>bed(q.xz).x)lo=t;
+    else hi=t;
+  }
+  return .5*(lo+hi);
+}
 vec2 basin(vec2 xz) {return (xz-poolShift-vec2(-2.56,2.))/vec2(5.12,3.2);}
 vec4 waterAt(vec2 xz){return texture(pool,basin(xz));}
 vec2 gradient(vec2 p) {
@@ -67,11 +85,10 @@ vec3 tide(vec3 p,vec3 d) {
   vec3 n=normalize(vec3(-s.x,1.,-s.y));
   vec3 reflected=environment(p,reflect(d,n),0.);
   vec3 ray=refract(d,n,1./1.333);
-  float depth=fluid.g;
-  vec2 hit=p.xz+ray.xz*depth/(-ray.y);
+  float distanceInWater=bedDistance(p,ray);
+  vec2 hit=p.xz+ray.xz*distanceInWater;
   vec3 floor=bed(hit);
-  hit=p.xz+ray.xz*max(0.,-floor.x)/(-ray.y);
-  floor=bed(hit);
+  float depth=max(0.,p.y-floor.x);
   vec3 stone=mix(vec3(.054,.047,.037),vec3(.49,.315,.17),
     smoothstep(.19,1.5,rand(hit*.34)+.5*rand(hit*.073)+.37*rand(hit*.85)));
   vec3 a=normalize(vec3(floor.y,1.,floor.z));
@@ -87,15 +104,19 @@ vec3 tide(vec3 p,vec3 d) {
   // Small-slope Jacobian of the refracted pencil on a local horizontal bed.
   mat2 map=mat2(1.)+.25*depth*(curvature+mat2(.5*lap));
   float focus=clamp(1./max(.2,abs(determinant(map))),.25,4.);
-  vec3 lit=stone*(env*(.19+.76*max(0.,a.y)) + .25*beam*focus*max(0.,dot(a,sun)));
-  vec3 trans=exp(-vec3(2.8,1.68,1.39)*depth*1.63);
-  float fres=.021+.979*pow(1.-max(0.,dot(-d,n)),5.);
+  vec3 extinction=vec3(2.8,1.68,1.39);
+  vec3 down=refract(-sun,vec3(0.,1.,0.),1./1.333);
+  vec3 lit=stone*(env*exp(-extinction*depth)*(.19+.76*max(0.,a.y))+
+    .25*beam*exp(-extinction*depth/max(.65,-down.y))*focus*max(0.,dot(a,-down)));
+  vec3 trans=exp(-extinction*distanceInWater);
+  float fres=.021+.979*pow(1.-clamp(dot(-d,n),0.,1.),5.);
   vec3 fromBed=lit*trans+.063*env*(1.-trans);
 #ifdef READ_RAY
   surfaceData=vec4(n,1.);
   reflectedData=vec4(reflected,fres);
   throughData=vec4(fromBed,focus);
   hitData=vec4(hit.x,floor.x,hit.y,depth);
+  entryData=vec4(p,distanceInWater);
 #endif
   return mix(fromBed,reflected,fres);
 }
@@ -130,10 +151,19 @@ vec3 openSea(vec3 d,vec3 dir,vec4 solid) {
   float fres=.021+.979*pow(1.-clamp(dot(n,-d),0.,1.),5.);
   vec3 scatter=vec3(.067,.19,.21)*(diffuse()+.21*texture(sky,vec2(.5,.37)).rgb);
 #ifdef ISLAND
-  float access=texture(solarPath,vec2(.5)).a;
-  vec3 shallow=vec3(.001,.068,.075)*(.34+.66*access);
-  scatter+=shallow*exp(-.043*z)+vec3(.001,.004,.011);
-  fres*=.46;
+  // Invert the shelf's expanding z mesh. Beyond the last row we
+  // continue its downward slope rather than illuminating a flat card.
+  float reach=clamp((sqrt(4.8*4.8+144.*max(0.,z-8.))-4.8)/72.,0.,1.);
+  vec2 grid=vec2(p.x/(1.+5.*reach),min(z,8.)+4.8*reach);
+  vec4 reef=texture(relief,(grid*vec2(32,40)+vec2(256.5,.5))/513.);
+  float depth=max(0.,seaLevel-reef.r+.073*max(0.,z-48.8));
+  vec3 bottom=mix(vec3(.34,.41,.32),vec3(.74,.62,.48),clamp(reef.a,0.,1.));
+  vec3 incoming=direct(0.,sun.y)*texture(solarPath,vec2(.5)).a*max(sun.y,0.)*.31831;
+  incoming+=diffuse()+.21*texture(sky,vec2(.5,.37)).rgb;
+  float inward=1./max(.65,-refract(-sun,vec3(0.,1.,0.),1./1.333).y);
+  float outward=1./max(.65,-refract(d,n,1./1.333).y);
+  vec3 pass=exp(-vec3(1.05,.19,.115)*depth*(inward+outward));
+  scatter+=incoming*mix(vec3(.007,.057,.091),bottom,pass);
 #endif
   float rough=smoothstep(.16,3.8,footprint);
   reflection=mix(reflection,distant(vec3(r.x,.18,r.z)),.45*rough);
@@ -174,15 +204,22 @@ void main(){
     L=solid.a>.1?solid.rgb:distant(dir);
   } else {
     float z=-eye/dir.y;
-    vec3 p=dir*z;
-    p.y=0.;
+    vec2 b=basin(dir.xz*z);
+    bool nearPool=all(greaterThan(b,vec2(-.05)))&&all(lessThan(b,vec2(1.05)));
+    if(nearPool){
+      // Small-slope fixed point. The short band contributes to the
+      // normal only. Compare visibility against the displaced surface.
+      for(int i=0;i<3;i++)z=(waterAt(dir.xz*z).r-eye)/dir.y;
+      b=basin(dir.xz*z);
+    }
+    vec3 p=dir*z+vec3(0.,eye,0.);
     if (solid.a>.1 && solid.a<z) L=solid.rgb;
-    else if(z-poolShift.y<5.2 && z-poolShift.y>2. && abs(p.x-poolShift.x)<2.56 && waterAt(p.xz).g>.012) L=tide(p,d);
+    else if(nearPool&&all(greaterThan(b,vec2(0.)))&&all(lessThan(b,vec2(1.)))&&waterAt(p.xz).g>.012)L=tide(p,d);
     else L=openSea(d,dir,solid);
   }
 #ifdef READ_RAY
   int i=int(gl_FragCoord.x);
-  frag=i==0?surfaceData:i==1?reflectedData:i==2?throughData:hitData;
+  frag=i==0?surfaceData:i==1?reflectedData:i==2?throughData:i==3?hitData:entryData;
 #else
   frag=vec4(L,1.);
 #endif

@@ -12,7 +12,7 @@ The defaults and numerical checks below describe firline. See [the island study]
 
 ## Studies
 
-[Swatch](https://protonk.github.io/redsky/studies/) · [Column](https://protonk.github.io/redsky/studies/column.html) · [Rules, units and limits](studies.md)
+[Swatch](https://protonk.github.io/redsky/studies/) · [Column](https://protonk.github.io/redsky/studies/column.html) · [Dark pool](https://protonk.github.io/redsky/studies/light.html) · [Rules, units and limits](studies.md)
 
 ## Time and light
 
@@ -41,7 +41,7 @@ pool.water
 console.table(redsky.inspect(.61,.28).clouds)
 ```
 
-When water is visible, the water reading gives a normal, reflected RGB, weight and transmitted or scattered RGB. For the pool, the weighted blend recovers the light before the brush. The sea has additional glitter, foam and haze. The cloud table reruns the sky integrand along the nearest map ray, following the reflected direction at water. It lists distance, height, incremental optical depth, depth towards the sun, solar beam before cloud shadow, incoming view transmittance and added RGB. The sky may be occluded by the stand. These readings remain on the optical side of the easel.
+When water is visible, the water reading gives a normal, reflected RGB, weight and transmitted or scattered RGB. For the pool, the weighted blend recovers the light before the brush. The probe includes the displaced entry point, bed hit, vertical depth and path length in metres. The sea has additional glitter, foam and haze. The cloud table reruns the sky integrand along the nearest map ray, following the reflected direction at water. It lists distance, height, incremental optical depth, depth towards the sun, solar beam before cloud shadow, incoming view transmittance and added RGB. The sky may be occluded by the stand. These readings remain on the optical side of the easel.
 
 The pool cell is a candidate from the resting plane, valid only inside the wet mask. Use `pool.read(x+64*z)` to see the reconstructed currents in m/s. Water volumes are in m³. `redsky.world`, `redsky.optics` and `redsky.painter` expose the live modules to an experiment.
 

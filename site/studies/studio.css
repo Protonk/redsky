@@ -44,3 +44,7 @@ details{margin:1em 0}
  table,.chips{font-size:12px}th,td{padding:.45em .12em}
  .controls{font-size:14px}
 }
+.aim{position:relative}
+.aim:after{content:"";position:absolute;inset:50% auto auto 50%;width:13px;height:13px;transform:translate(-50%,-50%);border:1px solid white;border-radius:50%;box-shadow:0 0 1px 1px #1119}
+#rays{background:#ede9df}
+#budget td:not(:first-child){font-size:.92em}

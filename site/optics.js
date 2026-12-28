@@ -89,6 +89,9 @@ export class Optics {
     const width = Math.max(minWidth, Math.min(2.58, w / h * field));
     const size = [width, width * h / w];
     const light = gpu.texture(256, 128, transmittanceTable(haze));
+    // A study starting in deep twilight can have radiances below one
+    // half-float increment. Preserve the filtering used by the brush.
+    const precision = world.elevation < -5 && gpu.linear ? 'RGBA32F' : 'RGBA16F';
     const f = world.forest;
     this.env = {
       columns: light,
@@ -102,24 +105,28 @@ export class Optics {
       pixels: [w, h],
       detail: gpu.texture(64, 64, Uint8Array.from({ length: 64 ** 3 }, () => rng() * 256), 'R8', 64, true),
       vapor: gpu.texture(N, N, null, 'R16F', H, 'sides'),
-      clearLight: gpu.target(256, 164),
-      sky: gpu.target(Math.min(1024, w), Math.min(600, h)),
+      clearLight: gpu.target(256, 164, precision),
+      sky: gpu.target(Math.min(1024, w), Math.min(600, h), precision),
       joints: gpu.texture(f.members.length, 1, null, 'RG32F'),
       relief: gpu.texture(513, 513, relief(world.shore), 'RGBA32F'),
       pool: gpu.texture(nx, nz, null, 'RGBA16F'),
-      land: gpu.target(w, h, 'RGBA16F', true),
-      mirror: gpu.target(w, h, 'RGBA16F', true),
+      land: gpu.target(w, h, precision, true),
+      mirror: gpu.target(w, h, precision, true),
       seaLevel,
     };
-    this.light = gpu.target(w, h);
+    this.light = gpu.target(w, h, precision);
     this.limbs = forest(gpu, f.geometry);
     this.terrain = terrain(gpu);
     this.waterData = new Float32Array(nx * nz * 4);
     this.joints = new Float32Array(f.members.length * 2);
     this.offsets = new Float32Array(H * 2);
   }
-  render(world) {
+  render(world, irradiance = 1) {
+    if (!Number.isFinite(irradiance) || irradiance < 0 || irradiance > 1) {
+      throw RangeError('Invalid source intensity');
+    }
     const { gpu, env } = this;
+    env.irradiance = irradiance;
     const g = gpu.gl;
     const air = world.weather;
     env.sun = world.sun.vector;
@@ -189,7 +196,7 @@ export class Optics {
       this.meters = {
         water: program(water),
         clouds: program(clouds),
-        ray: gpu.target(4, 1, 'RGBA32F'),
+        ray: gpu.target(5, 1, 'RGBA32F'),
         path: gpu.target(52, 3, 'RGBA32F'),
       };
     }
@@ -211,7 +218,13 @@ export class Optics {
         weight: data[7],
         transmittedOrScattered: vector(8),
         ...(data[3] === 1
-          ? { bedHit: vector(12), focus: data[11], depth: data[15] }
+          ? {
+            bedHit: vector(12),
+            focus: data[11],
+            depth: data[15],
+            surfacePoint: vector(16),
+            pathLength: data[19],
+          }
           : { surfacePoint: vector(12), roughness: data[11] }),
       };
     }
@@ -252,8 +265,10 @@ export class Optics {
     const sx = (u - env.center[0]) * env.size[0], sy = (1 - env.center[1] - v) * env.size[1];
     const a = .5 + sx / 3.2, b = Math.max(0, sy / 1.54);
     const sky = read(env.sky, a, b);
+    const trace = this.trace(u, v);
+    const point = trace.water?.bedHit ? trace.water.surfacePoint : null;
     return {
-      ...this.trace(u, v),
+      ...trace,
       direction: [sx, sy, 1],
       radiance: read(light, u, 1 - v).slice(0, 3),
       terrainAndDepth: read(env.land, u, 1 - v),
@@ -261,11 +276,13 @@ export class Optics {
       sky,
       opticalDepth: -Math.log(sky[3]),
       solarDirection: env.sun,
+      source: env.irradiance,
+      beamTransmission: env.solarPath ? read(env.solarPath, .5, .5)[3] : null,
       sunTransmission: transmission(0, env.sun[1], env.haze),
-      poolCell: sy < 0
+      poolCell: point
         ? [
-          Math.floor((2.56 - env.poolShift[0] - env.eye * sx / sy) / ds),
-          Math.floor((-env.eye / sy - 2 - env.poolShift[1]) / ds),
+          Math.floor((2.56 - env.poolShift[0] + point[0]) / ds),
+          Math.floor((point[2] - 2 - env.poolShift[1]) / ds),
         ]
         : null,
     };

@@ -12,7 +12,11 @@
 
 The page has no controls or sound. Each visit begins with the same weather. The public painter keeps working on the same wet canvas for as long as the framing and brush grid hold. Turning a phone starts a fresh canvas while the morning continues. The painter receives only an image of the incident light and the interval since its last pass.
 
-[Visit the material studies](https://protonk.github.io/redsky/studies/) · [Read the methods](docs/studies.md)
+## Second sitting
+
+[Swatch](https://protonk.github.io/redsky/studies/) · [Column](https://protonk.github.io/redsky/studies/column.html) · [Dark pool](https://protonk.github.io/redsky/studies/light.html) · [Methods and limits](docs/studies.md)
+
+Watch a finite brush run out, follow two equally energetic columns into different marks, or add water and follow a refracted ray. The studies use the same film, pool and light calculations as the paintings.
 
 ## First sitting
 

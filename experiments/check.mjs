@@ -75,6 +75,16 @@ assert.notDeepEqual(waves.modes, new Sea(seed, [4, 1], 1200).modes);
 
 const shore = coast(seed);
 const pool = new Pool(shore);
+const metered = new Pool(shore);
+const addition = metered.wet.length * ds * ds * .01;
+near(metered.dose(addition), .01);
+near(metered.inspect().dosed, addition);
+near(metered.inspect().error, 0);
+assert.throws(() => metered.dose(-metered.volume()));
+assert.throws(() => metered.dose(NaN));
+metered.dose(-addition);
+near(metered.volume(), metered.initial);
+near(metered.inspect().error, 0);
 assert.ok(Math.max(...pool.depth) * 9.81 * (poolStep / ds) ** 2 < .5);
 for (let j = 0; j < 180; j++) pool.step();
 assert.equal(Math.max(...pool.eta), 0);
