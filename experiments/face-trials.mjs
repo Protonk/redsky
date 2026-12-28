@@ -19,6 +19,8 @@ function check(condition, message = 'Invalid water trial') {
   if (!condition) throw Error(message);
 }
 function equal(a, b, field = 'value') {
+  if (a === null && b === null) return; // closed inlet
+  check(Number.isFinite(a) && Number.isFinite(b), 'Nonfinite ' + field);
   check(Object.is(a, b), field + ' differs: ' + a + ' vs ' + b);
 }
 function edges(pool, axis) {
@@ -64,7 +66,7 @@ function trial(pool, edge, step, proposal) {
     const a = base(), b = changed();
     a.neighbours.forEach((v, i) => equal(v, b.neighbours[i], 'neighbour'));
     for (const k of ['windKick', 'pressure', 'clock', 'leftBefore', 'rightBefore', 'h']) {
-      equal(a.row[k], b.row[k]);
+      equal(a.row[k], b.row[k], k);
     }
     const { windKick: stress, pressure, clock: t, rightBefore } = a.row;
     const data = {
@@ -89,7 +91,7 @@ function trial(pool, edge, step, proposal) {
       equal(replay.discharge, sensor.discharge);
       equal(replay.shear, sensor.shear);
       for (const key of ['mean', 'contrast', 'surfaceMean', 'rise']) {
-        equal(replay[key], sensor.row[key]);
+        equal(replay[key], sensor.row[key], key);
       }
     }
     return { ...data, actual };
