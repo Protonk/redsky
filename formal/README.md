@@ -15,6 +15,12 @@ In [Face.lean](Face.lean), `detects` concerns a change to the initial contrast a
 * [Travel.lean](Travel.lean) integrates the signed surface reading over [one coast](../docs/coasts.md) including the hidden fifth mode.
 * [Transport.lean](Transport.lean) follows [a passive tracer](../docs/pollen.md) through successive exchanges.
 
+## On the brush
+
+[Yield.lean](Yield.lean) concerns a single contact in [the oil calculation](../site/paint.js). At fixed positive mobile volume and spare brush capacity, `RedSky.Oil.all_pressures` characterizes what can be recovered by measuring pickup across all pressures. The response determines the free oil fraction up to saturation. `distinguish` gives a pressure interval where only one film yields. `pigment` follows one constituent onto the hairs.
+
+[Two vermilion deposits](../experiments/afterimage.mjs) exercise this difference with the working brush. The statements use real arithmetic and the current contact law. They make no claims about floating point, drying, the hand's choice of stroke or the colour a visitor sees. This part uses Mathlib in the same pinned environment as the basin proofs and has no dependency on Water.
+
 ## A question for A pulso
 
 [WorkWindow.lean](WorkWindow.lean) asks [how recently a row did positive work](../docs/work-window.md). The result concerns a hypothetical finite endpoint of the unforced periodic flow. The link to the basin is the choice of what to measure over time.
