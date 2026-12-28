@@ -1,27 +1,16 @@
 import { getProfile } from './profiles.js';
 
 const query = new URLSearchParams(location.search);
-const requested = document.documentElement.dataset.profile || query.get('profile');
-let profile;
-try {
-  profile = getProfile(requested);
-} catch {
-  // An unknown bookmark should invite a choice instead of showing the wrong picture.
-  location.replace(new URL('./profiles/', import.meta.url));
-}
-if (profile) {
-  const canvas = document.querySelector('canvas');
-  document.title = 'Red Sky · ' + profile.name;
-  canvas.setAttribute('aria-label', profile.description);
-  start(canvas, profile).catch((error) => {
-    console.error(error);
-    const still = new Image();
-    still.alt = profile.description + ', still image';
-    still.style.objectPosition = profile.focus + '% 50%';
-    still.src = new URL(profile.poster, import.meta.url);
-    canvas.replaceWith(still);
-  });
-}
+const profile = getProfile(document.documentElement.dataset.profile);
+const canvas = document.querySelector('canvas');
+start(canvas, profile).catch((error) => {
+  console.error(error);
+  const still = new Image();
+  still.alt = profile.description + ', still image';
+  still.style.objectPosition = profile.focus + '% 50%';
+  still.src = new URL(profile.poster, import.meta.url);
+  canvas.replaceWith(still);
+});
 
 async function start(canvas, profile) {
   const [{ createPainting }, { settingsFrom }] = await Promise.all([

@@ -10,10 +10,12 @@ On the design side, two separate tests for the title of the island painting sele
 
 1. Add a unique entry in [profiles.js](../site/profiles.js). Match the key and `id`. Use `coast` or `island` for the landscape. Add a description, a JPEG from the browser experiment and a horizontal focal point in percent for the preview.
 2. Set the initial conditions, optics and brush spacing. In `view`, eye height is in metres above the pool. The field and minimum width determine the width on the projection plane one metre away. The horizon is measured up from the bottom. Portrait offsets scale with `max(0, 1 − width / height)`.
-3. Run `node experiments/pages.mjs --write` from the repository root. Commit the generated HTML with the profile and poster. The chooser and direct links work on a plain static server. The Pages build checks for stale entries, missing posters and incomplete module maps.
+3. Run `node experiments/pages.mjs --write` from the repository root. Commit the generated HTML with the profile and poster. The collection and direct links work on a plain static server. The Pages build checks for stale entries, missing posters and incomplete module maps.
 4. Check the [studio experiments](studio.md#headless-checks-and-stills), including the narrowest framing. In portrait the live view can reveal sky or ground beyond the edges of the landscape poster.
 
 ## Independent paintings
+
+[Figure 1](../site/index.html) and the [collection](../site/paintings/index.html) share [a host](../site/plates.js). It runs one calculation per visible plate and keeps each film while the plate is out of sight. The two-column layout accepts more profiles and becomes one column on a phone. Figure 1 caps its long side at 1,440 samples and the grouped paintings at 960 each. These change the brush grid. The time steps stay the same. When a reader requests reduced motion, these pages show the stills. Each full view starts its own morning.
 
 For a host beside `site/main.js`, this creates a second painting without starting a display loop.
 

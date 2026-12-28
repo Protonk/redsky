@@ -1,10 +1,10 @@
 # Studio
 
-[Open a paused study](https://protonk.github.io/redsky/?dev&paused) and use the JavaScript console. The ordinary URL exposes no instrument panel. The source uses ES modules with relative paths. After the headless checks pass, `node experiments/pages.mjs` checks the static entry pages, copies the site to `dist/` and verifies an import map on every painting. Each module URL carries a release key to keep the browser from mixing an old simulation with a new page.
+[Open a paused study](https://protonk.github.io/redsky/firline/?dev&paused) and use the JavaScript console. The ordinary URL exposes no instrument panel. The source uses ES modules with relative paths. After the headless checks pass, `node experiments/pages.mjs` checks the static entry pages, copies the site to `dist/` and verifies an import map on every painting. Each module URL carries a release key to keep the browser from mixing an old simulation with a new page.
 
 ## Profiles
 
-[Choose a profile](https://protonk.github.io/redsky/profiles/) or link directly to [firline](https://protonk.github.io/redsky/firline/) or [monkey's birthday](https://protonk.github.io/redsky/monkeys-birthday/). The root stays on firline and still accepts bookmarks such as `?profile=monkeys-birthday`. Each dedicated path fixes the profile. Use the browser's Back action to return to the chooser.
+[See the collection](https://protonk.github.io/redsky/paintings/) or link directly to [firline](https://protonk.github.io/redsky/firline/) or [monkey's birthday](https://protonk.github.io/redsky/monkeys-birthday/). The [front page](https://protonk.github.io/redsky/) and collection use the public settings. Append experimental parameters to the individual painting’s URL. Its path determines the profile.
 
 [profiles.js](../site/profiles.js) holds the starting values. Query parameters can override them. The developer console, raw view and recording tools work in both profiles. For example, [pause over the reef](https://protonk.github.io/redsky/monkeys-birthday/?dev&paused) or [inspect the incoming light](https://protonk.github.io/redsky/monkeys-birthday/?raw). A bookmark includes the profile. The painter sees the same interface for either view.
 
@@ -12,7 +12,7 @@ The defaults and numerical checks below describe firline. See [the island study]
 
 ## Studies
 
-[Swatch](https://protonk.github.io/redsky/studies/) · [Column](https://protonk.github.io/redsky/studies/column.html) · [Dark pool](https://protonk.github.io/redsky/studies/light.html) · [Rules, units and limits](studies.md)
+[Catalogue](https://protonk.github.io/redsky/studies/) · [Swatch](https://protonk.github.io/redsky/studies/swatch.html) · [Column](https://protonk.github.io/redsky/studies/column.html) · [Dark pool](https://protonk.github.io/redsky/studies/light.html) · [Rules, units and limits](studies.md)
 
 [The clearing](https://protonk.github.io/redsky/studies/clearing.html) lets you inspect an archived passage, repeat a brush intervention or run it from scratch. The [visit notes](sittings/clearing.md) give the measurements and corrections.
 
@@ -97,11 +97,11 @@ The pool cell comes from the displaced entry point. Use `redsky.world.pool.read(
 | `pitch`, `grain`, `gain` | 2.9, 1, 1 | Contact spacing in buffer pixels, surface texture and exposure multiplier |
 | `raw`, `resolution` | absent, 1440 | Show the unpainted reference, longest buffer side in pixels |
 
-Use [a faster sun](https://protonk.github.io/redsky/?sun=90) to look through dawn in roughly twelve seconds. This changes the relative rate explicitly. The [root](https://protonk.github.io/redsky/) keeps the ordinary solar rate.
+Use [a faster sun](https://protonk.github.io/redsky/firline/?sun=90) to look through dawn in roughly twelve seconds. This changes the relative rate explicitly. The [ordinary painting](https://protonk.github.io/redsky/firline/) keeps the ordinary solar rate.
 
 ## Repeat an intervention
 
-Empty numeric URL fields keep their defaults. Explicit zeros work within the permitted range. Malformed pigment inventories fall back to the normal stock of eight pigments. An unknown profile link opens the chooser.
+Empty numeric URL fields keep their defaults. Explicit zeros work within the permitted range. Malformed pigment inventories fall back to the normal stock of eight pigments.
 
 `redsky.controls()` returns a copy of the live values. A change takes effect on the next step. The method rejects the entire change if any field is unknown, non-finite or out of range. Clock multipliers run from 0 to 32, or 600 for the sun. Wind runs from 0 to 14 m/s, humidity adjustment from −0.6 to 0.4 and surface temperature from −20 to 45 °C. Opacity runs from 0 to 24 and gain from 0.01 to 100. Exchange is a boolean.
 
@@ -121,7 +121,7 @@ The bookmark stores initial settings, frame count, final buffer dimensions, chan
 
 ## One optical history
 
-For an economical comparison use [this small canvas](https://protonk.github.io/redsky/?dev&paused&resolution=640&sun=130&weather=4&sea=1). A recording starts a separate morning at time zero with the current rates and forcing. The running experiment remains paused. Stride is in 1/30 s solver ticks. Only the light samples and the elapsed paint intervals go to the painters. A sparse recording omits the intervening contacts deliberately. It is a new experiment.
+For an economical comparison use [this small canvas](https://protonk.github.io/redsky/firline/?dev&paused&resolution=640&sun=130&weather=4&sea=1). A recording starts a separate morning at time zero with the current rates and forcing. The running experiment remains paused. Stride is in 1/30 s solver ticks. Only the light samples and the elapsed paint intervals go to the painters. A sparse recording omits the intervening contacts deliberately. It is a new experiment.
 
 ```js
 const tape = redsky.record(19,20)
@@ -166,7 +166,7 @@ W=960 H=600 TAPE=19,20 node experiments/browser.cjs 'sun=130&weather=4&sea=1' fi
 ENGINE=chromium W=480 H=975 CHECK=1 node experiments/browser.cjs '' phone.png
 ```
 
-`SECONDS_RUN` advances the live painter before the still. `INDEX` selects a zero-based tape exposure. `CHECK=1` runs a short intervention, exercises two canvases, tests replay across resizes and checks public links with and without scripting. The intervention changes the rates, so run the still experiment separately. To test the packaged site, run `node experiments/pages.mjs` first and set `PAGES=1` to verify that all modules use one release key. The optional `POSTER` path exports the fallback JPEG.
+The headless script accepts `profile=monkeys-birthday` to choose the corresponding page. `SECONDS_RUN` advances the live painter before the still. `INDEX` selects a zero-based tape exposure. `CHECK=1` runs a short intervention, exercises two canvases, tests replay across resizes and checks public links with and without scripting. The intervention changes the rates, so run the still experiment separately. To test the packaged site, run `node experiments/pages.mjs` first and set `PAGES=1` to verify that all modules use one release key. The optional `POSTER` path exports the fallback JPEG.
 
 The one-hour run tests the solvers with the inlet enabled, independently of display and painting. At seed 61 it started at 1.07642794774 m³ and admitted 0.00007593947 m³. There was no outflow in this run. The maximum absolute inventory error at one-second observations was 4.32 × 10⁻¹⁵ m³ or less. The shorter test explicitly exercises both discharge signs. These figures concern this grid and these initial conditions.
 
@@ -176,6 +176,7 @@ The short Node checks are listed in the [Pages workflow](../.github/workflows/pa
 
 ```sh
 node experiments/pages.mjs
+node experiments/entrance.cjs
 node experiments/studies.cjs
 node experiments/atmosphere.mjs --long
 node experiments/work.mjs --long

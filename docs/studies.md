@@ -1,8 +1,8 @@
 # Three studies for Red Sky
 
-The studies run in a separate browser tab. They use the painting’s modules and leave the visitor’s canvas alone. The interface changes the conditions of a repeatable trial. It never sends object identities to the painter.
+The [illustrated catalogue](https://protonk.github.io/redsky/studies/) opens each study on its own page. The fourth study has its own [field notes](sittings/clearing.md). They use the painting’s modules and leave the visitor’s canvas alone. The interface changes the conditions of a repeatable trial. It never sends object identities to the painter.
 
-## I · [A brush on ochre](https://protonk.github.io/redsky/studies/)
+## I · [A brush on ochre](https://protonk.github.io/redsky/studies/swatch.html)
 
 Run `node experiments/film.mjs`. In the browser the pass selector stops the experiment after any of its three operations. Set the rest interval before the second pass. The graph measures the central tuft. The ledger sums the whole brush. A flat handle imposes the same travel on adjacent tufts with individual charges and a transverse pressure profile. Apart from that shared motion the tufts are independent.
 

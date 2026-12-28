@@ -18,7 +18,7 @@ print(session["capabilities"])
 root = "/session/" + session["sessionId"]
 try:
     driver(root+"/window/rect", {"width":1280, "height":850})
-    driver(root+"/url", {"url":"http://127.0.0.1:8617/?dev"})
+    driver(root+"/url", {"url":"http://127.0.0.1:8617/firline/?dev"})
     def run(script):
         return driver(root+"/execute/sync",{"script":script, "args":[]})
     for _ in range(60):

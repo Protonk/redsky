@@ -1,0 +1,107 @@
+// Walk the packaged or deployed site at its actual repository prefix.
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const fs = require('node:fs');
+const { webkit, chromium } = require('playwright');
+const root = process.env.LIVE ? 'https://protonk.github.io/redsky/' : 'https://redsky.test/redsky/';
+const engine = process.env.ENGINE === 'chromium' ? chromium : webkit;
+const stills = process.env.STILLS;
+
+async function visit(b, width, height, js = true) {
+  const p = await b.newPage({ viewport: { width, height }, javaScriptEnabled: js });
+  const errors = [], versions = new Set();
+  p.on('pageerror', (e) => errors.push(e.message));
+  p.on('response', (r) => {
+    if (r.status() >= 400) errors.push([r.status(), r.url()]);
+  });
+  p.on('request', (r) => {
+    const u = new URL(r.url());
+    if (u.pathname.endsWith('.js')) versions.add(u.searchParams.get('v'));
+  });
+  if (!process.env.LIVE) {
+    await p.route('**/*', (r) => {
+      const url = new URL(r.request().url());
+      if (!url.href.startsWith(root)) return r.abort();
+      const name = url.pathname.slice('/redsky/'.length);
+      return r.fulfill({
+        path: path.join(__dirname, '../dist', name, url.pathname.endsWith('/') ? 'index.html' : ''),
+      });
+    });
+  }
+  async function check(name) {
+    await p.waitForLoadState();
+    assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), width, name);
+    assert.ok(
+      await p.evaluate(() =>
+        !globalThis.redsky && Array.from(document.images).every((i) => i.naturalWidth > 0)
+      ),
+      name,
+    );
+    if (stills && js) {
+      fs.mkdirSync(stills, { recursive: true });
+      await p.screenshot({ path: path.join(stills, name + '-' + width + '.png'), fullPage: true });
+    }
+  }
+  async function watch(count) {
+    if (!js) return;
+    await p.waitForFunction((n) => document.querySelectorAll('canvas[width]').length === n, count);
+    const moved = await p.evaluate(async () => {
+      const all = Array.from(document.querySelectorAll('canvas'));
+      const first = all.map((c) => c.toDataURL());
+      await new Promise((resolve) => setTimeout(resolve, 700));
+      return all.every((c, i) => first[i] !== c.toDataURL() && !c.getContext('webgl2').getError());
+    });
+    assert.ok(moved, p.url());
+  }
+  const follow = async (where, href) => {
+    await p.locator(where).first().click();
+    await p.waitForURL(root + href);
+  };
+  await p.goto(root + 'studies/');
+  await check('studies');
+  assert.equal(versions.size, 0);
+  assert.equal(await p.locator('input,button,select,canvas,script').count(), 0);
+  if (js) {
+    for (
+      const [id, file] of [['paint', 'swatch'], ['water', 'column'], ['light', 'light'], ['hand', 'clearing']]
+    ) {
+      await follow('#' + id + ' figure a', 'studies/' + file + '.html');
+      await check(file);
+      assert.ok(await p.locator('input,select').count());
+      await follow('header a[href*="#"]', 'studies/#' + id);
+    }
+  }
+  await p.goto(root);
+  await watch(1);
+  await check('home');
+  await follow('.front figcaption a', 'firline/');
+  await watch(1);
+  assert.ok(await p.evaluate(() => !document.body.innerText.trim()));
+  await p.goBack();
+  await follow('#paintings a', 'paintings/');
+  await watch(2);
+  await check('paintings');
+  await follow('.collection a[href="../monkeys-birthday/"]', 'monkeys-birthday/');
+  await watch(1);
+  assert.match(await p.title(), /monkey/);
+  await p.goBack();
+  await follow('header a', '');
+  await follow('#studies a', 'studies/');
+  assert.deepEqual(errors, []);
+  if (js) assert.ok(versions.size === 1 && !versions.has(null));
+  console.log({ root, width, js, versions: [...versions] });
+  await p.close();
+}
+(async () => {
+  const b = await engine.launch(engine === webkit ? {} : { args: ['--enable-unsafe-swiftshader'] });
+  try {
+    await visit(b, 1250, 830);
+    await visit(b, 393, 852);
+    await visit(b, 360, 780, false);
+  } finally {
+    await b.close();
+  }
+})().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

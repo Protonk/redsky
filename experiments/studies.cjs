@@ -2,6 +2,7 @@
 const { webkit, chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const path = require('node:path');
+const fs = require('node:fs');
 async function run() {
   const type = process.env.ENGINE === 'chromium' ? chromium : webkit;
   const browser = await type.launch(type === webkit ? {} : { args: ['--enable-unsafe-swiftshader'] });
@@ -23,14 +24,24 @@ async function run() {
       assert.deepEqual(errors, []);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 376);
     };
-    await open('index');
+    // The catalogue uses actual observations, independently of the running studies.
+    const plate = async (id, file) => {
+      if (!process.argv.includes('--plates')) return;
+      const png = await page.locator('#' + id).evaluate((c) => c.toDataURL());
+      fs.writeFileSync(
+        path.join(__dirname, '../site/studies/plates', file + '.png'),
+        Buffer.from(png.split(',')[1], 'base64'),
+      );
+    };
+    await open('swatch');
     await page.selectOption('#stage', '3');
+    await plate('paint', 'glaze');
     await page.locator('#wait').fill('480');
     assert.match(await page.innerText('#result'), /0\.000/);
     await page.locator('#white').fill('20');
     assert.match(await page.innerText('#chips'), /74/);
     await open('clearing');
-    const record = async (n) =>
+    const record = (n) =>
       page.waitForFunction(
         (n) => document.querySelector('#status').textContent.includes('at ' + n + ' of'),
         n,
@@ -50,13 +61,15 @@ async function run() {
     assert.match(await page.innerText('#site'), /μm/);
     await page.click('#raw');
     await open('column');
-    const release = async (ticks, contrast = '.12') =>
+    const release = (ticks, contrast = '.12') =>
       page.evaluate(([t, c]) => {
         document.querySelector('#ticks').value = t;
         document.querySelector('#contrast').value = c;
         return study.update();
       }, [ticks, contrast]);
-    const same = await release(0), still = await release(12, '0'), step = await release(1);
+    const same = await release(0);
+    await plate('chart', 'column');
+    const still = await release(12, '0'), step = await release(1);
     assert.equal(same.changed + same.marks + still.changed + still.marks, 0);
     assert.ok(step.changed > 0 && Math.abs(step.delta - step.prediction) < 1e-15);
     let witness = step;
@@ -72,6 +85,8 @@ async function run() {
     }
     console.log('Column', step);
     await open('light');
+    await plate('before', 'rest');
+    await plate('after', 'raised');
     for (const id of ['firline', 'monkeys-birthday']) {
       const result = await page.evaluate((id) => {
         document.querySelector('#profile').value = id;

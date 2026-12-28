@@ -6,7 +6,7 @@ import time
 
 port = 8619
 page = b"""<!doctype html><style>body{margin:0;background:#19212e}iframe{border:0;width:100vw;height:100vh;display:block}</style>
-<iframe src="/?dev"></iframe>
+<iframe src="/firline/?dev"></iframe>
 <script>
 const child=document.querySelector('iframe')
 child.onload=async()=>{

@@ -6,11 +6,10 @@
 }
 body{margin:0 auto;max-width:1010px;padding:0 clamp(15px,4vw,54px) 3em}
 a{color:var(--umber);text-underline-offset:.2em}
-header,nav,.controls{display:flex;flex-wrap:wrap;gap:1em;align-items:center}
-header{justify-content:space-between;border-bottom:1px solid var(--line);padding:22px 0;margin-bottom:2.4em;font-size:14px}
-header>a{font:italic 25px Georgia;color:var(--ink);text-decoration:none}
-nav a{text-decoration:none}
-nav a[aria-current],nav a:hover,nav a:focus-visible{color:var(--ink);text-decoration:underline}
+header{padding:1.8rem 0 2rem;font:17px Georgia,serif;color:#8c887f}
+header a{color:var(--ink);margin-right:.3rem}
+header a+a{margin-left:.3rem}
+.controls{display:flex;flex-wrap:wrap;align-items:center}
 h1,h2,p{font:20px/1.45 Georgia,serif;max-width:37em;margin:.6em 0}
 h1,h2{line-height:1.09;letter-spacing:-.035em}
 h1{font-size:clamp(39px,6vw,66px);margin:.16em 0}
@@ -39,7 +38,7 @@ details{margin:1em 0}
 .chips div{height:65px;display:flex;align-items:center;justify-content:center}
 .chips div:nth-child(-n+5){height:auto;align-items:end;padding-bottom:.5em}
 @media(max-width:600px){
- header{margin-bottom:1.4em;gap:12px}header,nav{font-size:13px}nav{gap:1em}
+ header{padding:1.4rem 0;}
  p{font-size:18px}.grid{grid-template-columns:1fr;gap:0}
  table,.chips{font-size:12px}th,td{padding:.45em .12em}
  .controls{font-size:14px}

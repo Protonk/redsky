@@ -1,15 +1,73 @@
 <!doctype html>
-<!-- Generated from site/profiles.js by node experiments/pages.mjs --write -->
-<html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#19212e">
-<title>Red Sky · firline</title>
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="./painting.css">
+<html lang="en" data-entrance>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Red Sky · A moving painting</title>
+  <meta name="description" content="A forest comes down to the sea. A moving painting in oil, with studies of light, water and the hand.">
+  <meta property="og:title" content="Red Sky">
+  <meta property="og:description" content="A moving painting">
+  <meta property="og:image" content="https://protonk.github.io/redsky/before.jpg">
+  <meta property="og:image:alt" content="Firline, daybreak over a tide pool">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./page.css">
+</head>
 <body>
-<canvas role="img" aria-label="Daybreak over a tide pool at the edge of a maritime forest"></canvas>
-<noscript><style>canvas { display: none }</style><img src="./before.jpg" alt="Daybreak over a tide pool at the edge of a maritime forest, still image" style="object-position:35% 50%"></noscript>
-<script type="module">import './painting.js'</script>
+<main>
+  <header>
+    <h1>Red Sky</h1>
+    <p>A moving painting</p>
+  </header>
+
+  <figure class="front">
+    <div class="plate" data-painting="firline">
+      <img src="./before.jpg" alt="Daybreak over a tide pool at the edge of a maritime forest" style="object-position:35% 50%">
+    </div>
+    <figcaption>
+      <span><b>Figure 1.</b> <i>Firline.</i> A maritime forest before sunrise.</span>
+      <a href="./firline/">Full view</a>
+    </figcaption>
+  </figure>
+
+  <article>
+    <section id="firline">
+      <h2>0. Firline</h2>
+      <p>The observer is sitting a little over a metre above a tide pool. The sun is three degrees below the horizon. It will rise in about eighteen minutes.</p>
+      <p>There is already some light in the upper atmosphere.</p>
+    </section>
+
+    <section id="paintings">
+      <h2>1. Red Sky</h2>
+      <p>The wind that moves the branches belongs to the atmosphere in which the clouds form. The surface of the water determines which parts of that atmosphere we can see from the shore.</p>
+      <p>A second calculation concerns oil paint. A painter observes the light arriving from the landscape and works on a persistent canvas. Its brushes carry paint from one place to another. The paint dries.</p>
+      <p>The painter does not know what a tree is.</p>
+      <p><a href="./paintings/">See the paintings together</a></p>
+    </section>
+
+    <section id="studies">
+      <h2>2. Studies</h2>
+      <p>How far can a loaded brush travel? What can we learn about a current by watching the height of the water? What happens to a painting when a cloud disappears?</p>
+      <p><a href="./studies/">Visit the studies</a></p>
+    </section>
+
+    <section id="lean">
+      <h2>3. Lean</h2>
+      <p>Part of the motion of the tide pool comes from a solution of the Navier–Stokes equations studied in <a href="https://protonk.github.io/a-pulso/"><i>A pulso</i></a>.</p>
+      <p>Two columns of water can agree in their layer averages and kinetic energy and still deliver different amounts of water to a neighbouring cell.</p>
+      <p>Here is a special case in Lean. Hold the other flows fixed and measure the rise in units that give the current a weight of one.</p>
+      <pre><code>example (a b t : ℝ) (hb : b ≠ 0) (ht : 0 &lt; t) :
+    let rise := fun u =>
+      (Column.measure (PeriodicIVP.flow.value u t)).1
+    rise (adjusted a b (reflect b)) ≠
+      rise (Column.profile a b) := by
+  simpa using (hidden a b 1 1 0 t hb
+    one_pos one_pos ht).2.2</code></pre>
+      <p>The <a href="https://github.com/Protonk/redsky/blob/main/formal/Face.lean">proof</a> concerns one mixing step. Whether the difference survives refraction and leaves a mark in paint is a question for the <a href="./studies/#water">water study</a>.</p>
+    </section>
+  </article>
+</main>
+<footer><a href="https://github.com/Protonk/redsky">Red Sky on GitHub</a>
+  <a href="https://github.com/Protonk/redsky/tree/main/formal">Lean sources</a></footer>
+<script type="module">import './plates.js'</script>
 </body>
 </html>

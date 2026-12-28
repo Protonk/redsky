@@ -1,6 +1,6 @@
 # First sitting
 
-[Watch](https://protonk.github.io/redsky/) · [The instruments](model.md) · [Experiments](studio.md)
+[Watch](https://protonk.github.io/redsky/firline/) · [The instruments](model.md) · [Experiments](studio.md)
 
 The eye is low enough that a few inches of rock can hide a stretch of sea. A point of land enters from the left. The pool cuts across the line of sight to the open water. The picture has three different distances at which a horizontal mark could disappear.
 

@@ -7,9 +7,9 @@ const save = (file, url) => fs.writeFileSync(file, Buffer.from(url.split(',')[1]
 
 // Exercise an independent, manually stepped instance alongside the page's painting.
 async function checkInstances() {
-  const { createPainting } = await import('./main.js');
-  const { settingsFrom } = await import('./settings.js');
-  const { getProfile } = await import('./profiles.js');
+  const { createPainting } = await import('../main.js');
+  const { settingsFrom } = await import('../settings.js');
+  const { getProfile } = await import('../profiles.js');
   const live = globalThis.redsky;
   const snapshot = (r) => {
     const { png, account, mark } = r.capture();
@@ -123,7 +123,10 @@ async function run() {
     };
     await page.route('**/*', serve);
     const file = process.argv[3] || 'redsky.png';
-    await page.goto('https://redsky.test/?dev&paused&' + (process.argv[2] || ''));
+    const { getProfile } = await import('../site/profiles.js');
+    const args = new URLSearchParams(process.argv[2] || '');
+    const { id } = getProfile(args.get('profile'));
+    await page.goto('https://redsky.test/' + id + '/?dev&paused&' + args);
     await page.waitForFunction(() => globalThis.redsky, null, { timeout: 15000 });
     const result = await page.evaluate(({ seconds, check, tape, index }) => {
       const r = globalThis.redsky;
@@ -218,7 +221,7 @@ async function run() {
         viewport: { width: 393, height: 852 },
       });
       await quiet.route('**/*', serve);
-      await quiet.goto('https://redsky.test/profiles/');
+      await quiet.goto('https://redsky.test/paintings/');
       await quiet.locator('a[href="../monkeys-birthday/"]').click();
       await quiet.locator('img').waitFor();
       assert.ok(
@@ -228,9 +231,7 @@ async function run() {
       );
       assert.ok(await quiet.locator('canvas').isHidden());
       await quiet.close();
-      await page.goto('https://redsky.test/?profile=typo');
-      await page.waitForURL('https://redsky.test/profiles/');
-      await page.goto('https://redsky.test/?dev&paused&painter=C&stock=1,2&speed&gain');
+      await page.goto('https://redsky.test/firline/?dev&paused&painter=C&stock=1,2&speed&gain');
       await page.waitForFunction(() => !!globalThis.redsky);
       assert.deepEqual(
         await page.evaluate(
@@ -238,7 +239,7 @@ async function run() {
         ),
         ['C', 1, 1],
       );
-      await page.goto('https://redsky.test/');
+      await page.goto('https://redsky.test/firline/');
       await page.waitForFunction(() => document.querySelector('canvas')?.hasAttribute('width'));
       assert.ok(
         await page.evaluate(() =>
@@ -248,11 +249,11 @@ async function run() {
       );
       // A stale module can show the right title while rendering the wrong world.
       for (const [id, elevation] of [['monkeys-birthday', 35], ['firline', -3]]) {
-        await page.goto('https://redsky.test/profiles/');
+        await page.goto('https://redsky.test/paintings/');
         await page.locator('nav a[href="../' + id + '/"]').click();
         await page.waitForFunction(() => document.querySelector('canvas')?.hasAttribute('width'));
         assert.equal(page.url(), 'https://redsky.test/' + id + '/');
-        for (const link of [page.url() + '?', 'https://redsky.test/?profile=' + id + '&']) {
+        for (const link of [page.url() + '?', page.url() + '?profile=wrong&']) {
           await page.goto(link + 'dev&paused');
           await page.waitForFunction(() => !!globalThis.redsky);
           const actual = await page.evaluate(() => [redsky.world.profile.id, redsky.world.sun.angle]);

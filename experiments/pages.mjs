@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { accessSync, cpSync, globSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { getProfile, profiles } from '../site/profiles.js';
+import { profiles } from '../site/profiles.js';
 
 const entries = Object.values(profiles);
 const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
@@ -14,7 +14,7 @@ const page = (title, css, body, id = '') =>
 <html lang="en"${id ? ' data-profile="' + id + '"' : ''}>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#19212e">
+<meta name="theme-color" content="${id ? '#19212e' : '#ffffff'}">
 <title>Red Sky · ${escape(title)}</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="${css}">
@@ -38,18 +38,42 @@ for (const [id, p] of Object.entries(profiles)) {
 const poster = (p, base, alt) =>
   `<img src="${base}${escape(p.poster)}" alt="${escape(alt)}" style="object-position:${p.focus}% 50%">`;
 const links = entries.map((p) =>
-  `  <a href="../${p.id}/" aria-label="${escape(p.name)}, ${escape(p.description)}">
-    ${poster(p, '../', '')}
-    <span>${escape(p.name)}</span>
-  </a>`
+  `    <a href="../${p.id}/">
+      <span class="plate" data-painting="${p.id}">${poster(p, '../', p.description)}</span>
+      ${escape(p.name)}
+    </a>`
 );
-emit(
-  'site/profiles/index.html',
-  page(
-    'Choose a painting',
-    './chooser.css',
-    '<nav aria-label="Red Sky paintings">\n' + links.join('\n') + '\n</nav>',
-  ),
+const collection = page(
+  'Paintings',
+  '../page.css',
+  `<main>
+  <header><a href="../">Red Sky</a><h1>Paintings</h1></header>
+  <nav class="collection" aria-label="Full views">
+${links.join('\n')}
+  </nav>
+</main>
+<script type="module">import '../plates.js'</script>`,
+);
+emit('site/paintings/index.html', collection);
+
+for (const p of entries) {
+  const body = `<canvas role="img" aria-label="${escape(p.description)}"></canvas>
+<noscript><style>canvas { display: none }</style>${
+    poster(p, '../', p.description + ', still image')
+  }</noscript>
+<script type="module">import '../painting.js'</script>`;
+  emit('site/' + p.id + '/index.html', page(p.name, '../painting.css', body, p.id));
+}
+
+const front = readFileSync('site/index.html', 'utf8');
+const excerpt = front.match(/<pre><code>(.*?)<\/code><\/pre>/s)[1].replaceAll('&lt;', '<');
+assert.ok(
+  readFileSync('formal/Face.lean', 'utf8').includes(excerpt),
+  'The front page example must match Face.lean',
+);
+assert.ok(
+  !readFileSync('site/studies/index.html', 'utf8').includes('<script'),
+  'The catalogue should be static',
 );
 
 // Pages caches modules independently. Each import map gives the entire graph
@@ -58,28 +82,14 @@ const modules = globSync('**/*.js', { cwd: 'site' }).map((file) => file.replaceA
 const hash = createHash('sha256');
 for (const file of modules) hash.update(file).update(readFileSync('site/' + file));
 const revision = hash.digest('hex').slice(0, 16);
-const pages = [getProfile(), ...entries].map((p, i) => {
-  const id = i ? p.id : '', base = i ? '../' : './';
-  const file = id ? id + '/index.html' : 'index.html';
-  const start = `<script type="module">import '${base}painting.js'</script>`;
-  const body = `<canvas role="img" aria-label="${escape(p.description)}"></canvas>
-<noscript><style>canvas { display: none }</style>${
-    poster(p, base, p.description + ', still image')
-  }</noscript>
-${start}`;
-  const html = page(p.name, base + 'painting.css', body, id);
-  emit('site/' + file, html);
+const pages = [];
+for (const file of globSync('**/*.html', { cwd: 'site' })) {
+  const src = readFileSync('site/' + file, 'utf8');
+  const tag = '<script type="module">';
+  if (!src.includes(tag)) continue;
+  const base = file.includes('/') ? '../'.repeat(file.split('/').length - 1) : './';
   const imports = {};
   for (const module of modules) imports[base + module] = base + module + '?v=' + revision;
-  const map = '<script type="importmap">' + JSON.stringify({ imports }) + '</script>';
-  return { file, html: html.replace(start, map + '\n' + start) };
-});
-for (const name of globSync('*.html', { cwd: 'site/studies' })) {
-  const file = 'studies/' + name;
-  const src = readFileSync('site/' + file, 'utf8');
-  const imports = {};
-  for (const module of modules) imports['../' + module] = '../' + module + '?v=' + revision;
-  const tag = '<script type="module"';
   const map = '<script type="importmap">' + JSON.stringify({ imports }) + '</script>';
   pages.push({ file, html: src.replace(tag, map + '\n' + tag) });
 }
@@ -102,7 +112,7 @@ for (const { file, html } of pages) {
   }
 }
 console.log(
-  'Verified chooser, root and',
+  'Verified article, collection, catalogue and',
   entries.length,
   'profiles with',
   modules.length,
