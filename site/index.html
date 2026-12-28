@@ -55,13 +55,17 @@
       <p>Part of the motion of the tide pool comes from a solution of the Navier–Stokes equations studied in <a href="https://protonk.github.io/a-pulso/"><i>A pulso</i></a>.</p>
       <p>Two columns of water can agree in their layer averages and kinetic energy and still deliver different amounts of water to a neighbouring cell.</p>
       <p>Here is a special case in Lean. Hold the other flows fixed and measure the rise in units that give the current a weight of one.</p>
-      <pre><code>example (a b t : ℝ) (hb : b ≠ 0) (ht : 0 &lt; t) :
+      <pre><code>example (a b t : ℝ)
+    (hb : b ≠ 0) (ht : 0 &lt; t) :
     let rise := fun u =>
-      (Column.measure (PeriodicIVP.flow.value u t)).1
+      let v :=
+        PeriodicIVP.flow.value u t
+      (Column.measure v).1
     rise (adjusted a b (reflect b)) ≠
       rise (Column.profile a b) := by
-  simpa using (hidden a b 1 1 0 t hb
-    one_pos one_pos ht).2.2</code></pre>
+  simpa using
+    (hidden a b 1 1 0 t hb
+      one_pos one_pos ht).2.2</code></pre>
       <p>The <a href="https://github.com/Protonk/redsky/blob/main/formal/Face.lean">proof</a> concerns one mixing step. Whether the difference survives refraction and leaves a mark in paint is a question for the <a href="./studies/#water">water study</a>.</p>
     </section>
   </article>

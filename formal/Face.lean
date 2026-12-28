@@ -62,12 +62,16 @@ theorem hidden (a b h ratio other t : ℝ) (hb : b ≠ 0) (hh : 0 < h)
   simp [reflect, hb]
 
 -- The example on the front page, with unit h and ratio and zero background rise.
-example (a b t : ℝ) (hb : b ≠ 0) (ht : 0 < t) :
+example (a b t : ℝ)
+    (hb : b ≠ 0) (ht : 0 < t) :
     let rise := fun u =>
-      (Column.measure (PeriodicIVP.flow.value u t)).1
+      let v :=
+        PeriodicIVP.flow.value u t
+      (Column.measure v).1
     rise (adjusted a b (reflect b)) ≠
       rise (Column.profile a b) := by
-  simpa using (hidden a b 1 1 0 t hb
-    one_pos one_pos ht).2.2
+  simpa using
+    (hidden a b 1 1 0 t hb
+      one_pos one_pos ht).2.2
 
 end RedSky

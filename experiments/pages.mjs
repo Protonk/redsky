@@ -76,6 +76,27 @@ assert.ok(
   'The catalogue should be static',
 );
 
+// Internal links work on a plain static server and at the Pages prefix.
+// A removed page must not keep passing because it survives in an old dist/.
+function checkLinks(file, source) {
+  const base = new URL(file, 'https://redsky.test/redsky/');
+  for (const [, reference] of source.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    const url = new URL(reference, base);
+    if (url.origin !== base.origin) continue;
+    assert.ok(url.pathname.startsWith('/redsky/'), file + ' escapes the repository prefix');
+    const name = url.pathname.slice('/redsky/'.length) + (url.pathname.endsWith('/') ? 'index.html' : '');
+    const dest = 'site/' + name;
+    accessSync(dest);
+    if (url.hash && name.endsWith('.html')) {
+      const id = decodeURIComponent(url.hash.slice(1));
+      assert.ok(
+        readFileSync(dest, 'utf8').includes('id="' + id + '"'),
+        file + ' has a missing target ' + reference,
+      );
+    }
+  }
+}
+
 // Pages caches modules independently. Each import map gives the entire graph
 // the same release key, including dynamic imports and nested shader modules.
 const modules = globSync('**/*.js', { cwd: 'site' }).map((file) => file.replaceAll('\\', '/')).sort();
@@ -85,6 +106,7 @@ const revision = hash.digest('hex').slice(0, 16);
 const pages = [];
 for (const file of globSync('**/*.html', { cwd: 'site' })) {
   const src = readFileSync('site/' + file, 'utf8');
+  checkLinks(file, src);
   const tag = '<script type="module">';
   if (!src.includes(tag)) continue;
   const base = file.includes('/') ? '../'.repeat(file.split('/').length - 1) : './';

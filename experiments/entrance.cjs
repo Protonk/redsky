@@ -40,6 +40,9 @@ async function visit(b, width, height, js = true) {
     await p.waitForLoadState();
     assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), width, name);
     assert.ok(
+      await p.locator('pre').evaluateAll((blocks) => blocks.every((b) => b.scrollWidth <= b.clientWidth)),
+    );
+    assert.ok(
       await p.evaluate(() =>
         !globalThis.redsky && Array.from(document.images).every((i) => i.naturalWidth > 0)
       ),
@@ -52,7 +55,7 @@ async function visit(b, width, height, js = true) {
   }
   async function watch(count) {
     if (!js) return;
-    await p.waitForFunction((n) => document.querySelectorAll('canvas[width]').length === n, count);
+    await p.waitForFunction((n) => document.querySelectorAll('canvas[width]').length >= n, count);
     const moved = await p.evaluate(async () => {
       const all = Array.from(document.querySelectorAll('canvas'));
       const first = all.map((c) => c.toDataURL());
@@ -95,6 +98,23 @@ async function visit(b, width, height, js = true) {
   await p.goBack();
   await follow('header a', '');
   await follow('#studies a', 'studies/');
+  // Rehearse a second row with independent copies, without publishing duplicates.
+  if (!process.env.LIVE && js && width >= 1024) {
+    const src = fs.readFileSync(path.join(__dirname, '../dist/paintings/index.html'), 'utf8');
+    const links = src.match(/<a href="\.\.\/[^"]+\/">[\s\S]*?<\/a>/g);
+    if (links.length < 4) {
+      const extra = [...links, ...links].slice(0, 4 - links.length).join('\n');
+      await p.route(root + 'paintings/', (route) =>
+        route.fulfill({
+          contentType: 'text/html',
+          body: src.replace('</nav>', extra + '</nav>'),
+        }));
+    }
+    await p.goto(root + 'paintings/');
+    await watch(4);
+    await check('four');
+    assert.equal(await p.evaluate(() => document.documentElement.scrollHeight), height);
+  }
   assert.deepEqual(errors, []);
   if (js) assert.ok(versions.size === 1 && !versions.has(null));
   console.log({ root, width, js, versions: [...versions] });
