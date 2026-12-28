@@ -24,7 +24,7 @@ vec4 surfaceData=vec4(0),reflectedData=vec4(0),throughData=vec4(0),hitData=vec4(
 #endif
 uniform float eye;
 ` + transport + coastal + `
-#ifdef LEDGE
+#ifdef MARINE
 float rangeM=limit;
 #ifdef READ_RAY
 vec4 returnPath=vec4(0.),foamLayer=vec4(0.);
@@ -35,7 +35,7 @@ float rand(vec2 p){return texture(detail,vec3(p,.374)).r;}
 vec3 distant(vec3 d){
   vec2 st=address(d);
   vec3 light=texture(sky,st).rgb;
-#ifdef LEDGE
+#ifdef MARINE
   return light;
 #else
   float x=d.x/d.z, y=d.y/d.z;
@@ -55,10 +55,13 @@ vec3 distant(vec3 d){
 #endif
 #endif
 }
+#ifdef DESERT
+float slopeVariance=0.;
+#endif
 vec3 environment(vec3 p, vec3 d,float level) {
   // Project the reflected ray from the mirrored eye, correcting for parallax at 12 m.
   vec2 slope=d.xy/max(.1,d.z);
-#ifdef LEDGE
+#ifdef MARINE
   // Start on the unrefracted mirror ray. Use the measured depth to
   // correct parallax from a tilted facet, rejecting hits behind it.
   vec2 origin=vec2(center.x,1.-center.y);
@@ -78,16 +81,48 @@ vec3 environment(vec3 p, vec3 d,float level) {
 #ifdef READ_RAY
   reflectedRay=vec4(d,covered?1.:0.);
 #endif
-#ifdef LEDGE
+#ifdef MARINE
   vec3 r=vec3(d.x,abs(d.y),d.z);
   // From the wave onward the atmosphere starts at p. Reusing the sky
   // seen from the seat would integrate the nearby fog twice at grazing.
+#ifdef DESERT
+  // Integrate the reflected headland over the slopes missing at this
+  // footprint. Reflection doubles the angular spread. Use the mean
+  // height of the intercepted rays to trace one representative path.
+  float sigma=2.*sqrt(.5*slopeVariance);
+  vec4 hits=vec4(0.);
+  float count=0.;
+  for(int i=0;i<15;i++){
+    float k=float(i);
+    vec2 q=sqrt((k+.5)/15.)*vec2(cos(2.39996*k),sin(2.39996*k));
+    vec2 uvM=st+vec2(max(.08,r.y),1.)*q*2.*sigma/size;
+    vec4 hit=texture(mirror,uvM);
+    if(hit.a>p.z && all(greaterThan(uvM,vec2(.0))) && all(lessThan(uvM,vec2(1.)))){
+      hits+=hit;
+      count+=1.;
+    }
+  }
+  vec4 path=airPath(p,r,limit);
+  vec3 reflected=path.rgb+path.a*texture(upper,address(r)).rgb;
+  if(count>0.){
+    hits/=count;
+    vec4 foot=airPath(p,r,(hits.a-p.z)/max(.01,r.z));
+    reflected=mix(reflected,foot.rgb+foot.a*hits.rgb,count/15.);
+    path=mix(path,foot,count/15.);
+  }
+#ifdef READ_RAY
+  returnPath=path;
+  reflectedRay=vec4(r,count/15.);
+#endif
+  return reflected;
+#else
   vec4 path=airPath(p,r,covered?(trees.a-p.z)/max(.01,r.z):limit);
 #ifdef READ_RAY
   returnPath=path;
   reflectedRay.xyz=r;
 #endif
   return path.rgb+path.a*(covered?trees.rgb:texture(upper,address(r)).rgb);
+#endif
 #else
   if(covered) return trees.rgb;
   return distant(vec3(d.x,abs(d.y),d.z));
@@ -143,7 +178,7 @@ vec3 tide(vec3 p,vec3 d) {
     smoothstep(.19,1.5,rand(hit*.34)+.5*rand(hit*.073)+.37*rand(hit*.85)));
   vec3 a=normalize(vec3(floor.y,1.,floor.z));
   vec3 env=diffuse()+texture(sky,vec2(.5,.3)).rgb*.29;
-#ifdef LEDGE
+#ifdef MARINE
   rangeM=length(p-vec3(0,eye,0));
   float plane=texture(relief,(hit*vec2(32,40)+vec2(256.5,.5))/513.).a;
   stone=shale(vec3(hit.x,floor.x,hit.y),plane)*vec3(.67,.65,.56);
@@ -187,7 +222,7 @@ vec3 tide(vec3 p,vec3 d) {
 }
 vec3 openSea(vec3 d,vec3 dir,vec4 solid) {
   float z=(seaLevel-eye)/dir.y;
-#ifdef LEDGE
+#ifdef MARINE
   if(z>=limit)return vec3(0.);
 #endif
   float h=0.;
@@ -199,6 +234,9 @@ vec3 openSea(vec3 d,vec3 dir,vec4 solid) {
     float a=dot(dir.xz*z,w.xy)+w.w;
     float k=length(w.xy);
     float f=w.z*(1.-smoothstep(.61,5.2,k*footprint));
+#ifdef DESERT
+    slopeVariance+=.5*k*k*(w.z*w.z-f*f);
+#endif
     h+=f*cos(a);
     slope-=w.xy*f*sin(a);
     crest+=k*f*cos(a);
@@ -206,7 +244,7 @@ vec3 openSea(vec3 d,vec3 dir,vec4 solid) {
   z+=(h/dir.y);
   if(solid.a>.1 && solid.a<z)return solid.rgb;
   vec3 p=vec3(dir.x*z,seaLevel+h,z);
-#ifdef LEDGE
+#ifdef MARINE
   rangeM=z*length(dir);
 #endif
   // Residual roughness in the last retained octave.
@@ -219,14 +257,14 @@ vec3 openSea(vec3 d,vec3 dir,vec4 solid) {
   vec3 n=normalize(vec3(-slope.x,1.,-slope.y));
   vec3 r=reflect(d,n);
   float rough=smoothstep(.16,3.8,footprint);
-#ifdef LEDGE
+#ifdef MARINE
   // The unresolved slope distribution tends to its mean normal.
   r=normalize(mix(r,vec3(d.x,-d.y,d.z),rough));
 #endif
   vec3 reflection=environment(p,r,seaLevel);
   float fres=.021+.979*pow(1.-clamp(dot(n,-d),0.,1.),5.);
   vec3 scatter=vec3(.067,.19,.21)*(diffuse()+.21*texture(sky,vec2(.5,.37)).rgb);
-#ifdef LEDGE
+#ifdef MARINE
   vec3 ambient=overcast();
   scatter=ambient*vec3(.041,.137,.139);
 #elif defined(ISLAND)
@@ -244,7 +282,7 @@ vec3 openSea(vec3 d,vec3 dir,vec4 solid) {
   vec3 pass=exp(-vec3(1.05,.19,.115)*depth*(inward+outward));
   scatter+=incoming*mix(vec3(.007,.057,.091),bottom,pass);
 #endif
-#ifdef LEDGE
+#ifdef MARINE
   // Unresolved roughness approaches the radiance at grazing incidence.
   float weight=mix(fres,.021+.979*pow(1.+d.y,5.),rough);
 #else
@@ -262,7 +300,25 @@ vec3 openSea(vec3 d,vec3 dir,vec4 solid) {
   vec3 glint=glitter*direct(0.,sun.y)*texture(sky,address(sun)).a*1.8;
   L+=glint;
   vec2 q=p.xz;
-#ifdef LEDGE
+#ifdef DESERT
+  // Project the footprint onto the submerged beach. At this distance
+  // individual breakers are smaller than a brush contact.
+  float row=log2(z/90.)/5.;
+  vec4 bedAt=texture(relief,(vec2(256.+160.*dir.x,512.*row)+.5)/513.);
+  float depth=max(.0,h-bedAt.r)+max(0.,z-2880.);
+  vec3 sand=vec3(.63,.49,.32);
+  vec3 bottom=mix(vec3(.088,.047,.032),sand,bedAt.a);
+  vec3 pass=exp(-vec3(.85,.30,.21)*depth*2.36);
+  scatter=ambient*mix(vec3(.086,.229,.211),bottom,pass);
+  float foam=1.-smoothstep(.35,1.24+.32*bedAt.a,depth-1.2*h);
+  vec3 broken=2.36*ambient;
+#ifdef READ_RAY
+  throughData=vec4(scatter,rough);
+  sparkle=glint;
+  foamLayer=vec4(broken,foam);
+#endif
+  return mix(mix(scatter,reflection,weight)+glint,broken,foam);
+#elif defined(MARINE)
   float bubbles=surf(q).r;
   float froth=rand(q*.043)+.43*rand(q*.175)+.28*rand(q*.39);
   float foam=smoothstep(.17,1.1,bubbles*(.16+froth)+.93*crest);
@@ -297,7 +353,7 @@ void main(){
   vec3 d=normalize(dir);
   vec4 solid=texture(land,image);
   vec3 L;
-#ifdef LEDGE
+#ifdef MARINE
   if(solid.a>.1)rangeM=solid.a*length(dir);
   if(d.y>=0.) {
     L=solid.a>.1 ? solid.rgb : texture(upper,address(d)).rgb;
@@ -307,6 +363,10 @@ void main(){
 #endif
   } else {
     float z=-eye/dir.y;
+#ifdef DESERT
+    if(solid.a>.1 && solid.a<z) L=solid.rgb;
+    else L=openSea(d,dir,solid);
+#else
     vec2 b=basin(dir.xz*z);
     bool nearPool=all(greaterThan(b,vec2(-.05)))&&all(lessThan(b,vec2(1.05)));
     if(nearPool){
@@ -319,8 +379,9 @@ void main(){
     if (solid.a>.1 && solid.a<z) L=solid.rgb;
     else if(nearPool&&all(greaterThan(b,vec2(0.)))&&all(lessThan(b,vec2(1.)))&&waterAt(p.xz).g>.012)L=tide(p,d);
     else L=openSea(d,dir,solid);
+#endif
   }
-#ifdef LEDGE
+#ifdef MARINE
   vec4 path=airPath(vec3(0,eye,0),d,rangeM);
   L=path.rgb+path.a*L;
 #endif
@@ -328,7 +389,7 @@ void main(){
   int i=int(gl_FragCoord.x);
   frag=i==0?surfaceData:i==1?reflectedData:i==2?throughData:i==3?hitData:entryData;
   if(i==5)frag=reflectedRay;
-#ifdef LEDGE
+#ifdef MARINE
   if(i==7)frag=path;
   if(i==8)frag=vec4(rangeM,sparkle);
   if(i==9)frag=returnPath;

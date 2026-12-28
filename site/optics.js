@@ -1,5 +1,6 @@
 import { mix, random } from './math.js';
 import { ds, nx, nz } from './pool.js';
+import { coastline } from './flor.js';
 import { seaLevel } from './shore.js';
 import { H, interval, N } from './weather.js';
 import { transmission, transmittanceTable } from './light.js';
@@ -85,9 +86,10 @@ export class Optics {
     const marine = !!world.fog;
     const island = profile.landscape === 'island';
     const coupled = world.weather.coupled;
-    const pollen = !!world.pool.pollen;
+    const pollen = !!world.pool?.pollen;
+    const desert = this.desert = profile.landscape === 'desert';
     this.shader = (source) => {
-      const define = island ? 'ISLAND' : marine ? 'LEDGE' : '';
+      const define = island ? 'ISLAND' : desert ? 'MARINE\n#define DESERT' : marine ? 'MARINE' : '';
       const code = define ? source.replace('#version 300 es', '#version 300 es\n#define ' + define) : source;
       if (pollen && source === water) {
         return code.replace('#version 300 es', '#version 300 es\n#define POLLEN');
@@ -100,10 +102,10 @@ export class Optics {
     this.cloud = gpu.program(this.shader(clouds));
     this.land = gpu.program(this.shader(landFragment), this.shader(landVertex));
     this.view = gpu.program(this.shader(water));
-    if (island) {
+    if (island || desert) {
       this.cast = gpu.program(
         shadowFragment,
-        this.shader(landVertex).replace('#define ISLAND', '#define ISLAND\n#define CAST'),
+        this.shader(landVertex).replace('#version 300 es', '#version 300 es\n#define CAST'),
       );
     }
     const rng = random(world.seed + 43);
@@ -120,8 +122,8 @@ export class Optics {
       columns: light,
       eye,
       center: [.5 + portraitShift * portrait, horizon + portraitLift * portrait],
-      shadowMap: island ? gpu.target(768, 768, 'RGBA16F', true) : null,
-      poolShift: world.pool.shift,
+      shadowMap: island || desert ? gpu.target(768, 768, 'RGBA16F', true) : null,
+      poolShift: world.pool?.shift,
       solarPath: island ? gpu.target(1, 1) : null,
       towardSun: false,
       size,
@@ -130,26 +132,26 @@ export class Optics {
       vapor: gpu.texture(N, N, null, coupled ? 'RGBA16F' : 'R16F', H, 'sides'),
       clearLight: gpu.target(256, 164, precision),
       sky: gpu.target(Math.min(1024, w), Math.min(600, h), precision),
-      joints: gpu.texture(f.members.length, 1, null, 'RG32F'),
-      relief: gpu.texture(513, 513, relief(world.shore), 'RGBA32F'),
-      pool: gpu.texture(nx, nz, null, 'RGBA16F'),
+      joints: gpu.texture(f.members.length, 1, null, desert ? 'RGBA32F' : 'RG32F'),
+      relief: gpu.texture(513, 513, desert ? coastline(world.shore) : relief(world.shore), 'RGBA32F'),
+      pool: world.pool ? gpu.texture(nx, nz, null, 'RGBA16F') : null,
       pollen: pollen ? gpu.texture(nx, nz, null, 'R32F') : null,
       land: gpu.target(w, h, precision, true),
       mirror: gpu.target(w, h, precision, true),
-      seaLevel,
+      seaLevel: desert ? 0 : seaLevel,
     };
     if (world.fog) {
       this.fogSky = gpu.program(this.shader(fogSky));
       this.env.upper = this.env.sky;
       this.env.sky = gpu.target(320, 168, precision);
       this.env.fogField = gpu.texture(side, side, null, 'RG16F', levels, 'sides');
-      this.env.wash = gpu.texture(washWidth, washHeight, null, 'RG16F');
+      if (world.wash) this.env.wash = gpu.texture(washWidth, washHeight, null, 'RG16F');
     }
     this.light = gpu.target(w, h, precision);
     this.limbs = forest(gpu, f.geometry);
     this.terrain = terrain(gpu);
     this.waterData = new Float32Array(nx * nz * 4);
-    this.joints = new Float32Array(f.members.length * 2);
+    this.joints = new Float32Array(f.members.length * (desert ? 4 : 2));
     this.offsets = new Float32Array(H * 2);
   }
   render(world, irradiance = 1) {
@@ -164,15 +166,21 @@ export class Optics {
     env.haze = this.haze;
     env.opacity = this.opacity;
     env.waves = world.sea.modes;
-    env.ripples = world.pool.ripples;
+    env.ripples = world.pool?.ripples;
     gpu.upload(env.vapor, air.coupled ? air.circulation.texture(air.clock / interval) : air.volume());
     for (let i = 0; i < this.offsets.length; i++) {
       this.offsets[i] = mix(air.previous[i], air.flow[i], air.clock / interval) * .001;
     }
     env.displacement = this.offsets;
     world.forest.members.forEach((m, i) => {
-      this.joints[2 * i] = m.u;
-      this.joints[2 * i + 1] = m.v;
+      const k = (this.desert ? 4 : 2) * i;
+      this.joints[k] = m.u;
+      this.joints[k + 1] = m.v;
+      if (this.desert) {
+        const a = world.forest.members[m.parent ?? 0];
+        this.joints[k + 2] = a.u * (m.f ?? 0);
+        this.joints[k + 3] = a.v * (m.f ?? 0);
+      }
     });
     gpu.upload(env.joints, this.joints);
     gpu.draw(this.clear, env.clearLight, env);
@@ -180,7 +188,7 @@ export class Optics {
     if (this.fogSky) {
       env.lowTravel = Array.from(world.fog.lowTravel);
       gpu.upload(env.fogField, world.fog.volume());
-      gpu.upload(env.wash, world.wash.volume());
+      if (world.wash) gpu.upload(env.wash, world.wash.volume());
       gpu.draw(this.fogSky, env.sky, env);
     }
     if (env.solarPath) {
@@ -192,7 +200,7 @@ export class Optics {
       gpu.bind(env.shadowMap);
       g.clearColor(-2, 0, 0, 0);
       g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
-      gpu.draw(this.cast, env.shadowMap, { ...env, wood: false }, this.terrain);
+      if (!this.desert) gpu.draw(this.cast, env.shadowMap, { ...env, wood: false }, this.terrain);
       gpu.draw(this.cast, env.shadowMap, { ...env, wood: true }, this.limbs);
     }
     for (const target of [env.land, env.mirror]) {
@@ -208,6 +216,7 @@ export class Optics {
         pass.wood = false;
         gpu.draw(this.land, target, pass, this.terrain);
       }
+      if (this.desert && target === env.mirror) continue;
       pass.wood = true;
       gpu.draw(this.land, target, pass, this.limbs);
     }
@@ -217,6 +226,10 @@ export class Optics {
   // The held surroundings can be used for paired measurements.
   waterPass(p) {
     const { gpu, env } = this;
+    if (!p) {
+      gpu.draw(this.view, this.light, env);
+      return this.light;
+    }
     this.waterData.fill(0);
     env.ripples = p.ripples;
     for (const i of p.wet) {

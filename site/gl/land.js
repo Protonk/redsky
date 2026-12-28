@@ -1,4 +1,5 @@
 import { shared } from './light.js';
+import { hills } from './flor.js';
 import { coastal } from './marine.js';
 
 export const landVertex = `#version 300 es
@@ -18,14 +19,21 @@ out float pigment;
 void main(){
   if(wood) {
     int i=int(member.y);
-    vec2 motion=texelFetch(joints,ivec2(i,0),0).rg;
-    p=position+vec3(motion*member.z,0.);
+    vec4 joint=texelFetch(joints,ivec2(i,0),0);
+#ifdef DESERT
+    p=position+vec3(mix(joint.ba,joint.rg,member.z),0.);
+#else
+    p=position+vec3(joint.rg*member.z,0.);
+#endif
     normal=vec3(0,1,0);pigment=member.x;
   } else {
     int i=gl_VertexID%513, j=gl_VertexID/513;
     vec4 r=texelFetch(relief,ivec2(i,j),0);
     p=vec3((float(i)-256.)/32.,r.r,float(j)/40.);
-#if defined(ISLAND) || defined(LEDGE)
+#ifdef DESERT
+    p.z=90.*exp2(5.*float(j)/512.);
+    p.x=(float(i)-256.)*p.z/160.;
+#elif defined(ISLAND) || defined(MARINE)
     float reach=pow(max(0.,(float(j)-320.)/192.),2.);
     p.x*=1.+5.*reach;
     p.z+=36.*reach;
@@ -34,11 +42,22 @@ void main(){
     pigment=r.a;
   }
 #ifdef CAST
+#ifdef DESERT
+  float elevation=p.y-eye+.40;
+  vec2 projected=p.xz-elevation*sun.xz/max(.15,sun.y);
+  gl_Position=vec4((projected-vec2(0.,.68))/vec2(1.36,.87),-elevation,1.);
+  p.y=elevation;
+#else
   vec2 projected=p.xz-p.y*sun.xz/max(.05,sun.y);
   gl_Position=vec4(2.*(projected+vec2(4,0))/vec2(16,22)-1.,-p.y/18.,1.);
+#endif
 #else
   vec2 screen=vec2(p.x,p.y-eye)/size;
+#ifdef DESERT
+  gl_Position=vec4(2.*screen+(center*2.-1.)*p.z,p.z-.25,p.z);
+#else
   gl_Position=vec4(2.*screen+(center*2.-1.)*p.z,.981*p.z-.6,p.z);
+#endif
 #endif
 }`;
 
@@ -60,7 +79,7 @@ out vec4 frag;
 uniform bool wood;
 uniform sampler3D detail;
 uniform sampler2D sky;
-#ifdef LEDGE
+#ifdef MARINE
 uniform float eye;
 #endif
 #ifdef ISLAND
@@ -70,14 +89,18 @@ float shadeAt(vec2 uv,float height){
   return smoothstep(.042,.11,covered);
 }
 #endif
-` + shared + coastal + `
+` + shared + coastal + hills + `
 void main(){
   vec3 env=texture(sky,vec2(.48,.37)).rgb*.38+diffuse()*.85;
   vec3 beam=direct(max(0.,p.y*.001),sun.y)*texture(sky,address(sun)).a;
   float t=1.-exp(-.006*max(0.,p.z-6.));
   vec3 fog=texture(sky,vec2(.5+p.x/(3.2*p.z),.015)).rgb;
   vec3 L;
-#ifdef LEDGE
+#ifdef DESERT
+  if(eye<0. && p.y<=0.)discard;
+  L=desertLight();
+  t=0.;
+#elif defined(MARINE)
   if(eye<0. && p.y<=0.)discard;
   vec3 skyLight=overcast();
   t=0.; // Integrate the actual view path once in the water pass.

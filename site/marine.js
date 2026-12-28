@@ -20,7 +20,8 @@ export function liquid(y, fraction) {
 }
 
 export class MarineLayer {
-  constructor(seed, air) {
+  constructor(seed, air, concentration = 1) {
+    this.concentration = concentration;
     this.noise = noise(seed + 981);
     this.a = mass();
     this.b = mass();
@@ -95,7 +96,8 @@ export class MarineLayer {
       let depth = 0;
       for (let j = levels - 1; j >= 0; j--) {
         const i = k + j * plane;
-        const sigma = extinction * liquid((j + .5) * dz, mix(b[i], a[i], this.clock / interval));
+        const sigma = this.concentration * extinction *
+          liquid((j + .5) * dz, mix(b[i], a[i], this.clock / interval));
         if (j === levels - 1) depth = sigma * (54 - dz / 2);
         data[2 * i] = sigma;
         data[2 * i + 1] = depth + sigma * dz / 2;

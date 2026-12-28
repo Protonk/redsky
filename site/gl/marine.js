@@ -5,11 +5,15 @@ import { height, width } from '../wash.js';
 // The texture holds the local extinction per metre and optical thickness
 // to space. The last sample continues upwards as a decaying tail.
 export const transport = `
-#ifdef LEDGE
+#ifdef MARINE
 uniform sampler3D fogField;
 uniform vec2 lowTravel;
 uniform sampler2D upper;
+#ifdef DESERT
+const float limit=7400.;
+#else
 const float limit=1800.;
+#endif
 vec2 mist(vec3 p){
   // Lift the column with the unresolved, wind-carried relief of the
   // inversion. Translate both the local value and its integral.
@@ -30,19 +34,34 @@ vec4 airPath(vec3 origin,vec3 ray,float distanceM){
   vec3 down=direct(.18,sun.y)*max(0.,sun.y)*.31831;
   vec3 high=.25*(texture(upper,vec2(.39,.83)).rgb+texture(upper,vec2(.87,.54)).rgb+
     texture(upper,vec2(.13,.55)).rgb+texture(upper,vec2(.59,.38)).rgb);
+#ifdef DESERT
+  vec3 source=.42*down+1.25*diffuse()+.61*high;
+#else
   vec3 source=.32*down+1.5*diffuse()+.55*high;
+#endif
   vec3 added=vec3(0);
   float through=1.;
   float stop=min(limit,distanceM);
   float last=0.;
+#ifdef DESERT
+  int steps=stop<2.?1:16;
+  for(int i=1;i<=16;i++){
+    float f=float(i)/float(steps);
+    float next=stop*f*(.62+.38*f);
+#else
   for(int i=1;i<=32;i++){
     float f=float(i)/32.;
     float next=min(stop,limit*f*f*f);
+#endif
     vec3 p=origin+ray*(.5*(last+next));
     vec2 m=mist(p);
     float transmission=exp(-m.x*(next-last));
     vec3 fill=mix(vec3(.7,.865,1.),vec3(1.),1.-exp(-p.y*.044));
+#ifdef DESERT
+    float flux=1./(1.+1.6*m.y);
+#else
     float flux=.94/(1.+.54*m.y)+2.86*exp(-.43*m.y);
+#endif
     vec3 lit=source*fill*flux;
     added+=through*(1.-transmission)*lit;
     through*=transmission;
@@ -65,7 +84,7 @@ void main(){
 }`;
 
 export const coastal = `
-#ifdef LEDGE
+#ifdef MARINE
 uniform sampler2D wash;
 vec2 surf(vec2 p) {
   vec2 st=(p+vec2(12.,-5.))/vec2(${width * .2}.,${height * .2}.);

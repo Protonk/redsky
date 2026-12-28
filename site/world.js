@@ -1,6 +1,7 @@
 import { getProfile } from './profiles.js';
 import { beach, grove } from './island.js';
 import { bluff, headland } from './ledge.js';
+import { desert, flowering } from './flor.js';
 import { MarineLayer } from './marine.js';
 import { Wash } from './wash.js';
 import { Weather } from './weather.js';
@@ -16,7 +17,8 @@ export const paintStep = 2 * tick;
 export const proportional = { weather: 1, trees: 1, pool: 1, sea: 1, sun: 1, paint: 1 };
 const landscapes = {
   coast: { shore: coast },
-  bluff: { shore: bluff, plant: headland, marine: true },
+  bluff: { shore: bluff, plant: headland, marine: 1, wash: true },
+  desert: { shore: desert, plant: flowering, marine: .009, dry: true, substeps: 4 },
   island: { shore: beach, plant: grove },
 };
 
@@ -36,7 +38,7 @@ export class World {
     this.rates = { ...proportional, ...rates };
     this.elevation = elevation;
     this.exchange = exchange;
-    this.shore = landscape.shore(seed);
+    this.shore = landscape.shore(seed, profile.view.eye);
     this.weather = new Weather(seed, {
       weatherModel: options.weatherModel,
       wind: profile.wind,
@@ -44,14 +46,15 @@ export class World {
       temperature: profile.temperature,
       ...forcing,
     });
-    this.forest = new Forest(seed, landscape.plant);
+    this.forest = new Forest(seed, landscape.plant, this.shore);
+    this.substeps = landscape.substeps ?? 1;
     this.sea = new Sea(seed, this.weather.wind(0, 0), fetch);
-    if (landscape.marine) {
-      this.fog = new MarineLayer(seed, this.weather);
-      this.wash = new Wash(this.shore, this.sea);
+    if (landscape.marine) this.fog = new MarineLayer(seed, this.weather, landscape.marine);
+    if (landscape.wash) this.wash = new Wash(this.shore, this.sea);
+    if (!landscape.dry) {
+      this.pool = new Pool(this.shore);
+      if (options.pollen) this.pool.pollen = new Pollen(this.pool);
     }
-    this.pool = new Pool(this.shore);
-    if (options.pollen) this.pool.pollen = new Pollen(this.pool);
     this.clocks = { weather: 0, trees: 0, pool: 0, sea: 0, sun: 0, paint: 0 };
     this.ticks = 0;
     this.credit = { trees: 0, pool: 0 };
@@ -87,9 +90,11 @@ export class World {
     this.wash?.advance(tick * rates.sea, this.sea);
     this.credit.trees += tick * rates.trees;
     while (this.credit.trees >= tick) {
-      this.forest.step(tick, this.weather);
+      // The short, stiff joints of the succulent need a smaller mechanical step.
+      for (let k = 0; k < this.substeps; k++) this.forest.step(tick / this.substeps, this.weather);
       this.credit.trees -= tick;
     }
+    if (!this.pool) return;
     this.credit.pool += tick * rates.pool;
     if (this.credit.pool >= poolStep) this.pool.stress(this.weather);
     const head = this.exchange

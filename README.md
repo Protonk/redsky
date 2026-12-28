@@ -8,13 +8,15 @@
 
 ## Paintings
 
-[See the paintings together](https://protonk.github.io/redsky/paintings/) or open one on its own.
+[See all four paintings together](https://protonk.github.io/redsky/paintings/) or open one on its own.
 
 [Firline](https://protonk.github.io/redsky/firline/) opens three degrees before sunrise. The observer sits 1.15 metres above a small tide pool. At the latitude of this study it takes about eighteen minutes for the sun to come up.
 
 [Monkey’s birthday](https://protonk.github.io/redsky/monkeys-birthday/) looks across a reef and a curve of pale sand. A single stone casts a short shadow. The composition draws on [Vyacheslav Argenberg’s photograph of Shaheed Island, Andaman Islands](https://commons.wikimedia.org/wiki/File:Shaheed_Island,_Andaman_Islands,_Tropical_beach.jpg), 14 December 2009. The painting gives the sea a wider opening. The photograph is a visual reference. All the geometry, motion and light are computed in the browser.
 
 [The Ledge](https://protonk.github.io/redsky/the-ledge/) looks down into a long pool in the folded rock at Montaña de Oro. The Pacific disappears into fog. The composition draws on [*Montana de Oro State Park – Bluff Trail (16)* by Stilfehler](https://commons.wikimedia.org/wiki/File:Montana_de_Oro_State_Park_-_Bluff_Trail_(16).jpg), 23 August 2022, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The new relief, plants, water and shifting air are computed in the browser. The photograph supplies no pixels to the painting.
+
+[Flor](https://protonk.github.io/redsky/flor/) looks past a flowering succulent to the beach and island at Pan de Azúcar. The composition draws on [*Reserva Nacional Pan de Azucar Flor* by Dulce Redon Molina](https://commons.wikimedia.org/wiki/File:Reserva_Nacional_Pan_de_Azucar_Flor.jpg), 3 September 2017, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The new view widens the coast and brings the blossom into focus. The plant, ground and distant shore are modelled in the browser. No part of the photograph is loaded.
 
 The page has no controls or sound. Each visit begins with the same weather. The public painter keeps working on the same wet canvas for as long as the framing and brush grid hold. Turning a phone starts a fresh canvas while the morning continues. The painter receives only an image of the incident light and the interval since its last pass.
 

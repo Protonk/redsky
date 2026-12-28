@@ -195,7 +195,7 @@ async function run() {
       elapsed,
       frames: stats.frames,
       angle: stats.sun.angle,
-      waterError: stats.water.error,
+      waterError: stats.water?.error ?? null,
       replay,
       error,
     });
@@ -263,7 +263,9 @@ async function run() {
         ),
       );
       // A stale module can show the right title while rendering the wrong world.
-      for (const [id, elevation] of [['monkeys-birthday', 35], ['firline', -3], ['the-ledge', 23]]) {
+      for (
+        const [id, elevation] of [['monkeys-birthday', 35], ['firline', -3], ['the-ledge', 23], ['flor', 28]]
+      ) {
         await page.goto('https://redsky.test/paintings/');
         await page.locator('nav a[href="../' + id + '/"]').click();
         await page.waitForFunction(() => document.querySelector('canvas')?.hasAttribute('width'));

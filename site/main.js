@@ -107,8 +107,8 @@ export function createPainting(canvas, initial, options = {}) {
       ticks: world.ticks,
       clocks: { ...world.clocks },
       sun: world.sun,
-      water: world.pool.inspect(),
-      pollen: world.pool.pollen?.inspect(),
+      water: world.pool?.inspect() ?? null,
+      pollen: world.pool?.pollen?.inspect(),
       exposure: painter.key === null ? null : painter.key * painter.gain,
       hand: painter.hand,
     };

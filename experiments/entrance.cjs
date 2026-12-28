@@ -95,7 +95,12 @@ async function visit(b, width, height, js = true) {
   assert.ok(await p.evaluate(() => !document.body.innerText.trim()));
   await p.goBack();
   await follow('#paintings a', 'paintings/');
-  await watch(width >= 1024 ? 3 : 2);
+  assert.deepEqual(
+    await p.locator('.collection .plate').evaluateAll((plates) => plates.map((x) => x.dataset.painting)),
+    ['firline', 'monkeys-birthday', 'the-ledge', 'flor'],
+  );
+  await watch(width >= 1024 ? 4 : 2);
+  if (width >= 1024) assert.equal(await p.evaluate(() => document.documentElement.scrollHeight), height);
   await check('paintings');
   await follow('.collection a[href="../monkeys-birthday/"]', 'monkeys-birthday/');
   await watch(1);
@@ -112,25 +117,19 @@ async function visit(b, width, height, js = true) {
   }
   await check('ledge');
   await p.goBack();
+  await follow('.collection a[href="../flor/"]', 'flor/');
+  await watch(1);
+  assert.match(await p.title(), /Flor/);
+  assert.equal(await p.locator('html').getAttribute('data-profile'), 'flor');
+  if (!js) {
+    assert.ok(
+      await p.locator('img').evaluate((img) => img.naturalWidth > 0 && img.src.endsWith('/flor.jpg')),
+    );
+  }
+  await check('flor');
+  await p.goBack();
   await follow('header a', '');
   await follow('#studies a', 'studies/');
-  // Rehearse a second row with independent copies, without publishing duplicates.
-  if (!process.env.LIVE && js && width >= 1024) {
-    const src = fs.readFileSync(path.join(__dirname, '../dist/paintings/index.html'), 'utf8');
-    const links = src.match(/<a href="\.\.\/[^"]+\/">[\s\S]*?<\/a>/g);
-    if (links.length < 4) {
-      const extra = [...links, ...links].slice(0, 4 - links.length).join('\n');
-      await p.route(root + 'paintings/', (route) =>
-        route.fulfill({
-          contentType: 'text/html',
-          body: src.replace('</nav>', extra + '</nav>'),
-        }));
-    }
-    await p.goto(root + 'paintings/');
-    await watch(4);
-    await check('four');
-    assert.equal(await p.evaluate(() => document.documentElement.scrollHeight), height);
-  }
   if (js && width >= 1024) {
     await p.goto(root + 'firline/?studio');
     await watch(1);

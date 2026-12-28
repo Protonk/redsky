@@ -28,6 +28,7 @@ jobs:
           node-version: 24
       - run: node experiments/check.mjs
       - run: node experiments/ledge.mjs
+      - run: node experiments/flor.mjs
       - run: node experiments/film.mjs
       - run: node experiments/historical.mjs
       - run: node experiments/oil.mjs
