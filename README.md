@@ -12,11 +12,13 @@
 
 The page has no controls or sound. Each visit begins with the same weather. The public painter keeps working on the same wet canvas for as long as the framing and brush grid hold. Turning a phone starts a fresh canvas while the morning continues. The painter receives only an image of the incident light and the interval since its last pass.
 
+The open sea in both paintings runs at 35% of the morning’s pace. The tide pool, wind, trees, sun and oil keep their original clocks. For proportional time use [firline](https://protonk.github.io/redsky/firline/?sea=1) or [monkey’s birthday](https://protonk.github.io/redsky/monkeys-birthday/?sea=1) with `sea=1`.
+
 ## The third sitting
 
 [Sit in firline](https://protonk.github.io/redsky/firline/?studio) · [Sit on the island](https://protonk.github.io/redsky/monkeys-birthday/?studio) · [Field notes and stills](docs/sittings/morning.md)
 
-These experimental mornings use the same two seats. A brush returns with traces of its previous work, judges the painting under oblique light and chooses from a box that changes with use. The meter takes eight minutes to adapt by one time constant. Near the ground, gusts travel and renew with the air that carries the clouds. Remove `?studio` to revisit the previous sitting.
+These experimental mornings use the same two seats. A brush returns with traces of its previous work, judges the painting under oblique light and chooses from a box that changes with use. The meter takes eight minutes to adapt by one time constant. Near the ground, gusts travel and renew with the air that carries the clouds. Remove `?studio` to use the previous hand and weather.
 
 [Oil and the working palette](docs/materials.md) · [How much does white reveal?](docs/twins.md) · [Wind at two scales](docs/weather.md) · [What the water carries](docs/pollen.md)
 

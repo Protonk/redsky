@@ -18,7 +18,7 @@ The defaults and numerical checks below describe firline. See [the island study]
 
 ## The third sitting
 
-Use [firline](https://protonk.github.io/redsky/firline/?studio&dev&paused) or [monkey’s birthday](https://protonk.github.io/redsky/monkeys-birthday/?studio&dev&paused). The ordinary profile links keep the historical settings. The `studio` flag changes four defaults, each of which can also be set independently.
+Use [firline](https://protonk.github.io/redsky/firline/?studio&dev&paused) or [monkey’s birthday](https://protonk.github.io/redsky/monkeys-birthday/?studio&dev&paused). The ordinary profile links keep the historical hand, air and exposure. The `studio` flag changes four defaults, each of which can also be set independently.
 
 | Parameter | Ordinary | With `studio` | Other choice |
 |---|---|---|---|
@@ -40,9 +40,11 @@ redsky.stats().pollen
 
 Deposits are indexed in brush sites from the **lower left**. The older `inspect` uses normalized coordinates from the **upper left**. Deposit volumes are nanolitres, height is micrometres, action times are seconds on the oil clock including preparation. Each ledger unit is 50 nL. The looking hand’s `serviceSeconds` sums service across heads, which can work concurrently. Pollen accounts use square metres. The raw view uses the same exposure key without advancing it.
 
-Bookmarks include the initial settings. For a pre-studio bookmark use the ordinary profile. To revisit an earlier experimental hand that used square territories, add `&reach=square`. Changing an instrument is a new experiment.
+Bookmarks include the initial settings. For a bookmark from before the slower sea, restore the original `sea=1` or the rate saved in `mark.settings.rates.sea`. To revisit an earlier experimental hand that used square territories, add `&reach=square`. Changing an instrument is a new experiment.
 
 ## Time and light
+
+Both the ordinary and studio links now start with `sea=.35`. Append `sea=1` for [proportional time](https://protonk.github.io/redsky/firline/?studio&sea=1) or `sea=0` to hold the open surface. The inlet, if enabled, sees the retimed waves. The closed tide pool keeps its independent solver and ripple clock. The five preparatory exposures still run in proportion, so a change of sea rate alone starts from the same image.
 
 The solver clock ticks 30 times per simulated second. The tree integrator uses 1/30 s and the pool 1/60 s. The sea evaluates analytic phases, the atmosphere advances in 4 s steps with interpolation, and the solar position follows the accumulated solar clock. The painter takes one exposure every two solver ticks. A browser refresh can present the last canvas again. A slow device accrues `lag` instead of increasing a physics step or discarding paint history. Hiding the tab suspends the clocks. A resize that keeps the aspect ratio and brush grid leaves the film alone. A change to either starts a fresh film at the current instant and preserves the live controls.
 
@@ -87,14 +89,15 @@ The pool cell comes from the displaced entry point. Use `redsky.world.pool.read(
 | `wind`, `humidity` | 5.8, 0 | Base m/s and additive reservoir saturation fraction |
 | `fetch`, `exchange` | 14000, absent | Fetch in m and optional inlet |
 | `haze`, `opacity` | 1, 3.3 | Aerosol multiplier and cloud extinction scale |
-| `weather`, `trees`, `sea`, `pool`, `sun`, `paint` | 1 each | Relative clock rates, with 0 for a hold |
+| `sea` | 0.35 | Open water, including the wind response of the amplitudes |
+| `weather`, `trees`, `pool`, `sun`, `paint` | 1 each | Relative clock rates, with 0 for a hold |
 | `speed` | 1 | Requested wall-clock multiplier for the whole sitting, limited by throughput |
 | `painter` | B | A, B or C |
 | `stock` | See [Film](../site/paint.js) | Eight comma-separated site-equivalent amounts per canvas site, in palette order |
 | `pitch`, `grain`, `gain` | 2.9, 1, 1 | Contact spacing in buffer pixels, surface texture and exposure multiplier |
 | `raw`, `resolution` | absent, 1440 | Show the unpainted reference, longest buffer side in pixels |
 
-Use [a faster sun](https://protonk.github.io/redsky/?sun=90) to look through dawn in roughly twelve seconds. This changes the relative rate explicitly. Ordinary time remains available at [the root](https://protonk.github.io/redsky/).
+Use [a faster sun](https://protonk.github.io/redsky/?sun=90) to look through dawn in roughly twelve seconds. This changes the relative rate explicitly. The [root](https://protonk.github.io/redsky/) keeps the ordinary solar rate.
 
 ## Repeat an intervention
 
@@ -118,7 +121,7 @@ The bookmark stores initial settings, frame count, final buffer dimensions, chan
 
 ## One optical history
 
-For an economical comparison use [this small canvas](https://protonk.github.io/redsky/?dev&paused&resolution=640&sun=130&weather=4). A recording starts a separate morning at time zero with the current rates and forcing. The running experiment remains paused. Stride is in 1/30 s solver ticks. Only the light samples and the elapsed paint intervals go to the painters. A sparse recording omits the intervening contacts deliberately. It is a new experiment.
+For an economical comparison use [this small canvas](https://protonk.github.io/redsky/?dev&paused&resolution=640&sun=130&weather=4&sea=1). A recording starts a separate morning at time zero with the current rates and forcing. The running experiment remains paused. Stride is in 1/30 s solver ticks. Only the light samples and the elapsed paint intervals go to the painters. A sparse recording omits the intervening contacts deliberately. It is a new experiment.
 
 ```js
 const tape = redsky.record(19,20)
@@ -159,7 +162,7 @@ npm install --no-save --package-lock=false playwright@1.62.1
 npx playwright install webkit chromium
 node experiments/browser.cjs '' before.png
 node experiments/browser.cjs raw light.png
-W=960 H=600 TAPE=19,20 node experiments/browser.cjs 'sun=130&weather=4' film.png
+W=960 H=600 TAPE=19,20 node experiments/browser.cjs 'sun=130&weather=4&sea=1' film.png
 ENGINE=chromium W=480 H=975 CHECK=1 node experiments/browser.cjs '' phone.png
 ```
 
@@ -182,7 +185,7 @@ node experiments/pollen-grid.mjs --long
 node experiments/pollen-light.cjs --long
 node experiments/reflection.cjs --paint
 node experiments/twins.cjs --overlap --times=120
-SEAT=firline PARAM=resolution=480 STILLS=/tmp/morning TIMES=120,400,420,450,750,1050,1100,1200 node experiments/sitting.cjs
+SEAT=firline PARAM='resolution=480&sea=1' STILLS=/tmp/morning TIMES=120,400,420,450,750,1050,1100,1200 node experiments/sitting.cjs
 ```
 
 ## Lean

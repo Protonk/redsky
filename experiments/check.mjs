@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { noise } from '../site/math.js';
-import { World } from '../site/world.js';
+import { proportional, World } from '../site/world.js';
 import { getProfile, profiles } from '../site/profiles.js';
 import { settingsFrom, validateChange } from '../site/settings.js';
 import { H, N, phase, Weather } from '../site/weather.js';
@@ -174,6 +174,35 @@ assert.ok(island.weather.volume().some((x) => x > 0));
 console.log('Island profile, translated basin and canopy passed.');
 
 const fromURL = (args) => settingsFrom(profiles.firline, new URLSearchParams(args));
+for (const profile of Object.values(profiles)) {
+  for (const query of ['', 'studio', 'studio&sea=', 'sea=invalid']) {
+    const { rates } = settingsFrom(profile, new URLSearchParams(query));
+    assert.deepEqual(rates, { ...proportional, sea: .35 });
+  }
+}
+assert.deepEqual(fromURL('sea=1').rates, proportional);
+assert.equal(fromURL('sea=0').rates.sea, 0);
+assert.equal(fromURL('studio&sea=.6').rates.sea, .6);
+assert.equal(fromURL('sea=.35').speed, 1);
+
+// The opening is shared. Only the open sea should part after preparation.
+const slower = new World(fromURL('')), normal = new World(fromURL('sea=1'));
+slower.prepare();
+normal.prepare();
+assert.deepEqual(slower.sea.modes, normal.sea.modes);
+const epoch = slower.sea.time;
+for (let i = 0; i < 60; i++) {
+  slower.step();
+  normal.step();
+}
+near(slower.sea.time - epoch, .7);
+near(normal.sea.time - epoch, 2);
+assert.notDeepEqual(slower.sea.modes, normal.sea.modes);
+for (const key of Object.keys(proportional)) near(slower.clocks[key], key === 'sea' ? .7 : 2);
+assert.deepEqual(slower.pool.eta, normal.pool.eta);
+assert.deepEqual(slower.pool.ripples, normal.pool.ripples);
+assert.deepEqual(slower.forest.members, normal.forest.members);
+assert.deepEqual(slower.weather.volume(), normal.weather.volume());
 assert.deepEqual(fromURL(''), fromURL('studio&air=historical&meter=instant&hand=historical&reach=square'));
 assert.deepEqual(fromURL('studio'), fromURL('air=coupled&meter=slow&hand=looking&reach=overlap'));
 assert.equal(fromURL('studio').pollen, false);

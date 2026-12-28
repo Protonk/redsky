@@ -3,6 +3,9 @@ import { proportional } from './world.js';
 import { validStock } from './paint.js';
 
 const clocks = Object.fromEntries(Object.keys(proportional).map((k) => [k, [0, k === 'sun' ? 600 : 32]]));
+// Both seats share this viewing tempo. Preparation and bare World runs
+// keep proportional time. The URL can still set any individual clock.
+const viewingRates = { ...proportional, sea: .35 };
 const forcing = { wind: [0, 14], humidity: [-.6, .4], temperature: [-20, 45] };
 const controls = { rates: clocks, forcing, exchange: Boolean, opacity: [0, 24], gain: [.01, 100] };
 
@@ -26,7 +29,7 @@ export function settingsFrom(profile = getProfile(), query = new URLSearchParams
     exchange: query.has('exchange'),
     pollen: query.has('pollen'),
     rates: Object.fromEntries(
-      Object.entries(clocks).map(([k, range]) => [k, num(k, proportional[k], range)]),
+      Object.entries(clocks).map(([k, range]) => [k, num(k, viewingRates[k], range)]),
     ),
     forcing: {
       wind: num('wind', profile.wind, forcing.wind),

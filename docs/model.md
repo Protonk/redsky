@@ -1,6 +1,6 @@
 # Instruments and limits
 
-These notes describe the original instrument retained at the ordinary URLs. The [third sitting](sittings/morning.md) changes the [air](weather.md), [oil, brush and exposure](materials.md) together or separately. The same pool now has additional [formal results](columns.md) and an [optional tracer](pollen.md).
+These notes describe the original instrument. Use `?sea=1` for its original clock settings. The [third sitting](sittings/morning.md) changes the [air](weather.md), [oil, brush and exposure](materials.md) together or separately. The same pool now has additional [formal results](columns.md) and an [optional tracer](pollen.md).
 
 All lengths are metres unless specified. The observer looks along positive z. The x axis points right and y up. Zero elevation is the resting pool surface. A seed selects initial conditions and fine geometry. The view and the coefficients below are choices for this sitting.
 
@@ -35,6 +35,8 @@ Chosen masses are in kg. Given angular frequency $\omega$, stiffness is $m\omega
 This model spends wind work, stores spring energy and dissipates it through damping. It has no torsion, structural calibration, individual needle dynamics or exact preservation of branch lengths. The mesh is a perspective arrangement of tapered members and sprays. The forest has limited depth when viewed from an angle different from the seat.
 
 ## Open water
+
+The browser advances the open sea by 0.35 sea seconds per world second after preparation. Both the phases and the response of wave amplitudes to wind use that interval. Wave periods in the view are therefore about 2.86 times as long. The wind itself is sampled on the atmospheric clock. The equations below and the velocities returned by `Sea.sample` use sea seconds. A bare `new World()` still starts with proportional clocks.
 
 [sea.js](../site/sea.js) keeps 32 wavevectors, amplitudes in m and phases in radians. Five incoming components are independent swell. Twenty-seven take energy from the local ten-metre wind, with a 14 km fetch. The density has the Pierson–Moskowitz shape $0.0081g^2\omega^{-5}\exp[-1.25(\omega_p/\omega)^4]$ with a fetch-dependent peak $22(g^2/(UF))^{1/3}$. Amplitudes start from $\sqrt{2S\Delta\omega}$ with seeded spread and directional projection, then relax over $55/\omega$ seconds. Directions are fixed at initialization. Energy is open to wind input and decay. See the [spectral construction in Arc Blanc](https://jcgt.org/published/0014/01/05/paper.pdf).
 

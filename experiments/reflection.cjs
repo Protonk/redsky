@@ -87,7 +87,7 @@ async function run() {
       });
     }
     const root = process.env.LIVE ? 'https://protonk.github.io/redsky/' : 'https://redsky.test/';
-    await page.goto(root + 'monkeys-birthday/?dev&paused&studio&seed=93');
+    await page.goto(root + 'monkeys-birthday/?dev&paused&studio&seed=93&sea=1');
     await page.waitForFunction(() => globalThis.redsky);
     for (const seconds of [0, 60, 120]) {
       const r = await page.evaluate(inspect, { seconds, paint });

@@ -92,7 +92,7 @@ async function run() {
         });
       }
       const root = process.env.LIVE ? 'https://protonk.github.io/redsky/' : 'https://redsky.test/';
-      await p.goto(root + id + '/?dev&paused&pollen&hand=looking');
+      await p.goto(root + id + '/?dev&paused&pollen&hand=looking&sea=1');
       await p.waitForFunction(() => globalThis.redsky);
       for (const seconds of process.argv.includes('--long') ? [60, 210, 600] : [10]) {
         const result = await p.evaluate(compare, seconds);

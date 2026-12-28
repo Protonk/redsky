@@ -14,7 +14,10 @@ async function sit({ id, weather, reach }) {
   const { Optics } = await import('/optics.js');
   const { GPU } = await import('/gpu.js');
   const { Painter } = await import('/painter.js');
-  const opts = settingsFrom(getProfile(id), new URLSearchParams({ meter: 'instant', air: weather }));
+  const opts = settingsFrom(
+    getProfile(id),
+    new URLSearchParams({ meter: 'instant', air: weather, sea: '1' }),
+  );
   const world = new World(opts);
   if (world.weather.coupled !== (weather === 'coupled')) throw Error('Unexpected weather');
   const canvas = document.querySelector('canvas'), gpu = new GPU(canvas);
