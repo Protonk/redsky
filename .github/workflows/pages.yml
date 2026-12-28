@@ -62,6 +62,8 @@ jobs:
       - run: node experiments/film.mjs
       - run: node experiments/historical.mjs
       - run: node experiments/oil.mjs
+      - run: node experiments/afterimage.mjs
+      - run: node experiments/exchange.mjs
       - run: node experiments/attention.mjs
       - run: node experiments/column.mjs
       - run: node experiments/work.mjs
