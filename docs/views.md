@@ -8,14 +8,15 @@ On the design side, two separate tests for the title of the island painting sele
 
 ## Another study of an existing landscape
 
-1. Add a unique entry in [profiles.js](../site/profiles.js). Match the key and `id`. Use `coast`, `island` or `bluff` for the landscape. Add a description, a JPEG from the browser experiment and a horizontal focal point in percent for the preview.
-2. Set the initial conditions, optics and brush spacing. In `view`, eye height is in metres above the pool. The field and minimum width determine the width on the projection plane one metre away. The horizon is measured up from the bottom. Portrait offsets scale with `max(0, 1 − width / height)`.
-3. Run `node experiments/pages.mjs --write` from the repository root. Commit the generated HTML with the profile and poster. The collection and direct links work on a plain static server. The Pages build checks for stale entries, missing posters and incomplete module maps.
-4. Check the [studio experiments](studio.md#headless-checks-and-stills), including the narrowest framing. In portrait the live view can reveal sky or ground beyond the edges of the landscape poster.
+The [collection](https://protonk.github.io/redsky/paintings/) is complete. A new experiment can use any of the four [profiles](../site/profiles.js) with its own settings. The example below runs one offscreen. For a public study, give it a page under [studies](../site/studies/) and a link from that static catalogue.
+
+In `view`, eye height is measured in metres above the pool for the first three seats and above the sea for Flor. The field and minimum width determine the width on the projection plane one metre away. The horizon is measured up from the bottom. Portrait offsets scale with `max(0, 1 − width / height)`. When a narrow screen needs extra height to keep the plant in frame, `groundShare` in Flor allocates 35% of that height below the view and the rest above. Check the [narrowest framing](studio.md#headless-checks-and-stills) as well as landscape.
+
+Run `node experiments/pages.mjs --write` when changing a painting’s entry. Commit the generated HTML with the profile and its browser poster. The Pages build checks for stale entries, missing posters and incomplete module maps.
 
 ## Independent paintings
 
-[Figure 1](../site/index.html) and the [collection](../site/paintings/index.html) share [a host](../site/plates.js). It runs one calculation per visible plate and keeps each film while the plate is out of sight. The two-column layout accepts more profiles and becomes one column on a phone. Figure 1 caps its long side at 1,440 samples and the grouped paintings at 960 each. These change the brush grid. The time steps stay the same. The paintings remain live with Reduce Motion enabled. The stills serve as fallbacks when JavaScript or WebGL is unavailable. Each full view starts its own morning.
+[Figure 1](../site/index.html) and the [collection](../site/paintings/index.html) share [a host](../site/plates.js). It runs one calculation per visible plate and keeps each film while the plate is out of sight. The four paintings hang in two rows on a wide screen and one column on a phone. Figure 1 caps its long side at 1,440 samples and the grouped paintings at 960 each. These change the brush grid. The time steps stay the same. The paintings remain live with Reduce Motion enabled. The stills serve as fallbacks when JavaScript or WebGL is unavailable. Each full view starts its own morning.
 
 For a host beside `site/main.js`, this creates a second painting without starting a display loop.
 

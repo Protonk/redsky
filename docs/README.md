@@ -4,6 +4,12 @@
 
 These notes keep the paintings, observations and conditions of each visit together. The instruments continue to change.
 
+## Flor
+
+[Visit the hillside](https://protonk.github.io/redsky/flor/) · [Notes from the sitting](sittings/flor.md) · [The plant, the bay and the brush](flor.md)
+
+Where did the vermilion come from? We gave the painter one impression of the flower to work from for eighteen minutes. Then we changed where it wiped the brush.
+
 ## The Ledge
 
 [Visit the bluff](https://protonk.github.io/redsky/the-ledge/) · [Notes from the sitting](sittings/ledge.md) · [The marine layer, the wash and the ground](ledge.md)
@@ -47,4 +53,4 @@ These archived first-sitting painters saw the same nineteen exposures through an
 
 ## Working in the studio
 
-[Controls, replay and browser measurements](studio.md) · [Adding views](views.md) · [Checking Lean statements](studio.md#lean) · [Serving the site locally](../README.md#local-viewing)
+[Controls, replay and browser measurements](studio.md) · [Working with the four views](views.md) · [Checking Lean statements](studio.md#lean) · [Serving the site locally](../README.md#local-viewing)

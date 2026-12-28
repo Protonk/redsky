@@ -6,11 +6,11 @@
 
 ## Profiles
 
-[See the collection](https://protonk.github.io/redsky/paintings/) or link directly to [firline](https://protonk.github.io/redsky/firline/) or [monkey's birthday](https://protonk.github.io/redsky/monkeys-birthday/). The [front page](https://protonk.github.io/redsky/) and collection use the public settings. Append experimental parameters to the individual painting’s URL. Its path determines the profile.
+[See the collection](https://protonk.github.io/redsky/paintings/) or open [Firline](https://protonk.github.io/redsky/firline/), [Monkey’s birthday](https://protonk.github.io/redsky/monkeys-birthday/), [The Ledge](https://protonk.github.io/redsky/the-ledge/) or [Flor](https://protonk.github.io/redsky/flor/). The [front page](https://protonk.github.io/redsky/) and collection use the public settings. Append experimental parameters to the individual painting’s URL. Its path determines the profile.
 
-[profiles.js](../site/profiles.js) holds the starting values. Query parameters can override them. The developer console, raw view and recording tools work in both profiles. For example, [pause over the reef](https://protonk.github.io/redsky/monkeys-birthday/?dev&paused) or [inspect the incoming light](https://protonk.github.io/redsky/monkeys-birthday/?raw). A bookmark includes the profile. The painter sees the same interface for either view.
+[profiles.js](../site/profiles.js) holds the starting values. Query parameters can override them. The developer console, raw view and recording tools work in all four profiles. For example, [pause over the reef](https://protonk.github.io/redsky/monkeys-birthday/?dev&paused) or [inspect the incoming light](https://protonk.github.io/redsky/monkeys-birthday/?raw). A bookmark includes the profile. The painter sees the same interface for every view.
 
-The defaults and numerical checks below describe firline. See [the island study](model.md#island-study) for the other seat and [adding views](views.md) for the profile and canvas interfaces.
+The defaults and numerical checks below describe firline. See [the island study](model.md#island-study) for the reef, [The Ledge](ledge.md) for the marine layer, [Flor](flor.md) for the high seat and [the four views](views.md) for the profile and canvas interfaces.
 
 ## Studies
 
@@ -22,7 +22,7 @@ The defaults and numerical checks below describe firline. See [the island study]
 
 To repeat the original visit, use [Firline](https://protonk.github.io/redsky/firline/?studio&hand=looking&sea=1) or [the island](https://protonk.github.io/redsky/monkeys-birthday/?studio&hand=looking&sea=1) with `?studio&hand=looking&sea=1`. [Sittings](README.md#third-sitting) pairs the ordinary views with the current studio.
 
-Use [firline](https://protonk.github.io/redsky/firline/?studio&dev&paused) or [monkey’s birthday](https://protonk.github.io/redsky/monkeys-birthday/?studio&dev&paused). Those two ordinary views keep the historical hand, air and exposure. [The Ledge](https://protonk.github.io/redsky/the-ledge/?dev&paused) uses the following hand and overlapping territories in both views. Its ordinary air and meter are historical and instant. The `studio` flag changes four defaults, each of which can also be set independently.
+Use [firline](https://protonk.github.io/redsky/firline/?studio&dev&paused) or [monkey’s birthday](https://protonk.github.io/redsky/monkeys-birthday/?studio&dev&paused). Those two ordinary views keep the historical hand, air and exposure. [The Ledge](https://protonk.github.io/redsky/the-ledge/?dev&paused) and [Flor](https://protonk.github.io/redsky/flor/?dev&paused) use the following hand and overlapping territories in both views. Their ordinary air and meter are historical and instant. Both ask for a set ground of flake white. `prime=0` exposes the original support. Flor has no pool. Its `stats().water` is null and the exchange and pollen switches have no effect there. The `studio` flag changes four defaults, each of which can also be set independently.
 
 | Parameter | Ordinary | With `studio` | Other choice |
 |---|---|---|---|
