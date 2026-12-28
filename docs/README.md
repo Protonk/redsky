@@ -4,6 +4,12 @@
 
 These notes keep the paintings, observations and conditions of each visit together. The instruments continue to change.
 
+## The Ledge
+
+[Visit the bluff](https://protonk.github.io/redsky/the-ledge/) · [Notes from the sitting](sittings/ledge.md) · [The marine layer, the wash and the ground](ledge.md)
+
+What becomes of a change in the light by the time it reaches the paint? For a second look we held the fog still and let the brush keep working.
+
 ## Third sitting
 
 A brush returns with traces of its previous work, judges the painting under oblique light and chooses from a box that changes with use. Near the ground, gusts travel and renew with the air that carries the clouds.
