@@ -2,7 +2,9 @@
 
 [Red Sky](../README.md) · [Sittings](README.md)
 
-[Open a paused study](https://protonk.github.io/redsky/firline/?dev&paused) and use the JavaScript console. The ordinary URL exposes no instrument panel. The source uses ES modules with relative paths. After the headless checks pass, `node experiments/pages.mjs` checks the static entry pages, copies the site to `dist/` and verifies an import map on every painting. Each module URL carries a release key to keep the browser from mixing an old simulation with a new page.
+[Open a paused painting](https://protonk.github.io/redsky/firline/?dev&paused) and use the JavaScript console. The ordinary URL exposes no instrument panel. The source uses ES modules with relative paths. After the headless checks pass, `node experiments/pages.mjs` checks the static entry pages, copies the site to `dist/` and verifies an import map on every painting. Each module URL carries a release key to keep the browser from mixing an old simulation with a new page.
+
+[Soundings](soundings.md) lets you watch a private continuation, omit a wind impulse or follow a measure of wet paint. Escape returns you to the original morning.
 
 ## Profiles
 

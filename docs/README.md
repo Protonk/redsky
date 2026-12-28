@@ -57,4 +57,4 @@ These archived first-sitting painters saw the same nineteen exposures through an
 
 ## Working in the studio
 
-[Controls, replay and browser measurements](studio.md) · [Working with the four views](views.md) · [Checking Lean statements](studio.md#lean) · [Serving the site locally](../README.md#local-viewing)
+[Controls, replay and browser measurements](studio.md) · [Soundings](soundings.md) · [Working with the four views](views.md) · [Checking Lean statements](studio.md#lean) · [Serving the site locally](../README.md#local-viewing)

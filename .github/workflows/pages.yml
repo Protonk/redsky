@@ -34,6 +34,10 @@ jobs:
       - run: node experiments/instruments.cjs --strict
         env:
           ENGINE: chromium
+      - run: node experiments/pages.mjs
+      - run: node experiments/soundings.cjs firline
+        env:
+          ENGINE: chromium
 
   build:
     runs-on: ubuntu-latest
@@ -50,6 +54,7 @@ jobs:
       - run: deno task style
       - run: node experiments/boundaries.mjs
       - run: node experiments/check.mjs
+      - run: node experiments/soundings.mjs
       - run: node experiments/shared.mjs
       - run: node experiments/ledge.mjs
       - run: node experiments/flor.mjs
