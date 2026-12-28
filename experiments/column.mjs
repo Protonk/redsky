@@ -2,9 +2,14 @@ import assert from 'node:assert/strict';
 import { coast } from '../site/shore.js';
 import { face, release } from '../site/studies/column.js';
 import { columnRate, ds, poolStep } from '../site/pool.js';
+import { fastMean, slowMean } from '../site/vendor/motion.js';
 
 const near = (x, y, eps = 1e-13) => assert.ok(Math.abs(x - y) < eps, x + ' vs ' + y);
 const shore = coast(61);
+for (const t of [0, 1e-18]) {
+  near(slowMean(t), 1);
+  near(fastMean(t), 1);
+}
 for (const contrast of [-.12, 0, .12]) {
   const { initial, now, prediction, pair } = release(shore, 1, contrast);
   near(initial[0].energy, initial[1].energy);
@@ -18,7 +23,18 @@ for (const contrast of [-.12, 0, .12]) {
   // Independent projection of the three actual cosine integrals.
   for (let j = 0; j < 2; j++) {
     const { coefficients, h } = initial[j];
+    assert.equal(initial[j].lastMean, null);
     const t = columnRate * poolStep / h ** 2;
+    // Independent numerical integration of all three signed modes.
+    let integrated = 0;
+    const count = 1024;
+    for (let n = 0; n <= count; n++) {
+      const weight = n === 0 || n === count ? 1 : n % 2 ? 4 : 2;
+      for (const [k, v] of coefficients.entries()) {
+        integrated += weight * v * Math.exp(-((2 * k + 1) ** 2) * t * n / count);
+      }
+    }
+    near(now[j].lastMean, integrated / (3 * count));
     for (const time of [0, t]) {
       const [a, b, c] = coefficients.map((v, i) => v * Math.exp(-((2 * i + 1) ** 2) * time));
       const mean = 2 / Math.PI * (a - b / 3 + c / 5);

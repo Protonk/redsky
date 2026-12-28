@@ -18,6 +18,7 @@ export function profile(p) {
     coefficients: [a, b + 3 * q, 5 * q],
     energy: h * (a * a + (b + 3 * q) ** 2 + (5 * q) ** 2) / 4,
     top: fifthCurrent(surfaceVelocity(m, s), q),
+    lastMean: p.time ? p.topX[face] / h : null,
     height: p.eta[receiver],
   };
 }

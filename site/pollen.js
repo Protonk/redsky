@@ -1,8 +1,6 @@
 // Projected grain area in m² throughout. See docs/pollen.md for the trial
 // conditions. This is optional, with no feedback on water, wind or vegetation.
 import { ds, nx, nz, poolStep as dt } from './pool.js';
-import { surfaceVelocity } from './vendor/motion.js';
-import { fifthCurrent } from './vendor/reading.js';
 
 const cells = () => new Float64Array(nx * nz);
 const waterArea = ds * ds, stick = -Math.expm1(-dt / 300);
@@ -107,9 +105,9 @@ class Canopy {
 
 export class Pollen {
   constructor(pool) {
-    const { wet, depth, shift, mx, mz, sx, sz, qx, qz } = pool;
+    const { wet, depth, shift, topX, topZ } = pool;
     // Borrow only the arrays, so a pool may own the tracer without a cycle.
-    this.field = { wet, depth, shift, mx, mz, sx, sz, qx, qz };
+    this.field = { wet, depth, shift, topX, topZ };
     this.floating = cells();
     this.change = cells();
     this.coverage = new Float32Array(nx * nz);
@@ -120,8 +118,8 @@ export class Pollen {
       !pool.depth[i - 1] || !pool.depth[i + 1] || !pool.depth[i - nx] || !pool.depth[i + nx]
     );
   }
-  // Retain the staggered normal component at each wet face. At a wall
-  // the absent face has zero velocity. The short-wave drift is not used.
+  // Retain the signed coast average on each staggered wet face.
+  // A missing face has zero normal velocity throughout the step.
   velocities() {
     const p = this.field;
     let fastest = 0;
@@ -129,11 +127,11 @@ export class Pollen {
       const d = p.depth[i];
       if (p.depth[i + 1]) {
         const h = .5 * (d + p.depth[i + 1]);
-        this.u[i] = fifthCurrent(surfaceVelocity(p.mx[i], p.sx[i]), p.qx[i]) / h;
+        this.u[i] = p.topX[i] / h;
       }
       if (p.depth[i + nx]) {
         const h = .5 * (d + p.depth[i + nx]);
-        this.w[i] = fifthCurrent(surfaceVelocity(p.mz[i], p.sz[i]), p.qz[i]) / h;
+        this.w[i] = p.topZ[i] / h;
       }
       fastest = Math.max(fastest, Math.abs(this.u[i]), Math.abs(this.w[i]));
     }

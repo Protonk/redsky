@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { World } from '../site/world.js';
 import { columnRate, ds, nx, poolStep as dt } from '../site/pool.js';
 import { clock, surfaceVelocity, work } from '../site/vendor/motion.js';
-import { amplitudes } from '../site/vendor/reading.js';
+import { amplitudes, meanSquare } from '../site/vendor/reading.js';
 const K = (h, m, s) => (m * m + s * s) / (2 * h);
 function columnK(h, m, s) {
   const { a, b } = amplitudes(m / h, s / h);
-  return h * (a * a + b * b) / 4;
+  return h * meanSquare(a, b) / 2;
 }
 function audit(profile) {
   const w = new World({ profile });

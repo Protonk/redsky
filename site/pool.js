@@ -1,11 +1,15 @@
 import {
+  bilinear,
   clock,
   crossWeight,
   fast,
+  fastMean,
   meanStep,
   middle,
   shearStep,
   slow,
+  slowMean,
+  surfaceMean,
   surfaceVelocity,
 } from './vendor/motion.js';
 import { fifthContrast, fifthCurrent, fifthDecay, fifthShift } from './vendor/reading.js';
@@ -36,6 +40,10 @@ export class Pool {
     // ordinary two-mode pool. Wind and pressure inject no hidden component.
     this.qx = cells();
     this.qz = cells();
+    // Mean over the last coast of h times the signed current at the top
+    // of each face (m²/s). The instantaneous readings stay in read().
+    this.topX = cells();
+    this.topZ = cells();
     this.driftX = cells();
     this.driftZ = cells();
     this.windX = cells();
@@ -100,6 +108,10 @@ export class Pool {
         fifthCurrent(surfaceVelocity(x, a), (this.qx[i] + this.qx[i - 1]) / (2 * h)),
         fifthCurrent(surfaceVelocity(z, b), (this.qz[i] + this.qz[i - nx]) / (2 * h)),
       ],
+      surfaceMean: this.time === 0 ? null : [
+        (this.topX[i] + this.topX[i - 1]) / (2 * h),
+        (this.topZ[i] + this.topZ[i - nx]) / (2 * h),
+      ],
       drift: [this.driftX[i], this.driftZ[i]],
     };
   }
@@ -125,14 +137,14 @@ export class Pool {
       for (const i of this.wet) {
         const x = i % nx, z = i / nx | 0, l = Math.min(x & ~3, nx - 8), m = Math.min(z & ~3, nz - 8);
         const k = l + nx * m, a = Math.min(1, (x - l) / 4), b = Math.min(1, (z - m) / 4);
-        wind[i] = (1 - b) * ((1 - a) * wind[k] + a * wind[k + 4]) +
-          b * ((1 - a) * wind[k + 4 * nx] + a * wind[k + 4 * nx + 4]);
+        wind[i] = bilinear(a, b, wind[k], wind[k + 4], wind[k + 4 * nx], wind[k + 4 * nx + 4]);
       }
     }
   }
   faces(offset, m, s, wind) {
     const { eta, depth } = this;
     const Q = offset === 1 ? this.qx : this.qz;
+    const top = offset === 1 ? this.topX : this.topZ;
     for (const i of this.wet) {
       const j = i + offset;
       if (!depth[j]) continue;
@@ -142,9 +154,14 @@ export class Pool {
       const S = s[i] + kick;
       const t = clock(columnRate, poolStep, h), a = slow(t), b = fast(t);
       const c = middle(a, b), d = crossWeight(a, b);
+      // Integrate from the kicked state. The extra cosines in the release
+      // study have amplitudes 3Q and 5Q (formal/Travel.lean).
+      const third = fastMean(t);
+      top[i] = surfaceMean(slowMean(t), third, M, S);
       m[i] = meanStep(c, d, M, S);
       s[i] = shearStep(c, d, M, S);
       if (Q[i]) {
+        top[i] += Q[i] * (3 * third + 5 * slowMean(25 * t));
         const decay = fifthDecay(t), dm = fifthShift(Q[i], b, decay);
         m[i] += dm;
         s[i] = fifthContrast(s[i], dm);
@@ -157,13 +174,11 @@ export class Pool {
     this.faces(nx, this.mz, this.sz, this.windZ);
     for (const i of this.wet) {
       this.eta[i] += poolStep / ds * (this.mx[i - 1] - this.mx[i] + this.mz[i - nx] - this.mz[i]);
-      // Signed local phase displacement of wind waves over their memory
-      // time. Uniform steady current U gives U*T*(1-exp(-t/T)).
+      // Hold the signed coast average constant for the separate memory
+      // equation. Uniform steady current U gives U*T*(1-exp(-t/T)).
       const gain = memory * (1 - survival) / (2 * this.depth[i]);
-      const u = surfaceVelocity(this.mx[i] + this.mx[i - 1], this.sx[i] + this.sx[i - 1]);
-      const v = surfaceVelocity(this.mz[i] + this.mz[i - nx], this.sz[i] + this.sz[i - nx]);
-      this.driftX[i] = survival * this.driftX[i] + gain * fifthCurrent(u, this.qx[i] + this.qx[i - 1]);
-      this.driftZ[i] = survival * this.driftZ[i] + gain * fifthCurrent(v, this.qz[i] + this.qz[i - nx]);
+      this.driftX[i] = survival * this.driftX[i] + gain * (this.topX[i] + this.topX[i - 1]);
+      this.driftZ[i] = survival * this.driftZ[i] + gain * (this.topZ[i] + this.topZ[i - nx]);
     }
     if (seaHead !== null) {
       const i = this.inlet;

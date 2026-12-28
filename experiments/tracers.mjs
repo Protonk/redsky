@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { columnRate, ds, nx, Pool, poolStep as dt } from '../site/pool.js';
 import { Pollen } from '../site/pollen.js';
+import { surfaceVelocity } from '../site/vendor/motion.js';
 import { World } from '../site/world.js';
 
 const sum = (arr) => arr.reduce((s, x) => s + x, 0);
@@ -67,10 +68,20 @@ function variant(initial, name) {
 
 // Positions in cells. Linearly interpolate the two normal components
 // across each wet cell. This has zero normal velocity at the rock wall.
-function launch(pool, name) {
+function launch(pool, name, average = false) {
   const x = Float64Array.from(pool.wet, (i) => i % nx + .5);
   const z = Float64Array.from(pool.wet, (i) => Math.floor(i / nx) + .5);
-  return { pool, name, x, z, pollen: new Pollen(pool), corners: 0 };
+  // The original six trials specify only final velocities. A rotation
+  // imposed at the end cannot inherit the integral of the unrotated coast.
+  const field = average ? pool : { ...pool, topX: pool.topX.slice(), topZ: pool.topZ.slice() };
+  function observe() {
+    if (average) return;
+    for (const i of pool.wet) {
+      field.topX[i] = surfaceVelocity(pool.mx[i], pool.sx[i]);
+      field.topZ[i] = surfaceVelocity(pool.mz[i], pool.sz[i]);
+    }
+  }
+  return { pool, name, x, z, pollen: new Pollen(field), observe, corners: 0 };
 }
 function drift(trial, parts) {
   const { x, z, pool, pollen: { u, w } } = trial;
@@ -126,6 +137,7 @@ function paired(profile) {
   const world = new World({ profile, pollen: false, weatherModel });
   world.prepare();
   const p = world.pool, base = launch(p, 'A pulso');
+  const average = launch(p, 'coast mean', true);
   const trials = ['lower', 'higher', 'separate', 'matched', 'rotation'].map((name) =>
     launch(variant(p, name), name)
   );
@@ -133,12 +145,15 @@ function paired(profile) {
   p.step = (head) => {
     assert.equal(head, null);
     step(head);
+    base.observe();
     const fall = base.pollen.step(world.forest, world.weather);
     drift(base, base.pollen.parts);
+    drift(average, average.pollen.surfaceStep(fall));
     for (const trial of trials) {
       trial.pool.windX.set(p.windX);
       trial.pool.windZ.set(p.windZ);
       trial.pool.step();
+      trial.observe();
       drift(trial, trial.pollen.surfaceStep(fall));
     }
   };
@@ -146,7 +161,7 @@ function paired(profile) {
     while (world.ticks < seconds * 30) world.step();
     const inventory = base.pollen.inspect();
     assert.ok(Math.abs(inventory.error) < inventory.initial * 1e-10);
-    const readings = [base, ...trials].map((t) => compare(base, t, inventory.delivered));
+    const readings = [base, ...trials, average].map((t) => compare(base, t, inventory.delivered));
     const maxCoverage = Math.max(...base.pollen.coverage);
     console.log(JSON.stringify({ profile, weatherModel, seconds, inventory, maxCoverage, readings }));
   }

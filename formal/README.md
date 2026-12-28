@@ -4,12 +4,13 @@
 
 Start with `RedSky.hidden` in [Face.lean](Face.lean). On a single face between wet cells, two initial profiles agree in the two layer averages and in kinetic energy. The theorem gives conditions under which the next receiving heights differ. The example immediately below it is the one on the [front page](https://protonk.github.io/redsky/#lean).
 
-The column motion comes from [A pulso](https://github.com/Protonk/a-pulso/tree/345a532/examples/Water). The [release experiment](../docs/studies.md#ii--an-extra-cosine) follows the difference into light and paint. Those later observations depend on the numerical model, the renderer and the hand.
+The column motion comes from [A pulso](https://github.com/Protonk/a-pulso/tree/c9e26c0/examples/Water). The [release experiment](../docs/studies.md#ii--an-extra-cosine) follows the difference into light and paint. Those later observations depend on the numerical model, the renderer and the hand.
 
 ## In the basin
 
 * [Work.lean](Work.lean) accounts for [wind, mixing and pressure](../docs/columns.md) on the closed graph of wet cells.
 * [Direction.lean](Direction.lean) asks [which way the water moves](../docs/columns.md#does-the-water-go-the-right-way) when measurements of energy alone are ambiguous.
+* [Travel.lean](Travel.lean) integrates the signed surface reading over [one coast](../docs/coasts.md) including the hidden fifth mode.
 * [Transport.lean](Transport.lean) follows [a passive tracer](../docs/pollen.md) through successive exchanges.
 
 [Check the statements and compare the generated JavaScript](../docs/studio.md#lean) with an A pulso checkout.

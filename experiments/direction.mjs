@@ -81,8 +81,10 @@ function inspect(profile, seconds) {
         l,
         M,
         S,
+        top: stride === 1 ? pool.topX : pool.topZ,
         stress,
         h,
+        tau,
         j: 0,
         pressure: 0,
         U: 0,
@@ -99,6 +101,7 @@ function inspect(profile, seconds) {
   const record = station(deepest);
   const step = pool.step.bind(pool);
   let observed = 0, rotatedFailures = 0, maxSignedError = 0, maxLayerDifference = 0;
+  let opposite = 0, maxOppositeTravelMm = 0;
   pool.step = (head) => {
     assert.equal(head, null);
     for (const f of faces) {
@@ -108,10 +111,17 @@ function inspect(profile, seconds) {
       f.V = f.S[f.i] + f.j;
     }
     step(head);
-    for (const { i, U, V, M, S, c, s, slow, fast } of faces) {
+    for (const { i, U, V, M, S, c, s, slow, fast, top, h, tau } of faces) {
       const [a, b] = halves.invert(U + V, U - V);
       const [A, B] = halves.invert(M[i] + S[i], M[i] - S[i]);
       assert.ok(passes(a * slow, b * fast, A, B));
+      // Integrate each exponential by its loss of amplitude over the coast.
+      const mean = ((a - A) + (b - B) / 9) / tau;
+      assert.ok(Math.abs(mean - top[i]) * tau <= tol * Math.hypot(a, b));
+      if ((A + B) * top[i] < 0) {
+        opposite++;
+        maxOppositeTravelMm = Math.max(maxOppositeTravelMm, 1000 * dt * Math.abs(top[i]) / h);
+      }
       const energy = square(M[i], S[i]);
       if (!energy) continue;
       observed++;
@@ -132,6 +142,8 @@ function inspect(profile, seconds) {
     JSON.stringify({
       seconds,
       observed,
+      opposite,
+      maxOppositeTravelMm,
       rotatedFailures,
       maxLayerDifference,
       maxSignedError,

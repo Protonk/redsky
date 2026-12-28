@@ -111,6 +111,7 @@ async function run() {
     await page.click('#raw');
     assert.equal(await page.getAttribute('#raw', 'aria-pressed'), 'true');
     await open('column');
+    assert.match(await page.locator('#readings').innerText(), /Surface over last step/);
     const release = (ticks, contrast = '.12') =>
       page.evaluate(([t, c]) => {
         document.querySelector('#ticks').value = t;

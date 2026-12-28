@@ -99,7 +99,8 @@ function measure(rig) {
   const metric = (label, fn) => row(label, ...now.map(fn));
   const cm = (v) => (100 * v).toFixed(4);
   const micron = (v) => (v * 1e6).toFixed(3);
-  el('readings').innerHTML = metric('Surface', (x) => cm(x.top)) +
+  el('readings').innerHTML = metric('Surface now', (x) => cm(x.top)) +
+    metric('Surface over last step', (x) => x.lastMean === null ? '—' : cm(x.lastMean)) +
     metric('Upper half', (x) => cm(x.m + x.s)) +
     metric('Lower half', (x) => cm(x.m - x.s)) + metric('Mean', (x) => cm(x.m)) +
     metric('Rise · µm', (x) => micron(x.height)) +

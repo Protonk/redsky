@@ -45,7 +45,7 @@ redsky.stats().pollen
 
 Deposits are indexed in brush sites from the **lower left**. The older `inspect` uses normalized coordinates from the **upper left**. Deposit volumes are nanolitres, height is micrometres, action times are seconds on the oil clock including preparation. Each ledger unit is 50 nL. The studio hands’ `serviceSeconds` sums service across heads, which can work concurrently. Pollen accounts use square metres. The raw view uses the same exposure key without advancing it.
 
-Bookmarks and optical recordings carry the instrument version, currently 5. Bookmark replay requires the same version, initial settings and final dimensions. A separate optical tape can supply older light to a new painter of matching dimensions. That comparison has a different purpose. For an old result use a checkout of its source. Selecting `hand=historical` alone leaves the new light and metering intact.
+Bookmarks and optical recordings carry the instrument version, currently 6. Bookmark replay requires the same version, initial settings and final dimensions. A separate optical tape can supply older light to a new painter of matching dimensions. That comparison has a different purpose. For an old result use a checkout of its source. Selecting `hand=historical` alone leaves the new light and metering intact.
 
 ## Time and light
 
@@ -213,20 +213,15 @@ SEAT=firline PARAM='resolution=480&sea=1&hand=looking' STILLS=/tmp/morning TIMES
 
 ## Lean
 
-Use a separate checkout of A pulso. From its root, with `REDSKY` set to the absolute path of this repository, run
+From the Red Sky root, with Git and elan installed, give the check its own clean checkout. For an existing checkout at the [pinned commit](../formal/a-pulso.rev), only the last command is needed.
 
 ```sh
-lake build Water
-lake env lean -DwarningAsError=true --run examples/EmitWater.lean
-cmp site/motion.js "$REDSKY/site/vendor/motion.js"
-cmp site/freeboard/reading.js "$REDSKY/site/vendor/reading.js"
-lake env lean -DwarningAsError=true "$REDSKY/formal/Face.lean"
-lake env lean -DwarningAsError=true "$REDSKY/formal/Work.lean"
-lake env lean -DwarningAsError=true "$REDSKY/formal/Direction.lean"
-lake env lean -DwarningAsError=true "$REDSKY/formal/Transport.lean"
+git clone --no-checkout https://github.com/Protonk/a-pulso.git ../redsky-pulso
+git -C ../redsky-pulso switch --detach "$(cat formal/a-pulso.rev)"
+sh formal/check.sh ../redsky-pulso
 ```
 
-The source snapshot for reuse was 345a532. The second sitting used an existing A pulso build with matching column, fifth-mode, emitter and emitted sources. The printer check and the new statements passed in that environment.
+[The check](../formal/check.sh) uses A pulso’s own Lean toolchain and Lake manifest. It builds Water and the proof dependencies, runs the emitter in comparison mode, compares both browser modules and the license byte for byte, then checks every local Lean file with warnings as errors. It leaves tracked files alone. [What changed in the water](coasts.md) includes the independent numerical checks.
 
 ## Browser measurements
 
