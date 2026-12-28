@@ -30,6 +30,7 @@ jobs:
       - run: node experiments/historical.mjs
       - run: node experiments/column.mjs
       - run: node experiments/work.mjs
+      - run: node experiments/direction.mjs
       - run: node experiments/pages.mjs
       - uses: actions/upload-pages-artifact@v5
         with:
