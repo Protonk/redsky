@@ -9,6 +9,8 @@ const engine = process.env.ENGINE === 'chromium' ? chromium : webkit;
 
 async function visit(browser, profile, width, remember) {
   const context = await browser.newContext({ viewport: { width, height: 884 } });
+  // As in soundings.cjs, allow for cold shader compilation on software WebGL.
+  context.setDefaultTimeout(180000);
   if (!remember) {
     await context.addInitScript(() => Object.defineProperty(globalThis, 'indexedDB', { value: undefined }));
   }
@@ -22,6 +24,9 @@ async function visit(browser, profile, width, remember) {
   }
   const tab = async () => {
     const page = await context.newPage();
+    page.on('console', (message) => {
+      if (message.type() === 'error') console.error(message.text());
+    });
     page.on('pageerror', (error) => {
       console.error(error);
       errors.push(error.message);
@@ -127,7 +132,9 @@ async function visit(browser, profile, width, remember) {
 }
 
 (async () => {
-  const angle = process.platform === 'darwin' ? '--use-angle=metal' : '--enable-unsafe-swiftshader';
+  const angle = process.platform === 'darwin' && !process.env.SOFTWARE
+    ? '--use-angle=metal'
+    : '--enable-unsafe-swiftshader';
   const browser = await engine.launch(engine === webkit ? {} : { args: [angle] });
   try {
     const ids = process.argv.slice(2);
