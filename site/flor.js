@@ -1,4 +1,4 @@
-import { blend, coastRange, edge as grade, survey, tint } from './survey.js';
+import { blend, coastRange, edge as grade, mapped, tint } from './survey.js';
 import { clamp, mix, noise, tau } from './math.js';
 import { rosette } from './rosette.js';
 
@@ -68,7 +68,15 @@ export function desert(seed, eye) {
     if (m < 10) return tint([.064, .013, .011], (m - 7.77) ** 1.7);
     return [.81, .46, .12, 0];
   }
-  return { n, eye, coast, ground, survey: () => survey(coastRange, sample, material) };
+  return {
+    n,
+    eye,
+    coast,
+    ground,
+    edge: null,
+    height: (x, z) => coast(x, z)[0],
+    ...mapped(coastRange, sample, material, eye + ground(0, .5)),
+  };
 }
 
 export function flowering(tools) {

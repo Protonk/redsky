@@ -263,11 +263,59 @@ async function inspect() {
   device.dispose();
   return { results, version: instrument.version, passes: fields.length + 1, glint: lit[0] };
 }
+// Stop precisely at the host boundary to observe what each real entry
+// requests. The separate entrance walkthrough renders the actual canvases.
+async function requests(browser) {
+  const { profiles } = await import('../site/profiles.js');
+  const { settingsFrom } = await import('../site/settings.js');
+  const page = await browser.newPage({ viewport: { width: 1250, height: 830 } });
+  const root = 'https://redsky.test/';
+  await page.route('**/*', (request) => {
+    const url = new URL(request.request().url());
+    if (url.origin !== 'https://redsky.test') {
+      return request.abort();
+    }
+    if (url.pathname === '/main.js') {
+      return request.fulfill({
+        contentType: 'text/javascript',
+        body: `
+        globalThis.requested=[];
+        export function createPainting(canvas,settings,options){
+          globalThis.requested.push({settings,raw:!!options.raw,paused:!!options.paused});
+          return { frame(){},resize(){},dispose(){},gpu:{gl:{canvas}} };
+        }
+      `,
+      });
+    }
+    return request.fulfill({
+      path: path.join(__dirname, '../site', url.pathname, url.pathname.endsWith('/') ? 'index.html' : ''),
+    });
+  });
+  async function check(address, ids) {
+    await page.goto(root + address);
+    await page.waitForFunction((n) => globalThis.requested?.length >= n, ids.length);
+    const seen = await page.evaluate(() => globalThis.requested);
+    const ordered = (list) => list.sort((a, b) => a.settings.profile.localeCompare(b.settings.profile));
+    const wanted = ids.map((id) => ({ settings: settingsFrom(profiles[id]), raw: false, paused: false }));
+    assert.deepEqual(ordered(seen), ordered(wanted), address || 'Figure 1');
+  }
+  const ids = Object.keys(profiles);
+  await check('', ['firline']);
+  await check('paintings/', ids);
+  for (const id of ids) {
+    await check('paintings/' + id + '/', [id]);
+    await check(id + '/', [id]);
+  }
+  await page.close();
+  console.log('Figure 1, collection, notes and full views all requested the public settings.');
+}
+
 async function run() {
   const browser = process.env.ENGINE === 'chromium'
     ? await chromium.launch({ args: ['--enable-unsafe-swiftshader'] })
     : await webkit.launch();
   try {
+    await requests(browser);
     const page = await browser.newPage();
     await page.route('**/*', (req) => {
       const url = new URL(req.request().url());

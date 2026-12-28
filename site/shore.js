@@ -1,4 +1,4 @@
-import { blend, edge as grade, shelf, survey, tint } from './survey.js';
+import { blend, edge as grade, mapped, shelf, tint } from './survey.js';
 import { clamp, mix, noise } from './math.js';
 
 // Heights relative to the pool. One relief for the solver, refraction and the visible rim.
@@ -53,5 +53,5 @@ export function coast(seed) {
     if (m > 1.94) return tint([.12, .1, .088], m - 1.8);
     return tint([.067, .114, .089], m, .26);
   }
-  return { height, edge, n, survey: () => survey(shelf, sample, material) };
+  return { height, edge, n, ...mapped(shelf, sample, material, height(0, .5)) };
 }

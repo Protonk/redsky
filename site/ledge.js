@@ -1,4 +1,4 @@
-import { blend, edge as grade, shelf, survey, tint } from './survey.js';
+import { blend, edge as grade, mapped, shelf, tint } from './survey.js';
 import { clamp, mix, noise, tau } from './math.js';
 
 // One family of dipping beds cuts across the promontory, the flooded
@@ -79,7 +79,7 @@ export function bluff(seed) {
     if (m < 0) return tint([.055, .032, .019], -m);
     return tint([.036, .057, .006], m ** 1.65, .23);
   }
-  return { n, edge, shift, height, survey: () => survey(shelf, sample, material) };
+  return { n, edge, shift, height, ...mapped(shelf, sample, material, height(0, .5)) };
 }
 
 // Low salt-pruned plants. A woody support carries several lighter shoots.

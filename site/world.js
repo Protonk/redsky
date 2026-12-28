@@ -49,10 +49,10 @@ export class World extends Simulation {
     } = options;
     const { view, latitude, bearing, wind, humidity, temperature, seaLevel } = profile;
     const shore = landscapes[profile.landscape].shore(seed, view.eye);
-    const pool = shore.edge ? new Pool(shore) : undefined;
+    const pool = shore.edge === null ? undefined : new Pool(shore);
     if (pool && options.pollen) pool.pollen = new Pollen(pool);
-    const wash = shore.height ? new Wash(shore, seaLevel) : undefined;
-    const datum = shore.height ? shore.height(0, .5) : view.eye + shore.ground(0, .5);
+    const wash = Wash.on(shore, seaLevel);
+    const { datum } = shore;
     super({
       seed,
       rates,

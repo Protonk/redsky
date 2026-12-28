@@ -1,4 +1,4 @@
-import { blend, edge as grade, ridge, shelf, survey, tint } from './survey.js';
+import { blend, edge as grade, mapped, ridge, shelf, tint } from './survey.js';
 import { clamp, mix, noise, tau } from './math.js';
 
 // The shelf is exposed at low tide. The narrow basin lies in the rock to
@@ -58,7 +58,7 @@ export function beach(seed) {
     const leaf = blend([.012, .047, .018], [.21, .31, .036], grade(.44, 2.3, m));
     return tint(leaf, .42 + .43 * m, .36);
   }
-  return { height, edge, n, shift, survey: () => survey(shelf, sample, material) };
+  return { height, edge, n, shift, ...mapped(shelf, sample, material, height(0, .5)) };
 }
 
 // Geometry expressed in metres at each tree's depth. The far tree line and

@@ -26,6 +26,16 @@ export function section(chart, j) {
   const depth = step * j + extra;
   return [start + depth, base + growth * depth + flare * extra];
 }
+// Model the basin by its signed boundary, or explicitly give an empty
+// domain. Publish the surveyed depth interval before allocating any grid.
+export function mapped(chart, sample, material, datum) {
+  return {
+    datum,
+    range: [section(chart, 0)[0], section(chart, 512)[0]],
+    survey: () => survey(chart, sample, material),
+  };
+}
+
 export function survey(chart, sample, colour) {
   const relief = new Float32Array(513 * 513 * 4);
   const matter = new Uint8Array(relief.length);

@@ -159,7 +159,12 @@ async function visit(b, width, height, js = true) {
   await p.close();
 }
 (async () => {
-  const b = await engine.launch(engine === webkit ? {} : { args: ['--enable-unsafe-swiftshader'] });
+  // Playwright's headless Chromium defaults to software Vulkan on macOS.
+  // Exercise the same path as an ordinary hardware-accelerated visit here.
+  const angle = process.platform === 'darwin' && !process.env.SOFTWARE
+    ? '--use-angle=metal'
+    : '--enable-unsafe-swiftshader';
+  const b = await engine.launch(engine === webkit ? {} : { args: [angle] });
   try {
     await visit(b, 1250, 830);
     await visit(b, 393, 852);

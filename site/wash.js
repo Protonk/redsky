@@ -3,9 +3,17 @@ import { clamp, mix } from './math.js';
 // Foam fraction and damp rock on a 24 × 18 m patch. The moving surface
 // remains the 32-mode sea. Only long crests feed this slower memory.
 export const width = 120, height = 90;
-const dx = .2, dt = 1 / 12, modes = 14;
+export const dx = .2, start = 5;
+const dt = 1 / 12, modes = 14;
 const cells = width * height;
 export class Wash {
+  static on(shore, seaLevel) {
+    const [near, far] = shore.range;
+    if (near > start || far < start + height * dx) {
+      return undefined;
+    }
+    return new Wash(shore, seaLevel);
+  }
   constructor(shore, seaLevel) {
     this.depth = new Float32Array(cells);
     this.slope = new Float32Array(cells);
@@ -15,7 +23,7 @@ export class Wash {
     this.data = new Float32Array(2 * cells);
     this.clock = 0;
     for (let i = 0; i < cells; i++) {
-      const x = (i % width + .5) * dx - 12, z = (Math.floor(i / width) + .5) * dx + 5;
+      const x = (i % width + .5) * dx - width * dx / 2, z = (Math.floor(i / width) + .5) * dx + start;
       this.depth[i] = seaLevel - shore.height(x, z);
       const left = shore.height(x - .5 * dx, z), right = shore.height(x + .5 * dx, z);
       const back = shore.height(x, z - .5 * dx), front = shore.height(x, z + .5 * dx);
@@ -24,7 +32,7 @@ export class Wash {
   }
   attach(sea) {
     for (let i = 0; i < cells; i++) {
-      const x = (i % width + .5) * dx - 12, z = (Math.floor(i / width) + .5) * dx + 5;
+      const x = (i % width + .5) * dx - width * dx / 2, z = (Math.floor(i / width) + .5) * dx + start;
       for (let j = 0; j < modes; j++) {
         const phi = x * sea.modes[4 * j] + z * sea.modes[4 * j + 1];
         this.phase[2 * (i * modes + j)] = Math.cos(phi);

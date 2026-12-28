@@ -38,7 +38,13 @@ const times = long ? [30, 60, 120, 450] : [1, 2];
             view.getContext('2d').drawImage(canvas, x, y, w, h, 0, 0, w, h);
             return view.toDataURL().split(',')[1];
           }
-          return [capture(-1), lab.controls.map((s, i) => ({ data: s.report(), image: capture(i) }))];
+          return [
+            capture(-1),
+            lab.controls.map((s, i) => ({
+              data: { ...s.report(), version: lab.app.bookmark().version },
+              image: capture(i),
+            })),
+          ];
         };
         return choices.map((c) => c.join('-'));
       }, condition);
@@ -51,6 +57,7 @@ const times = long ? [30, 60, 120, 450] : [1, 2];
         const result = {};
         for (const [i, { image, data }] of shots.entries()) {
           const key = keys[i];
+          assert.ok(Number.isInteger(data.version));
           assert.equal(data.values.length, 441);
           assert.equal(data.frame, t * 15);
           assert.ok(image.length > 5000);

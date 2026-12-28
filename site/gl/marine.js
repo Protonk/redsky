@@ -1,7 +1,7 @@
 import { header } from './screen.js';
 import { shared } from './light.js';
 import { dz, levels, side, spacing } from '../marine.js';
-import { height, width } from '../wash.js';
+import { dx, height, start, width } from '../wash.js';
 
 // The texture holds the local extinction per metre and optical thickness
 // to space. The last sample continues upwards as a decaying tail.
@@ -111,7 +111,7 @@ vec3 sunlight(vec3 p){
 }
 uniform sampler2D wash;
 vec2 surf(vec2 p) {
-  vec2 st=(p+vec2(12.,-5.))/vec2(${width * .2}.,${height * .2}.);
+  vec2 st=(p+vec2(${width * dx / 2}.,-${start}.))/vec2(${width * dx}.,${height * dx}.);
   vec2 fade=smoothstep(vec2(0.),vec2(.07),min(st,1.-st));
   return texture(wash,st).rg*fade.x*fade.y;
 }

@@ -78,6 +78,7 @@ assert.throws(
 
 const { profiles } = await import('../site/profiles.js');
 const { settingsFrom } = await import('../site/settings.js');
+const { Wash } = await import('../site/wash.js');
 const { World } = await import('../site/world.js');
 const { paintOptions, instrument } = await import('../site/instrument.js');
 const { coastRange, shelf, survey } = await import('../site/survey.js');
@@ -126,6 +127,12 @@ for (const [i, p] of views.entries()) {
   assert.ok(a.terrain.finishes.every((x) => x >= 0 && x <= 1));
   assert.ok(a.forest.geometry.every(Number.isFinite));
 }
+// Hold the analytic bed fixed, including its methods. The surveyed
+// interval alone determines whether the near wash has support.
+const flat = { height: () => -.7, range: [0, 25] };
+assert.ok(Wash.on(flat, 0));
+assert.equal(Wash.on({ ...flat, range: [90, 2880] }, 0), undefined);
+assert.equal(Wash.on({ ...flat, range: [0, 12] }, 0), undefined);
 // A plane has the same physical slope across the knee and in both
 // charts. Include the top and bottom rows and the outward flaring sides.
 for (const chart of [shelf, coastRange]) {
