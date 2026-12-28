@@ -20,6 +20,8 @@ The defaults and numerical checks below describe firline. See [the island study]
 
 [The clearing](https://protonk.github.io/redsky/studies/clearing.html) lets you inspect an archived passage, repeat a brush intervention or run it from scratch. The [visit notes](sittings/clearing.md) give the measurements and corrections.
 
+[A second sitting](https://protonk.github.io/redsky/studies/sitting.html) saves a studio on this device and allows two returns to the same moment. [The visit notes](second-sitting.md) cover storage, clocks and replay.
+
 ## The third sitting
 
 The [third sitting](README.md#third-sitting) predates the common instrument. To try its earlier hand and clock with today’s light, use [Firline](https://protonk.github.io/redsky/firline/?studio&hand=looking&sea=1) or [the island](https://protonk.github.io/redsky/monkeys-birthday/?studio&hand=looking&sea=1). Exact comparisons require the source from the original sitting.

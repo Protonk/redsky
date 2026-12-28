@@ -80,7 +80,13 @@ async function visit(b, width, height, js = true) {
   assert.deepEqual(areas, [[259, 412, 160, 70], [420, 30, 220, 180]]);
   if (js) {
     for (
-      const [id, file] of [['paint', 'swatch'], ['water', 'column'], ['light', 'light'], ['hand', 'clearing']]
+      const [id, file] of [
+        ['paint', 'swatch'],
+        ['water', 'column'],
+        ['light', 'light'],
+        ['hand', 'clearing'],
+        ['return', 'sitting'],
+      ]
     ) {
       await follow('#' + id + ' figure a', 'studies/' + file + '.html');
       await check(file);

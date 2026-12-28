@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A second sitting · Red Sky</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./studio.css">
+<style>
+[hidden]{display:none!important}
+body{max-width:880px}
+header{padding-bottom:1.25rem}
+h1{font-size:clamp(37px,6vw,56px)}
+#desk{max-width:min(100%,max(540px,93svh));margin:auto}
+#head,.line,.tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+#head{margin:.5rem 0 1.2rem}
+#head p{font-size:1.13rem;max-width:25em;margin:0;text-wrap:balance}
+#head select{font:1rem Georgia,serif}
+figure{margin:.65rem 0}
+canvas{aspect-ratio:640/420;background:#e5dfd1}
+.line,.tools{margin:.8rem 0;font-size:15px}
+.tools{justify-content:flex-start}
+#transport,.group{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem}
+button,select{min-height:2.65rem}
+button:disabled{cursor:default;opacity:.55}
+#play,#return{background:var(--ink);color:white;min-width:6.4em}
+#clock{white-space:nowrap;font:1rem Georgia,serif;font-variant-numeric:tabular-nums}
+#time{color:var(--umber)}
+#views button{border-color:transparent;min-width:2.6rem}
+#views button[aria-pressed=false]{text-decoration:underline;text-underline-offset:.27em;text-decoration-color:#bba88d}
+details{padding-top:.95rem;border-top:1px solid var(--line)}
+details p{font:16px/1.5 Georgia,serif}
+#status:empty{display:none}
+#erase{font-size:.9rem}
+@media(min-width:720px) and (max-height:900px){
+ header{padding:1.15rem 0}
+ h1{font-size:46px}
+ #desk{max-width:min(100%,max(545px,86svh))}
+ #head{margin-bottom:.6rem}
+}
+@media(max-width:580px){
+ header{padding:1.1rem 0}
+ #head p{font-size:1rem}
+ .line,.tools,button{font-size:14px}
+ #clock{font-size:.94rem}
+ #views{gap:.15rem}
+ #views button{padding-inline:.5rem}
+}
+</style>
+</head>
+<body>
+<header><a href="../">Red Sky</a> / <a href="./#return">Studies</a></header>
+<main id="desk">
+<div class="tag">Study V &nbsp; / &nbsp; Oil</div>
+<h1>A second sitting</h1>
+<div id="head">
+  <p>Leave the morning where it is. Come back to the same picture.</p>
+  <label><select id="painting" aria-label="Painting" disabled></select></label>
+</div>
+<figure>
+  <canvas width="640" height="420" aria-label="The painting at the easel"></canvas>
+  <noscript><style>canvas,#status,#head label{display:none}</style><img src="./plates/return.png" alt="A flowering succulent on the slope above a pale bay"><p>This sitting needs JavaScript and WebGL 2.</p></noscript>
+</figure>
+<div class="line">
+  <div class="group" id="views" role="group" aria-label="View at the same instant" hidden>
+    <button data-view="one" aria-label="Return I" aria-pressed="true">I</button>
+    <button data-view="two" aria-label="Return II" aria-pressed="false">II</button>
+    <button data-view="light" aria-pressed="false">Light</button>
+    <button data-view="before" aria-pressed="false">Before</button>
+  </div>
+  <div id="clock"><span id="when">First sitting</span> &ensp; <span id="time"></span></div>
+</div>
+<div class="line" id="moving" hidden>
+  <div id="transport">
+    <button id="play">Pause</button>
+    <button id="step">One impression</button>
+  </div>
+  <button id="leave">Set aside</button>
+  <button id="replay" hidden>Rewind</button>
+</div>
+<div class="line" id="away" hidden>
+  <label>Time away
+    <select id="duration">
+      <option value="clock">Elapsed time</option>
+      <option value="60">One minute</option>
+      <option value="28800">Eight hours</option>
+      <option value="0">No time</option>
+    </select>
+  </label>
+  <button id="return">Return</button>
+</div>
+<div class="small" id="hint"></div>
+<p id="status" class="small" role="status">Preparing the canvas…</p>
+<details id="record" hidden>
+  <summary>What happened in the studio?</summary>
+  <p id="binding"></p>
+  <p id="pass"></p>
+  <p id="touch"></p>
+  <p>The brushes and their paint box stayed sealed in both rooms. The hand kept its place and its memory. Both hands now see the same impressions, fifteen per second.</p>
+</details>
+<div class="tools" id="restart" hidden>
+  <button id="again">Change time away</button>
+  <button id="erase">Start a new canvas</button>
+</div>
+</main>
+<footer><a href="./#return">All studies</a> · <a href="https://github.com/Protonk/redsky/blob/main/docs/second-sitting.md">Notes from the sitting</a></footer>
+<script type="module">import './sitting.js'</script>
+</body>
+</html>

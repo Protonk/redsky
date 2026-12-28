@@ -38,6 +38,9 @@ jobs:
       - run: node experiments/soundings.cjs firline
         env:
           ENGINE: chromium
+      - run: node experiments/sitting-return.cjs flor
+        env:
+          ENGINE: chromium
 
   build:
     runs-on: ubuntu-latest

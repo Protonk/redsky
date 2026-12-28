@@ -8,6 +8,12 @@ These notes keep the paintings, observations and conditions of each visit togeth
 
 [All four under one instrument](common.md) · [What belongs to a painting?](dependencies.md) · [The same morning painted four times](instruments.md) · [One meter on four different mornings](instruments.md#letting-all-four-keep-their-own-light)
 
+## A second sitting
+
+[Study V](https://protonk.github.io/redsky/studies/sitting.html) · [Two visits](second-sitting.md) · [Between sittings in Lean](../formal/README.md#between-sittings)
+
+Leave a painting in the browser and come back to it. Two canvases look exactly as you left them. What will the first brush pick up?
+
 ## Soundings
 
 [A minute away](reunion.md) · [Six visits to two paintings](sittings/soundings.md) · [What held the gap open?](minute.md) · [One more step at a wet face](precision.md) · [The console](soundings.md)
