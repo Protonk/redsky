@@ -60,3 +60,32 @@ For B and C the hand integrates each metered RGB sample with a 0.45 s exponentia
 A site already eligible for attention can get first consideration if its change, the change at one of its four neighbours and the correction still needed on the canvas agree in sign. The weakest must exceed two counts. Give this preference only to interior sites left alone for over 0.18 s. Divide its strength by 1 + 0.08 times the Manhattan distance in sites from the head’s last contact. The best available candidate starts the usual scan. Travel, mixing, pressure, resistance and drying still decide what actually happens. The outermost sites remain eligible for ordinary work.
 
 These constants are choices. A broad increase in light can also recruit the hand. Fine glints may go unrecorded. The rule has no knowledge of direction in the landscape or which part of it is moving. Inspect `integratedLight`, `lightChange` and `neighbourPriority` with `redsky.deposit(x,y)` to see the observations leading into the last pass.
+
+### A minute off firline
+
+How often does a large change appear alone? Can a change still be followed toward the shore? The [comparison](../experiments/sea.cjs) gives two persistent studio brushes the same samples at every exposure, including preparation. Each sea rate gets its own world. This is a test of paint before the display kernel. The rectangle belongs entirely to the measurement.
+
+Run with Playwright WebKit from the repository root.
+
+```sh
+node experiments/pages.mjs
+node experiments/sea.cjs
+SEA=1 node experiments/sea.cjs
+```
+
+In a 960 × 600 view, count changes across sites x = 162–265 and y = 65–79 from the lower left of the 332 × 207 brush grid. These sit between the headland and the right rocks. Take 900 transitions from second 5 to second 65. A large change is at least 12 summed absolute RGB counts. An isolated change has no such change at any of its eight neighbours on the same, preceding or following exposure. Keep a margin for this test on all sides and in time. The threshold is an investigative choice.
+
+For travel, compare how well brightness predicts the adjacent row toward shore with how well it predicts the adjacent row toward the horizon. Wait about 0.2 **sea** seconds, three exposures at 1× or nine at 0.35×. Average groups of four sites horizontally. In each 20 s window remove the time mean of each bin and the change common to its entire column at each exposure. Subtract the two normalized correlations, shoreward minus seaward. A positive value favours travel toward us. Each row gives the three windows in order. This measures one direction at one lag. It cannot measure how fast a particular crest appears to a visitor.
+
+| Seed | Sea | Brush | Large | Isolated | Travel in light | Travel in paint |
+|---|---:|---|---:|---:|---|---|
+| 61 | 1 | looking | 3,858 | 2,050 | .831, .728, .818 | .005, −.014, −.023 |
+| 61 | 1 | following | 1,214 | 594 | .831, .728, .818 | .032, .042, .001 |
+| 61 | .35 | looking | 3,706 | 1,998 | .822, .913, .771 | .053, .074, −.025 |
+| 61 | .35 | following | 2,346 | 1,297 | .822, .913, .771 | .121, .148, .035 |
+| 93 | 1 | looking | 4,747 | 2,376 | .805, .820, .853 | .041, .004, −.011 |
+| 93 | 1 | following | 1,782 | 916 | .805, .820, .853 | .000, −.020, .002 |
+| 93 | .35 | looking | 6,069 | 2,827 | .791, .846, .855 | .119, .065, .002 |
+| 93 | .35 | following | 4,611 | 2,376 | .791, .846, .855 | .136, .147, .070 |
+
+Slowing the sea by itself did little for the isolated changes at seed 61 and increased them at seed 93. At the slower rate the new hand made fewer large changes of **all** kinds. The fraction of large changes that were isolated actually went up a little. The stronger evidence for the choice is that more of the direction of travel survived in paint in all six slower windows. Much of it is still lost. A small glint can vanish during the short look.
