@@ -2,7 +2,7 @@
 
 [Four paintings](https://protonk.github.io/redsky/paintings/) · [Source at the sitting](https://github.com/Protonk/redsky/tree/a729642) · [Running experiments](studio.md#headless-checks-and-stills)
 
-[Jump to the trial on all four landscapes](#letting-all-four-keep-their-own-light)
+[Jump to the trial on all four landscapes](#letting-all-four-keep-their-own-light) · [Audit and proposed changes](dependencies.md)
 
 ## One morning, four sets of instruments
 

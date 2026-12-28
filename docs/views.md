@@ -4,7 +4,7 @@
 
 The smallest experiments were especially useful. A link ending in `?speed` could freeze the morning. An incomplete list of pigments could replace it with a still. Rotating a phone kept the simulation running but lost the chosen exposure and cloud opacity. Replaying the bookmark then produced different pixels. These cases now have regression checks.
 
-On the design side, two separate tests for the title of the island painting selected its geometry and its shaders. Copying that profile under a new name gave it the wrong shore. The title, landscape and framing can now vary independently. The old page also owned the only clock, world and canvas. An experiment can now instantiate and release each painting separately.
+On the design side, two separate tests for the title of the island painting selected its geometry and its shaders. Copying that profile under a new name gave it the wrong shore. The title, landscape and framing can now vary independently. Selecting a landscape also selects [lighting and reflection rules](dependencies.md). The old page also owned the only clock, world and canvas. An experiment can now instantiate and release each painting separately.
 
 ## Another study of an existing landscape
 
@@ -34,7 +34,7 @@ const still = study.capture()
 study.dispose()
 ```
 
-The host owns display timing. For continuous motion, pass animation frame timestamps to `study.frame(now)` while unpaused. Each canvas has one owner. Each owner has an independent world, WebGL context, optics, film and edit history. The painter gets its material and brush settings, exposure, dimensions, light and elapsed time. It gets no profile, weather or terrain data.
+The host owns display timing. For continuous motion, pass animation frame timestamps to `study.frame(now)` while unpaused. Each canvas has one owner. Each owner has an independent world, WebGL context, optics, film and edit history. The painter gets its material and brush settings, exposure, dimensions, light, elapsed time and preparation stage. It gets no profile, weather or terrain data.
 
 ## What remains difficult
 
