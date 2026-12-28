@@ -14,11 +14,39 @@ The defaults and numerical checks below describe firline. See [the island study]
 
 [Swatch](https://protonk.github.io/redsky/studies/) · [Column](https://protonk.github.io/redsky/studies/column.html) · [Dark pool](https://protonk.github.io/redsky/studies/light.html) · [Rules, units and limits](studies.md)
 
+[The clearing](https://protonk.github.io/redsky/studies/clearing.html) lets you inspect an archived passage, repeat a brush intervention or run it from scratch. The [visit notes](sittings/clearing.md) give the measurements and corrections.
+
+## The third sitting
+
+Use [firline](https://protonk.github.io/redsky/firline/?studio&dev&paused) or [monkey’s birthday](https://protonk.github.io/redsky/monkeys-birthday/?studio&dev&paused). The ordinary profile links keep the historical settings. The `studio` flag changes four defaults, each of which can also be set independently.
+
+| Parameter | Ordinary | With `studio` | Other choice |
+|---|---|---|---|
+| `air` | historical | coupled | |
+| `hand` | historical | looking | transfer |
+| `reach` | square | overlap | Applies to the looking hand |
+| `meter` | instant | slow | locked |
+
+Additional settings include `room=19` in °C for the oil, `rake=1` for relief under the display light and `pollen` to introduce the optional [tracer](pollen.md). A zero rake leaves the actual surface and the hand’s own view alone. With `air=coupled`, the atmosphere starts with 480 seconds of preparation. The [new hand](materials.md) has about 608 seconds of oil history compressed into its five preparatory exposures. The world and the painter then run with the clock rates below.
+
+```js
+redsky.advance(1)
+const {w,h} = redsky.painter.film
+redsky.deposit(Math.floor(w/2),Math.floor(h/2))
+console.table(redsky.painter.film.account().rows)
+redsky.stats().exposure
+redsky.stats().pollen
+```
+
+Deposits are indexed in brush sites from the **lower left**. The older `inspect` uses normalized coordinates from the **upper left**. Deposit volumes are nanolitres, height is micrometres, action times are seconds on the oil clock including preparation. Each ledger unit is 50 nL. The looking hand’s `serviceSeconds` sums service across heads, which can work concurrently. Pollen accounts use square metres. The raw view uses the same exposure key without advancing it.
+
+Bookmarks include the initial settings. For a pre-studio bookmark use the ordinary profile. To revisit an earlier experimental hand that used square territories, add `&reach=square`. Changing an instrument is a new experiment.
+
 ## Time and light
 
 The solver clock ticks 30 times per simulated second. The tree integrator uses 1/30 s and the pool 1/60 s. The sea evaluates analytic phases, the atmosphere advances in 4 s steps with interpolation, and the solar position follows the accumulated solar clock. The painter takes one exposure every two solver ticks. A browser refresh can present the last canvas again. A slow device accrues `lag` instead of increasing a physics step or discarding paint history. Hiding the tab suspends the clocks. A resize that keeps the aspect ratio and brush grid leaves the film alone. A change to either starts a fresh film at the current instant and preserves the live controls.
 
-The air runs for 48 seconds before the coupled warm-up. Wave amplitudes start near wind equilibrium. The coupled world runs for four seconds, then the brush takes five exposures spanning a further third of a second. Public time zero begins there. Reloading returns to the same initial conditions.
+The historical atmosphere runs for 48 seconds before the other systems join it. Wave amplitudes start near wind equilibrium. The whole world runs for four seconds, then the brush takes five exposures spanning a further third of a second. Public time zero begins there. Reloading returns to the same initial conditions.
 
 ```js
 redsky.stats()
@@ -41,9 +69,16 @@ pool.water
 console.table(redsky.inspect(.61,.28).clouds)
 ```
 
-When water is visible, the water reading gives a normal, reflected RGB, weight and transmitted or scattered RGB. For the pool, the weighted blend recovers the light before the brush. The probe includes the displaced entry point, bed hit, vertical depth and path length in metres. The sea has additional glitter, foam and haze. The cloud table reruns the sky integrand along the nearest map ray, following the reflected direction at water. It lists distance, height, incremental optical depth, depth towards the sun, solar beam before cloud shadow, incoming view transmittance and added RGB. The sky may be occluded by the stand. These readings remain on the optical side of the easel.
+When water is visible, the water reading gives a normal, reflected RGB, weight and transmitted or scattered RGB. For the pool, the weighted blend recovers the water light. With `pollen` enabled, mix this result with `grainRadiance` at `grainCoverage` before comparing with incident light. The probe includes the displaced entry point, bed hit, vertical depth and path length in metres. The sea has additional glitter, foam and haze.
 
-The pool cell is a candidate from the resting plane, valid only inside the wet mask. Use `pool.read(x+64*z)` to see the reconstructed currents in m/s. Water volumes are in m³. `redsky.world`, `redsky.optics` and `redsky.painter` expose the live modules to an experiment.
+The cloud table reruns the sky integrand along the nearest map ray, following the reflected direction at water. It lists distance, height, incremental optical depth, depth towards the sun, solar beam before cloud shadow, incoming view transmittance and added RGB. Two depth readings answer different questions.
+
+* `pool.directSkyOpticalDepth` (also `pool.opticalDepth` for older probes) uses the direct lookup, clamped to the horizon when looking down.
+* `pool.skyRay.opticalDepth` sums the cloud table. `skyRay.path` distinguishes direct and reflected paths. `skyRay.screenUV` projects the candidate sky direction back into the picture. It can lie outside the frame or be null for a direction behind or nearly parallel to the camera plane. A true `pool.water.mirrorHit` means the mirrored stand occludes that sky. The cloud integrand samples the nearest sky texel. The final optical shader uses filtering.
+
+These readings remain on the optical side of the easel.
+
+The pool cell comes from the displaced entry point. Use `redsky.world.pool.read(x+64*z)` inside the wet mask to see the reconstructed currents in m/s. Water volumes are in m³. `redsky.world`, `redsky.optics` and `redsky.painter` expose the live modules to an experiment.
 
 | URL parameter | Default | Meaning |
 |---|---|---|
@@ -132,6 +167,24 @@ ENGINE=chromium W=480 H=975 CHECK=1 node experiments/browser.cjs '' phone.png
 
 The one-hour run tests the solvers with the inlet enabled, independently of display and painting. At seed 61 it started at 1.07642794774 m³ and admitted 0.00007593947 m³. There was no outflow in this run. The maximum absolute inventory error at one-second observations was 4.32 × 10⁻¹⁵ m³ or less. The shorter test explicitly exercises both discharge signs. These figures concern this grid and these initial conditions.
 
+### Repeating the new trials
+
+The short Node checks are listed in the [Pages workflow](../.github/workflows/pages.yml). The longer runs below include independent solver controls, an optical comparison and a continuous sunrise. Use Playwright WebKit for the browser scripts. `sitting.cjs` uses the packaged site or, with `LIVE=1`, the deployed pages. `TIMES` lists times to save. It still computes every exposure along the way. `PARAM` takes additional URL parameters.
+
+```sh
+node experiments/pages.mjs
+node experiments/studies.cjs
+node experiments/atmosphere.mjs --long
+node experiments/work.mjs --long
+node experiments/direction.mjs --long
+node experiments/tracers.mjs --long
+node experiments/pollen-grid.mjs --long
+node experiments/pollen-light.cjs --long
+node experiments/reflection.cjs --paint
+node experiments/twins.cjs --overlap --times=120
+SEAT=firline PARAM=resolution=480 STILLS=/tmp/morning TIMES=120,400,420,450,750,1050,1100,1200 node experiments/sitting.cjs
+```
+
 ## Lean
 
 Use a separate checkout of A pulso. From its root, with `REDSKY` set to the absolute path of this repository, run
@@ -143,6 +196,8 @@ cmp site/motion.js "$REDSKY/site/vendor/motion.js"
 cmp site/freeboard/reading.js "$REDSKY/site/vendor/reading.js"
 lake env lean -DwarningAsError=true "$REDSKY/formal/Face.lean"
 lake env lean -DwarningAsError=true "$REDSKY/formal/Work.lean"
+lake env lean -DwarningAsError=true "$REDSKY/formal/Direction.lean"
+lake env lean -DwarningAsError=true "$REDSKY/formal/Transport.lean"
 ```
 
 The source snapshot for reuse was 345a532. The second sitting used an existing A pulso build with matching column, fifth-mode, emitter and emitted sources. The printer check and the new statements passed in that environment.

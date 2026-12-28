@@ -207,7 +207,7 @@ export class Optics {
       this.meters = {
         water: program(water),
         clouds: program(clouds),
-        ray: gpu.target(env.pollen ? 6 : 5, 1, 'RGBA32F'),
+        ray: gpu.target(env.pollen ? 7 : 6, 1, 'RGBA32F'),
         path: gpu.target(52, 3, 'RGBA32F'),
       };
     }
@@ -217,14 +217,15 @@ export class Optics {
     gpu.draw(meters.water, meters.ray, { ...env, probe });
     const data = gpu.read(meters.ray);
     const vector = (i) => Array.from(data.slice(i, i + 3));
-    const direction = [(probe[0] - env.center[0]) * env.size[0], (probe[1] - env.center[1]) * env.size[1], 1];
+    const direction = data[3]
+      ? vector(20)
+      : [(probe[0] - env.center[0]) * env.size[0], (probe[1] - env.center[1]) * env.size[1], 1];
     const result = {};
     if (data[3]) {
-      const normal = vector(0);
-      const along = normal.reduce((s, x, i) => s + x * direction[i], 0);
-      for (let i = 0; i < 3; i++) direction[i] -= 2 * along * normal[i];
       result.water = {
-        normal,
+        normal: vector(0),
+        reflectedDirection: direction,
+        mirrorHit: !!data[23],
         reflection: vector(4),
         weight: data[7],
         transmittedOrScattered: vector(8),
@@ -235,15 +236,17 @@ export class Optics {
             depth: data[15],
             surfacePoint: vector(16),
             pathLength: data[19],
-            ...(env.pollen ? { grainRadiance: vector(20), grainCoverage: data[23] } : {}),
+            ...(env.pollen ? { grainRadiance: vector(24), grainCoverage: data[27] } : {}),
           }
           : { surfacePoint: vector(12), roughness: data[11] }),
       };
     }
     // Nearest sky-map ray, including the reflected direction for water.
     const { w, h } = env.sky;
-    const z = Math.max(.1, direction[2]);
-    const st = [center(.5 + direction[0] / (3.2 * z), w), center(Math.abs(direction[1]) / (1.54 * z), h)];
+    const z = Math.max(.01, direction[2]);
+    const sx = direction[0] / z;
+    const sy = (data[3] ? Math.abs(direction[1]) : Math.max(0, direction[1])) / z;
+    const st = [center(.5 + sx / 3.2, w), center(sy / 1.54, h)];
     gpu.draw(meters.clouds, meters.path, { ...env, probe: st, pixels: [w, h] });
     const path = gpu.read(meters.path);
     result.skyUV = st;
@@ -260,6 +263,15 @@ export class Optics {
         added: Array.from(path.slice(k + 416, k + 419)),
       });
     }
+    // The sky behind a mirror hit can be inspected even when it contributes
+    // no light. A direction outside the camera can project outside [0,1].
+    result.skyRay = {
+      path: data[3] ? 'reflected' : 'direct',
+      screenUV: direction[2] > .01
+        ? [env.center[0] + sx / env.size[0], 1 - env.center[1] - sy / env.size[1]]
+        : null,
+      opticalDepth: result.clouds.reduce((s, c) => s + c.opticalDepth, 0),
+    };
     return result;
   }
   probe(u, v) {
@@ -287,6 +299,7 @@ export class Optics {
       clear: read(env.clearLight, a, b),
       sky,
       opticalDepth: -Math.log(sky[3]),
+      directSkyOpticalDepth: -Math.log(sky[3]),
       solarDirection: env.sun,
       source: env.irradiance,
       beamTransmission: env.solarPath ? read(env.solarPath, .5, .5)[3] : null,

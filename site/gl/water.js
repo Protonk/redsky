@@ -15,6 +15,7 @@ uniform sampler2D solarPath;
 #endif
 #ifdef READ_RAY
 uniform vec2 probe;
+vec4 reflectedRay=vec4(0);
 #ifdef POLLEN
 vec4 grainData=vec4(0);
 #endif
@@ -46,7 +47,11 @@ vec3 environment(vec3 p, vec3 d,float level) {
   vec2 slope=d.xy/max(.1,d.z);
   vec2 st=center+(p.xy+vec2(0,eye-2.*level)+slope*(12.-p.z))/(size*12.);
   vec4 trees=texture(mirror,st);
-  if(trees.a>.2 && all(greaterThan(st,vec2(.0))) && all(lessThan(st,vec2(1.)))) return trees.rgb;
+  bool covered=trees.a>.2 && all(greaterThan(st,vec2(.0))) && all(lessThan(st,vec2(1.)));
+#ifdef READ_RAY
+  reflectedRay=vec4(d,covered?1.:0.);
+#endif
+  if(covered) return trees.rgb;
   return distant(vec3(d.x,abs(d.y),d.z));
 }
 vec3 bed(vec2 xz) {
@@ -235,8 +240,9 @@ void main(){
 #ifdef READ_RAY
   int i=int(gl_FragCoord.x);
   frag=i==0?surfaceData:i==1?reflectedData:i==2?throughData:i==3?hitData:entryData;
+  if(i==5)frag=reflectedRay;
 #ifdef POLLEN
-  if(i==5)frag=grainData;
+  if(i==6)frag=grainData;
 #endif
 #else
   frag=vec4(L,1.);
