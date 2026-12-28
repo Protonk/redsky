@@ -3,7 +3,6 @@ import {
   clock,
   crossWeight,
   fast,
-  fastMean,
   meanStep,
   middle,
   shearStep,
@@ -17,8 +16,18 @@ import { fifthContrast, fifthCurrent, fifthDecay, fifthShift } from './vendor/re
 export const nx = 64, nz = 40, ds = 0.08, poolStep = 1 / 60;
 const area = ds * ds;
 export const columnRate = .0026;
-const memory = .8, survival = Math.exp(-poolStep / memory);
+const memory = .8, fade = poolStep / memory, survival = Math.exp(-fade);
 const cells = () => new Float64Array(nx * nz);
+
+// Each cosine decays over the step by its own exponent x. The ripple
+// memory weights its contribution at fraction r by exp(-fade*(1-r)).
+// Factor out survival and use the same integral with x shifted by fade.
+// Without that shift this is the ordinary signed mean (formal/Travel.lean).
+function topIntegral(M, S, Q, t, shift) {
+  const third = slowMean(9 * t - shift);
+  const base = surfaceMean(slowMean(t - shift), third, M, S);
+  return Q ? base + Q * (3 * third + 5 * slowMean(25 * t - shift)) : base;
+}
 
 // Linear long waves on a staggered grid. East and seaward faces are stored
 // with their left and near cells. A missing connection is a reflecting wall.
@@ -44,6 +53,9 @@ export class Pool {
     // of each face (m²/s). The instantaneous readings stay in read().
     this.topX = cells();
     this.topZ = cells();
+    // The same face integrals with the ripple memory kernel (m²/s).
+    this.fadingX = cells();
+    this.fadingZ = cells();
     this.driftX = cells();
     this.driftZ = cells();
     this.windX = cells();
@@ -145,6 +157,7 @@ export class Pool {
     const { eta, depth } = this;
     const Q = offset === 1 ? this.qx : this.qz;
     const top = offset === 1 ? this.topX : this.topZ;
+    const fading = offset === 1 ? this.fadingX : this.fadingZ;
     for (const i of this.wet) {
       const j = i + offset;
       if (!depth[j]) continue;
@@ -154,14 +167,12 @@ export class Pool {
       const S = s[i] + kick;
       const t = clock(columnRate, poolStep, h), a = slow(t), b = fast(t);
       const c = middle(a, b), d = crossWeight(a, b);
-      // Integrate from the kicked state. The extra cosines in the release
-      // study have amplitudes 3Q and 5Q (formal/Travel.lean).
-      const third = fastMean(t);
-      top[i] = surfaceMean(slowMean(t), third, M, S);
+      // Both observations start from the kicked state.
+      top[i] = topIntegral(M, S, Q[i], t, 0);
+      fading[i] = survival * topIntegral(M, S, Q[i], t, fade);
       m[i] = meanStep(c, d, M, S);
       s[i] = shearStep(c, d, M, S);
       if (Q[i]) {
-        top[i] += Q[i] * (3 * third + 5 * slowMean(25 * t));
         const decay = fifthDecay(t), dm = fifthShift(Q[i], b, decay);
         m[i] += dm;
         s[i] = fifthContrast(s[i], dm);
@@ -174,11 +185,10 @@ export class Pool {
     this.faces(nx, this.mz, this.sz, this.windZ);
     for (const i of this.wet) {
       this.eta[i] += poolStep / ds * (this.mx[i - 1] - this.mx[i] + this.mz[i - nx] - this.mz[i]);
-      // Hold the signed coast average constant for the separate memory
-      // equation. Uniform steady current U gives U*T*(1-exp(-t/T)).
-      const gain = memory * (1 - survival) / (2 * this.depth[i]);
-      this.driftX[i] = survival * this.driftX[i] + gain * (this.topX[i] + this.topX[i - 1]);
-      this.driftZ[i] = survival * this.driftZ[i] + gain * (this.topZ[i] + this.topZ[i - nx]);
+      // D' = U - D / memory, with U reconstructed from the two faces.
+      const gain = poolStep / (2 * this.depth[i]);
+      this.driftX[i] = survival * this.driftX[i] + gain * (this.fadingX[i] + this.fadingX[i - 1]);
+      this.driftZ[i] = survival * this.driftZ[i] + gain * (this.fadingZ[i] + this.fadingZ[i - nx]);
     }
     if (seaHead !== null) {
       const i = this.inlet;

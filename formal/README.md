@@ -4,7 +4,7 @@
 
 Start with `RedSky.hidden` in [Face.lean](Face.lean). On a single face between wet cells, two initial profiles agree in the two layer averages and in kinetic energy. The theorem gives conditions under which the next receiving heights differ. The example immediately below it is the one on the [front page](https://protonk.github.io/redsky/#lean).
 
-The column motion comes from [A pulso](https://github.com/Protonk/a-pulso/tree/c9e26c0/examples/Water). The [release experiment](../docs/studies.md#ii--an-extra-cosine) follows the difference into light and paint. Those later observations depend on the numerical model, the renderer and the hand.
+The column motion comes from [A pulso](https://github.com/Protonk/a-pulso/tree/28cb214/examples/Water). The [release experiment](../docs/studies.md#ii--an-extra-cosine) follows the difference into light and paint. Those later observations depend on the numerical model, the renderer and the hand.
 
 ## In the basin
 
