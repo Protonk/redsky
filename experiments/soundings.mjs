@@ -113,6 +113,13 @@ pair(10, 17, 'x', 7, { rates: { pool: 1.375 }, exchange: true });
   assert.throws(() => branch.advanceSync(1), /Already/);
   branch.close();
   assert.equal(await pending, false);
+  const stopped = open(home);
+  const probe = stopped.watch.face(10, 17, 'z').until(() => stopped.close());
+  assert.equal(stopped.advanceSync(.1), false);
+  assert.equal(probe.count, 1);
+  assert.equal(stopped.stats().frame, 1);
+  assert.equal(probe.stop(), false);
+  assert.throws(() => stopped.watch.sample(() => 0), /closed/);
 }
 
 // Renewal of a coupled eddy consumes a private random stream. Compare
@@ -142,6 +149,10 @@ pair(10, 17, 'x', 7, { rates: { pool: 1.375 }, exchange: true });
   const samples = (i) => new Uint8Array(16 * 12 * 4).fill(i % 2 ? 220 : 50);
   const s = open(home, { film, samples, limit: 128 });
   const tag = s.follow.well(11, 'vermilion');
+  const lifted = s.follow.pickup('vermilion');
+  const absent = s.follow.pickup('flake white');
+  assert.ok(lifted.account().pending);
+  let firstPickup;
   near(tag.account().initialNL, 3.84);
   s.controls({ rates: { pool: 0, sea: 0, trees: 0, weather: 0 } });
   for (let n = 1; n <= 60; n++) {
@@ -149,6 +160,12 @@ pair(10, 17, 'x', 7, { rates: { pool: 1.375 }, exchange: true });
     s.advanceSync(paintStep);
     reference.apply(samples(n), paintStep * (n < 10 ? 1 : 32));
     const f = reference.surface;
+    firstPickup ??= tag.history().find((e) => e.backNL > 0);
+    if (firstPickup) {
+      near(lifted.account().initialNL, firstPickup.backNL);
+      assert.equal(lifted.account().pending, false);
+      near(lifted.account().errorNL, 0);
+    }
     const rows = tag.where();
     let total = 0;
     for (const row of rows) {
@@ -165,6 +182,10 @@ pair(10, 17, 'x', 7, { rates: { pool: 1.375 }, exchange: true });
     near(total, 3.84);
     near(tag.account().errorNL, 0);
   }
+  assert.ok(firstPickup);
+  assert.ok(absent.account().pending);
+  assert.equal(absent.count, 0);
+  near(lifted.account().setNL, firstPickup.backNL);
   near(tag.account().setNL, 3.84);
   assert.ok(tag.count > 128);
   assert.equal(tag.history().length, 128);
@@ -199,6 +220,11 @@ pair(10, 17, 'x', 7, { rates: { pool: 1.375 }, exchange: true });
   assert.ok(all.account().wellNL > 0);
   near(white.account().errorNL, 0);
   near(all.account().errorNL, 0);
+  const moved = all.where();
+  moved[0].nL = Infinity;
+  assert.ok(all.where().every((r) => Number.isFinite(r.nL)));
+  const wipe = all.history().find((r) => r.kind === 'wipe');
+  assert.ok(wipe.from === 'brush' && wipe.to === 'well' && wipe.outNL > 0);
   assert.equal(film.frames, 1);
   for (let i = 1; i <= 75; i++) film.apply(samples(i), paintStep);
   const { frame, tick, step, poolSeconds, ...value } = site.latest();

@@ -37,6 +37,7 @@ async function check(browser, id) {
     const start = initial.png === s.png();
     const { x, y } = s.follow.richest('flake white');
     const white = s.follow.pigment(x, y, 'flake white');
+    const lifted = s.follow.pickup('flake white');
     const film = s.watch.deposit(x, y);
     const ray = s.watch.ray(.52, .81);
     const firs = id === 'firline';
@@ -79,6 +80,7 @@ async function check(browser, id) {
           ...home.deposit(x, y),
         }),
       exchanges: white.count,
+      picked: lifted.account(),
       error: white.account().errorNL,
       steps: face?.count,
       change,
@@ -91,6 +93,7 @@ async function check(browser, id) {
   assert.ok(results.sample.every(Number.isFinite) && Math.abs(results.error) < 1e-9);
   if (id === 'firline') {
     assert.equal(results.steps, 24);
+    assert.ok(results.picked.initialNL > 0 && Math.abs(results.picked.errorNL) < 1e-9);
     assert.ok(Math.abs(results.change - 1.563587418332399e-8) < 1e-16);
     const reopened = await p.evaluate(async () => {
       const home = globalThis.redsky, s = home.soundings;

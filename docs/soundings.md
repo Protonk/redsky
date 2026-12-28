@@ -6,7 +6,7 @@ Open a painting and use its JavaScript console. These links pause the morning at
 
 [Firline](https://protonk.github.io/redsky/firline/?dev&paused) · [Monkey’s birthday](https://protonk.github.io/redsky/monkeys-birthday/?dev&paused) · [The Ledge](https://protonk.github.io/redsky/the-ledge/?dev&paused) · [Flor](https://protonk.github.io/redsky/flor/?dev&paused)
 
-Opening a sounding parks the painting. The first observation or advance opens one automatically. The canvas you see now belongs to a private continuation with its own weather, water, exposure key, brushes and paint. **Escape** or `redsky.soundings.close()` returns you to the parked painting, including its original play or pause state. The readings stay with you. No part of an experiment goes into the painting’s bookmark.
+Opening a sounding parks the painting. Calling a sounding method such as `watch.ray` or `advance` opens one automatically. Check `s.current` without opening one. The canvas you see now belongs to a private continuation with its own weather, water, exposure key, brushes and paint. **Escape** or `redsky.soundings.close()` returns you to the parked painting, including its original play or pause state. The readings stay with you. No part of an experiment goes into the painting’s bookmark.
 
 ## Where did the water go?
 
@@ -71,6 +71,20 @@ console.table(a.map((row, i) => ({
 Ray coordinates run from the **upper left** in fractions of the image. The [optical reading](studio.md) includes linear radiance, the candidate cloud path and, where applicable, reflection and transmission. Each probe incurs GPU readback. Deposit coordinates count integer brush sites from the **lower left**. This is the site under the ray before jitter. Several sites can colour one display pixel and the brush itself samples a neighbourhood. There is no one-to-one correspondence.
 
 ## How far can one charge go?
+
+Catch the first flake white that a brush picks up off the canvas. Follow **only the portion it lifts** until some of it touches down again. The brush can carry it with other pigment, wipe it into a well or keep it.
+
+```js
+const run = redsky.soundings.open()
+const lifted = run.follow.pickup('flake white')
+lifted.until(e => e.kind === 'contact' && e.outNL > 0)
+const result = await run.advance(2)
+console.table(lifted.history().slice(0, 10))
+console.log(result.hit, lifted.account(), lifted.where())
+run.close()
+```
+
+Before the first qualifying pickup the account says `pending: true` and contains no volume. A pickup without a pigment name tracks all the lifted mixture. To see what happens to paint left behind at a particular site as well, start there instead.
 
 ```js
 const oil = redsky.soundings

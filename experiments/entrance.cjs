@@ -25,6 +25,7 @@ async function visit(b, width, height, js = true) {
   p.on('request', (r) => {
     const u = new URL(r.url());
     if (u.pathname.endsWith('.js')) versions.add(u.searchParams.get('v'));
+    if (u.pathname.includes('/soundings/')) errors.push('Visitor loaded ' + u.pathname);
   });
   if (!process.env.LIVE) {
     await p.route('**/*', (r) => {

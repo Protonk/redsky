@@ -17,16 +17,24 @@ export function open(source, { film: original, samples, display: mount, limit = 
     throw TypeError('Supply brush samples with a film');
   }
   const world = fork(source), film = original ? fork(original) : null;
-  const display = mount?.(world, film);
+  return continuation({ world, film, display: mount?.(world, film), samples }, limit);
+}
+
+// Handles and readings may outlive the run. Release the CPU and GPU state
+// after the last in-flight exposure, even when a predicate calls close().
+function continuation(state, limit) {
+  let last, exposing = false;
   let active = true, busy = false, frame = 0, step = 0, hit = null, skip = null, restore;
   function ready() {
     if (!active) throw Error('Sounding closed');
     if (busy) throw Error('Already advancing');
   }
   function date() {
-    return { frame, tick: world.ticks, step, poolSeconds: step * poolStep };
+    return { frame, tick: state.world.ticks, step, poolSeconds: step * poolStep };
   }
   function stats() {
+    if (last) return structuredClone(last);
+    const { world, film } = state;
     return {
       ...date(),
       clocks: { ...world.clocks },
@@ -34,18 +42,27 @@ export function open(source, { film: original, samples, display: mount, limit = 
       hit: structuredClone(hit),
     };
   }
+  function release() {
+    last = stats();
+    state.display?.close();
+    state.world = null;
+    state.film = null;
+    state.samples = null;
+    state.display = null;
+    skip = restore = null;
+  }
   function close() {
     if (!active) return false;
     active = false;
     records.close();
-    display?.close();
+    if (!exposing) release();
     return true;
   }
   const records = recorder(limit, ready, (row) => {
     hit ??= row;
   });
-  const observers = watches(world, film, display, records.listen, date, ready);
-  const follow = followers(film, records.listen, date, ready);
+  const observers = watches(state, records.listen, date, ready);
+  const follow = followers(state, records.listen, date, ready);
   const observer = {
     beforePool() {
       step++;
@@ -62,12 +79,19 @@ export function open(source, { film: original, samples, display: mount, limit = 
     },
   };
   function next() {
-    frame++;
-    const dt = world.exposure(observer);
-    if (!active) return;
-    if (display) display.expose(dt);
-    else if (film && dt > 0) film.apply(samples(frame, film.w, film.h), dt);
-    observers.expose();
+    exposing = true;
+    try {
+      frame++;
+      const { world, film, display, samples } = state;
+      const dt = world.exposure(observer);
+      if (!active) return;
+      if (display) display.expose(dt);
+      else if (film && dt > 0) film.apply(samples(frame, film.w, film.h), dt);
+      observers.expose();
+    } finally {
+      exposing = false;
+      if (!active) release();
+    }
   }
   function start(seconds) {
     ready();
@@ -122,7 +146,7 @@ export function open(source, { film: original, samples, display: mount, limit = 
       wind(x, z, axis, options) {
         ready();
         if (skip) throw Error('Finish the pending omission first');
-        return replyWind(world, x, z, axis, options);
+        return replyWind(state.world, x, z, axis, options);
       },
     }),
     omit: Object.freeze({
@@ -130,11 +154,12 @@ export function open(source, { film: original, samples, display: mount, limit = 
         ready();
         checkStep(after);
         if (skip) throw Error('Already omitting an impulse');
-        skip = { probe: face(world.pool, x, z, axis), at: step + after };
+        skip = { probe: face(state.world.pool, x, z, axis), at: step + after };
       },
     }),
     controls(change) {
       ready();
+      const { world, display } = state;
       if (change === undefined) {
         return structuredClone({
           rates: world.rates,
@@ -154,13 +179,13 @@ export function open(source, { film: original, samples, display: mount, limit = 
     },
     raw(on = true) {
       ready();
-      if (!display) throw Error('No renderer');
-      display.raw(on);
+      if (!state.display) throw Error('No renderer');
+      state.display.raw(on);
     },
     png() {
       ready();
-      if (!display) throw Error('No renderer');
-      return display.png();
+      if (!state.display) throw Error('No renderer');
+      return state.display.png();
     },
   });
 }

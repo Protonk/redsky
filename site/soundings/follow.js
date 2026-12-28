@@ -30,20 +30,33 @@ function places(where, w) {
 // A tag labels existing volume in nL. The same fractions act on every
 // constituent. In particular, a dip uses the well *after* any refill.
 // No new constituent, binder demand, colour or decision enters the film.
-function tag(source, i, initial, w, journal) {
+function tag(source, i, j, initial, w, journal) {
   const at = { mobile: new Map(), set: new Map(), brush: new Map(), well: new Map() };
-  at[source].set(i, initial);
+  if (initial) at[source].set(i, initial);
   function set(map, key, n) {
     if (n) map.set(key, n);
     else map.delete(key);
   }
   function move(kind, from, a, to, b, f, g, date, film) {
     // Simultaneous exchange. A brush cannot pick up its own fresh gift.
-    const u = at[from].get(a) ?? 0, v = at[to].get(b) ?? 0;
-    const out = u * f, back = v * g;
-    if (!out && !back) return;
-    set(at[from], a, u * (1 - f) + back);
-    set(at[to], b, v * (1 - g) + out);
+    let out, back;
+    if (!initial) {
+      // A pickup tag begins on the brush with only the lifted fraction.
+      // This hook runs before the two mixtures exchange their contents.
+      if (kind !== 'contact' || !g) return;
+      back = amount(film.mass, b, j) * g;
+      if (!back) return;
+      initial = back;
+      out = 0;
+      at.brush.set(a, back);
+    } else {
+      const u = at[from].get(a) ?? 0, v = at[to].get(b) ?? 0;
+      out = u * f;
+      back = v * g;
+      if (!out && !back) return;
+      set(at[from], a, u * (1 - f) + back);
+      set(at[to], b, v * (1 - g) + out);
+    }
     const site = to === 'mobile' || to === 'set' ? { x: b % w, y: Math.floor(b / w) } : {};
     journal.add({
       kind,
@@ -62,7 +75,7 @@ function tag(source, i, initial, w, journal) {
   const read = Object.freeze(Object.assign(journal.read, {
     where: () => places(at, w),
     account() {
-      const result = { initialNL: initial };
+      const result = { initialNL: initial, pending: !initial };
       let total = 0;
       for (const [place, map] of Object.entries(at)) {
         let value = 0;
@@ -76,24 +89,27 @@ function tag(source, i, initial, w, journal) {
   return { move, read };
 }
 
-export function followers(film, listen, date, ready) {
-  const f = film?.surface, tags = new Set();
+export function followers(state, listen, date, ready) {
+  const tags = new Set();
   let heads;
   function requireOil() {
     ready();
+    const f = state.film?.surface;
     if (!f || !['B', 'C'].includes(f.mode)) throw Error('Follow needs a continuing oil painting (B or C)');
+    return f;
   }
   function transfer(kind, from, a, to, b, out, back = 0) {
-    for (const item of tags) item.move(kind, from, a, to, b, out, back, date, f);
+    for (const item of tags) item.move(kind, from, a, to, b, out, back, date, state.film.surface);
   }
   function brush() {
-    const id = heads.get(f.load);
+    const id = heads.get(state.film.surface.load);
     if (id === undefined) throw Error('Unidentified brush');
     return id;
   }
   function start(place, i, field, j) {
-    const initial = amount(field, i, j);
-    if (!(initial > 0)) throw RangeError('No such material at the source');
+    const f = state.film.surface;
+    const initial = field ? amount(field, i, j) : 0;
+    if (field && !(initial > 0)) throw RangeError('No such material at the source');
     const journal = listen(() => {
       tags.delete(item);
       if (!tags.size) {
@@ -101,7 +117,7 @@ export function followers(film, listen, date, ready) {
         heads = null;
       }
     });
-    const item = tag(place, i, initial, f.w, journal);
+    const item = tag(place, i, j, initial, f.w, journal);
     if (!heads) {
       heads = new Map(f.heads.map((head, id) => [head.mass, id]));
       f.transfers = {
@@ -115,21 +131,25 @@ export function followers(film, listen, date, ready) {
     return item.read;
   }
   return Object.freeze({
-    pigment(x, y, name) {
+    pickup(name) {
       requireOil();
+      return start('pickup', null, null, name === undefined ? null : component(name));
+    },
+    pigment(x, y, name) {
+      const f = requireOil();
       return start('mobile', index(x, y, f.w, f.h), f.mass, component(name));
     },
     mixture(x, y) {
-      requireOil();
+      const f = requireOil();
       return start('mobile', index(x, y, f.w, f.h), f.mass, null);
     },
     well(id, name) {
-      requireOil();
-      if (!Number.isInteger(id) || !film.brush.box.wells[id]) throw RangeError('No such well');
+      const f = requireOil();
+      if (!Number.isInteger(id) || !state.film.brush.box.wells[id]) throw RangeError('No such well');
       return start('well', id, f.tray, name === undefined ? null : component(name));
     },
     richest(name) {
-      requireOil();
+      const f = requireOil();
       const j = name === undefined ? null : component(name);
       let best = null;
       for (let i = 0; i < f.n; i++) {

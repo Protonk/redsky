@@ -97,7 +97,7 @@ export function install(home, canvas, settings, signal) {
     },
     ...methods(['advance', 'advanceSync', 'stats', 'controls', 'raw', 'png']),
     watch: methods(['face', 'deposit', 'ray', 'sample'], 'watch'),
-    follow: methods(['pigment', 'mixture', 'well', 'richest'], 'follow'),
+    follow: methods(['pickup', 'pigment', 'mixture', 'well', 'richest'], 'follow'),
     reply: methods(['wind'], 'reply'),
     omit: methods(['wind'], 'omit'),
   });

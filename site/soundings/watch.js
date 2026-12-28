@@ -1,7 +1,7 @@
 import { index, synchronous } from './state.js';
 import { face } from './water.js';
 
-export function watches(world, film, display, listen, date, ready) {
+export function watches(state, listen, date, ready) {
   const water = new Set(), exposures = new Set();
 
   function subscribe(list, read, before) {
@@ -19,19 +19,20 @@ export function watches(world, film, display, listen, date, ready) {
   const watch = Object.freeze({
     face(x, z, axis) {
       ready();
-      const probe = face(world.pool, x, z, axis);
+      const probe = face(state.world.pool, x, z, axis);
       return subscribe(water, probe.read, probe.before);
     },
     ray(u, v) {
       ready();
-      if (!display) throw Error('A ray needs a renderer');
+      if (!state.display) throw Error('A ray needs a renderer');
       if (![u, v].every((n) => Number.isFinite(n) && n >= 0 && n <= 1)) {
         throw RangeError('Use unit coordinates');
       }
-      return subscribe(exposures, () => display.probe(u, v));
+      return subscribe(exposures, () => state.display.probe(u, v));
     },
     deposit(x, y) {
       ready();
+      const { film } = state;
       if (!film?.surface) throw Error('Deposit needs oil paint');
       const i = index(x, y, film.w, film.h);
       return subscribe(exposures, () => film.inspect(i));
@@ -39,7 +40,7 @@ export function watches(world, film, display, listen, date, ready) {
     sample(read) {
       ready();
       if (typeof read !== 'function') throw TypeError('Expected a reader');
-      return subscribe(exposures, () => ({ value: synchronous(read(world)) }));
+      return subscribe(exposures, () => ({ value: synchronous(read(state.world)) }));
     },
   });
   return {
