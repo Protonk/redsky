@@ -19,7 +19,7 @@ In [Face.lean](Face.lean), `detects` concerns a change to the initial contrast a
 
 [Yield.lean](Yield.lean) concerns a single contact in [the oil calculation](../site/paint.js). At fixed positive mobile volume and spare brush capacity, `RedSky.Oil.all_pressures` characterizes what can be recovered by measuring pickup across all pressures. The response determines the free oil fraction up to saturation. `distinguish` gives a pressure interval where only one film yields. `pigment` follows one constituent onto the hairs.
 
-[Two vermilion deposits](../experiments/afterimage.mjs) exercise this difference with the working brush. The statements use real arithmetic and the current contact law. They make no claims about floating point, drying, the hand's choice of stroke or the colour a visitor sees. This part uses Mathlib in the same pinned environment as the basin proofs and has no dependency on Water.
+[Two vermilion deposits](../experiments/afterimage.mjs) exercise this difference with the working brush. At [the first touch after a minute away](../docs/reunion.md#the-first-touch), the hand in Flor chose a pressure inside the interval. The statements use real arithmetic and the current contact law. They make no claims about floating point, drying, the hand's choice of stroke or the colour a visitor sees. This part uses Mathlib in the same pinned environment as the basin proofs and has no dependency on Water.
 
 ## A question for A pulso
 

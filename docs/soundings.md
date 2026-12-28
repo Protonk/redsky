@@ -8,7 +8,7 @@ Open a painting and use its JavaScript console. These links pause the morning at
 
 Opening a sounding parks the painting. Calling a sounding method such as `watch.ray` or `advance` opens one automatically. The tab title adds “Sounding” while the copy is visible. Checking `redsky.soundings.current`, `stats()`, `controls()`, `account()` or `png()` returns `null` while closed. The canvas you see now belongs to a private continuation with its own weather, water, exposure key, brushes and paint. **Escape** with page focus, or `redsky.soundings.close()` in the console, returns you to the parked painting, including its original play or pause state. The readings stay with you. No part of an experiment goes into the painting’s bookmark.
 
-The first [six visits](sittings/soundings.md) used recordings from the console. [Two small passages](minute.md) follow the visitors' observations into the light and the paint. The [water trials](precision.md) use the same Watch on both sides of a single change to a column.
+The first [six visits](sittings/soundings.md) used recordings from the console. [Two small passages](minute.md) follow the visitors' observations into the light and the paint. In [A minute away](reunion.md) we give two studios the same next 9,000 impressions and see which differences survive. The [water trials](precision.md) use the same Watch on both sides of a single change to a column.
 
 ## Where did the water go?
 

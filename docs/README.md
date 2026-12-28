@@ -10,7 +10,7 @@ These notes keep the paintings, observations and conditions of each visit togeth
 
 ## Soundings
 
-[Six visits to two paintings](sittings/soundings.md) · [What held the gap open?](minute.md) · [One more step at a wet face](precision.md) · [The console](soundings.md)
+[A minute away](reunion.md) · [Six visits to two paintings](sittings/soundings.md) · [What held the gap open?](minute.md) · [One more step at a wet face](precision.md) · [The console](soundings.md)
 
 ## Flor
 

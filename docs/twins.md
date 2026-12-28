@@ -2,6 +2,8 @@
 
 The [two grey drawdowns](../site/studies/swatch.js) begin at RGB 60. Give each a 50 µm coat on the ground, then stir in 10 µm of flake white. One goes to about 73.6, the other to 68.1. Their difference is 16.46 counts summed over the three channels. Do the hands actually make such mixtures?
 
+A [later experiment](reunion.md#one-number-under-the-paint) holds even the unrounded colour and the pigment masses fixed. What can the brush learn from a difference in free oil alone?
+
 [Run the comparison](../experiments/twins.cjs) with Node, Playwright and its WebKit browser. It serves the checkout to itself. The result is one JSON line per seat, hand and time. The optional stills directory must already exist.
 
 ```sh
