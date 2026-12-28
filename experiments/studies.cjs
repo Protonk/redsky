@@ -29,6 +29,26 @@ async function run() {
     assert.match(await page.innerText('#result'), /0\.000/);
     await page.locator('#white').fill('20');
     assert.match(await page.innerText('#chips'), /74/);
+    await open('clearing');
+    const record = async (n) =>
+      page.waitForFunction(
+        (n) => document.querySelector('#status').textContent.includes('at ' + n + ' of'),
+        n,
+      );
+    await record(205);
+    await page.selectOption('#speed', 'fast');
+    await record(5);
+    await page.selectOption('#rule', 'transfer');
+    await record(386);
+    await page.selectOption('#condition', 'sky');
+    await record(0);
+    assert.equal(await page.locator('#materials tr').count(), 9);
+    await page.fill('#end', '1');
+    await page.click('#rerun');
+    await page.waitForFunction(() => document.querySelector('#progress').textContent.includes('1.0 / 1 s'));
+    await page.click('#live');
+    assert.match(await page.innerText('#site'), /μm/);
+    await page.click('#raw');
     await open('column');
     const release = async (ticks, contrast = '.12') =>
       page.evaluate(([t, c]) => {

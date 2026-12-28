@@ -12,6 +12,12 @@
 
 The page has no controls or sound. Each visit begins with the same weather. The public painter keeps working on the same wet canvas for as long as the framing and brush grid hold. Turning a phone starts a fresh canvas while the morning continues. The painter receives only an image of the incident light and the interval since its last pass.
 
+## The clearing
+
+[Study IV](https://protonk.github.io/redsky/studies/clearing.html) · [Notes from a visit](docs/sittings/clearing.md) · [Water and work on the wet graph](docs/columns.md)
+
+Compare a disappearing cloud with the paint it leaves behind. Inspect a square millimetre of the archived canvas or run the whole calculation in the browser.
+
 ## Second sitting
 
 [Swatch](https://protonk.github.io/redsky/studies/) · [Column](https://protonk.github.io/redsky/studies/column.html) · [Dark pool](https://protonk.github.io/redsky/studies/light.html) · [The three painters](docs/studio.md#second-sitting) · [Methods and limits](docs/studies.md)

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Red Sky · The clearing</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./studio.css">
+<style>
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,1vw,15px)}
+.pair figure{margin:0}
+.pair figcaption{margin:.5em 0}
+.shot{position:relative}
+#marker{pointer-events:none;position:absolute;width:14px;height:14px;border:1px solid white;border-radius:50%;outline:1px solid #142633;transform:translate(-50%,-50%)}
+#patch{position:absolute;left:38.64%;top:36.11%;width:22.73%;height:28.33%;border:1px solid white;box-shadow:0 0 0 1px #14263377;cursor:crosshair}
+#status{min-height:2em}
+#rerun{background:var(--ink);color:white}
+#live{cursor:crosshair}
+#reading{margin:1em 0}
+#x,#y{max-width:110px}
+@media(max-width:540px){.pair figcaption{font-size:12px}}
+</style>
+<body>
+<header><a href="../profiles/">Red Sky</a><nav aria-label="Studies"><a href="./">Swatch</a><a href="./column.html">Column</a><a href="./light.html">Dark pool</a><a aria-current="page" href="./clearing.html">The clearing</a></nav></header>
+<main>
+<div class="tag">Study IV &nbsp; / &nbsp; A sitting on the island</div>
+<h1>The clearing</h1>
+<p>A cloud passes behind the crown. What still holds it here after the sky has cleared?</p>
+<div class="controls" id="controls">
+<label>Time <select id="time"><option>60</option><option selected>120</option><option>450</option></select> s</label>
+<label>Hand <select id="speed"><option value="slow">Half speed</option><option value="ordinary" selected>Ordinary</option><option value="fast">Double speed</option></select></label>
+<label>Remember <select id="rule"><option value="visit">Every visit</option><option value="transfer">Only transfers</option></select></label>
+<label>Hold still <select id="condition"><option value="both">Neither</option><option value="tree">Trees</option><option value="sky">Cloud field</option></select></label>
+</div>
+<div class="pair">
+<figure><img id="reference" width="220" height="180" alt="Exposed light beside the crown"><figcaption>Incident light after exposure</figcaption></figure>
+<figure><div class="shot"><img id="coat" width="220" height="180" alt="Paint at the same instant"><div id="patch"><div id="marker"></div></div></div><figcaption>Persistent oil &nbsp; · &nbsp; 441 sites outlined</figcaption></figure>
+</div>
+<p id="status" aria-live="polite"></p>
+<div class="small">Recorded in WebKit. Speed includes service at the palette. The tree and cloud controls use ordinary speed in the record. Recalculate below to combine controls freely.</div>
+<section>
+<h2>One square millimetre</h2>
+<div class="small">Point inside the outlined patch or use the two sliders to inspect an individual deposit. Times count from the end of preparation.</div>
+<div class="controls"><label>Across <input type="range" id="x" min="0" max="20" value="10"></label><label>Down <input type="range" id="y" min="0" max="20" value="10"></label></div>
+<div class="small" id="reading" aria-live="polite"></div>
+<table><thead><tr><th>Constituent</th><th>Mobile nL</th><th>Set nL</th></tr></thead><tbody id="materials"></tbody></table>
+</section>
+<section>
+<h2>Run the experiment here</h2>
+<p>The world takes thirty steps each second. The brush sees fifteen exposures. A long trial can take several minutes. Pause anywhere to inspect the full canvas.</p>
+<div class="controls">
+<label>To <input id="end" type="number" value="120" min="1" max="1800" style="width:6em"> s</label>
+<label>Hand <select id="rate"><option value="slow">Half speed</option><option value="ordinary" selected>Ordinary</option><option value="fast">Double speed</option></select></label>
+<button id="rerun">Start</button><button id="pause" disabled>Pause</button></div>
+<div class="small" id="progress">Uses the memory rule and held fields selected above at the start of each run.</div>
+<div hidden id="working"><canvas id="live" width="960" height="600" aria-label="Locally calculated canvas"></canvas>
+<div class="controls"><button id="raw" aria-pressed="false">Show light</button></div>
+<div class="small" id="site"></div></div>
+</section>
+</main>
+<footer>Red Sky &nbsp; / &nbsp; <a href="https://github.com/Protonk/redsky/blob/main/docs/sittings/clearing.md">Field notes and methods</a> &nbsp; · &nbsp; <a href="../profiles/">Return to the paintings</a></footer>
+<script type="module">import './clearing.js'</script>
+</body></html>
