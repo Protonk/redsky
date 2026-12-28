@@ -3,7 +3,6 @@ import { paintStep, tick, World } from './world.js';
 import { validateChange } from './settings.js';
 import { Optics } from './optics.js';
 import { Painter } from './painter.js';
-import { Film } from './paint.js';
 
 const owners = new WeakSet();
 
@@ -34,17 +33,31 @@ export function createPainting(canvas, initial, options = {}) {
     canvas.width = w;
     canvas.height = h;
     optics = new Optics(gpu, world, w, h, { haze: settings.haze, opacity });
-    painter = new Painter(gpu, w, h, { mode, budget, grain, pitch, exposure });
-    if (!world.prepared) world.prepare(paint);
+    painter = new Painter(gpu, w, h, {
+      mode,
+      budget,
+      grain,
+      pitch,
+      exposure,
+      hand: settings.hand,
+      temperature: settings.studioTemperature,
+      meterMode: settings.meterMode,
+      raking: settings.raking,
+    });
+    if (!world.prepared) prepare();
     else {
       edits.push({ frame: frames, reset: true });
       paint(0, true);
     }
     stamp = 0;
   }
-  function paint(dt, first = false) {
+  function prepare() {
+    let stage = 0;
+    world.prepare((dt) => paint(dt, false, stage++));
+  }
+  function paint(dt, first = false, stage = -1) {
     const light = optics.render(world);
-    if (first || dt > 0) painter.paint(light, dt);
+    if (first || dt > 0) painter.paint(light, dt, stage);
     if (reference) painter.reference(light);
   }
   function next(expose = true) {
@@ -93,6 +106,8 @@ export function createPainting(canvas, initial, options = {}) {
       clocks: { ...world.clocks },
       sun: world.sun,
       water: world.pool.inspect(),
+      exposure: painter.key === null ? null : painter.key * painter.gain,
+      hand: painter.hand,
     };
   }
   function apply({ rates, forcing, exchange, opacity, gain }) {
@@ -132,10 +147,14 @@ export function createPainting(canvas, initial, options = {}) {
     requireActive();
     // Original bookmarks predate the version field and the explicit resolution cap.
     const legacy = mark.version === undefined;
-    const saved = legacy ? { ...mark.settings, resolution: settings.resolution } : mark.settings;
+    const saved = { ...mark.settings };
+    if (legacy) saved.resolution = settings.resolution;
+    const defaults = { hand: 'historical', meterMode: 'instant', raking: 1, studioTemperature: 19 };
+    for (const [k, v] of Object.entries(defaults)) if (k in settings && !(k in saved)) saved[k] = v;
     if (
       (!legacy && mark.version !== 1) || mark.width !== canvas.width || mark.height !== canvas.height ||
-      JSON.stringify(saved) !== JSON.stringify(settings)
+      Object.keys(saved).length !== Object.keys(settings).length ||
+      Object.keys(settings).some((k) => JSON.stringify(saved[k]) !== JSON.stringify(settings[k]))
     ) {
       throw Error('Replay requires a matching bookmark, settings and final dimensions');
     }
@@ -166,7 +185,8 @@ export function createPainting(canvas, initial, options = {}) {
     // No information flows from the film back to the world. Advance through discarded
     // canvases without painting them, keeping same-frame edits in their original order.
     const reset = edits.findLastIndex((e) => e.reset);
-    world.prepare(reset < 0 ? paint : undefined);
+    if (reset < 0) prepare();
+    else world.prepare();
     for (const [index, e] of edits.entries()) {
       while (frames < e.frame) next(index > reset);
       if (index === reset) paint(0, true);
@@ -219,14 +239,16 @@ export function createPainting(canvas, initial, options = {}) {
     ) {
       throw Error('Invalid tape size or frame');
     }
-    const films = ['A', 'B', 'C'].map((m) => new Film(painter.w, painter.h, m, stock));
+    const films = ['A', 'B', 'C'].map((m) => painter.fresh(m, stock));
+    const key = painter.key;
     const old = painter.film, impressions = gpu.read(painter.impressions);
     const result = {};
     try {
+      painter.key = null;
       for (let i = 0; i <= index; i++) {
         const sample = tape.frames[i];
         gpu.upload(optics.light, sample.rgb);
-        const samples = painter.sample(optics.light);
+        const samples = painter.sample(optics.light, painter.expose(optics.light, sample.dt));
         for (const film of films) film.apply(samples, sample.dt);
       }
       painter.reference(optics.light);
@@ -238,6 +260,7 @@ export function createPainting(canvas, initial, options = {}) {
       }
     } finally {
       painter.film = old;
+      painter.key = key;
       optics.render(world);
       gpu.upload(painter.impressions, impressions);
       raw(reference);
@@ -288,6 +311,14 @@ export function createPainting(canvas, initial, options = {}) {
     compare,
     raw,
     dispose,
+    deposit(x, y) {
+      requireActive();
+      if (!painter.film.inspect) throw Error('Use ?hand=looking for the deposit history');
+      if (
+        !Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x >= painter.w || y >= painter.h
+      ) throw RangeError('Outside the brush grid');
+      return painter.film.inspect(x + painter.w * y);
+    },
     inspect(x, y) {
       requireActive();
       return optics.probe(x, y);

@@ -15,6 +15,10 @@ export function settingsFrom(profile = getProfile(), query = new URLSearchParams
   };
   const amounts = query.get('stock')?.split(',').map((v) => v.trim() ? Number(v) : NaN);
   const painter = query.get('painter');
+  function select(key, values, fallback) {
+    const v = query.get(key);
+    return values.includes(v) ? v : fallback;
+  }
   return {
     profile: profile.id,
     seed: num('seed', profile.seed),
@@ -37,6 +41,14 @@ export function settingsFrom(profile = getProfile(), query = new URLSearchParams
     mode: ['A', 'B', 'C'].includes(painter) ? painter : 'B',
     budget: amounts && validStock(amounts) ? amounts : undefined,
     resolution: num('resolution', 1440, [320, 3200]),
+    hand: select(
+      'hand',
+      ['looking', 'historical', 'transfer'],
+      query.has('studio') ? 'looking' : 'historical',
+    ),
+    meterMode: select('meter', ['instant', 'locked', 'slow'], query.has('studio') ? 'slow' : 'instant'),
+    raking: num('rake', 1, [0, 10]),
+    studioTemperature: num('room', 19, [0, 40]),
   };
 }
 

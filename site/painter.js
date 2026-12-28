@@ -1,5 +1,5 @@
 import { header } from './gl/light.js';
-import { Film } from './paint.js';
+import { makeFilm } from './studio.js';
 
 // All coordinates in this module are image coordinates. Only incident
 // RGB light, the image dimensions and the painting clock cross the easel.
@@ -48,6 +48,10 @@ void main(){
 }`;
 const depict = header + tool + `
 uniform sampler2D film, direction;
+#ifdef OIL
+uniform sampler2D thickness;
+uniform float raking;
+#endif
 uniform vec2 pixels;
 uniform float grain;
 void main(){
@@ -68,6 +72,10 @@ void main(){
     vec2 cell=fl+vec2(i,j);
     vec2 st=(cell+.5)*texel;
     vec4 coat=texture(film,st);
+#ifdef OIL
+    // Limit the growth of a site's footprint, without clipping its height.
+    coat.a=log(1.+texture(thickness,st).r);
+#endif
     float a=texture(direction,st).r*3.14159265-1.5708;
     float pick=hash(cell+7.);
     a+=.28*(pick-.5);
@@ -85,15 +93,37 @@ void main(){
   rgb/=max(.000001,total);
   float fibre=hash(vec2(floor(xy.y*3.),floor(xy.x*.23)))-.5;
   vec2 weave=cos(gl_FragCoord.xy*2.73);
+#ifdef OIL
+  vec2 dh=vec2(texture(thickness,uv+dx*texel).r-texture(thickness,uv-dx*texel).r,
+               texture(thickness,uv+dx.yx*texel).r-texture(thickness,uv-dx.yx*texel).r);
+  rgb+=grain*impasto/max(.000001,total)+raking*.025*dot(dh,vec2(.6,-.8))
+       +grain*(.016*fibre+.032*(pressure-.5)+.005*weave.x*weave.y);
+#else
   vec2 dh=vec2(texture(film,uv+dx*texel).a-texture(film,uv-dx*texel).a,
                texture(film,uv+dx.yx*texel).a-texture(film,uv-dx.yx*texel).a);
   rgb+=grain*(impasto/max(.000001,total)+.046*dot(dh,vec2(.6,-.8))
        +.016*fibre+.032*(pressure-.5)+.005*weave.x*weave.y);
+#endif
   frag=vec4(rgb,1);
 }`;
 
 export class Painter {
-  constructor(gpu, w, h, { mode = 'B', budget, grain = 1, pitch = 2.9, exposure = 1 } = {}) {
+  constructor(
+    gpu,
+    w,
+    h,
+    {
+      mode = 'B',
+      budget,
+      grain = 1,
+      pitch = 2.9,
+      exposure = 1,
+      hand = 'historical',
+      temperature,
+      meterMode = 'instant',
+      raking = 1,
+    } = {},
+  ) {
     this.gpu = gpu;
     this.pixels = [w, h];
     this.w = Math.ceil(w / pitch);
@@ -102,9 +132,15 @@ export class Painter {
     this.budget = budget;
     this.grain = grain;
     this.gain = exposure;
+    this.hand = hand;
+    this.temperature = temperature;
+    this.meterMode = meterMode;
+    this.raking = raking;
     this.preview = gpu.program(header + tone + 'void main(){frag=vec4(see(uv),1.);}');
     this.brush = gpu.program(sampleBrush);
-    this.display = gpu.program(depict);
+    const oil = hand === 'looking';
+    this.display = gpu.program(oil ? depict.replace(header, header + '#define OIL\n') : depict);
+    if (oil) this.thickness = gpu.texture(this.w, this.h, null, 'R16F');
     this.meter = gpu.program(
       header + `
       uniform sampler2D light;
@@ -125,7 +161,11 @@ export class Painter {
     this.reset(mode);
   }
   reset(mode) {
-    this.film = new Film(this.w, this.h, mode, this.budget);
+    this.key = null;
+    this.film = this.fresh(mode, this.budget);
+  }
+  fresh(mode, budget) {
+    return makeFilm(this.w, this.h, mode, budget, this.hand, this.temperature);
   }
   measure(light) {
     const { gpu } = this;
@@ -135,22 +175,42 @@ export class Painter {
     for (let i = 0; i < values.length; i += 4) sum += values[i];
     return this.gain * .143 / Math.exp(sum * 4 / values.length);
   }
-  reference(light, exposure = this.measure(light)) {
+  expose(light, dt) {
+    const value = this.measure(light), reading = value / this.gain;
+    if (this.key === null || this.meterMode === 'instant') this.key = reading;
+    else if (this.meterMode === 'slow') {
+      this.key *= Math.exp(-Math.expm1(-dt / 480) * Math.log(reading / this.key));
+    }
+    return this.meterMode === 'instant' ? value : this.key * this.gain;
+  }
+  reading(light) {
+    return this.meterMode === 'instant' || this.key === null ? this.measure(light) : this.gain * this.key;
+  }
+  reference(light, exposure = this.reading(light)) {
     this.gpu.draw(this.preview, null, { light, exposure });
   }
-  sample(light, exposure = this.measure(light)) {
+  sample(light, exposure = this.reading(light)) {
     this.gpu.draw(this.brush, this.impressions, { light, exposure, grid: this.grid });
     return this.gpu.read(this.impressions);
   }
-  paint(light, dt) {
-    const samples = this.sample(light);
-    this.film.apply(samples, dt);
+  paint(light, dt, stage = -1) {
+    const samples = this.sample(light, this.expose(light, dt));
+    this.film.apply(samples, dt, stage);
     this.show();
   }
   show() {
     const { gpu, grid, grain, pixels, direction } = this;
     gpu.upload(this.texture, this.film.color);
     gpu.upload(direction, this.film.direction);
-    gpu.draw(this.display, null, { film: this.texture, grid, direction, pixels, grain });
+    if (this.thickness) gpu.upload(this.thickness, this.film.height);
+    gpu.draw(this.display, null, {
+      film: this.texture,
+      grid,
+      direction,
+      pixels,
+      grain,
+      thickness: this.thickness,
+      raking: this.raking,
+    });
   }
 }

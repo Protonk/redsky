@@ -138,6 +138,8 @@ export class Brushes {
     this.failed = 0;
     this.mixTime = 0;
     this.rgb = new Float64Array(3);
+    this.trial = new Float64Array(stride);
+    this.blends = 0;
     for (const head of f.heads) {
       head.mass = new Float64Array(stride);
       head.free = head.volume = 0;
@@ -147,6 +149,7 @@ export class Brushes {
   // Inspect the charge optically. Decide on service before spending travel time.
   plan(head, r, g, b) {
     this.loadWell = null;
+    this.tint = null;
     this.returnWell = null;
     if (head.volume > 1e-9) {
       swatch(head.mass, 0, this.rgb);
@@ -155,7 +158,44 @@ export class Brushes {
       if (d > 1200) this.returnWell = this.box.nearest(...this.rgb) || head.well;
     }
     this.loadWell = this.box.nearest(r, g, b);
-    return .025 + (this.returnWell ? .020 : 0);
+    if (this.loadWell) this.tryTint(r, g, b);
+    return .025 + (this.returnWell ? .020 : 0) + (this.tint ? .018 : 0);
+  }
+  // Nominate a second pile from the visible chips. Test a small number
+  // of cuts with the known, possibly contaminated contents of the box.
+  tryTint(r, g, b) {
+    const base = this.loadWell, c = base.rgb;
+    let best = distance(c, r, g, b);
+    if (best < 49) return;
+    const u = r - c[0], v = g - c[1], w = b - c[2];
+    let partner, penalty = best;
+    for (const well of this.box.wells) {
+      if (well === base || well.v < 1e-8) continue;
+      const x = well.rgb[0] - c[0], y = well.rgb[1] - c[1], z = well.rgb[2] - c[2];
+      const d = x * x + y * y + z * z;
+      if (d < 4) continue;
+      const t = (u * x + v * y + w * z) / d;
+      if (t <= 0 || t >= 1) continue;
+      const score = (u - t * x) ** 2 + (v - t * y) ** 2 + (w - t * z) ** 2 + .005 * d;
+      if (score < penalty) {
+        penalty = score;
+        partner = well;
+      }
+    }
+    if (!partner) return;
+    const paint = this.f.tray;
+    for (const part of [.125, .25, .5, .75]) {
+      for (let j = 0; j < oil; j++) {
+        this.trial[j] = paint[base.k + j] * (1 - part) / base.v + paint[partner.k + j] * part / partner.v;
+      }
+      swatch(this.trial, 0, this.rgb);
+      const error = distance(this.rgb, r, g, b);
+      if (error + 9 < best) {
+        best = error;
+        this.tint = partner;
+        this.part = part;
+      }
+    }
   }
   begin(head, volume) {
     const f = this.f;
@@ -169,7 +209,12 @@ export class Brushes {
     }
     if (this.loadWell) {
       const add = Math.max(0, Math.min(capacity, volume) - f.loaded);
-      this.box.draw(this.loadWell, add);
+      const cut = this.tint ? add * this.part : 0;
+      this.box.draw(this.loadWell, add - cut);
+      if (cut) {
+        this.box.draw(this.tint, cut);
+        this.blends++;
+      }
       head.well = this.loadWell;
       this.dips++;
     } else this.continued++;
@@ -191,6 +236,9 @@ export class Brushes {
     f.loaded = f.loadFree = 0;
   }
   station = new Float64Array(stride);
+  flight(mm) {
+    this.f.air += mm;
+  }
   ledger() {
     const out = this.f.account();
     for (const [j, row] of out.rows.entries()) {
@@ -203,6 +251,7 @@ export class Brushes {
       failed: this.failed,
       wipes: this.wipes,
       dips: this.dips,
+      blends: this.blends,
       continued: this.continued,
       serviceSeconds: this.mixTime,
     };

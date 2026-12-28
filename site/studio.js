@@ -1,0 +1,90 @@
+import { Easel, Oil } from './oil.js';
+import { Brushes } from './box.js';
+import { Attention } from './attention.js';
+import { Film } from './paint.js';
+
+export function makeFilm(w, h, mode, budget, hand = 'historical', temperature) {
+  if (hand === 'looking') return new Studio(w, h, mode, budget, temperature);
+  const f = new Film(w, h, mode, budget);
+  f.hand.requireTransfer = hand === 'transfer';
+  return f;
+}
+
+// Compressed workshop time between observed preparatory exposures. The
+// visitor never sees these rests. The world and the meter keep their own clocks.
+const rests = [0, 344, 182, 78, 0];
+export class Studio {
+  constructor(w, h, mode = 'B', budget, temperature) {
+    this.surface = new Oil(w, h, mode, budget, temperature);
+    this.w = w;
+    this.h = h;
+    this.mode = mode;
+    this.easel = new Easel(w, h);
+    this.reset();
+  }
+  reset() {
+    this.brush = new Brushes(this.surface);
+    this.mind = new Attention(this.w, this.h);
+    this.prehistory = 0;
+    this.frames = 0;
+  }
+  get color() {
+    return this.surface.color;
+  }
+  get direction() {
+    return this.surface.direction;
+  }
+  get height() {
+    return this.surface.height;
+  }
+  apply(samples, dt, stage = -1) {
+    const f = this.surface;
+    if (samples.length !== 4 * f.n) throw Error('Mismatched optical sample count');
+    if (!Number.isFinite(dt) || dt < 0) throw RangeError('Invalid paint interval');
+    if (this.mode === 'A' && this.frames) {
+      f.clear();
+      f.time = 0;
+      this.reset();
+    }
+    const first = this.frames === 0, preparing = first || stage >= 0;
+    if (!first && !dt) return this.color;
+    const rest = preparing && !first ? (rests[stage] || 0) : 0;
+    const work = rest ? 1.2 : dt;
+    f.rest(rest + work);
+    this.easel.observe(f);
+    this.mind.see(samples, this.easel, f.time, rest + work, first);
+    for (const head of f.heads) {
+      this.mind.work(head, this.brush, this.easel, f.time, work, first, preparing);
+      if (preparing) head.credit = 0;
+    }
+    if (preparing) this.prehistory = f.time;
+    this.frames++;
+    return this.color;
+  }
+  account() {
+    const a = this.brush.ledger();
+    return {
+      ...a,
+      hand: 'looking',
+      prehistory: this.prehistory,
+      temperature: this.surface.temperature,
+      setSites: this.surface.drySpots,
+      elapsed: this.surface.time - this.prehistory,
+      liftAndDipSeconds: null,
+    };
+  }
+  inspect(i) {
+    const m = this.mind, f = this.surface;
+    return {
+      ...f.inspect(i),
+      time: f.time,
+      prehistory: this.prehistory,
+      lastAttempt: Number.isFinite(m.lastTried[i]) ? m.lastTried[i] : null,
+      attemptsWithoutTransfer: m.strength[i],
+      lastIntended: Array.from(m.intent.slice(4 * i, 4 * i + 3)),
+      lastObserved: Array.from(m.lastFace.slice(4 * i, 4 * i + 3)),
+      rememberedLight: Array.from(m.recent.slice(4 * i, 4 * i + 3)),
+      rakeAtLastLook: this.easel.rake[i],
+    };
+  }
+}
