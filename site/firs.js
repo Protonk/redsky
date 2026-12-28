@@ -1,7 +1,7 @@
 import { ridge } from './survey.js';
 import { noise } from './math.js';
 
-export function firs({ seed, member, point, limb, range, rng }) {
+export function firs({ seed, member, point, limb, range, rng, endGround }) {
   const distant = noise(seed + 53);
   ridge(point, 1900, (x) => {
     const rise = .032 + .089 * Math.min(1, x * x * 2);
@@ -48,6 +48,7 @@ export function firs({ seed, member, point, limb, range, rng }) {
       b = d;
     }
   }
+  endGround();
   const tree = (x, y, z, height, breadth, bend, near) => {
     const base = range(0.35, 1.02);
     const radius = height * range(0.006, 0.013);

@@ -151,6 +151,7 @@ export function flowering(tools) {
       stone(x, z, range(lo, hi) * mix(.26, 1, clamp((near - .08) / .23)) * Math.min(1, z * 1.35));
     }
   }
+  tools.endGround();
   rosette({ ...tools, vertex, face, quad });
   // A spent flower stalk behind the rosette, and sparse dry spines at the rim.
   function spike(x, z, h, w, full) {

@@ -6,6 +6,23 @@ import { profiles } from '../site/profiles.js';
 import { settingsFrom } from '../site/settings.js';
 import { tick, World } from '../site/world.js';
 import { interval, Weather } from '../site/weather.js';
+import { columns } from '../site/gl/canopy.js';
+
+// A vertical blade has no footprint seen from above. Its one-sided
+// area still screens light. Move it across a height and a cell boundary.
+{
+  const vertex = (x, y) => [x, y, 0, 0, 0, 1];
+  const geometry = new Float32Array([...vertex(-1, 0), ...vertex(1, 0), ...vertex(0, 1.5)]);
+  const measure = columns({ geometry, groundVertices: 0 }, [0, 0, 2.5, 0], [0, 1], 5);
+  const expected = new Float32Array(5 * 5 * 4);
+  const centre = 4 * 12;
+  expected[centre] = 1.5;
+  assert.deepEqual(measure([0, 0, 0, 0]), expected);
+  expected[centre] = 0;
+  expected[centre + 1] = .75;
+  expected[centre + 5] = .75;
+  assert.deepEqual(measure([.5, 1, 0, 0]), expected);
+}
 
 // Straddle the former 22 °C switch on the very next update. The tiny
 // perturbation changes saturation but must not replace the supply profile.

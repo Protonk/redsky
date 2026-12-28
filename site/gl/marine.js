@@ -71,20 +71,30 @@ void main(){
 }`;
 
 export const coastal = `
-uniform sampler2D solarPath, shadowMap, overhead;
-uniform vec4 shadowFrame;
+uniform sampler2D solarPath, shadowMap, outerShadow, overhead;
+uniform vec4 shadowFrame, outerFrame;
 // Highest depth on the projection normal to the sun, and straight up.
 // A bias of a few texels prevents a face from shadowing itself.
-float castAt(vec3 p){
-  vec2 q=p.xz-(p.y-shadowFrame.w)*sun.xz/max(.05,sun.y);
-  vec2 st=.5+.5*(q-shadowFrame.xy)/shadowFrame.z;
-  if(any(lessThan(st,vec2(0.)))||any(greaterThan(st,vec2(1.))))return 0.;
+float blockage(sampler2D depths,vec2 st,float h,float radius){
+  vec2 pixel=1./vec2(textureSize(depths,0));
+  float unit=2.*radius*pixel.x;
   float v=0.;
   for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){
-    float dz=texture(shadowMap,st+vec2(i,j)/768.).r-(p.y-shadowFrame.w);
-    v+=smoothstep(.003,.011,dz/shadowFrame.z);
+    float dz=texture(depths,st+vec2(i,j)*pixel).r-h;
+    v+=smoothstep(1.15*unit,4.22*unit,dz);
   }
   return v/9.;
+}
+float castAt(vec3 p){
+  float h=p.y-shadowFrame.w;
+  vec2 q=p.xz-h*sun.xz/max(.05,sun.y);
+  vec2 st=.5+.5*(q-shadowFrame.xy)/shadowFrame.z;
+  vec2 farUV=.5+.5*(q-outerFrame.xy)/outerFrame.z;
+  float blend=smoothstep(.46,.498,max(abs(st.x-.5),abs(st.y-.5)));
+  float close=blend<1.?blockage(shadowMap,st,h,shadowFrame.z):0.;
+  if(blend==0.)return close;
+  if(any(greaterThan(abs(farUV-.5),vec2(.498))))return (1.-blend)*close;
+  return mix(close,blockage(outerShadow,farUV,h,outerFrame.z),blend);
 }
 float screening(vec3 p,vec2 d){
   vec2 st=.5+.5*(p.xz+d-shadowFrame.xy)/shadowFrame.z;
@@ -118,5 +128,11 @@ vec2 surf(vec2 p) {
 vec3 overcast(){
   return .31*texture(sky,vec2(.82,.34)).rgb+.26*texture(sky,vec2(.23,.48)).rgb
         +.43*texture(sky,vec2(.47,.93)).rgb;
+}
+// Diffuse bed and volume return in open water. The two secants are
+// lengths in water per metre of depth, including refraction.
+vec3 shallowReturn(vec3 bottom, float path, vec3 incident){
+  vec3 pass=exp(-vec3(1.05,.24,.16)*path);
+  return incident*mix(vec3(.029,.111,.124),bottom,pass);
 }
 `;

@@ -3,7 +3,8 @@ import { ds, nx, nz } from './pool.js';
 import { H, interval, N } from './weather.js';
 import { transmission, transmittanceTable } from './light.js';
 import { clearSky, clouds } from './gl/light.js';
-import { landFragment, landVertex, shadowFragment } from './gl/land.js';
+import { groundFragment, landFragment, landVertex, shadowFragment } from './gl/land.js';
+import { columns, footprints } from './gl/canopy.js';
 import { water } from './gl/water.js';
 import { fogSky } from './gl/marine.js';
 import { levels, side } from './marine.js';
@@ -33,7 +34,7 @@ function terrain(gpu) {
     g.drawElements(g.TRIANGLES, data.length, g.UNSIGNED_INT, 0);
   };
 }
-function forest(gpu, geometry) {
+function forest(gpu, { geometry, groundVertices }) {
   const g = gpu.gl;
   const vao = gpu.create('VertexArray');
   g.bindVertexArray(vao);
@@ -43,9 +44,13 @@ function forest(gpu, geometry) {
     g.enableVertexAttribArray(i);
     g.vertexAttribPointer(i, 3, g.FLOAT, false, 24, 12 * i);
   }
-  return () => {
+  const draw = (count) => () => {
     g.bindVertexArray(vao);
-    g.drawArrays(g.TRIANGLES, 0, geometry.length / 6);
+    g.drawArrays(g.TRIANGLES, 0, count);
+  };
+  return {
+    all: draw(geometry.length / 6),
+    ground: draw(groundVertices),
   };
 }
 export class Optics {
@@ -66,6 +71,7 @@ export class Optics {
     this.clear = gpu.program(this.shader(clearSky));
     this.cloud = gpu.program(this.shader(clouds));
     this.land = gpu.program(this.shader(landFragment), this.shader(landVertex));
+    this.ground = gpu.program(groundFragment, landVertex);
     this.view = gpu.program(this.shader(water));
 
     this.cast = gpu.program(
@@ -88,11 +94,20 @@ export class Optics {
     const precision = world.elevation < -5 && gpu.linear ? 'RGBA32F' : 'RGBA16F';
     const f = world.forest;
     const { relief, matter, finishes, depthChart, widthChart } = world.terrain;
-    const clearance = Math.max(.25, eye - world.datum);
+    this.bounds = footprints(f, eye, world.datum);
+    const { near, ground, bands } = this.bounds;
+    const plantArea = gpu.target(160, 160);
+    this.columns = columns(f, ground, bands, plantArea.w);
     this.env = {
       depthChart,
       widthChart,
-      shadowFrame: [0, 4 * clearance, 7 * clearance, world.datum],
+      shadowFrame: near,
+      groundFrame: ground,
+      fromAbove: false,
+      bands,
+      plantArea,
+      groundLight: gpu.target(384, 384, precision, true),
+      outerShadow: gpu.target(768, 768, 'R16F', true),
       hasPool: !!world.pool,
       hasFog: !!world.fog,
       lowTravel: [0, 0],
@@ -127,7 +142,7 @@ export class Optics {
       seaLevel: world.seaLevel,
     };
     this.light = gpu.target(w, h, precision);
-    this.limbs = forest(gpu, f.geometry);
+    this.limbs = forest(gpu, f);
     this.terrain = terrain(gpu);
     this.waterData = new Float32Array(nx * nz * 4);
     this.joints = new Float32Array(f.members.length * 4);
@@ -142,6 +157,7 @@ export class Optics {
     const g = gpu.gl;
     const air = world.weather;
     env.sun = world.sun.vector;
+    env.outerFrame = this.bounds.projection(env.sun);
     env.haze = this.haze;
     env.opacity = this.opacity;
     env.waves = world.sea.modes;
@@ -168,17 +184,20 @@ export class Optics {
     }
     if (world.wash) gpu.upload(env.wash, world.wash.volume());
     gpu.draw(this.fogSky, env.sky, env);
+    gpu.upload(env.plantArea, this.columns(this.joints));
     g.enable(g.DEPTH_TEST);
     g.depthFunc(g.LEQUAL);
-    const geometry = (program, target, pass, clear) => {
+    const geometry = (program, target, pass, clear, mesh = this.limbs.all) => {
       gpu.bind(target);
-      g.clearColor(clear, 0, 0, 0);
+      g.clearColor(clear, 0, 0, target === env.groundLight ? -600 : 0);
       g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
       gpu.draw(program, target, { ...pass, mesh: false }, this.terrain);
-      gpu.draw(program, target, { ...pass, mesh: true }, this.limbs);
+      gpu.draw(program, target, { ...pass, mesh: true }, mesh);
     };
     geometry(this.cast, env.shadowMap, env, -600);
-    geometry(this.cast, env.overhead, { ...env, sun: [0, 1, 0] }, -600);
+    geometry(this.cast, env.outerShadow, { ...env, shadowFrame: env.outerFrame }, -600);
+    geometry(this.cast, env.overhead, { ...env, sun: [0, 1, 0] }, -600, this.limbs.ground);
+    geometry(this.ground, env.groundLight, { ...env, fromAbove: true }, 0, this.limbs.ground);
     geometry(this.land, env.land, env, 0);
     geometry(this.land, env.mirror, { ...env, eye: -env.eye, center: [env.center[0], 1 - env.center[1]] }, 0);
     g.disable(g.DEPTH_TEST);

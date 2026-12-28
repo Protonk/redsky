@@ -61,21 +61,24 @@ export function beach(seed) {
   }
   function material(m) {
     if (m < 0) return blend([.078, .053, .041], [.48, .39, .261], grade(.35, 2.12, -m));
-    const leaf = blend([.012, .047, .018], [.21, .31, .036], grade(.44, 2.3, m));
-    return tint(leaf, .42 + .43 * m, .36);
+    // One range of reflectance for mature and fresh growth. The same
+    // area should not darken a second time as a multiplier on the mix.
+    const leaf = blend([.028, .075, .014], [.27, .39, .055], grade(.24, 1.85, m));
+    return tint(leaf, 1, .36);
   }
   return { height, edge, n, shift, ...mapped(shelf, sample, material, height(0, .5)) };
 }
 
 // Geometry expressed in metres at each tree's depth. The far tree line and
 // the tufts at the foot of the bank share the same springs as the large trees.
-export function grove({ seed, member, point, limb, rng, range }) {
+export function grove({ seed, member, point, limb, rng, range, endGround }) {
   const hills = noise(seed + 53);
   ridge(point, 2300, (x) => {
     const rise = grade(-.84, -.35, x) * (1 - grade(.18, .59, x));
     return 2300 *
       (rise * (.022 + .008 * hills(9 * x, 1) + .003 * hills(47 * x, 2) + .006 * Math.sin(x * 17)) - .013);
   }, .83);
+  endGround();
   const n = noise(seed + 113);
   // The attitude of a blade must not change the next branch or its mass.
   const pose = random(seed + 891);

@@ -208,8 +208,7 @@ vec3 openSea(vec3 d,vec3 dir,vec4 solid) {
   vec3 bottom=texture(matter,st).rgb;
   float inward=1./max(.65,-refract(-sun,vec3(0.,1.,0.),1./1.333).y);
   float outward=1./max(.65,-refract(d,n,1./1.333).y);
-  vec3 pass=exp(-vec3(1.05,.24,.16)*depth*(inward+outward));
-  vec3 scatter=(ambient+sunward)*mix(vec3(.029,.111,.124),bottom,pass);
+  vec3 scatter=shallowReturn(bottom,depth*(inward+outward),ambient+sunward);
   float glitter=pow(max(dot(r,sun),0.),2400.);
   vec3 glint=glitter*beam*1.8;
   float steepness=min(1.,length(floor.gb));

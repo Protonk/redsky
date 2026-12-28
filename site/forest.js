@@ -27,6 +27,12 @@ export class Forest {
     };
     const mesh = [];
     const point = (x, y, z, shade, id, w) => mesh.push(x, y, z, shade, id, w);
+    // Builders put the solid relief first. A fixed joint can equally well
+    // belong to a stalk or a bird, so immobility cannot identify ground.
+    this.groundVertices = 0;
+    const endGround = () => {
+      this.groundVertices = mesh.length / 6;
+    };
     function limb(x, y, X, Y, z, r, R, shade, id, start, end, support = id, attach = start) {
       const k = 1 / (Math.hypot(X - x, Y - y) || 1), a = (Y - y) * k, b = (x - X) * k;
       const l = () => point(x - a * r, y - b * r, z, shade, support, attach);
@@ -38,7 +44,7 @@ export class Forest {
       h();
       point(X - a * R, Y - b * R, z, shade, id, end);
     }
-    plant({ seed, member, point, limb, rng, range, shore });
+    plant({ seed, member, point, limb, rng, range, shore, endGround });
     this.maxStep = stableStep(this.members);
     this.geometry = new Float32Array(mesh);
   }

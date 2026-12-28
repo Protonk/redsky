@@ -13,6 +13,7 @@ async function inspect() {
   const { Painter } = await import('/painter.js');
   const { Optics } = await import('/optics.js');
   const { GPU } = await import('/gpu.js');
+  const opticsPrograms = ['clear', 'cloud', 'cast', 'ground', 'land', 'view', 'fogSky'];
   const width = 257, height = 161;
   function check(ok, where) {
     if (!ok) throw Error(where);
@@ -31,6 +32,42 @@ async function inspect() {
     }
     check(result.fs && result.vs, 'Missing shader');
     return result;
+  }
+  // Check both the domain and the integrated area of the moving geometry.
+  // A comparison between four identical shader programs misses a shared
+  // projection that silently leaves whole crowns out of the calculation.
+  function coverage({ world, gpu, optics }) {
+    const { geometry, groundVertices } = world.forest;
+    const { joints, env } = optics;
+    const { outerFrame: [x, z, r, datum], sun } = env;
+    const cellWidth = 2 * env.groundFrame[2] / env.plantArea.w;
+    const p = new Float64Array(9);
+    let total = 0, radius = 0;
+    for (let k = 6 * groundVertices; k < geometry.length; k += 18) {
+      for (let j = 0; j < 9; j += 3) {
+        const i = k + 2 * j;
+        const m = 4 * geometry[i + 4], weight = geometry[i + 5];
+        for (let a = 0; a < 2; a++) {
+          p[j + a] = geometry[i + a] + joints[m + a] * weight + joints[m + 2 + a] * (1 - weight);
+        }
+        p[j + 2] = geometry[i + 2];
+        const distance = (p[j + 1] - datum) / Math.max(.05, sun[1]);
+        radius = Math.max(
+          radius,
+          Math.abs(p[j] - x - distance * sun[0]),
+          Math.abs(p[j + 2] - z - distance * sun[2]),
+        );
+      }
+      const a = p[3] - p[0], b = p[4] - p[1], c = p[5] - p[2];
+      const d = p[6] - p[0], e = p[7] - p[1], f = p[8] - p[2];
+      total += .5 * Math.hypot(b * f - c * e, c * d - a * f, a * e - b * d);
+    }
+    check(radius < .996 * r, 'Clipped plants on outer shadow map ' + radius + '/' + r);
+    const area = gpu.read(env.plantArea).reduce((sum, v) => sum + v, 0) * cellWidth ** 2;
+    check(
+      total > 0 && Math.abs(area / total - 1) < .001,
+      'Area in moving columns ' + area + ' versus ' + total,
+    );
   }
   function capture(profile) {
     const canvas = document.createElement('canvas');
@@ -53,8 +90,9 @@ async function inspect() {
     check(frames.map((f) => f.stage).join() === '0,1,2,3,4,-1,-1,-1', 'Preparation');
     const mark = app.bookmark();
     check(mark.version === instrument.version, 'Unversioned capture');
+    coverage(app);
     const programs = {};
-    for (const name of ['clear', 'cloud', 'cast', 'land', 'view', 'fogSky']) {
+    for (const name of opticsPrograms) {
       programs[name] = compiled(app.gpu, app.optics[name]);
     }
     for (const name of ['meter', 'brush', 'display', 'preview']) {
@@ -181,7 +219,19 @@ async function inspect() {
   fixed.bearing = 1.6;
   const test = new Optics(device, fixed, width, height);
   const { env } = test;
-  const fields = ['solarPath', 'clearLight', 'upper', 'sky', 'shadowMap', 'overhead', 'land', 'mirror'];
+  const fields = [
+    'solarPath',
+    'clearLight',
+    'upper',
+    'sky',
+    'shadowMap',
+    'outerShadow',
+    'overhead',
+    'plantArea',
+    'groundLight',
+    'land',
+    'mirror',
+  ];
   function read() {
     const result = { light: device.read(test.render(fixed)) };
     for (const k of fields) result[k] = device.read(env[k]);
@@ -194,7 +244,7 @@ async function inspect() {
     for (const key of Object.keys(a)) check(same(a[key], b[key]), label + ' ' + key);
   };
   for (const { id, programs } of group) {
-    for (const name of ['clear', 'cloud', 'cast', 'land', 'view', 'fogSky']) {
+    for (const name of opticsPrograms) {
       test[name] = device.program(programs[name].fs, programs[name].vs);
     }
     equal(first, read(), id);
@@ -259,6 +309,96 @@ async function inspect() {
   env.hasPool = true;
   const masked = read();
   check(!same(dry.land, masked.land), 'Offscreen beam has no effect on land');
+  check(!same(dry.groundLight, masked.groundLight), 'The ground missed the beam');
+  check(
+    dry.plantArea.some((x) => x > 0) && dry.plantArea.every((x) => x >= 0),
+    'No area from edge-on sprays',
+  );
+  check(dry.outerShadow.some((x, k) => k % 4 === 0 && x > 0), 'Empty outer projection');
+  // Run the linked land and ground fragment shaders with controlled
+  // varyings. A white floor under a unit sky must complete the hemisphere.
+  const target = device.target(1, 1, 'RGBA32F');
+  const flat = `#version 300 es
+  precision highp float;
+  out vec3 p,normal;
+  out vec4 material;
+  uniform vec3 position,orientation;
+  uniform vec4 sampleMaterial;
+  void main(){
+    vec2 v=vec2((gl_VertexID<<1)&2,gl_VertexID&2);
+    gl_Position=vec4(v*2.-1.,0.,1.);
+    p=position;
+    normal=orientation;
+    material=sampleMaterial;
+  }`;
+  const receiver = device.program(compiled(device, test.land).fs, flat);
+  const floor = device.program(compiled(device, test.ground).fs, flat);
+  const solid = (v) => device.texture(1, 1, new Float32Array([v, v, v, v]), 'RGBA32F');
+  const zero = solid(0), unit = solid(1);
+  const uniform = {
+    ...env,
+    mesh: false,
+    sky: unit,
+    plantArea: zero,
+    overhead: solid(-600),
+    wash: zero,
+    irradiance: 0,
+    seaLevel: -2,
+    groundFrame: [0, 0, 64, 0],
+    bands: [0, 1],
+    position: [0, 0, 0],
+    orientation: [0, 1, 0],
+  };
+  function illuminate(albedo, changes = {}) {
+    device.draw(floor, target, { ...uniform, sampleMaterial: [albedo, albedo, albedo, 0], ...changes });
+    return device.read(target);
+  }
+  function receive(groundLight, orientation, thin = 0, changes = {}) {
+    device.draw(receiver, target, {
+      ...uniform,
+      groundLight,
+      position: [0, 1, 0],
+      orientation,
+      sampleMaterial: [.5, .5, .5, thin],
+      ...changes,
+    });
+    return device.read(target)[0];
+  }
+  function near(actual, expected, label) {
+    check(Math.abs(actual - expected) < .001, label + ' ' + actual + ' versus ' + expected);
+  }
+  const white = illuminate(1);
+  near(white[0], 1, 'White floor');
+  near(illuminate(0)[0], 0, 'Black floor');
+  near(illuminate(.4)[0], .4, 'Diffuse floor');
+  near(illuminate(1, { sky: zero })[0], 0, 'Dark floor');
+  near(illuminate(1, { plantArea: solid(4) })[0], 0, 'Dense overhead screen');
+  const whiteFloor = device.texture(1, 1, white, 'RGBA32F');
+  for (const normal of [[1, 0, 0], [0, 1, 0], [0, -1, 0], [.8, .6, 0]]) {
+    near(receive(zero, normal), .25 * (1 + normal[1]), 'Sky only');
+    near(receive(whiteFloor, normal), .5, 'Furnace');
+    near(receive(whiteFloor, normal, .36), .68, 'Thin furnace');
+  }
+  // Keep the floor lit while blocking the segment under the receiver.
+  const down = [0, -1, 0];
+  const low = device.texture(1, 1, new Float32Array([4, 0, 0, 0]), 'RGBA32F');
+  const blocked = receive(whiteFloor, down, 0, { plantArea: low });
+  check(blocked > 0 && blocked < .1, 'Unscreened return ' + blocked);
+  near(receive(whiteFloor, down, 0, { position: [0, 0, 0] }), 0, 'Self illumination');
+  // A four-metre strip of shadow. A high receiver sees beyond its
+  // edges, a low one mostly sees the shadow, a distant one misses it.
+  const strip = new Float32Array(128 * 4);
+  for (let x = 0; x < 128; x++) if (x < 62 || x >= 66) strip.set(white, 4 * x);
+  const shade = device.texture(128, 1, strip, 'RGBA32F');
+  const local = receive(shade, down);
+  const high = receive(shade, down, 0, { position: [0, 2, 0] });
+  const distant = receive(shade, down, 0, { position: [32, 1, 0] });
+  check(local < .2 && high > local && high < distant, 'Nonlocal return ' + [local, high, distant]);
+  near(distant, .5, 'Clear of the shadow');
+  // Same light material, two water depths, diffuse exit at the surface.
+  const shallow = illuminate(1, { seaLevel: .1 }), deep = illuminate(1, { seaLevel: 1 });
+  check(deep[0] < shallow[0] && deep[0] < deep[1] && deep[1] < deep[2], 'Water path');
+  near(deep[3], 1, 'Water exit height');
   check(!device.gl.getError(), 'Ray controls');
   device.dispose();
   return { results, version: instrument.version, passes: fields.length + 1, glint: lit[0] };

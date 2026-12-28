@@ -26,7 +26,7 @@ const library = {
     'light',
     'simulation',
   ],
-  optics: ['gl/surface', 'gl/light', 'gl/land', 'gl/marine', 'gl/water', 'optics'],
+  optics: ['gl/surface', 'gl/light', 'gl/land', 'gl/marine', 'gl/water', 'gl/canopy', 'optics'],
   film: ['attention', 'box', 'following', 'historical', 'oil', 'paint', 'palette', 'painter', 'studio'],
 };
 const allowed = { models: ['material'], optics: ['motion'], film: ['policy'] };
@@ -114,6 +114,11 @@ for (const [i, p] of views.entries()) {
   assert.deepEqual(a.weather.volume(), b.weather.volume());
   assert.deepEqual(a.sea.modes, b.sea.modes);
   assert.deepEqual(a.forest.geometry, b.forest.geometry);
+  assert.equal(a.forest.groundVertices, b.forest.groundVertices);
+  assert.equal(a.forest.groundVertices % 3, 0);
+  for (let i = 0; i < a.forest.groundVertices; i++) {
+    assert.equal(a.forest.geometry[i * 6 + 4], 0, 'An articulated triangle entered the ground map');
+  }
   assert.deepEqual(a.pool?.depth, b.pool?.depth);
   assert.deepEqual(a.terrain, b.terrain);
   assert.deepEqual(Object.keys(a.terrain).sort(), [

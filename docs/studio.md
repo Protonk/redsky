@@ -45,7 +45,7 @@ redsky.stats().pollen
 
 Deposits are indexed in brush sites from the **lower left**. The older `inspect` uses normalized coordinates from the **upper left**. Deposit volumes are nanolitres, height is micrometres, action times are seconds on the oil clock including preparation. Each ledger unit is 50 nL. The studio hands’ `serviceSeconds` sums service across heads, which can work concurrently. Pollen accounts use square metres. The raw view uses the same exposure key without advancing it.
 
-Bookmarks and optical recordings carry the instrument version, currently 4. Bookmark replay requires the same version, initial settings and final dimensions. A separate optical tape can supply older light to a new painter of matching dimensions. That comparison has a different purpose. For an old result use a checkout of its source. Selecting `hand=historical` alone leaves the new light and metering intact.
+Bookmarks and optical recordings carry the instrument version, currently 5. Bookmark replay requires the same version, initial settings and final dimensions. A separate optical tape can supply older light to a new painter of matching dimensions. That comparison has a different purpose. For an old result use a checkout of its source. Selecting `hand=historical` alone leaves the new light and metering intact.
 
 ## Time and light
 
@@ -164,7 +164,7 @@ Following [Idiomatic.js](https://github.com/rwaldron/idiomatic.js), use two spac
 
 ## Headless checks and stills
 
-[Common instrument checks](common.md#checks) cover the fields, the recorded histories and the nine lighting passes. The [earlier meter comparison](instruments.md#repeat-the-comparison) uses the archived checkout.
+[Common instrument checks](common.md#checks) cover the fields, the recorded histories and twelve optical buffers. The [earlier meter comparison](instruments.md#repeat-the-comparison) uses the archived checkout.
 
 Run from the repository root with Node 24. Deno also runs the first two files. The browser test needs Playwright only for the developer. It intercepts requests at a private origin and serves this checkout in memory.
 
