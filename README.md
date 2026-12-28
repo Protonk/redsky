@@ -14,7 +14,7 @@ The page has no controls or sound. Each visit begins with the same weather. The 
 
 ## Second sitting
 
-[Swatch](https://protonk.github.io/redsky/studies/) · [Column](https://protonk.github.io/redsky/studies/column.html) · [Dark pool](https://protonk.github.io/redsky/studies/light.html) · [Methods and limits](docs/studies.md)
+[Swatch](https://protonk.github.io/redsky/studies/) · [Column](https://protonk.github.io/redsky/studies/column.html) · [Dark pool](https://protonk.github.io/redsky/studies/light.html) · [The three painters](docs/studio.md#second-sitting) · [Methods and limits](docs/studies.md)
 
 Watch a finite brush run out, follow two equally energetic columns into different marks, or add water and follow a refracted ray. The studies use the same film, pool and light calculations as the paintings.
 

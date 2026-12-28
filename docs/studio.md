@@ -101,7 +101,17 @@ Each result contains `reference` as a PNG data URL and `A`, `B` and `C` with `pn
 |---|---|---|---|
 | [![Reference](stills/film-reference.png)](stills/film-reference.png) | [![A](stills/film-A.png)](stills/film-A.png) | [![B](stills/film-B.png)](stills/film-B.png) | [![C](stills/film-C.png)](stills/film-C.png) |
 
-These are historical stills and ledgers from the first film model at `657d178`. The present film also reports separate strokes, site contacts, travel distance and oil. The experiment spans 12 painter seconds, 48 weather seconds and 26 solar minutes. A made 68,724 contacts on the last fresh ground. B and C each made 1,069,445 contacts across the sequence. C drew 207,746 nominal site volumes from recovery wells.
+These are historical stills and ledgers from the first film model at `657d178`. The experiment spans 12 painter seconds, 48 weather seconds and 26 solar minutes. A made 68,724 contacts on the last fresh ground. B and C each made 1,069,445 contacts across the sequence. C drew 207,746 nominal site volumes from recovery wells.
+
+### Second sitting
+
+The same recording schedule with the revised water optics and oil model generated the following study in WebKit. All three painters share one tape within this sitting. The underlying light differs between sittings.
+
+| Final optical sample | [Fresh A](stills/second-A.json) | [Persistent B](stills/second-B.json) | [Limited C](stills/second-C.json) |
+|---|---|---|---|
+| [![Reference](stills/second-reference.png)](stills/second-reference.png) | [![A](stills/second-A.png)](stills/second-A.png) | [![B](stills/second-B.png)](stills/second-B.png) | [![C](stills/second-C.png)](stills/second-C.png) |
+
+At 960 × 600 the array has 1,092 heads. B and C each made 273,740 strokes covering 619,067 contacts, including the prepared ground. The slowest head needed 2.72 seconds to prepare that ground. No head used more than the following 12 paint seconds. The [model notes](studies.md) describe the physical units, material balances and time allocation.
 
 ## Headless checks and stills
 

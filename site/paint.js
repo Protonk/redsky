@@ -9,6 +9,9 @@ const names = [...Object.keys(pigments), 'linseed oil'];
 const blank = () => new Float64Array(stride);
 const well = (r, g, b) => ((r >> 5) * 64 + (g >> 5) * 8 + (b >> 5));
 const decayTime = 140;
+// A bank of small brushes with local starting territories. Strokes may
+// cross a territory edge. Travel is in mm, service time in seconds.
+const span = 8, speed = 250, service = .025;
 
 export class Film {
   constructor(w, h, mode = 'B', budget) {
@@ -37,16 +40,21 @@ export class Film {
     this.load = blank();
     this.mix = new Float64Array(oil);
     this.visited = new Uint8Array(n);
-    this.order = Uint32Array.from({ length: n }, (_, i) => i);
+    const order = Uint32Array.from({ length: n }, (_, i) => i);
     this.path = new Int32Array(6);
     const rng = random(513);
     this.tooth = Float32Array.from({ length: n }, () => .83 + .34 * rng());
     // Distribute a limited pass across the painting without a visible scan line.
     for (let i = n - 1; i > 0; i--) {
       const j = Math.floor(rng() * (i + 1));
-      const t = this.order[i];
-      this.order[i] = this.order[j];
-      this.order[j] = t;
+      const t = order[i];
+      order[i] = order[j];
+      order[j] = t;
+    }
+    const columns = Math.ceil(w / span);
+    this.heads = Array.from({ length: columns * Math.ceil(h / span) }, () => ({ sites: [] }));
+    for (const i of order) {
+      this.heads[Math.floor(i % w / span) + Math.floor(i / w / span) * columns].sites.push(i);
     }
     if (mode === 'C') {
       const amounts = budget || [.85, .37, .095, .12, .053, .22, .19, .105];
@@ -78,7 +86,15 @@ export class Film {
     this.loaded = this.loadFree = 0;
     this.reused = this.picked = 0;
     this.strokes = this.contacts = this.distance = 0;
-    this.credit = this.cursor = 0;
+    this.air = 0;
+    for (const head of this.heads) {
+      head.end = head.sites[0];
+      head.credit =
+        head.cursor =
+        head.spent =
+        head.preparation =
+          0;
+    }
     this.direction.fill(128);
     this.under.fill(128);
     for (let i = 0; i < this.n; i++) {
@@ -223,21 +239,37 @@ export class Film {
     if (fresh && this.contacts) this.clear();
     this.rest(dt);
     const first = !this.contacts;
-    const { w, h, n, visited, previous, path } = this;
-    // First ground is made before viewing. Thereafter one site length
-    // per dab plus actual travel between contacts, with finite work per second.
-    this.credit = first ? 2 * n : Math.min(2 * n, this.credit + dt * 2.5 * n);
-    if (this.credit < 1) return this.color;
-    visited.fill(0);
-    const start = this.cursor;
-    for (let m = 0; m < n && this.credit >= 1; m++) {
-      const index = (start + m) % n;
-      const i = this.order[index];
-      this.cursor = (index + 1) % n;
+    if (!first && dt === 0) return this.color;
+    this.visited.fill(0);
+    for (const head of this.heads) this.sweep(head, samples, dt, first);
+    return this.color;
+  }
+  sweep(head, samples, dt, first) {
+    const { w, h, visited, previous, path } = this;
+    const { sites } = head;
+    // The prepared ground has its own measured cost. In a continuing
+    // painting no head can borrow time from the others or a future frame.
+    let budget = first ? Infinity : head.credit + dt * speed;
+    head.credit = 0;
+    for (let m = 0; m < sites.length; m++) {
+      const i = sites[head.cursor];
+      head.cursor = (head.cursor + 1) % sites.length;
       if (visited[i]) continue;
       const p = i * 4, r = samples[p], g = samples[p + 1], b = samples[p + 2], angle = samples[p + 3];
       const delta = Math.abs(previous[p] - r) + Math.abs(previous[p + 1] - g) + Math.abs(previous[p + 2] - b);
       if (!first && delta < 3) continue;
+      const flight = Math.hypot(i % w - head.end % w, Math.floor(i / w) - Math.floor(head.end / w));
+      const overhead = flight + service * speed;
+      if (budget < overhead + 1) {
+        // Only unfinished work carries across frames. A resting brush
+        // cannot bank minutes of idle time for an instantaneous repaint.
+        head.credit = budget;
+        head.cursor = (head.cursor + sites.length - 1) % sites.length;
+        break;
+      }
+      budget -= overhead;
+      this.air += flight;
+      const before = this.distance;
       const pressure = first ? 1 : clamp((1 - Math.exp(-dt * 8)) * (.23 + delta * .016), .13, .91);
       const a = Math.PI * (angle / 255 - .5);
       const dx = Math.cos(a), dy = Math.sin(a), scale = Math.max(Math.abs(dx), Math.abs(dy));
@@ -256,8 +288,8 @@ export class Film {
           ) break;
         }
         const cost = l && j % w !== last % w && Math.floor(j / w) !== Math.floor(last / w) ? Math.SQRT2 : 1;
-        if (cost > this.credit) break;
-        this.credit -= cost;
+        if (cost > budget) break;
+        budget -= cost;
         last = j;
         visited[j] = 1;
         path[length++] = j;
@@ -282,9 +314,11 @@ export class Film {
         last = j;
       }
       this.lift();
+      head.end = last;
+      const cost = (overhead + this.distance - before) / speed;
+      if (first) head.preparation += cost;
+      else head.spent += cost;
     }
-    this.credit = Math.min(this.credit, Math.SQRT2);
-    return this.color;
   }
   account() {
     const rows = names.map((name, j) => {
@@ -318,6 +352,12 @@ export class Film {
       strokes: this.strokes,
       contacts: this.contacts,
       travelMm: this.distance,
+      flightMm: this.air,
+      brushes: this.heads.length,
+      speedMmPerSecond: speed,
+      liftAndDipSeconds: service,
+      longestPreparation: this.heads.reduce((a, h) => Math.max(a, h.preparation), 0),
+      longestActiveTime: this.heads.reduce((a, h) => Math.max(a, h.spent), 0),
       picked: this.picked,
       reused: this.reused,
       rows,

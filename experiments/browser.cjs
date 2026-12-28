@@ -171,8 +171,10 @@ async function run() {
     });
     assert.equal(error, 0);
     if (replay) assert.ok(replay.accounts && replay.light && replay.pixels);
-    const balanced = (book) =>
+    const balanced = (book) => {
+      assert.ok(book.longestActiveTime <= book.time + 1e-7);
       assert.ok(book.rows.every((row) => Math.abs(row.error) < 1e-5 && row.stock >= 0 && row.deposited >= 0));
+    };
     balanced(account);
     save(file, image);
     if (process.env.POSTER) {

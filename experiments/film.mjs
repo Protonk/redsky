@@ -32,6 +32,34 @@ for (const mode of ['B', 'C']) {
   check(f);
 }
 const f = new Film(1, 1);
+// Every stroke pays for air travel, the dip, and every contact. Idle
+// time cannot be spent on a later burst. The first ground has its own clock.
+const bank = new Film(27, 13);
+const bright = Uint8Array.from({ length: bank.n * 4 }, (_, i) => (i * 17 + 9) % 256);
+const changed = bright.map((x) => 255 - x);
+bank.apply(bright, 0);
+const initial = bank.account();
+bank.apply(bright, 60);
+bank.apply(changed, 0);
+bank.apply(changed, .001);
+assert.equal(bank.contacts, initial.contacts);
+// A one-tick flash shorter than the minimum service time disappears
+// before a stroke can land. A sustained request below does receive paint.
+bank.apply(bright, 1 / 60);
+bank.apply(changed, 1 / 60);
+bank.apply(bright, 1 / 60);
+assert.equal(bank.contacts, initial.contacts);
+for (let j = 1; j <= 300; j++) {
+  bank.apply(Math.floor(j / 10) % 2 ? bright : changed, 1 / 60);
+  assert.ok(bank.heads.every((h) => h.spent + h.credit / initial.speedMmPerSecond <= j / 60 + .001 + 1e-9));
+}
+const ledger = bank.account();
+assert.ok(ledger.contacts > initial.contacts && ledger.flightMm > initial.flightMm);
+near(
+  bank.heads.reduce((v, h) => v + h.spent + h.preparation, 0),
+  (ledger.flightMm + ledger.travelMm) / ledger.speedMmPerSecond + ledger.strokes * ledger.liftAndDipSeconds,
+);
+check(bank);
 const dark = recipe(22, 52, 77), light = recipe(217, 180, 141);
 f.dip(light, 1);
 f.contact(0, 84, 1, 1);
