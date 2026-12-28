@@ -10,6 +10,10 @@
 
 The defaults and numerical checks below describe firline. See [the island study](model.md#island-study) for the other seat and [adding views](views.md) for the profile and canvas interfaces.
 
+## Studies
+
+[Swatch](https://protonk.github.io/redsky/studies/) · [Rules, units and limits](studies.md)
+
 ## Time and light
 
 The solver clock ticks 30 times per simulated second. The tree integrator uses 1/30 s and the pool 1/60 s. The sea evaluates analytic phases, the atmosphere advances in 4 s steps with interpolation, and the solar position follows the accumulated solar clock. The painter takes one exposure every two solver ticks. A browser refresh can present the last canvas again. A slow device accrues `lag` instead of increasing a physics step or discarding paint history. Hiding the tab suspends the clocks. A resize that keeps the aspect ratio and brush grid leaves the film alone. A change to either starts a fresh film at the current instant and preserves the live controls.
@@ -97,7 +101,7 @@ Each result contains `reference` as a PNG data URL and `A`, `B` and `C` with `pn
 |---|---|---|---|
 | [![Reference](stills/film-reference.png)](stills/film-reference.png) | [![A](stills/film-A.png)](stills/film-A.png) | [![B](stills/film-B.png)](stills/film-B.png) | [![C](stills/film-C.png)](stills/film-C.png) |
 
-The column links above open the material ledgers. The experiment spans 12 painter seconds, 48 weather seconds and 26 solar minutes. A made 68,724 contacts on the last fresh ground. B and C each made 1,069,445 contacts across the sequence. C drew 207,746 nominal site volumes from recovery wells.
+These are historical stills and ledgers from the first film model at `657d178`. The present film also reports separate strokes, site contacts, travel distance and oil. The experiment spans 12 painter seconds, 48 weather seconds and 26 solar minutes. A made 68,724 contacts on the last fresh ground. B and C each made 1,069,445 contacts across the sequence. C drew 207,746 nominal site volumes from recovery wells.
 
 ## Headless checks and stills
 

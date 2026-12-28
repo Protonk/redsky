@@ -19,6 +19,15 @@ async function checkInstances() {
     if (!ok) throw Error(what);
   };
   const before = snapshot(live);
+  const painter = live.painter;
+  const sample = live.gpu.read(painter.impressions);
+  live.raw(false);
+  const painted = live.capture().png;
+  live.gpu.upload(painter.impressions, new Uint8Array(sample.length));
+  painter.show();
+  check(live.capture().png === painted, 'Display depends on the next optical sample');
+  live.gpu.upload(painter.impressions, sample);
+  live.raw(new URLSearchParams(location.search).has('raw'));
   const canvas = document.createElement('canvas');
   const settings = settingsFrom(getProfile('monkeys-birthday'), new URLSearchParams('painter=C&pitch=4'));
   const make = () => createPainting(canvas, settings, { width: 318, height: 159, paused: true });

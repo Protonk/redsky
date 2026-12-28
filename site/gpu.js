@@ -6,6 +6,8 @@ export class GPU {
       throw Error('WebGL 2 with floating-point targets required');
     }
     this.gl = gl;
+    // Direction maps can have any row width, including a single byte.
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
     this.linear = gl.getExtension('OES_texture_float_linear');
     this.quad = gl.createVertexArray();
     this.resources = [];

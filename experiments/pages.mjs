@@ -74,6 +74,15 @@ ${start}`;
   const map = '<script type="importmap">' + JSON.stringify({ imports }) + '</script>';
   return { file, html: html.replace(start, map + '\n' + start) };
 });
+for (const name of globSync('*.html', { cwd: 'site/studies' })) {
+  const file = 'studies/' + name;
+  const src = readFileSync('site/' + file, 'utf8');
+  const imports = {};
+  for (const module of modules) imports['../' + module] = '../' + module + '?v=' + revision;
+  const tag = '<script type="module"';
+  const map = '<script type="importmap">' + JSON.stringify({ imports }) + '</script>';
+  pages.push({ file, html: src.replace(tag, map + '\n' + tag) });
+}
 cpSync('site', 'dist', { recursive: true });
 for (const { file, html } of pages) {
   writeFileSync('dist/' + file, html);

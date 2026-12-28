@@ -12,6 +12,8 @@
 
 The page has no controls or sound. Each visit begins with the same weather. The public painter keeps working on the same wet canvas for as long as the framing and brush grid hold. Turning a phone starts a fresh canvas while the morning continues. The painter receives only an image of the incident light and the interval since its last pass.
 
+[Visit the material studies](https://protonk.github.io/redsky/studies/) · [Read the methods](docs/studies.md)
+
 ## First sitting
 
 [Field notes, choices and open problems](docs/sitting.md) · [Model and proof notes](docs/model.md) · [Reproduce the experiments](docs/studio.md) · [Adding views](docs/views.md)
@@ -20,7 +22,7 @@ The page has no controls or sound. Each visit begins with the same weather. The 
 |---|---|---|
 | [![A](docs/stills/film-A.png)](docs/stills/film-A.png) | [![B](docs/stills/film-B.png)](docs/stills/film-B.png) | [![C](docs/stills/film-C.png)](docs/stills/film-C.png) |
 
-All three saw the same nineteen exposures through an accelerated sunrise. [Their final exposure](docs/stills/film-reference.png) is available before painting.
+These archived first-sitting painters saw the same nineteen exposures through an accelerated sunrise. [Their final exposure](docs/stills/film-reference.png) is available before painting.
 
 ## Local viewing
 

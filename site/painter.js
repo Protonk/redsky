@@ -47,7 +47,7 @@ void main(){
   frag=vec4(body,angle/3.14159265+.5);
 }`;
 const depict = header + tool + `
-uniform sampler2D film, impressions;
+uniform sampler2D film, direction;
 uniform vec2 pixels;
 uniform float grain;
 void main(){
@@ -68,7 +68,7 @@ void main(){
     vec2 cell=fl+vec2(i,j);
     vec2 st=(cell+.5)*texel;
     vec4 coat=texture(film,st);
-    float a=texture(impressions,st).a*3.14159265-1.5708;
+    float a=texture(direction,st).r*3.14159265-1.5708;
     float pick=hash(cell+7.);
     a+=.28*(pick-.5);
     vec2 t=vec2(cos(a),sin(a));
@@ -80,12 +80,15 @@ void main(){
     float weight=exp2(-1.95*max(0.,r-.34*coat.a))*(1.+.23*drag);
     rgb+=weight*coat.rgb;
     total+=weight;
-    impasto+=weight*((coat.a-.73)*.087+.013*drag+.026*(pick-.5));
+    impasto+=weight*coat.a*(.013*drag+.021*(pick-.5));
   }
   rgb/=max(.000001,total);
   float fibre=hash(vec2(floor(xy.y*3.),floor(xy.x*.23)))-.5;
   vec2 weave=cos(gl_FragCoord.xy*2.73);
-  rgb+=grain*(impasto/max(.000001,total)+.016*fibre+.032*(pressure-.5)+.005*weave.x*weave.y);
+  vec2 dh=vec2(texture(film,uv+dx*texel).a-texture(film,uv-dx*texel).a,
+               texture(film,uv+dx.yx*texel).a-texture(film,uv-dx.yx*texel).a);
+  rgb+=grain*(impasto/max(.000001,total)+.046*dot(dh,vec2(.6,-.8))
+       +.016*fibre+.032*(pressure-.5)+.005*weave.x*weave.y);
   frag=vec4(rgb,1);
 }`;
 
@@ -118,6 +121,7 @@ export class Painter {
     this.probes = gpu.target(20, 14);
     this.impressions = gpu.target(this.w, this.h, 'RGBA8');
     this.texture = gpu.texture(this.w, this.h, null, 'RGBA8');
+    this.direction = gpu.texture(this.w, this.h, null, 'R8');
     this.reset(mode);
   }
   reset(mode) {
@@ -145,8 +149,9 @@ export class Painter {
     this.show();
   }
   show() {
-    const { gpu, grid, grain, pixels, impressions } = this;
+    const { gpu, grid, grain, pixels, direction } = this;
     gpu.upload(this.texture, this.film.color);
-    gpu.draw(this.display, null, { film: this.texture, grid, impressions, pixels, grain });
+    gpu.upload(direction, this.film.direction);
+    gpu.draw(this.display, null, { film: this.texture, grid, direction, pixels, grain });
   }
 }

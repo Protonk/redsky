@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Red Sky · Swatch</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./studio.css">
+<body>
+<header><a href="../profiles/">Red Sky</a><nav aria-label="Studies"><a href="./" aria-current="page">Swatch</a></nav></header>
+<main>
+<div class="tag">Study I &nbsp; / &nbsp; Oil</div>
+<h1>What the brush leaves behind</h1>
+<p>A flat brush runs out of blue over a set ochre ground. A clean brush follows through the middle. Where the paint is still mobile it carries the blue forward. The last pass lays a thin rose glaze across both colors.</p>
+<div class="controls">
+<label>Pass <select id="stage"><option value="1">Loaded brush</option><option value="2" selected>Clean brush</option><option value="3">Glaze</option></select></label>
+<label class="slider">Rest before lifting <input id="wait" type="range" min="0" max="480" step="5" value="0"><output id="duration" for="wait"></output></label>
+</div>
+<figure>
+<canvas id="paint" width="960" height="230" aria-label="Drawdown viewed straight on"></canvas>
+<canvas id="section" width="960" height="110" aria-label="Total film thickness across the middle in blue, original brush load in red"></canvas>
+<figcaption><span id="result" aria-live="polite"></span> The blue section shows total thickness across the middle on a scale of 0–50 µm. The red line follows the original charge from 0.38 µL to empty. Each sample is one millimetre.</figcaption>
+</figure>
+<details><summary>Material account in µL</summary>
+<table><thead><tr><th>Material</th><th>Drawn</th><th>Set</th><th>Mobile</th><th>Cup</th><th>Brush</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="small" id="balance"></div></details>
+<section>
+<div class="tag">Pigment &nbsp; / &nbsp; A matched pair</div>
+<h2>Two greys and a little white</h2>
+<p>Both recipes give the same opaque grey. A thin coat lets the backing through. Try the same dose of flake white in each mixture.</p>
+<div class="controls"><label class="slider">White added by pigment volume <input id="white" type="range" min="0" max="50" value="0"><output id="dose" for="white"></output></label></div>
+<div class="chips" id="chips"></div>
+<p class="small">The first mixture contains ochre, madder and Prussian blue with white. The second contains vermilion, cobalt and a trace of viridian with white. The numbers on the left are rounded grey levels. The finite layers have the same oil fraction and thickness within each column.</p>
+<p class="small">All swatches use the painting’s three-band material model. Thickness, pigment coefficients and setting time are studio estimates. The light and dark grounds are computational controls.</p>
+</section>
+</main>
+<footer>Red Sky &nbsp; / &nbsp; <a href="https://github.com/Protonk/redsky/blob/main/docs/studies.md">Methods and limits</a> &nbsp; · &nbsp; <a href="../profiles/">Return to the paintings</a></footer>
+<noscript>These experiments need JavaScript.</noscript>
+<script type="module">import "./drawdown.js"</script>
+</body>
+</html>
