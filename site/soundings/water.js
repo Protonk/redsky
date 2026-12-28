@@ -2,7 +2,7 @@ import { coastFace, columnRate, nx, nz, poolStep, pressureKick } from '../pool.j
 import { paintStep } from '../simulation.js';
 import { clock, surfaceVelocity } from '../vendor/motion.js';
 import { fifthCurrent } from '../vendor/reading.js';
-import { fork, framesFor, index } from './state.js';
+import { fork, framesFor, index, options } from './state.js';
 
 export function face(pool, x, z, axis) {
   if (!pool) throw Error('There is no pool at this seat');
@@ -14,10 +14,15 @@ export function face(pool, x, z, axis) {
   const [m, s, q, top, wind] = axis === 'x'
     ? [pool.mx, pool.sx, pool.qx, pool.topX, pool.windX]
     : [pool.mz, pool.sz, pool.qz, pool.topZ, pool.windZ];
-  let travel = 0, windKick, pressure;
+  let travel = 0, windKick, pressure, removedWindKick, leftBefore, rightBefore;
   return {
     initial: { m: m[i], s: s[i], q: q[i], h },
-    before() {
+    before(omitted) {
+      leftBefore = pool.eta[i];
+      rightBefore = pool.eta[j];
+      removedWindKick = omitted?.axis === axis && omitted.x === x && omitted.z === z
+        ? omitted.windKick
+        : null;
       windKick = wind[i] * poolStep;
       pressure = pressureKick(pool.eta, i, j, h);
     },
@@ -25,8 +30,14 @@ export function face(pool, x, z, axis) {
       const surfaceMean = top[i] / h;
       travel += surfaceMean * poolStep;
       return {
+        x,
+        z,
+        axis,
         h,
         windKick,
+        removedWindKick,
+        leftBefore,
+        rightBefore,
         pressure,
         clock: clock(columnRate, poolStep, h),
         mean: m[i] / h,
@@ -41,8 +52,14 @@ export function face(pool, x, z, axis) {
     omit() {
       const saved = wind[i];
       wind[i] = 0;
-      return () => {
-        wind[i] = saved;
+      return {
+        x,
+        z,
+        axis,
+        windKick: saved * poolStep,
+        restore() {
+          wind[i] = saved;
+        },
       };
     },
   };
@@ -63,6 +80,8 @@ function playback(initial) {
     const surfaceMean = top[0] / h;
     travel += surfaceMean * poolStep;
     return {
+      windKick: kick,
+      pressure,
       surfaceMean,
       travel,
       mean: m[0] / h,
@@ -75,10 +94,12 @@ function playback(initial) {
 // The air and the sea receive no feedback from the pool. Give the two
 // basins their identical forcing at each accepted step. The free branch
 // recomputes its own slopes, including any inlet response.
-export function replyWind(source, x, z, axis, { seconds = 1, omit = 1 } = {}) {
+export function replyWind(source, x, z, axis, input = {}, origin) {
+  const { seconds = 1, omit = 1 } = options(input, ['seconds', 'omit']);
   checkStep(omit);
   const frames = framesFor(seconds);
   if (!source?.prepared) throw Error('Prepare the world first');
+  const start = origin ?? { frame: 0, step: 0, tick: source.ticks, poolSeconds: 0 };
   const predicted = (source.credit.pool + frames * paintStep * source.rates.pool) / poolStep;
   // Limit both the number of rows held in memory and the synchronous work.
   if (Math.floor(predicted) > 36000 || frames > 9000) {
@@ -90,23 +111,26 @@ export function replyWind(source, x, z, axis, { seconds = 1, omit = 1 } = {}) {
   const ref = face(pool, x, z, axis), alt = face(live, x, z, axis);
   const play = playback(ref.initial);
   const rows = [];
-  let restore;
+  let frame = start.frame;
   const observe = {
     beforePool(head) {
       ref.before();
       live.windX.set(pool.windX);
       live.windZ.set(pool.windZ);
-      if (rows.length + 1 === omit) restore = alt.omit();
-      alt.before();
+      const removed = rows.length + 1 === omit ? alt.omit() : null;
+      alt.before(removed);
       live.step(head);
-      restore?.();
-      restore = null;
+      removed?.restore();
     },
     afterPool() {
-      const step = rows.length + 1, original = ref.read(), free = alt.read();
-      const replay = play(step === omit ? 0 : original.windKick, original.pressure);
+      const offset = rows.length + 1, step = start.step + offset;
+      const original = ref.read(), free = alt.read();
+      const replay = play(offset === omit ? 0 : original.windKick, original.pressure);
       rows.push({
+        offset,
         step,
+        frame,
+        poolSeconds: step * poolStep,
         tick: world.ticks,
         original,
         replay,
@@ -117,7 +141,10 @@ export function replyWind(source, x, z, axis, { seconds = 1, omit = 1 } = {}) {
       });
     },
   };
-  for (let n = 0; n < frames; n++) world.exposure(observe);
+  for (let n = 0; n < frames; n++) {
+    frame++;
+    world.exposure(observe);
+  }
   if (rows.length < omit) throw RangeError('Omitted step is outside the interval');
-  return { x, z, axis, omit, initial: ref.initial, rows, last: rows.at(-1) };
+  return { x, z, axis, start, omit, initial: ref.initial, rows, last: rows.at(-1) };
 }

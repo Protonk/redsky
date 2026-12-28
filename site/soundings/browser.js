@@ -5,11 +5,12 @@ import { paintOptions } from '../instrument.js';
 import { Optics } from '../optics.js';
 import { Painter } from '../painter.js';
 import { open } from './index.js';
+import { options } from './state.js';
 
 export function install(home, canvas, settings, signal) {
   const screen = document.createElement('canvas');
   screen.style.cssText = 'position:fixed;inset:0';
-  let current = null;
+  let current = null, lost = false;
   function close() {
     return current?.close() ?? false;
   }
@@ -18,39 +19,55 @@ export function install(home, canvas, settings, signal) {
     screen.width = width;
     screen.height = height;
     const gpu = new GPU(screen);
+    const check = () => {
+      if (gpu.gl.isContextLost()) throw Error('Sounding lost its WebGL context');
+    };
     try {
       const optics = new Optics(gpu, world, width, height, home.optics);
       const painter = new Painter(gpu, width, height, paintOptions(settings));
       painter.film = film;
-      painter.key = home.painter.key;
-      painter.gain = home.painter.gain;
+      for (const k of ['key', 'gain', 'grain', 'raking', 'response', 'meterMode']) {
+        painter[k] = home.painter[k];
+      }
       let light = home.showingLight;
       const raw = (on) => {
+        check();
         light = on;
         if (on) painter.reference(optics.light);
         else painter.show();
       };
       optics.render(world);
       raw(light);
-      const paused = home.stats().paused;
+      const paused = home.stats().paused, title = document.title;
+      document.title = title + ' · Sounding';
       canvas.after(screen);
       home.pause();
       return {
         expose(dt) {
+          check();
           const rgb = optics.render(world);
           if (dt > 0) painter.paint(rgb, dt);
           if (light) painter.reference(rgb);
+          check();
         },
         controls(values) {
           if (!values) return { gain: painter.gain, opacity: optics.opacity };
           painter.gain = values.gain ?? painter.gain;
           optics.opacity = values.opacity ?? optics.opacity;
         },
-        probe: (u, v) => optics.probe(u, v),
+        probe(u, v) {
+          const reading = optics.probe(u, v);
+          check();
+          return reading;
+        },
         raw,
-        png: () => screen.toDataURL(),
+        png() {
+          check();
+          return screen.toDataURL();
+        },
         close() {
           screen.remove();
+          document.title = title;
           current = null;
           home.pause(paused);
           gpu.dispose();
@@ -61,7 +78,9 @@ export function install(home, canvas, settings, signal) {
       throw error;
     }
   }
-  function start({ limit } = {}) {
+  function start(input = {}) {
+    const { limit } = options(input, ['limit']);
+    if (lost || home.gpu.gl.isContextLost()) throw Error('Waiting for the WebGL context to return');
     if (signal.aborted) throw Error('Painting disposed');
     if (current) throw Error('Close the current sounding first');
     current = open(home.world, { film: home.painter.film, display: mount, limit });
@@ -95,7 +114,12 @@ export function install(home, canvas, settings, signal) {
     get current() {
       return current;
     },
-    ...methods(['advance', 'advanceSync', 'stats', 'controls', 'raw', 'png']),
+    // Passive queries must never restart a closed experiment.
+    stats: () => current?.stats() ?? null,
+    controls: (change) => change === undefined ? current?.controls() ?? null : call(['controls'], [change]),
+    png: () => current?.png() ?? null,
+    account: () => current?.account() ?? null,
+    ...methods(['advance', 'advanceSync', 'raw']),
     watch: methods(['face', 'deposit', 'ray', 'sample'], 'watch'),
     follow: methods(['pickup', 'pigment', 'mixture', 'well', 'richest'], 'follow'),
     reply: methods(['wind'], 'reply'),
@@ -104,7 +128,11 @@ export function install(home, canvas, settings, signal) {
   signal.addEventListener('abort', close, { once: true });
   screen.addEventListener('webglcontextlost', (event) => {
     event.preventDefault();
+    lost = true;
     close();
+  }, { signal });
+  screen.addEventListener('webglcontextrestored', () => {
+    lost = false;
   }, { signal });
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !e.repeat && !e.isComposing && !e.defaultPrevented) close();

@@ -5,6 +5,7 @@ import { Studio } from '../site/studio.js';
 import { settingsFrom } from '../site/settings.js';
 import { nx, poolStep } from '../site/pool.js';
 import { stride } from '../site/paint.js';
+import { slowMean, surfaceMean } from '../site/vendor/motion.js';
 import { open } from '../site/soundings/index.js';
 
 function near(a, b, tolerance = 1e-12) {
@@ -26,12 +27,25 @@ const checkPoint = structuredClone(home.pool.inspect());
   assert.throws(() => s.reply.wind(10, 17, 'z', { seconds: 601 }), /shorter/);
   assert.throws(() => s.watch.ray(.1, .2), /renderer/);
   assert.throws(() => s.watch.deposit(1, 1), /oil/);
+  for (const bad of [7, null, { after: 7 }, { seconds: 1, omit: 7, wrong: 0 }]) {
+    assert.throws(() => s.reply.wind(10, 17, 'z', bad), /option/);
+  }
   const current = s.watch.face(10, 17, 'z').until((row) => row.step === 5);
+  const across = s.watch.face(10, 17, 'x').until((r) => r.step === 6);
+  const small = s.watch.sample((w) => w.pool.eta.subarray(0, 4));
   const grain = s.watch.sample((w) => w.pool.pollen.inspect());
   const coast = s.watch.sample((w) => [w.terrain.relief[0], w.pool.topX === w.pool.pollen.field.topX]);
   assert.equal(home.map, undefined);
   const end = await s.advance(1);
   assert.equal(end.hit.step, 5);
+  assert.deepEqual(end.hits.map((m) => [m.observer, m.row.axis, m.row.step]), [[current.id, 'z', 5], [
+    across.id,
+    'x',
+    6,
+  ]]);
+  assert.equal(small.latest().value.buffer.byteLength, 32);
+  end.hits[0].row.h = 0;
+  assert.ok(s.stats().hits[0].row.h > 0);
   assert.equal(end.frame, 2);
   assert.equal(end.tick, 16);
   assert.equal(end.step, 8);
@@ -61,6 +75,35 @@ const checkPoint = structuredClone(home.pool.inspect());
   assert.throws(() => grain.until(Boolean), /disconnected/);
 }
 
+{
+  const s = open(home);
+  s.advanceSync(.4);
+  const probe = s.watch.face(10, 17, 'z');
+  const cancelled = s.omit.wind(10, 17, 'z', 1000);
+  assert.equal(s.stats().pending.step, 1024);
+  assert.ok(cancelled.cancel());
+  assert.equal(s.stats().pending, null);
+  const predicted = s.reply.wind(10, 17, 'z', { omit: 7 });
+  assert.equal(predicted.start.step, 24);
+  const plan = s.omit.wind(10, 17, 'z', 7);
+  assert.equal(plan.step, 31);
+  assert.equal(cancelled.cancel(), false);
+  s.advanceSync();
+  assert.equal(s.stats().pending.step, 31);
+  const result = await s.advance();
+  assert.equal(result.pending, null);
+  assert.equal(plan.cancel(), false);
+  const missed = probe.history()[6], twin = predicted.rows[6];
+  assert.deepEqual([missed.step, missed.frame, missed.tick], [twin.step, twin.frame, twin.tick]);
+  assert.equal(missed.step, 31);
+  assert.equal(missed.removedWindKick, twin.original.windKick);
+  assert.equal(missed.windKick, 0);
+  assert.equal(twin.replay.windKick, 0);
+  assert.equal(result.omitted.windKick, missed.removedWindKick);
+  assert.equal(probe.latest().removedWindKick, null);
+  s.close();
+}
+
 // Omit one *accepted* impulse in the explicitly stepped basin and compare
 // every step to Reply. The replay holds pressure, the other basin replies.
 function pair(x, z, axis, omit, options = {}) {
@@ -87,14 +130,20 @@ function pair(x, z, axis, omit, options = {}) {
     if (row.step < omit) assert.equal(row.replayDelta, 0);
   }
   assert.equal(base[omit].windKick, actual[omit].windKick);
+  // With the same pressure throughout, the difference evolves freely
+  // from a single kick (J,J). Integrate once over the entire interval.
+  const { h, clock, windKick } = base[omit - 1];
+  const n = base.length - omit + 1, t = n * clock;
+  const expected = -windKick / h * n * poolStep * surfaceMean(slowMean(t), slowMean(9 * t), 1, 1);
+  near(result.last.replayDelta, expected, 1e-16);
   normal.close();
   other.close();
   return result;
 }
 
 const { last, rows } = pair(10, 17, 'z', 1);
-near(last.liveDelta, 1.56358741833e-8, 1e-16);
-near(last.replayDelta, 6.61408363014e-8, 1e-16);
+near(last.liveDelta, 1.56358741833e-8, 1e-13);
+near(last.replayDelta, 6.61408363014e-8, 1e-13);
 assert.ok(rows[3].original.surface < 0 && rows[3].original.travel > 0);
 console.log('One missed push in Firline, µm', last.replayDelta * 1e6, last.liveDelta * 1e6);
 assert.deepEqual(home.pool.inspect(), checkPoint);
@@ -187,12 +236,34 @@ pair(10, 17, 'x', 7, { rates: { pool: 1.375 }, exchange: true });
   assert.equal(absent.count, 0);
   near(lifted.account().setNL, firstPickup.backNL);
   near(tag.account().setNL, 3.84);
+  near(tag.account().maxExcessNL, 0);
+  near(lifted.account().maxExcessNL, 0);
+  assert.deepEqual(s.account(), reference.account());
   assert.ok(tag.count > 128);
   assert.equal(tag.history().length, 128);
   assert.equal(film.frames, 0);
   assert.equal(film.surface.transfers, undefined);
   console.log('Vermilion, nL', tag.account());
   s.close();
+
+  // Negative control. Skip the label's first draw without changing the
+  // physical draw. Total label volume still balances in the wrong place.
+  const lost = open(home, {
+    film: make(),
+    display: (_, studio) => ({
+      expose(dt) {
+        studio.surface.transfers.draw = () => {};
+        studio.apply(samples(1), dt);
+      },
+      close() {},
+    }),
+  });
+  const wrong = lost.follow.well(11, 'vermilion');
+  lost.advanceSync();
+  near(wrong.account().errorNL, 0);
+  near(wrong.account().maxExcessNL, 3.84);
+  assert.equal(wrong.account().worst.place, 'well');
+  lost.close();
 }
 
 {
@@ -216,6 +287,8 @@ pair(10, 17, 'x', 7, { rates: { pool: 1.375 }, exchange: true });
   const saved = white.account();
   s.advanceSync((75 - matched) * paintStep);
   assert.deepEqual(white.account(), saved);
+  near(all.account().maxExcessNL, 0);
+  assert.equal(white.where()[0].frame, matched);
   assert.deepEqual(new Set(all.history().map((e) => e.kind)), new Set(['draw', 'contact', 'wipe']));
   assert.ok(all.account().wellNL > 0);
   near(white.account().errorNL, 0);

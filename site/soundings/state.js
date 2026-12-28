@@ -5,25 +5,38 @@ import { paintStep } from '../simulation.js';
 // typed views and the present position of each random stream.
 export function fork(source) {
   const seen = new Map();
-  function copy(x) {
+  function copy(x, key = 'root') {
     if (!x || (typeof x !== 'object' && typeof x !== 'function')) return x;
     if (seen.has(x)) return seen.get(x);
     let value;
     if (typeof x === 'function') {
-      if (!x.fork) throw Error('Cannot copy an unregistered callback');
+      if (typeof x.fork !== 'function') throw Error('Cannot copy callback at ' + key);
       value = x.fork();
     } else if (x instanceof ArrayBuffer) value = x.slice(0);
     else if (ArrayBuffer.isView(x)) value = new x.constructor(copy(x.buffer), x.byteOffset, x.length);
     else {
+      if (Object.prototype.toString.call(x) !== '[object Object]' && !Array.isArray(x)) {
+        throw Error('Unsupported ' + x.constructor.name + ' at ' + key);
+      }
       value = Array.isArray(x) ? [] : Object.create(Object.getPrototypeOf(x));
       seen.set(x, value);
-      for (const key of Object.keys(x)) value[key] = copy(x[key]);
+      for (const key of Object.keys(x)) value[key] = copy(x[key], key);
       return value;
     }
     seen.set(x, value);
     return value;
   }
   return typeof source?.fork === 'function' ? source.fork(copy) : copy(source);
+}
+
+export function options(input, names) {
+  if (!input || Object.getPrototypeOf(input) !== Object.prototype) {
+    throw TypeError('Use an options object with ' + names.join(', '));
+  }
+  for (const key of Object.keys(input)) {
+    if (!names.includes(key)) throw RangeError('Unknown option ' + key);
+  }
+  return input;
 }
 
 export function framesFor(seconds) {
@@ -52,9 +65,10 @@ export function synchronous(value) {
 // A saved reading should keep its rows without keeping the morning alive.
 export function recorder(limit, ready, trigger) {
   const stops = new Set();
+  let id = 0;
   return {
     listen(disconnect) {
-      const journal = record(limit, { ready, trigger, disconnect, stops });
+      const journal = record(limit, ++id, { ready, trigger, disconnect, stops });
       stops.add(journal.read.stop);
       return journal;
     },
@@ -64,7 +78,7 @@ export function recorder(limit, ready, trigger) {
   };
 }
 
-function record(limit, link) {
+function record(limit, id, link) {
   let count = 0, condition;
   const rows = [];
   function stop() {
@@ -75,6 +89,7 @@ function record(limit, link) {
     return true;
   }
   const read = {
+    id,
     get count() {
       return count;
     },
@@ -100,7 +115,7 @@ function record(limit, link) {
       rows[count++ % limit] = saved;
       if (condition && synchronous(condition(structuredClone(saved)))) {
         condition = null;
-        link?.trigger(saved);
+        link?.trigger({ observer: id, row: saved });
       }
     },
   };

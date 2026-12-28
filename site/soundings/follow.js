@@ -16,12 +16,12 @@ function amount(field, i, j) {
   return 50 * v;
 }
 
-function places(where, w) {
+function places(where, w, asOf) {
   const rows = [];
   for (const [place, map] of Object.entries(where)) {
     for (const [i, nL] of map) {
       const location = place === 'mobile' || place === 'set' ? { x: i % w, y: Math.floor(i / w) } : { id: i };
-      rows.push({ place, ...location, nL });
+      rows.push({ ...asOf, place, ...location, nL });
     }
   }
   return rows;
@@ -72,10 +72,34 @@ function tag(source, i, j, initial, w, journal) {
       backNL: back,
     });
   }
+  // Conservation of a label alone cannot catch a missed transfer. Compare
+  // each destination against the real held volume at every exposure.
+  let asOf, maxExcessNL = 0, worst = null;
+  function check(film, date) {
+    asOf = date;
+    const fields = { mobile: film.mass, set: film.setMass, well: film.tray };
+    for (const [place, map] of Object.entries(at)) {
+      for (const [id, nL] of map) {
+        const actualNL = place === 'brush' ? amount(film.heads[id].mass, 0, j) : amount(fields[place], id, j);
+        const excess = nL - actualNL;
+        if (!Number.isFinite(excess)) throw Error('Invalid material inventory');
+        if (excess > maxExcessNL) {
+          maxExcessNL = excess;
+          worst = { ...date, place, id, nL, actualNL };
+        }
+      }
+    }
+  }
   const read = Object.freeze(Object.assign(journal.read, {
-    where: () => places(at, w),
+    where: () => places(at, w, asOf),
     account() {
-      const result = { initialNL: initial, pending: !initial };
+      const result = {
+        ...asOf,
+        initialNL: initial,
+        pending: !initial,
+        maxExcessNL,
+        worst: worst && { ...worst },
+      };
       let total = 0;
       for (const [place, map] of Object.entries(at)) {
         let value = 0;
@@ -86,7 +110,7 @@ function tag(source, i, j, initial, w, journal) {
       return { ...result, totalNL: total, errorNL: total - initial };
     },
   }));
-  return { move, read };
+  return { move, read, check };
 }
 
 export function followers(state, listen, date, ready) {
@@ -95,7 +119,9 @@ export function followers(state, listen, date, ready) {
   function requireOil() {
     ready();
     const f = state.film?.surface;
-    if (!f || !['B', 'C'].includes(f.mode)) throw Error('Follow needs a continuing oil painting (B or C)');
+    if (!f || !['B', 'C'].includes(f.mode)) {
+      throw Error('Follow needs the following or looking hand with painter B or C');
+    }
     return f;
   }
   function transfer(kind, from, a, to, b, out, back = 0) {
@@ -127,10 +153,11 @@ export function followers(state, listen, date, ready) {
         wipe: (id, share) => transfer('wipe', 'brush', brush(), 'well', id, share),
       };
     }
+    item.check(f, date());
     tags.add(item);
     return item.read;
   }
-  return Object.freeze({
+  const follow = Object.freeze({
     pickup(name) {
       requireOil();
       return start('pickup', null, null, name === undefined ? null : component(name));
@@ -159,4 +186,10 @@ export function followers(state, listen, date, ready) {
       return best;
     },
   });
+  return {
+    follow,
+    check() {
+      for (const item of tags) item.check(state.film.surface, date());
+    },
+  };
 }

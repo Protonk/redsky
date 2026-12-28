@@ -39,8 +39,9 @@ async function start(canvas, profile) {
   addEventListener('resize', () => {
     clearTimeout(timer);
     timer = setTimeout(() => {
-      api?.soundings.close();
       const { width, height } = dimensions();
+      if (width === canvas.width && height === canvas.height) return;
+      api?.soundings.close();
       painting.resize(width, height);
     }, 180);
   }, { signal });

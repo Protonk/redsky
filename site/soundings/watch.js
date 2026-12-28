@@ -40,13 +40,25 @@ export function watches(state, listen, date, ready) {
     sample(read) {
       ready();
       if (typeof read !== 'function') throw TypeError('Expected a reader');
-      return subscribe(exposures, () => ({ value: synchronous(read(state.world)) }));
+      return subscribe(exposures, () => {
+        const value = synchronous(read(state.world));
+        // structuredClone otherwise copies the entire backing terrain or field.
+        if (ArrayBuffer.isView(value) && value.byteLength < value.buffer.byteLength) {
+          if (value instanceof DataView) {
+            return {
+              value: new DataView(value.buffer.slice(value.byteOffset, value.byteOffset + value.byteLength)),
+            };
+          }
+          return { value: value.slice() };
+        }
+        return { value };
+      });
     },
   });
   return {
     watch,
-    beforePool() {
-      for (const sensor of water) sensor.before();
+    beforePool(omitted) {
+      for (const sensor of water) sensor.before(omitted);
     },
     afterPool() {
       for (const sensor of water) sensor.sample();

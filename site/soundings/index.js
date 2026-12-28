@@ -1,7 +1,8 @@
 // Browser and Node share the same observers, continuations and pool clocks.
+import { paintStep } from '../simulation.js';
 import { poolStep } from '../pool.js';
 import { validateChange } from '../settings.js';
-import { fork, framesFor, recorder } from './state.js';
+import { fork, framesFor, options, recorder } from './state.js';
 import { followers } from './follow.js';
 import { watches } from './watch.js';
 import { checkStep, face, replyWind } from './water.js';
@@ -10,9 +11,17 @@ export { replyWind };
 
 // A Node caller may bring a prepared Studio and a stream of brush samples.
 // Only the browser host needs a display. Neither path replays from dawn.
-export function open(source, { film: original, samples, display: mount, limit = 2048 } = {}) {
+export function open(source, input = {}) {
+  const { film: original, samples, display: mount, limit = 2048 } = options(input, [
+    'film',
+    'samples',
+    'display',
+    'limit',
+  ]);
   if (!source?.prepared) throw Error('Prepare the world first');
   if (!Number.isSafeInteger(limit) || limit < 1) throw RangeError('Use a positive history limit');
+  if (samples && !original) throw Error('Supply a film with brush samples');
+  if (samples && mount) throw Error('Choose a display or recorded brush samples');
   if (!mount && original && typeof samples !== 'function') {
     throw TypeError('Supply brush samples with a film');
   }
@@ -24,7 +33,7 @@ export function open(source, { film: original, samples, display: mount, limit = 
 // after the last in-flight exposure, even when a predicate calls close().
 function continuation(state, limit) {
   let last, exposing = false;
-  let active = true, busy = false, frame = 0, step = 0, hit = null, skip = null, restore;
+  let active = true, busy = false, frame = 0, step = 0, hits = [], skip = null, omitted = null, restore;
   function ready() {
     if (!active) throw Error('Sounding closed');
     if (busy) throw Error('Already advancing');
@@ -39,7 +48,10 @@ function continuation(state, limit) {
       ...date(),
       clocks: { ...world.clocks },
       grid: film ? [film.w, film.h] : null,
-      hit: structuredClone(hit),
+      hit: structuredClone(hits[0]?.row ?? null),
+      hits: structuredClone(hits),
+      pending: skip && { ...skip },
+      omitted: omitted && { ...omitted },
     };
   }
   function release() {
@@ -58,19 +70,20 @@ function continuation(state, limit) {
     if (!exposing) release();
     return true;
   }
-  const records = recorder(limit, ready, (row) => {
-    hit ??= row;
-  });
+  const records = recorder(limit, ready, (match) => hits.push(match));
   const observers = watches(state, records.listen, date, ready);
-  const follow = followers(state, records.listen, date, ready);
+  const labels = followers(state, records.listen, date, ready);
   const observer = {
     beforePool() {
       step++;
-      if (skip?.at === step) {
-        restore = skip.probe.omit();
+      if (skip?.step === step) {
+        const { x, z, axis } = skip;
+        const removal = face(state.world.pool, x, z, axis).omit();
+        restore = removal.restore;
+        omitted = { ...date(), x, z, axis, windKick: removal.windKick };
         skip = null;
       }
-      observers.beforePool();
+      observers.beforePool(restore ? omitted : null);
     },
     afterPool() {
       restore?.();
@@ -87,6 +100,7 @@ function continuation(state, limit) {
       if (!active) return;
       if (display) display.expose(dt);
       else if (film && dt > 0) film.apply(samples(frame, film.w, film.h), dt);
+      labels.check();
       observers.expose();
     } finally {
       exposing = false;
@@ -97,13 +111,13 @@ function continuation(state, limit) {
     ready();
     const count = framesFor(seconds);
     busy = true;
-    hit = null;
+    hits = [];
     return count;
   }
-  function advanceSync(seconds) {
+  function advanceSync(seconds = paintStep) {
     const count = start(seconds);
     try {
-      for (let i = 0; i < count && active && !hit; i++) next();
+      for (let i = 0; i < count && active && !hits.length; i++) next();
       return active ? stats() : false;
     } catch (error) {
       close();
@@ -112,14 +126,14 @@ function continuation(state, limit) {
       busy = false;
     }
   }
-  async function advance(seconds) {
+  async function advance(seconds = paintStep) {
     const count = start(seconds);
     try {
       let startTime = performance.now();
-      for (let i = 0; i < count && !hit; i++) {
+      for (let i = 0; i < count && !hits.length; i++) {
         if (!active) return false;
         next();
-        if (i + 1 < count && !hit && performance.now() - startTime >= 16) {
+        if (i + 1 < count && !hits.length && performance.now() - startTime >= 16) {
           await new Promise((resolve) => setTimeout(resolve, 0));
           startTime = performance.now();
         }
@@ -134,7 +148,12 @@ function continuation(state, limit) {
   }
   return Object.freeze({
     watch: observers.watch,
-    follow,
+    follow: labels.follow,
+    account() {
+      ready();
+      if (!state.film) throw Error('No film');
+      return structuredClone(state.film.account());
+    },
     stats,
     close,
     advance,
@@ -146,7 +165,7 @@ function continuation(state, limit) {
       wind(x, z, axis, options) {
         ready();
         if (skip) throw Error('Finish the pending omission first');
-        return replyWind(state.world, x, z, axis, options);
+        return replyWind(state.world, x, z, axis, options, date());
       },
     }),
     omit: Object.freeze({
@@ -154,7 +173,19 @@ function continuation(state, limit) {
         ready();
         checkStep(after);
         if (skip) throw Error('Already omitting an impulse');
-        skip = { probe: face(state.world.pool, x, z, axis), at: step + after };
+        face(state.world.pool, x, z, axis);
+        checkStep(step + after);
+        const request = { x, z, axis, step: step + after };
+        skip = request;
+        return Object.freeze({
+          ...request,
+          cancel() {
+            if (!active || skip !== request) return false;
+            ready();
+            skip = null;
+            return true;
+          },
+        });
       },
     }),
     controls(change) {
