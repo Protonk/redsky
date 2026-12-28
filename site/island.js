@@ -1,5 +1,5 @@
 import { blend, edge as grade, mapped, ridge, shelf, tint } from './survey.js';
-import { clamp, mix, noise, tau } from './math.js';
+import { clamp, mix, noise, random, tau } from './math.js';
 
 // The shelf is exposed at low tide. The narrow basin lies in the rock to
 // the left of the seat. Its translated grid still has the same metric.
@@ -26,8 +26,11 @@ export function beach(seed) {
   }
   function height(x, z) {
     const rock = n(x * 5, z * 6) + .62 * n(x * 11, z * 13) + .45 * n(x * 24, z * 25);
+    // A second, gentler descent beyond the rim leaves room for water
+    // over the sand. It begins seaward of the whole closed basin.
     const reef = .093 + .045 * rock + .022 * n(x * 1.8, z * 2) -
-      .91 * clamp((z - 6.28 - .062 * x - .29 * n(x * .78, z * .8)) / .94);
+      .91 * clamp((z - 6.28 - .062 * x - .29 * n(x * .78, z * .8)) / .94) -
+      .80 * grade(7.1, 10.8, z);
     const slope = .102 + .029 * x + .023 * n(x * .64, z * .53) + .0035 * rock + .12 * clamp((x - 3) / 1.8);
     const land = slope + stone(x, z) - .073 * Math.max(0, z - 15);
     const s = sand(x, z);
@@ -45,13 +48,16 @@ export function beach(seed) {
     const reef = blend([.054, .042, .038], [.194, .173, .098], .5 + .5 * n(x * 1.7, z * 1.6));
     const coral = tint(reef, 1 + .52 * grain + .36 * pores + grade(.62, .96, pores));
     if (stone(x, z) > .01) return [y, tint([.41, .35, .22], .86 + .3 * pores)];
-    const wrack = grade(2.41, 4.63, x) * (.45 + .27 * grain);
+    const wrack = grade(2.41, 4.63, x) * grade(-.12, .08, y) * (.45 + .27 * grain);
     const shell = grade(.48, .93, n(x * 11, z * 19)) * grade(-.28, .35, pores);
     const strand = tint(
-      [.87, .70, .528],
+      [.87, .835, .755],
       (1 - wrack) * (1 - .78 * shell) * (.96 + .043 * grain + .04 * n(x, z)),
     );
-    return [y, blend(coral, strand, grade(.05, .86, sand(x, z)))];
+    // A fixed bed of shell sand fills the lows. Changing the water
+    // level can uncover it without changing its composition.
+    const deposit = grade(.42, .78, -y + .065 * n(x * .6, z * .31));
+    return [y, blend(coral, strand, Math.max(deposit, grade(.05, .86, sand(x, z))))];
   }
   function material(m) {
     if (m < 0) return blend([.078, .053, .041], [.48, .39, .261], grade(.35, 2.12, -m));
@@ -71,16 +77,36 @@ export function grove({ seed, member, point, limb, rng, range }) {
       (rise * (.022 + .008 * hills(9 * x, 1) + .003 * hills(47 * x, 2) + .006 * Math.sin(x * 17)) - .013);
   }, .83);
   const n = noise(seed + 113);
+  // The attitude of a blade must not change the next branch or its mass.
+  const pose = random(seed + 891);
   function leaf(x, y, z, dx, dy, r, tint, id, w) {
-    const mag = Math.hypot(dx, dy) || 1;
-    const ax = dy * r / mag, ay = -dx * r / mag;
-    const mx = x + dx * .43, my = y + dy * .43;
-    point(x, y, z, tint, id, w);
-    point(mx - ax, my - ay, z, tint, id, w);
-    point(mx + ax, my + ay, z, tint, id, w);
-    point(mx - ax, my - ay, z, tint, id, w);
-    point(x + dx, y + dy, z, tint * 1.13, id, w);
-    point(mx + ax, my + ay, z, tint, id, w);
+    // Two facets share a midrib. Pitch it out of the plane, then roll
+    // the blade about the rib and fold the two margins towards each other.
+    const length = Math.hypot(dx, dy);
+    const pitch = (pose() - .5) * 1.85, roll = (pose() - .5) * 2.4;
+    const c = Math.cos(pitch), s = Math.sin(pitch);
+    const ex = dx / length, ey = dy / length;
+    const tip = () => point(x + dx * c, y + dy * c, z + length * s, tint, id, w);
+    const root = () => point(x, y, z, tint, id, w);
+    function edge(sign) {
+      const angle = roll + sign * .22;
+      const width = sign * r * Math.cos(angle), lift = sign * r * Math.sin(angle);
+      const along = .43 * length * c - lift * s;
+      point(
+        x + ex * along + ey * width,
+        y + ey * along - ex * width,
+        z + .43 * length * s + lift * c,
+        tint,
+        id,
+        w,
+      );
+    }
+    root();
+    edge(-1);
+    tip();
+    root();
+    tip();
+    edge(1);
   }
   function bough(x, y, X, Y, z, r, R, tint, root, f, id) {
     // The two edges of the trunk differ in value, with occasional bark left bare.
@@ -114,15 +140,15 @@ export function grove({ seed, member, point, limb, rng, range }) {
   }
   function crown(x, y, z, r, id, tint, near) {
     const count = near ? 105 : 48;
-    // Scatter sprays on a flattened envelope. Open the lower edge and
-    // break the outline into clumps carried by the terminal member.
+    // A flattened ellipsoid. Material varies between clumps, independently
+    // of where they sit in the crown. The geometry determines their shade.
     for (let k = 0; k < count; k++) {
       const a = rng() * tau, d = Math.sqrt(rng());
       const l = d * Math.cos(a), v = d * Math.sin(a);
       const sx = x + r * l, sy = y + r * (v * .47 + .14 * n(x + l * 3, y + v * 2.7));
-      const shade = tint * range(.56, 1.32) * (.58 + .43 * v + .14 * (1 - l));
+      const tone = tint * range(.56, 1.32);
       const radius = r * range(.068, .218);
-      const h = z - .041 * range(.1, 1);
+      const h = z + .67 * r * Math.sqrt(1 - d * d) * range(-1, 1);
       for (let j = 0; j < (near ? 9 : 6); j++) {
         const angle = rng() * tau;
         leaf(
@@ -132,7 +158,7 @@ export function grove({ seed, member, point, limb, rng, range }) {
           Math.cos(angle) * radius * 1.4,
           Math.sin(angle) * radius * .91,
           radius * range(.21, .48),
-          shade * range(.69, 1.33),
+          tone * range(.69, 1.33),
           id,
           1,
         );

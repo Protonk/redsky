@@ -166,6 +166,31 @@ assert.equal(getProfile("monkey's birthday").id, 'monkeys-birthday');
 assert.equal(getProfile().id, 'firline');
 assert.ok(!('profile' in island || 'profile' in world));
 near(island.sun.angle, 35);
+// Cross a high piece of coral and its hollow at the same chart column.
+// White sand on both sides of the waterline must precede optical transport.
+const { matter, relief } = island.terrain;
+function patch(i, j) {
+  const k = 4 * (513 * j + i);
+  return { height: relief[k], rgb: matter.slice(k, k + 3) };
+}
+const rim = patch(158, 240), hollow = patch(158, 390), beach = patch(280, 180);
+assert.ok(rim.height > 0 && beach.height > 0 && hollow.height < island.seaLevel - 1);
+for (const surface of [hollow, beach]) {
+  assert.ok(surface.rgb.every((band, j) => band > 4 * rim.rgb[j]));
+  assert.ok(Math.min(...surface.rgb) > .8 * Math.max(...surface.rgb));
+}
+// A vertical card disappears in plan. Require attached facets spanning
+// an area in the overhead map as well as in the portrait of the grove.
+const vertices = island.forest.geometry;
+let plan = 0, front = 0;
+for (let i = 0; i < vertices.length; i += 18) {
+  if (vertices[i + 3] <= 0 || !vertices[i + 4]) continue;
+  const u = (j) => vertices[i + 6 + j] - vertices[i + j];
+  const v = (j) => vertices[i + 12 + j] - vertices[i + j];
+  plan += Math.abs(u(0) * v(2) - u(2) * v(0));
+  front += Math.abs(u(0) * v(1) - u(1) * v(0));
+}
+assert.ok(front > 0 && plan > .1 * front);
 assert.ok(island.pool.wet.length > 100 && island.pool.inlet > 0);
 assert.ok(Math.max(...island.pool.depth) * 9.81 * (poolStep / ds) ** 2 < .5);
 for (let j = 0; j < 180; j++) island.step();

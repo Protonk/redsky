@@ -112,7 +112,9 @@ async function checkInstances() {
   delete legacy.version;
   delete legacy.settings.resolution;
   assertRejected(live, legacy, 'Unversioned bookmark');
-  for (const version of [1, 2]) assertRejected(live, { ...live.bookmark(), version }, 'Legacy bookmark');
+  for (let version = 1; version < live.bookmark().version; version++) {
+    assertRejected(live, { ...live.bookmark(), version }, 'Legacy bookmark');
+  }
   check(current === snapshot(live), 'Rejected bookmark changed state');
   live.replay(JSON.parse(before)[2]);
   check(before === snapshot(live), 'Replaying an earlier frame changed the painting');

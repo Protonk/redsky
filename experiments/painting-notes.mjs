@@ -38,8 +38,9 @@ export const notes = {
     },
     model: [
       'We kept the lone stone on the sand and the grove on the right. The trunks fork high up, carrying broad crowns out over a lower bank of long, curved leaves. There is room on the sand for their shadows.',
-      'The painting gives the sea more room than the photograph does. We moved the pool to the left and cut the reef short just beyond it. The shelf drops away while the beach continues round the bay.',
-      'A low ridge closes part of the bay. Pale sand darkens where the wrack collects. We gave the reef a more porous, mottled surface and the broad leaves a higher transmission than the conifers.',
+      'The painting gives the sea more room than the photograph does. We moved the pool to the left. Beyond its rocky rim the shelf descends another 80 cm. We imagine white shell sand in the hollows, so light can travel down through a little more water and come back from a pale bed.',
+      'The beach has the same sand. Wrack darkens it along the grove. The higher parts of the reef remain rough and dark. A low ridge closes part of the bay.',
+      'Each crown has depth. The broad leaves turn about their midribs and fold a little at the edges to catch light from the side. They transmit more light than the needles at Firline. A clump can be dark or pale anywhere in the crown.',
     ],
   },
   'the-ledge': {
