@@ -149,7 +149,13 @@ export function createPainting(canvas, initial, options = {}) {
     const legacy = mark.version === undefined;
     const saved = { ...mark.settings };
     if (legacy) saved.resolution = settings.resolution;
-    const defaults = { hand: 'historical', meterMode: 'instant', raking: 1, studioTemperature: 19 };
+    const defaults = {
+      hand: 'historical',
+      meterMode: 'instant',
+      raking: 1,
+      studioTemperature: 19,
+      weatherModel: 'historical',
+    };
     for (const [k, v] of Object.entries(defaults)) if (k in settings && !(k in saved)) saved[k] = v;
     if (
       (!legacy && mark.version !== 1) || mark.width !== canvas.width || mark.height !== canvas.height ||

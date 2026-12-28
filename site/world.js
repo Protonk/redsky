@@ -33,6 +33,7 @@ export class World {
     this.exchange = exchange;
     this.shore = landscape.shore(seed);
     this.weather = new Weather(seed, {
+      weatherModel: options.weatherModel,
       wind: profile.wind,
       humidity: profile.humidity,
       temperature: profile.temperature,

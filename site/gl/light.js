@@ -72,13 +72,7 @@ uniform bool towardSun;
 uniform vec2 probe;
 #endif
 uniform vec2 pixels;
-float mass(vec3 p){
-  vec3 q=p.xzy/vec3(19.8,19.8,9.)+vec3(.51136,.51136,0.);
-  float a=texture(vapor,q).r;
-  if(a<.001)return 0.;
-  float h=clamp(p.y/.45-.5,0.,18.999);
-  vec2 offset=mix(displacement[int(h)],displacement[int(h)+1],fract(h));
-  vec3 r=vec3(p.xz-offset,p.y);
+float material(vec3 r,float a){
 #ifdef ISLAND
   r*=vec3(.85,.94,.69);
   vec3 warp=vec3(texture(detail,r*.023).r,texture(detail,r*.027+.45).r,texture(detail,r*.034+.71).r)-.5;
@@ -92,6 +86,23 @@ float mass(vec3 p){
   float grain=texture(detail,r*.045).r;
   grain+=.53*texture(detail,r*.113).r+.28*texture(detail,r*.269).r+.14*texture(detail,r*.67).r;
   return max(0.,a*(1.+2.72*(grain-1.))-.032)*opacity;
+#endif
+}
+float mass(vec3 p){
+  vec3 q=p.xzy/vec3(19.8,19.8,9.)+vec3(.51136,.51136,0.);
+  vec4 air=texture(vapor,q);
+  float a=air.r;
+  if(a<.001)return 0.;
+  float h=clamp(p.y/.45-.5,0.,18.999);
+#ifdef COUPLED
+  // Blend adjacent advected densities. Interpolating their cumulative
+  // displacements instead would stretch one noise field without bound.
+  vec3 r=p.xzy-air.gba;
+  return mix(material(r-vec3(displacement[int(h)],0.),a),
+    material(r-vec3(displacement[int(h)+1],0.),a),fract(h));
+#else
+  vec2 offset=mix(displacement[int(h)],displacement[int(h)+1],fract(h));
+  return material(vec3(p.xz-offset,p.y),a);
 #endif
 }
 void main(){

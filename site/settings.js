@@ -49,6 +49,7 @@ export function settingsFrom(profile = getProfile(), query = new URLSearchParams
     meterMode: select('meter', ['instant', 'locked', 'slow'], query.has('studio') ? 'slow' : 'instant'),
     raking: num('rake', 1, [0, 10]),
     studioTemperature: num('room', 19, [0, 40]),
+    weatherModel: select('air', ['historical', 'coupled'], query.has('studio') ? 'coupled' : 'historical'),
   };
 }
 

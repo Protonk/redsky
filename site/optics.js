@@ -71,8 +71,13 @@ export class Optics {
     this.opacity = opacity;
     const profile = world.profile;
     const island = profile.landscape === 'island';
-    this.shader = (source) =>
-      island ? source.replace('#version 300 es', '#version 300 es\n#define ISLAND') : source;
+    const coupled = world.weather.coupled;
+    this.shader = (source) => {
+      const code = island ? source.replace('#version 300 es', '#version 300 es\n#define ISLAND') : source;
+      return coupled && source === clouds
+        ? code.replace('#version 300 es', '#version 300 es\n#define COUPLED')
+        : code;
+    };
     this.clear = gpu.program(this.shader(clearSky));
     this.cloud = gpu.program(this.shader(clouds));
     this.land = gpu.program(this.shader(landFragment), this.shader(landVertex));
@@ -104,7 +109,7 @@ export class Optics {
       size,
       pixels: [w, h],
       detail: gpu.texture(64, 64, Uint8Array.from({ length: 64 ** 3 }, () => rng() * 256), 'R8', 64, true),
-      vapor: gpu.texture(N, N, null, 'R16F', H, 'sides'),
+      vapor: gpu.texture(N, N, null, coupled ? 'RGBA16F' : 'R16F', H, 'sides'),
       clearLight: gpu.target(256, 164, precision),
       sky: gpu.target(Math.min(1024, w), Math.min(600, h), precision),
       joints: gpu.texture(f.members.length, 1, null, 'RG32F'),
@@ -134,7 +139,7 @@ export class Optics {
     env.opacity = this.opacity;
     env.waves = world.sea.modes;
     env.ripples = world.pool.ripples;
-    gpu.upload(env.vapor, air.volume());
+    gpu.upload(env.vapor, air.coupled ? air.circulation.texture(air.clock / interval) : air.volume());
     for (let i = 0; i < this.offsets.length; i++) {
       this.offsets[i] = mix(air.previous[i], air.flow[i], air.clock / interval) * .001;
     }
