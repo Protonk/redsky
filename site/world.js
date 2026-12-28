@@ -4,6 +4,7 @@ import { Weather } from './weather.js';
 import { Forest } from './forest.js';
 import { Sea } from './sea.js';
 import { Pool, poolStep } from './pool.js';
+import { Pollen } from './pollen.js';
 import { coast, seaLevel } from './shore.js';
 import { sun } from './light.js';
 
@@ -42,6 +43,7 @@ export class World {
     this.forest = new Forest(seed, landscape.plant);
     this.sea = new Sea(seed, this.weather.wind(0, 0), fetch);
     this.pool = new Pool(this.shore);
+    if (options.pollen) this.pool.pollen = new Pollen(this.pool);
     this.clocks = { weather: 0, trees: 0, pool: 0, sea: 0, sun: 0, paint: 0 };
     this.ticks = 0;
     this.credit = { trees: 0, pool: 0 };
@@ -85,6 +87,8 @@ export class World {
       : null;
     while (this.credit.pool >= poolStep) {
       this.pool.step(head);
+      // Fresh stock on the first pool tick after prehistory, as in tracers.mjs.
+      if (this.prepared) this.pool.pollen?.step(this.forest, this.weather);
       this.credit.pool -= poolStep;
     }
   }

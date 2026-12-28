@@ -106,6 +106,7 @@ export function createPainting(canvas, initial, options = {}) {
       clocks: { ...world.clocks },
       sun: world.sun,
       water: world.pool.inspect(),
+      pollen: world.pool.pollen?.inspect(),
       exposure: painter.key === null ? null : painter.key * painter.gain,
       hand: painter.hand,
     };
@@ -155,6 +156,7 @@ export function createPainting(canvas, initial, options = {}) {
       raking: 1,
       studioTemperature: 19,
       weatherModel: 'historical',
+      pollen: false,
     };
     for (const [k, v] of Object.entries(defaults)) if (k in settings && !(k in saved)) saved[k] = v;
     if (

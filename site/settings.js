@@ -24,6 +24,7 @@ export function settingsFrom(profile = getProfile(), query = new URLSearchParams
     seed: num('seed', profile.seed),
     elevation: num('elev', profile.elevation, [-15, 40]),
     exchange: query.has('exchange'),
+    pollen: query.has('pollen'),
     rates: Object.fromEntries(
       Object.entries(clocks).map(([k, range]) => [k, num(k, proportional[k], range)]),
     ),

@@ -7,11 +7,17 @@ uniform sampler3D detail;
 uniform vec4 waves[32], ripples[8];
 uniform float seaLevel;
 uniform vec2 poolShift;
+#ifdef POLLEN
+uniform sampler2D pollen;
+#endif
 #ifdef ISLAND
 uniform sampler2D solarPath;
 #endif
 #ifdef READ_RAY
 uniform vec2 probe;
+#ifdef POLLEN
+vec4 grainData=vec4(0);
+#endif
 vec4 surfaceData=vec4(0),reflectedData=vec4(0),throughData=vec4(0),hitData=vec4(0),entryData=vec4(0);
 #endif
 uniform float eye;
@@ -118,7 +124,16 @@ vec3 tide(vec3 p,vec3 d) {
   hitData=vec4(hit.x,floor.x,hit.y,depth);
   entryData=vec4(p,distanceInWater);
 #endif
-  return mix(fromBed,reflected,fres);
+  vec3 waterLight=mix(fromBed,reflected,fres);
+#ifdef POLLEN
+  float fraction=clamp(texture(pollen,basin(p.xz)).r,0.,1.);
+  vec3 reflectedGrain=vec3(.55,.42,.09)*(env+beam*max(0.,sun.y)*.31831);
+#ifdef READ_RAY
+  grainData=vec4(reflectedGrain,fraction);
+#endif
+  waterLight=mix(waterLight,reflectedGrain,fraction);
+#endif
+  return waterLight;
 }
 vec3 openSea(vec3 d,vec3 dir,vec4 solid) {
   float z=(seaLevel-eye)/dir.y;
@@ -220,6 +235,9 @@ void main(){
 #ifdef READ_RAY
   int i=int(gl_FragCoord.x);
   frag=i==0?surfaceData:i==1?reflectedData:i==2?throughData:i==3?hitData:entryData;
+#ifdef POLLEN
+  if(i==5)frag=grainData;
+#endif
 #else
   frag=vec4(L,1.);
 #endif

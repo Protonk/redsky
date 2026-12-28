@@ -52,7 +52,7 @@ Subtract the quadratic identities to recover $y^2$, and the first then gives $x^
 
 Let a fraudulent solver rotate the output pair in mean and contrast by a small angle. It preserves the two-layer kinetic energy and hence the mixing loss for this input. A recomputed height field can still satisfy the graph identity. The theorem `rotation` proves that a rotation with nonzero sine fails the directional test on any nonzero output. In [the numerical check](../experiments/direction.mjs) this rotation is applied only to a copy of each candidate output. [The transport trial](pollen.md) instead lets the altered outputs enter the next pressure calculation.
 
-The script independently integrates the two cosines over each layer and inverts those two measurements. It also repeats the measurement with an unequal division. The cosine of the angle between the two mode vectors, weighted by layer thickness, is approximately −0.056, +0.018, 0, −0.091 and −0.467 at splits of 25%, 40%, 50%, 60% and 75%. Orthogonality in the layer energy depends on the measurement. The decay in the cosine basis survives all five measurements.
+The script independently integrates the two cosines over each layer and inverts those two measurements. It also repeats the measurement with an unequal division. The cosine of the angle between the two mode vectors, weighted by layer thickness, is approximately −0.056, +0.018, 0, −0.091 and −0.467 at splits of 25%, 40%, 50%, 60% and 75%. Orthogonality in the layer energy depends on the measurement. The two amplitudes can be recovered from the static example at each of these five divisions. Only the equal division undergoes the check through time.
 
 ## What about many consecutive steps?
 

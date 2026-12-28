@@ -72,8 +72,12 @@ export class Optics {
     const profile = world.profile;
     const island = profile.landscape === 'island';
     const coupled = world.weather.coupled;
+    const pollen = !!world.pool.pollen;
     this.shader = (source) => {
       const code = island ? source.replace('#version 300 es', '#version 300 es\n#define ISLAND') : source;
+      if (pollen && source === water) {
+        return code.replace('#version 300 es', '#version 300 es\n#define POLLEN');
+      }
       return coupled && source === clouds
         ? code.replace('#version 300 es', '#version 300 es\n#define COUPLED')
         : code;
@@ -115,6 +119,7 @@ export class Optics {
       joints: gpu.texture(f.members.length, 1, null, 'RG32F'),
       relief: gpu.texture(513, 513, relief(world.shore), 'RGBA32F'),
       pool: gpu.texture(nx, nz, null, 'RGBA16F'),
+      pollen: pollen ? gpu.texture(nx, nz, null, 'R32F') : null,
       land: gpu.target(w, h, precision, true),
       mirror: gpu.target(w, h, precision, true),
       seaLevel,
@@ -189,6 +194,7 @@ export class Optics {
       this.waterData[4 * i + 3] = p.driftZ[i];
     }
     gpu.upload(env.pool, this.waterData);
+    if (env.pollen) gpu.upload(env.pollen, p.pollen.coverage);
     gpu.draw(this.view, this.light, env);
     return this.light;
   }
@@ -201,7 +207,7 @@ export class Optics {
       this.meters = {
         water: program(water),
         clouds: program(clouds),
-        ray: gpu.target(5, 1, 'RGBA32F'),
+        ray: gpu.target(env.pollen ? 6 : 5, 1, 'RGBA32F'),
         path: gpu.target(52, 3, 'RGBA32F'),
       };
     }
@@ -229,6 +235,7 @@ export class Optics {
             depth: data[15],
             surfacePoint: vector(16),
             pathLength: data[19],
+            ...(env.pollen ? { grainRadiance: vector(20), grainCoverage: data[23] } : {}),
           }
           : { surfacePoint: vector(12), roughness: data[11] }),
       };
