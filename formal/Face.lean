@@ -20,6 +20,31 @@ theorem detects (other ratio m s r stress head t : ℝ) (ht : 0 < t) (hr : ratio
   simp only [receive, flow, add_right_inj, mul_right_inj' hr,
     Water.mean_detects _ _ _ _ ht, add_left_inj]
 
+/-- The signal before rounding, with both impulses and the other faces fixed.
+This form avoids subtracting two nearly equal elevations. -/
+theorem signal (other ratio m s r stress head t : ℝ) :
+    receive other ratio m r stress head t - receive other ratio m s stress head t =
+      ratio * Water.crossWeight (Real.sqrt 2) (Water.slow Real.exp t)
+        (Water.fast Real.exp t) * (r - s) := by
+  simp only [receive, flow, Water.step, Water.meanStep]
+  ring
+
+/-- A sufficient separation for *any* two readings with known absolute
+errors. Establishing those errors for a particular machine is separate. -/
+theorem separates (other ratio m s r stress head t x y ex ey : ℝ)
+    (hx : |receive other ratio m s stress head t - x| ≤ ex)
+    (hy : |receive other ratio m r stress head t - y| ≤ ey)
+    (margin : ex + ey < |ratio * Water.crossWeight (Real.sqrt 2) (Water.slow Real.exp t)
+        (Water.fast Real.exp t) * (r - s)|) :
+    x ≠ y := by
+  intro eq
+  subst y
+  rw [← signal other ratio m s r stress head t] at margin
+  have bound := abs_sub_le (receive other ratio m r stress head t) x
+    (receive other ratio m s stress head t)
+  rw [abs_sub_comm x, add_comm] at bound
+  exact (not_le.mpr margin) (bound.trans (add_le_add hx hy))
+
 /-- The same discharge enters with opposite signs. Allow an independently
 measured exterior change to the receiving cell, in units of height. -/
 theorem balance (a b area ratio m s stress head t exterior : ℝ) :
