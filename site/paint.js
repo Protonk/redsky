@@ -1,3 +1,4 @@
+import { historicalSweep } from './historical.js';
 import { clamp, random } from './math.js';
 import { ground, layer, pigments, recipe, validStock } from './palette.js';
 export { pigments, recipe, reflectance, validStock } from './palette.js';
@@ -7,11 +8,10 @@ export { pigments, recipe, reflectance, validStock } from './palette.js';
 export const oil = 8, stride = 9, capacity = 8;
 const names = [...Object.keys(pigments), 'linseed oil'];
 const blank = () => new Float64Array(stride);
-const well = (r, g, b) => ((r >> 5) * 64 + (g >> 5) * 8 + (b >> 5));
 const decayTime = 140;
 // A bank of small brushes with local starting territories. Strokes may
 // cross a territory edge. Travel is in mm, service time in seconds.
-const span = 8, speed = 250, service = .025;
+const span = 8;
 
 export class Film {
   constructor(w, h, mode = 'B', budget) {
@@ -19,6 +19,7 @@ export class Film {
     this.h = h;
     this.n = w * h;
     this.mode = mode;
+    this.hand = { speed: 250, service: .025, requireTransfer: false };
     const n = this.n;
     this.mass = new Float64Array(n * stride);
     this.setMass = new Float64Array(n * stride);
@@ -208,9 +209,11 @@ export class Film {
     ) throw RangeError('Invalid contact');
     const old = this.mobile[i], give = Math.min(this.loaded, amount);
     const take = Math.max(0, Math.min(this.movable(i, pressure), capacity - this.loaded + give));
+    const transferred = give > 1e-10 || take > 1e-10;
+    if (this.observe) this.observe(i, give, take, pressure, transferred);
     this.contacts++;
     this.distance += travel;
-    if (!(give || take)) return;
+    if (!(give || take)) return false;
     const out = this.loaded ? give / this.loaded : 0, back = old ? take / old : 0;
     const k = i * stride;
     let h = 0, held = 0;
@@ -230,9 +233,8 @@ export class Film {
     if (give) this.direction[i] = angle;
     if (!h) this.direction[i] = this.under[i];
     this.read(i);
+    return transferred;
   }
-  // Each seed follows its tangent over *adjacent* lattice sites. A break
-  // in the path, a new hue or an untouched interval forces a lift and a new dip.
   apply(samples, dt) {
     if (samples.length !== 4 * this.n) throw Error('Mismatched optical sample count');
     const fresh = this.mode === 'A';
@@ -241,84 +243,8 @@ export class Film {
     const first = !this.contacts;
     if (!first && dt === 0) return this.color;
     this.visited.fill(0);
-    for (const head of this.heads) this.sweep(head, samples, dt, first);
+    for (const head of this.heads) historicalSweep(this, head, samples, dt, first);
     return this.color;
-  }
-  sweep(head, samples, dt, first) {
-    const { w, h, visited, previous, path } = this;
-    const { sites } = head;
-    // The prepared ground has its own measured cost. In a continuing
-    // painting no head can borrow time from the others or a future frame.
-    let budget = first ? Infinity : head.credit + dt * speed;
-    head.credit = 0;
-    for (let m = 0; m < sites.length; m++) {
-      const i = sites[head.cursor];
-      head.cursor = (head.cursor + 1) % sites.length;
-      if (visited[i]) continue;
-      const p = i * 4, r = samples[p], g = samples[p + 1], b = samples[p + 2], angle = samples[p + 3];
-      const delta = Math.abs(previous[p] - r) + Math.abs(previous[p + 1] - g) + Math.abs(previous[p + 2] - b);
-      if (!first && delta < 3) continue;
-      const flight = Math.hypot(i % w - head.end % w, Math.floor(i / w) - Math.floor(head.end / w));
-      const overhead = flight + service * speed;
-      if (budget < overhead + 1) {
-        // Only unfinished work carries across frames. A resting brush
-        // cannot bank minutes of idle time for an instantaneous repaint.
-        head.credit = budget;
-        head.cursor = (head.cursor + sites.length - 1) % sites.length;
-        break;
-      }
-      budget -= overhead;
-      this.air += flight;
-      const before = this.distance;
-      const pressure = first ? 1 : clamp((1 - Math.exp(-dt * 8)) * (.23 + delta * .016), .13, .91);
-      const a = Math.PI * (angle / 255 - .5);
-      const dx = Math.cos(a), dy = Math.sin(a), scale = Math.max(Math.abs(dx), Math.abs(dy));
-      let length = 0, need = 0, last = i;
-      for (let l = 0; l < path.length; l++) {
-        const x = i % w + Math.round(l * dx / scale), y = Math.floor(i / w) + Math.round(l * dy / scale);
-        if (x < 0 || y < 0 || x >= w || y >= h) break;
-        const j = x + y * w, q = j * 4;
-        if (visited[j]) break;
-        if (l) {
-          const gap = Math.abs(samples[q] - r) + Math.abs(samples[q + 1] - g) + Math.abs(samples[q + 2] - b);
-          if (gap > 21) break;
-          if (
-            !first && Math.abs(previous[q] - samples[q]) + Math.abs(previous[q + 1] - samples[q + 1]) +
-                  Math.abs(previous[q + 2] - samples[q + 2]) < 3
-          ) break;
-        }
-        const cost = l && j % w !== last % w && Math.floor(j / w) !== Math.floor(last / w) ? Math.SQRT2 : 1;
-        if (cost > budget) break;
-        budget -= cost;
-        last = j;
-        visited[j] = 1;
-        path[length++] = j;
-        need += Math.max(0, this.tooth[j] - this.mobile[j] + this.movable(j, pressure));
-      }
-      recipe(r, g, b, this.mix);
-      this.dip(this.mix, need, .55, well(r, g, b));
-      last = i;
-      for (let l = 0; l < length; l++) {
-        const j = path[l], q = j * 4;
-        const cost = l && j % w !== last % w && Math.floor(j / w) !== Math.floor(last / w) ? Math.SQRT2 : 1;
-        this.contact(
-          j,
-          angle,
-          pressure,
-          Math.max(0, this.tooth[j] - this.mobile[j] + this.movable(j, pressure)),
-          cost,
-        );
-        previous[q] = samples[q];
-        previous[q + 1] = samples[q + 1];
-        previous[q + 2] = samples[q + 2];
-        last = j;
-      }
-      this.lift();
-      head.end = last;
-      const cost = (overhead + this.distance - before) / speed;
-      if (first) head.preparation += cost;
-      else head.spent += cost;
-    }
   }
   account() {
     const rows = names.map((name, j) => {
@@ -354,8 +280,8 @@ export class Film {
       travelMm: this.distance,
       flightMm: this.air,
       brushes: this.heads.length,
-      speedMmPerSecond: speed,
-      liftAndDipSeconds: service,
+      speedMmPerSecond: this.hand.speed,
+      liftAndDipSeconds: this.hand.service,
       longestPreparation: this.heads.reduce((a, h) => Math.max(a, h.preparation), 0),
       longestActiveTime: this.heads.reduce((a, h) => Math.max(a, h.spent), 0),
       picked: this.picked,
