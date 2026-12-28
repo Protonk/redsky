@@ -28,6 +28,8 @@ How far can a brush carry a little blue? What can we learn about a current by wa
 
 The pool uses [A pulso](https://github.com/Protonk/a-pulso)'s generated column calculation, preserved with its [MIT license](site/vendor/LICENSE). The isolated coast, the surrounding fluid solver and the brush have different mathematical status. See the [Lean sources](formal/), [one closed basin](docs/columns.md) and [the distinction](docs/model.md#what-is-proved).
 
+Measuring [surface travel over a whole step](docs/coasts.md) suggested a [question for A pulso](docs/work-window.md) about positive work just before a rapid rise.
+
 ## Local viewing
 
 Serve the contents of `site/` from any static host. For example, from this checkout run

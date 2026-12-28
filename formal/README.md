@@ -13,4 +13,8 @@ The column motion comes from [A pulso](https://github.com/Protonk/a-pulso/tree/2
 * [Travel.lean](Travel.lean) integrates the signed surface reading over [one coast](../docs/coasts.md) including the hidden fifth mode.
 * [Transport.lean](Transport.lean) follows [a passive tracer](../docs/pollen.md) through successive exchanges.
 
+## A question for A pulso
+
+[WorkWindow.lean](WorkWindow.lean) asks [how recently a row did positive work](../docs/work-window.md). The result concerns a hypothetical finite endpoint of the unforced periodic flow. The link to the basin is the choice of what to measure over time.
+
 [Check the statements and compare the generated JavaScript](../docs/studio.md#lean) with an A pulso checkout.
