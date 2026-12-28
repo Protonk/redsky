@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { accessSync, cpSync, globSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { profiles } from '../site/profiles.js';
+import { particulars } from './particulars.mjs';
 import { notes } from './painting-notes.mjs';
 
 const entries = Object.values(profiles);
@@ -62,7 +63,7 @@ emit('site/paintings/index.html', collection);
 
 for (const p of entries) {
   const { title, source, model } = notes[p.id];
-  assert.ok(title && source && model.length && model.every(Boolean), 'Incomplete note for ' + p.id);
+  const choices = particulars(p, notes[p.id]);
   const article = `<main>
   <header><a href="../">Paintings</a><h1>${escape(title)}</h1></header>
   <figure class="front">
@@ -80,6 +81,21 @@ for (const p of entries) {
     <section id="model">
       <h2>The model</h2>
 ${model.map((line) => '      <p>' + escape(line) + '</p>').join('\n')}
+    </section>
+    <section id="particulars">
+      <h2>What differs here</h2>
+${choices.map(({ why }) => '      <p>' + escape(why) + '</p>').join('\n')}
+      <details>
+        <summary>Initial conditions and framing</summary>
+        <dl>
+${
+    choices.map(({ title, values }) =>
+      '          <dt>' + escape(title) + '</dt><dd>' + escape(values) + '</dd>'
+    ).join('\n')
+  }
+        </dl>
+      </details>
+      <p>All <a href="../">four paintings</a> share the calculations for moving air and water, light, the brush and the oil film.</p>
     </section>
   </article>
 </main>

@@ -1,0 +1,153 @@
+// Node 24 resolves the real ESM graph, including re-exports. Every edge
+// in the graph below must respect its own layer, even several imports in.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { registerHooks } from 'node:module';
+import { particulars } from './particulars.mjs';
+import { notes } from './painting-notes.mjs';
+
+const root = new URL('../site/', import.meta.url);
+const library = {
+  base: ['math', 'gl/screen', 'vendor/motion', 'vendor/reading'],
+  policy: ['instrument'],
+  material: ['survey'],
+  models: ['firs', 'shore', 'island', 'ledge', 'flor', 'rosette'],
+  motion: [
+    'air-grid',
+    'circulation',
+    'gusts',
+    'weather',
+    'marine',
+    'forest',
+    'sea',
+    'pool',
+    'pollen',
+    'wash',
+    'light',
+    'simulation',
+  ],
+  optics: ['gl/surface', 'gl/light', 'gl/land', 'gl/marine', 'gl/water', 'optics'],
+  film: ['attention', 'box', 'following', 'historical', 'oil', 'paint', 'palette', 'painter', 'studio'],
+};
+const allowed = { models: ['material'], optics: ['motion'], film: ['policy'] };
+const modules = new Map();
+for (const [group, files] of Object.entries(library)) {
+  for (const file of files) modules.set(new URL(file + '.js', root).href, group);
+}
+function accepts(parent, child) {
+  const group = modules.get(parent);
+  const next = modules.get(child);
+  assert.ok(
+    next === 'base' || group === next || allowed[group]?.includes(next),
+    'Forbidden dependency ' + parent + ' → ' + child,
+  );
+}
+const check = registerHooks({
+  resolve(specifier, context, next) {
+    const resolved = next(specifier, context);
+    if (modules.has(context.parentURL)) accepts(context.parentURL, resolved.url);
+    return resolved;
+  },
+});
+for (const [path, group] of modules) {
+  const source = readFileSync(new URL(path), 'utf8');
+  assert.doesNotMatch(source, /\bimport\s*\(|\b(?:document|location|globalThis|window)\s*\./, path);
+  if (group !== 'models') {
+    assert.doesNotMatch(
+      source,
+      /\b(?:firline|monkeys-birthday|the-ledge|flor|landscape)\b|\.profile\b/i,
+      path,
+    );
+    assert.doesNotMatch(
+      source,
+      /^\s*#\s*(?:if|elif|define)\w*\s+(?!CAST\b|POLLEN\b|COUPLED\b|READ_RAY\b|OIL\b)/m,
+      path,
+    );
+  }
+  await import(path);
+}
+check.deregister();
+assert.throws(
+  () => accepts(new URL('painter.js', root).href, new URL('weather.js', root).href),
+  /Forbidden dependency/,
+);
+assert.throws(
+  () => accepts(new URL('gl/light.js', root).href, new URL('profiles.js', root).href),
+  /Forbidden dependency/,
+);
+
+const { profiles } = await import('../site/profiles.js');
+const { settingsFrom } = await import('../site/settings.js');
+const { World } = await import('../site/world.js');
+const { paintOptions, instrument } = await import('../site/instrument.js');
+const { coastRange, shelf, survey } = await import('../site/survey.js');
+const views = Object.values(profiles);
+assert.deepEqual(views.map((x) => x.id), ['firline', 'monkeys-birthday', 'the-ledge', 'flor']);
+const base = views[0];
+function contract(p, settings) {
+  assert.deepEqual(paintOptions(settings), paintOptions(settingsFrom()));
+  assert.equal(settings.hand, instrument.hand);
+  assert.equal(settings.fetch, p.fetch);
+  assert.equal(settings.weatherModel, instrument.weatherModel);
+  assert.equal(settings.opacity, instrument.opacity);
+  assert.equal(settings.haze, 1);
+  assert.deepEqual(settings.rates, settingsFrom().rates);
+}
+for (const [i, p] of views.entries()) {
+  particulars(p, notes[p.id]);
+  const settings = settingsFrom(p);
+  contract(p, settings);
+  const other = views[(i + 1) % views.length];
+  const alias = { ...p, id: other.id, name: 'Study', poster: other.poster, description: 'Study', focus: 0 };
+  const changed = settingsFrom(alias);
+  assert.deepEqual(changed, { ...settings, profile: other.id });
+  const a = new World(settings);
+  const b = new World(changed, alias);
+  assert.equal(a.sea.fetch, p.fetch);
+  assert.equal(a.fog?.concentration ?? 0, p.liquid);
+  assert.equal(a.weather.forcing.temperature, p.temperature);
+  assert.equal(a.seaLevel, p.seaLevel);
+  assert.equal(Boolean(a.wash), Boolean(a.pool));
+  assert.ok(!('profile' in a) && !('shore' in a));
+  assert.deepEqual(a.sun, b.sun);
+  assert.deepEqual(a.weather.volume(), b.weather.volume());
+  assert.deepEqual(a.sea.modes, b.sea.modes);
+  assert.deepEqual(a.forest.geometry, b.forest.geometry);
+  assert.deepEqual(a.pool?.depth, b.pool?.depth);
+  assert.deepEqual(a.terrain, b.terrain);
+  assert.deepEqual(Object.keys(a.terrain).sort(), [
+    'depthChart',
+    'finishes',
+    'matter',
+    'relief',
+    'widthChart',
+  ]);
+  assert.ok(a.terrain.relief.every(Number.isFinite));
+  assert.ok(a.terrain.finishes.every((x) => x >= 0 && x <= 1));
+  assert.ok(a.forest.geometry.every(Number.isFinite));
+}
+// A plane has the same physical slope across the knee and in both
+// charts. Include the top and bottom rows and the outward flaring sides.
+for (const chart of [shelf, coastRange]) {
+  const patch = [.25, .25, .25, 0];
+  const { relief, matter } = survey(chart, (x, z) => [.14 * x - .17 * z, patch], () => patch);
+  for (let j = 0; j <= 512; j++) {
+    for (const i of [0, 31, 256, 481, 512]) {
+      const k = (513 * j + i) * 4;
+      assert.ok(Math.abs(relief[k + 1] + .14) < .0001 && Math.abs(relief[k + 2] - .17) < .0001);
+      assert.equal(matter[k], 64);
+    }
+  }
+}
+// Disposable mistakes. These must fail for the intended reason.
+const note = notes[base.id];
+for (const bad of [{ gain: 1.2 }, { view: { ...base.view, opacity: 8 } }, { light: () => 0 }]) {
+  assert.throws(() => particulars({ ...base, ...bad }, note), /Undeclared/);
+}
+assert.throws(() => particulars(base, { ...note, why: { ...note.why, air: '  ' } }), /Missing reason/);
+for (const bad of [{ fetch: base.fetch * .7 }, { hand: 'historical' }, { gain: 1.03 }]) {
+  assert.throws(() => contract(base, { ...settingsFrom(base), ...bad }), assert.AssertionError);
+}
+console.log(
+  'Module boundaries, published choices, exchanged identities, chart slopes and negative controls passed.',
+);

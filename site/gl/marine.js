@@ -1,4 +1,5 @@
-import { header, shared } from './light.js';
+import { header } from './screen.js';
+import { shared } from './light.js';
 import { dz, levels, side, spacing } from '../marine.js';
 import { height, width } from '../wash.js';
 

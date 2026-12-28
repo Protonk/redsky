@@ -1,5 +1,5 @@
 import { contactGrid, exposureAt, instrument } from './instrument.js';
-import { header } from './gl/light.js';
+import { header } from './gl/screen.js';
 import { makeFilm, usesOil } from './studio.js';
 
 // All coordinates in this module are image coordinates. Only incident

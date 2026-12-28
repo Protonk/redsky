@@ -32,6 +32,7 @@ jobs:
         with:
           deno-version: v2.9.10
       - run: deno task style
+      - run: node experiments/boundaries.mjs
       - run: node experiments/check.mjs
       - run: node experiments/shared.mjs
       - run: node experiments/ledge.mjs

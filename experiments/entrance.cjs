@@ -117,6 +117,11 @@ async function visit(b, width, height, js = true) {
     assert.ok((await p.locator('#source p').innerText()).trim());
     assert.ok((await p.locator('#model').innerText()).trim());
     assert.equal(await p.locator('input,button,select').count(), 0);
+    const details = p.locator('#particulars details');
+    assert.equal(await details.locator('dt').count(), 5);
+    assert.equal(await details.getAttribute('open'), null);
+    await details.locator('summary').click();
+    assert.ok(await details.locator('dl').isVisible());
     await check('note-' + id);
     await follow('.front figcaption a', id + '/');
     await watch(1);
@@ -125,6 +130,18 @@ async function visit(b, width, height, js = true) {
     assert.ok(await p.evaluate(() => !document.body.innerText.trim()));
     if (!js) assert.ok((await p.locator('img').getAttribute('src')).endsWith('/' + poster));
     await check(id);
+    if (js && width === 393) {
+      await p.setViewportSize({ width: height, height: width });
+      await p.waitForFunction(() =>
+        document.querySelector('canvas')?.width > document.querySelector('canvas')?.height
+      );
+      await watch(1);
+      await p.setViewportSize({ width, height });
+      await p.waitForFunction(() =>
+        document.querySelector('canvas')?.height > document.querySelector('canvas')?.width
+      );
+      await watch(1);
+    }
     await p.goBack();
     await follow('header a', 'paintings/');
   }

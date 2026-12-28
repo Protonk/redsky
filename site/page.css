@@ -32,6 +32,11 @@ figcaption { margin-top: .85rem; font-size: 1rem; color: #333941; line-height: 1
 .front figcaption span { text-wrap: balance }
 .front figcaption a { white-space: nowrap }
 .painting-note { padding-bottom: 3.5rem }
+.painting-note details { margin: 1.35rem 0; font-size: .93em }
+.painting-note summary { cursor: pointer; color: #334f63 }
+.painting-note dl { font-size: .93em; font-variant-numeric: tabular-nums }
+.painting-note dt { margin-top: .8em; font-style: italic }
+.painting-note dd { margin: .12em 0 0 }
 article, footer { width: var(--measure); margin: auto }
 article { font-size: clamp(1.1rem, 1rem + .22vw, 1.2rem); line-height: 1.6; text-wrap: pretty }
 section { scroll-margin-top: 2rem }
