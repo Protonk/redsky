@@ -8,7 +8,7 @@ The column motion comes from [A pulso](https://github.com/Protonk/a-pulso/tree/2
 
 ## In the basin
 
-In [Face.lean](Face.lean), `detects` concerns a change to the initial contrast at fixed mean. `signal` gives the resulting difference in receiving height without subtracting two nearby heights. `separates` gives a sufficient margin for two approximate readings to remain distinct. You must supply absolute errors for the two readings. These real statements give no error guarantee for JavaScript.
+In [Face.lean](Face.lean), `detects` concerns a change to the initial contrast at fixed mean. `signal` gives the resulting difference in receiving height without subtracting two nearby heights. `separates` gives a sufficient margin for two approximate readings to remain distinct. You must supply absolute errors for the two readings. These real statements give no error guarantee for JavaScript. The [paired trials](../docs/precision.md) measure how often the two recorded heights agree.
 
 * [Work.lean](Work.lean) accounts for [wind, mixing and pressure](../docs/columns.md) on the closed graph of wet cells.
 * [Direction.lean](Direction.lean) asks [which way the water moves](../docs/columns.md#does-the-water-go-the-right-way) when measurements of energy alone are ambiguous.

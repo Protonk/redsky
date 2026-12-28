@@ -1,0 +1,67 @@
+# One more step at a wet face
+
+[Soundings](soundings.md) · [Lean](../formal/Face.lean) · [Sampler](../experiments/face-trials.mjs) · [Run the comparison](../experiments/precision.mjs)
+
+Take the Firline face (10, 17, z) just after 0.4 seconds. On the next pool step change the initial contrast discharge by 9,003 representable numbers towards positive infinity. In Node, both receiving cells finish at exactly the same height. Go one number farther and the two heights are neighbours.
+
+| Steps from the original contrast | Real change in height, approximately, m | Difference of stored heights in Node, m |
+|---:|---:|---:|
+| 9,003 | 4.46090 × 10⁻²¹ | 0 |
+| 9,004 | 4.46140 × 10⁻²¹ | 6.77626 × 10⁻²¹ |
+
+The input here is the **depth times the half-difference of layer velocities** in m²/s. The step between representable numbers depends on that input. This pair illustrates a crossing on one run. It would be a poor constant to put into a regression test.
+
+## What can the receiver distinguish?
+
+For a single two-mode column, [A pulso](https://github.com/Protonk/a-pulso/blob/28cb2144f168d501e00901691b91caf44f3b2d79/examples/Water.lean) gives the viscous step and proves that any positive duration lets the later mean distinguish two contrasts at fixed initial mean. The [emitter](https://github.com/Protonk/a-pulso/blob/28cb2144f168d501e00901691b91caf44f3b2d79/examples/EmitWater.lean) supplies scalar operations to [the pool](../site/pool.js). Run `sh formal/check.sh /path/to/a-pulso` at the [pin](../formal/a-pulso.rev) to rebuild the library, check the generated files byte for byte and check the local Lean statements.
+
+Hold the mean discharge, depth, stress, pressure, original elevation and other three incoming or outgoing discharges fixed. Change the contrast from $s$ to $r$. With $t$ the dimensionless viscous clock and $k=Δt/Δx$ in seconds per metre, [`RedSky.signal`](../formal/Face.lean) gives the receiving-height difference in metres.
+
+$$
+H(r)-H(s) = k \frac{\sqrt{2}}{4} (e^{-t}-e^{-9t})(r-s).
+$$
+
+`RedSky.detects` gives the distinction over the reals. `RedSky.separates` gives a sufficient condition for two approximate readings to stay distinct. The magnitude above must exceed the **sum** of the two absolute error bounds. We check that margin after observing each pair. A failed margin leaves the question open. The machine can still give two distinct answers.
+
+## How we asked
+
+* Prepare each of the three wet basins with public settings. Flor has no bounded water. Alternate face directions, start with shallow and deep faces, then draw from wet connections. Leave one to five pool steps between trials. The seed sets the trial choices. Each painting retains its own weather seed.
+* At the start of the selected pool step, copy the basin and change one contrast in the copy. Try positive and negative powers of two in representable steps, reversals, and small changes in relative speed. Run both whole pools through that step. The untouched run supplies the next trial. No inlet or fifth mode participates.
+* Use [Watch](../site/soundings/watch.js) before and after each step. Verify common inputs and neighbours and reproduce the discharges, contrasts, surface readings and receiver elevations in their actual arithmetic order. Keep the first equality along the route from the kicked contrast through its weighted contribution, mean discharge, divergence, increment and height. Each equality test is exact.
+* Supply the **measured binary64 inputs** to a [decimal calculation](../experiments/face_reference.py). That includes the clock, pressure, stress, grid ratio and other three discharges. A modal expansion and the two by two matrix must agree to 60 relative decimal places, increasing precision when needed. Also check the signal by subtraction.
+* Independently [enclose the real values](../experiments/face_bounds.py) with rational intervals. Bound the exponentials by alternating series on this depth range ($0<9t<1$) and $\sqrt{2}$ by integer square root. Require both endpoints of each enclosure to round to the same binary64 number as the decimal calculation. Do this for two flows, two heights and their two differences. Apply the Lean margin with the largest possible errors in those intervals and the smallest possible signal.
+
+This checks a translation of a real calculation on sampled inputs. The mathematical library does not prove Python, JavaScript, the enclosures, the upstream calculation of the inputs, or a later pool step in which the neighbours answer. A tie here is far below a visible change in the painting.
+
+## The first 1,536 pairs
+
+On Apple Silicon, Node 24.22.1, Playwright 1.62.1, seed 20967, 512 trials per wet seat. The two extra Firline examples above are excluded. “Once” rounds each full reference **height** once, then compares. Rounding the **difference** answers a different question.
+
+| Engine | Both methods tie | Only JS ties | Only once ties | Both distinguish | Strict margin |
+|---|---:|---:|---:|---:|---:|
+| Node | 138 | 15 | 12 | 1,371 | 1,358 |
+| WebKit | 146 | 15 | 6 | 1,369 | 1,356 |
+| Chromium | 135 | 17 | 13 | 1,371 | 1,360 |
+
+The last column overlaps the others. No step reversed the signal. The largest distance from a once-rounded height was 6.78 × 10⁻²¹ m. These are deliberately difficult perturbations. The counts say little about the prevalence of ties in ordinary water.
+
+In Node the first equality fell at the wind kick twice, the weighted contribution five times, the discharge 107 times, the divergence 13 times and the final addition 26 times. In Firline trial 235 the discharge already tied, although rounding each real height only once would distinguish the pair. In trial 8 the real heights round together, yet the stored heights differ. Intermediate rounding can work in either direction.
+
+**The browser starts with slightly different water.** On the two extra offsets, WebKit distinguished both pairs and Chromium tied both. Replaying the exact face inputs from each browser in Node reproduced both of those decisions. Across the other 1,536 pairs per browser, the replay changed at least one height in four WebKit pairs and five Chromium pairs, without changing a single tie decision. Here the different counts travel with the inputs. We have not located the first upstream disagreement.
+
+## Repeat
+
+Use Node 24 and Python 3.9 or newer with its standard library. The browser runs additionally use the [studio Playwright setup](studio.md).
+
+```sh
+node experiments/precision.mjs
+node experiments/precision.mjs --long
+node experiments/precision.mjs --long --rows > /tmp/faces.jsonl
+node experiments/pages.mjs
+node experiments/precision.mjs --browser --long
+ENGINE=chromium node experiments/precision.mjs --browser --long
+```
+
+The short check on each build takes the first 48 trials per seat plus the two offsets. Pass `--seed=1228` for another draw. With `--rows` each line retains the full pair and inputs. In Node, `shrink(row)` from the sampler bisects just the contrast distance, preserving the first collision by default. A reduced witness need not be minimal. Use the originating engine for a collision that depends on its arithmetic.
+
+A pressure sign reversal is a negative control. Failed replays, inconsistent references, unresolved rounding, reversed signals and departures larger than 32 machine epsilons times an absolute input scale fail the run. That last limit is a numerical alarm before cancellation. It plays no role in deciding a tie or computing the sufficient margin. The tests allow counts and crossing offsets to change.

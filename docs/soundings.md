@@ -39,6 +39,8 @@ At the fourth step of that interval (step 28 since opening) the surface is going
 
 Reply builds its table synchronously, with limits of 9,000 exposures and 36,000 pool steps. Set `{ seconds: 2, omit: 7 }` as the fourth argument to omit the seventh **accepted pool step** in a two-second run. To let the optics and brushes encounter the responding basin, call `s.omit.wind(10, 17, 'z', 7)` on the same starting state, then `await s.advance(2)`. The displayed omission takes a step number relative to the call. Save the returned handle and call its `cancel()` to withdraw it before it happens. `s.stats().pending` shows any scheduled omission, and `s.stats().omitted` gives the last one that actually fired, including the signed impulse removed. The face reading has `removedWindKick` on that step, otherwise null. Only one omission may be pending. The scales above are small enough to disappear completely in paint.
 
+On the same face on step 25, try changing the initial layer contrast by one more representable step. The [paired trials](precision.md) compare the result in a whole pool with the real signal in Lean.
+
 ## What did the painter have to work with?
 
 On any of the paused pages, compare two continuations of the same prepared morning. Run each example by itself. Try changing the direction of the comparison or looking through a gap between branches.
