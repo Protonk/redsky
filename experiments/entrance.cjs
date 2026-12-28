@@ -102,32 +102,32 @@ async function visit(b, width, height, js = true) {
   await watch(width >= 1024 ? 4 : 2);
   if (width >= 1024) assert.equal(await p.evaluate(() => document.documentElement.scrollHeight), height);
   await check('paintings');
-  await follow('.collection a[href="../monkeys-birthday/"]', 'monkeys-birthday/');
-  await watch(1);
-  assert.match(await p.title(), /monkey/);
-  assert.doesNotMatch(await p.title(), /Studio/);
-  await p.goBack();
-  await follow('.collection a[href="../the-ledge/"]', 'the-ledge/');
-  await watch(1);
-  assert.match(await p.title(), /the ledge/);
-  if (!js) {
-    assert.ok(
-      await p.locator('img').evaluate((img) => img.naturalWidth > 0 && img.src.endsWith('/the-ledge.jpg')),
-    );
+  for (
+    const [id, poster] of [
+      ['firline', 'before.jpg'],
+      ['monkeys-birthday', 'monkeys-birthday.jpg'],
+      ['the-ledge', 'the-ledge.jpg'],
+      ['flor', 'flor.jpg'],
+    ]
+  ) {
+    await follow('.collection a[href="./' + id + '/"]', 'paintings/' + id + '/');
+    await watch(1);
+    assert.equal(await p.locator('.front .plate').getAttribute('data-painting'), id);
+    assert.ok((await p.locator('.front img').getAttribute('src')).endsWith('/' + poster));
+    assert.ok((await p.locator('#source p').innerText()).trim());
+    assert.ok((await p.locator('#model').innerText()).trim());
+    assert.equal(await p.locator('input,button,select').count(), 0);
+    await check('note-' + id);
+    await follow('.front figcaption a', id + '/');
+    await watch(1);
+    assert.equal(await p.locator('html').getAttribute('data-profile'), id);
+    assert.doesNotMatch(await p.title(), /Studio/);
+    assert.ok(await p.evaluate(() => !document.body.innerText.trim()));
+    if (!js) assert.ok((await p.locator('img').getAttribute('src')).endsWith('/' + poster));
+    await check(id);
+    await p.goBack();
+    await follow('header a', 'paintings/');
   }
-  await check('ledge');
-  await p.goBack();
-  await follow('.collection a[href="../flor/"]', 'flor/');
-  await watch(1);
-  assert.match(await p.title(), /Flor/);
-  assert.equal(await p.locator('html').getAttribute('data-profile'), 'flor');
-  if (!js) {
-    assert.ok(
-      await p.locator('img').evaluate((img) => img.naturalWidth > 0 && img.src.endsWith('/flor.jpg')),
-    );
-  }
-  await check('flor');
-  await p.goBack();
   await follow('header a', '');
   await follow('#studies a', 'studies/');
   if (js && width >= 1024) {

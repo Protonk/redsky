@@ -5,13 +5,17 @@ import assert from 'node:assert/strict';
 import { accessSync, cpSync, globSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { profiles } from '../site/profiles.js';
+import { notes } from './painting-notes.mjs';
 
 const entries = Object.values(profiles);
+assert.deepEqual(Object.keys(notes).sort(), Object.keys(profiles).sort(), 'Every painting needs notes');
 const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
-const page = (title, css, body, id = '') =>
+const page = (title, css, body, { id, article } = {}) =>
   `<!doctype html>
-<!-- Generated from site/profiles.js by node experiments/pages.mjs --write -->
-<html lang="en"${id ? ' data-profile="' + id + '"' : ''}>
+<!-- Generated from site/profiles.js${
+    article ? ' and experiments/painting-notes.mjs' : ''
+  } by node experiments/pages.mjs --write -->
+<html lang="en"${article ? ' data-entrance' : ''}${id ? ' data-profile="' + id + '"' : ''}>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="${id ? '#19212e' : '#ffffff'}">
@@ -38,7 +42,7 @@ for (const [id, p] of Object.entries(profiles)) {
 const poster = (p, base, alt) =>
   `<img src="${base}${escape(p.poster)}" alt="${escape(alt)}" style="object-position:${p.focus}% 50%">`;
 const links = entries.map((p) =>
-  `    <a href="../${p.id}/">
+  `    <a href="./${p.id}/">
       <span class="plate" data-painting="${p.id}">${poster(p, '../', p.description)}</span>
       ${escape(p.name)}
     </a>`
@@ -48,7 +52,7 @@ const collection = page(
   '../page.css',
   `<main>
   <header><a href="../">Red Sky</a><h1>Paintings</h1></header>
-  <nav class="collection" aria-label="Full views">
+  <nav class="collection" aria-label="Paintings">
 ${links.join('\n')}
   </nav>
 </main>
@@ -57,12 +61,37 @@ ${links.join('\n')}
 emit('site/paintings/index.html', collection);
 
 for (const p of entries) {
+  const { title, source, model } = notes[p.id];
+  assert.ok(title && source && model.length && model.every(Boolean), 'Incomplete note for ' + p.id);
+  const article = `<main>
+  <header><a href="../">Paintings</a><h1>${escape(title)}</h1></header>
+  <figure class="front">
+    <div class="plate" data-painting="${p.id}">${poster(p, '../../', p.description)}</div>
+    <figcaption>
+      <span>${escape(p.description)}.</span>
+      <a href="../../${p.id}/">Full view</a>
+    </figcaption>
+  </figure>
+  <article class="painting-note">
+    <section id="source">
+      <h2>Source</h2>
+      <p>${source}</p>
+    </section>
+    <section id="model">
+      <h2>The model</h2>
+${model.map((line) => '      <p>' + escape(line) + '</p>').join('\n')}
+    </section>
+  </article>
+</main>
+<script type="module">import '../../plates.js'</script>`;
+  emit('site/paintings/' + p.id + '/index.html', page(title, '../../page.css', article, { article: true }));
+
   const body = `<canvas role="img" aria-label="${escape(p.description)}"></canvas>
 <noscript><style>canvas { display: none }</style>${
     poster(p, '../', p.description + ', still image')
   }</noscript>
 <script type="module">import '../painting.js'</script>`;
-  emit('site/' + p.id + '/index.html', page(p.name, '../painting.css', body, p.id));
+  emit('site/' + p.id + '/index.html', page(p.name, '../painting.css', body, { id: p.id }));
 }
 
 const front = readFileSync('site/index.html', 'utf8');

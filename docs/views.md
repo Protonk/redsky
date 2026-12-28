@@ -12,11 +12,11 @@ The [collection](https://protonk.github.io/redsky/paintings/) is complete. A new
 
 In `view`, eye height is measured in metres above the pool for the first three seats and above the sea for Flor. The field and minimum width determine the width on the projection plane one metre away. The horizon is measured up from the bottom. Portrait offsets scale with `max(0, 1 − width / height)`. When a narrow screen needs extra height to keep the plant in frame, `groundShare` in Flor allocates 35% of that height below the view and the rest above. Check the [narrowest framing](studio.md#headless-checks-and-stills) as well as landscape.
 
-Run `node experiments/pages.mjs --write` when changing a painting’s entry. Commit the generated HTML with the profile and its browser poster. The Pages build checks for stale entries, missing posters and incomplete module maps.
+Each collection link opens a live figure and the painting’s notes at `paintings/<id>/`. Full view keeps the original `/<id>/` address. Edit the [source and model descriptions](../experiments/painting-notes.mjs) separately from the simulation. Run `node experiments/pages.mjs --write` after edits to the notes or profiles. Commit the generated HTML with the changes. The Pages build checks for stale entries, missing posters and incomplete module maps.
 
 ## Independent paintings
 
-[Figure 1](../site/index.html) and the [collection](../site/paintings/index.html) share [a host](../site/plates.js). It runs one calculation per visible plate and keeps each film while the plate is out of sight. The four paintings hang in two rows on a wide screen and one column on a phone. Figure 1 caps its long side at 1,440 samples and the grouped paintings at 960 each. These change the brush grid. The time steps stay the same. The paintings remain live with Reduce Motion enabled. The stills serve as fallbacks when JavaScript or WebGL is unavailable. Each full view starts its own morning.
+[Figure 1](../site/index.html), the individual notes and the [collection](../site/paintings/index.html) share [a host](../site/plates.js). It runs one calculation per visible plate and keeps each film while the plate is out of sight. The four paintings hang in two rows on a wide screen and one column on a phone. Figure 1 and the individual notes cap their long side at 1,440 samples and the grouped paintings at 960 each. These change the brush grid. The time steps stay the same. The paintings remain live with Reduce Motion enabled. The stills serve as fallbacks when JavaScript or WebGL is unavailable. Each full view starts its own morning.
 
 For a host beside `site/main.js`, this creates a second painting without starting a display loop.
 

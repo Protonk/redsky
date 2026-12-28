@@ -29,7 +29,9 @@ header a { display: inline-block; margin-bottom: .85em; font-size: 1.1rem }
 .plate img, .plate canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
 figcaption { margin-top: .85rem; font-size: 1rem; color: #333941; line-height: 1.45 }
 .front figcaption { display: flex; gap: .45rem 1rem; flex-wrap: wrap; justify-content: space-between }
+.front figcaption span { text-wrap: balance }
 .front figcaption a { white-space: nowrap }
+.painting-note { padding-bottom: 3.5rem }
 article, footer { width: var(--measure); margin: auto }
 article { font-size: clamp(1.1rem, 1rem + .22vw, 1.2rem); line-height: 1.6; text-wrap: pretty }
 section { scroll-margin-top: 2rem }

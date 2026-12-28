@@ -237,7 +237,8 @@ async function run() {
       });
       await quiet.route('**/*', serve);
       await quiet.goto('https://redsky.test/paintings/');
-      await quiet.locator('a[href="../monkeys-birthday/"]').click();
+      await quiet.locator('nav a[href="./monkeys-birthday/"]').click();
+      await quiet.locator('.front figcaption a').click();
       await quiet.locator('img').waitFor();
       assert.ok(
         await quiet.locator('img').evaluate((img) =>
@@ -267,7 +268,10 @@ async function run() {
         const [id, elevation] of [['monkeys-birthday', 35], ['firline', -3], ['the-ledge', 23], ['flor', 28]]
       ) {
         await page.goto('https://redsky.test/paintings/');
-        await page.locator('nav a[href="../' + id + '/"]').click();
+        await page.locator('nav a[href="./' + id + '/"]').click();
+        await page.waitForURL('https://redsky.test/paintings/' + id + '/');
+        await page.locator('.front [data-painting="' + id + '"] canvas').waitFor();
+        await page.locator('.front figcaption a').click();
         await page.waitForFunction(() => document.querySelector('canvas')?.hasAttribute('width'));
         assert.equal(page.url(), 'https://redsky.test/' + id + '/');
         for (const link of [page.url() + '?', page.url() + '?profile=wrong&']) {
