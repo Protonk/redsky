@@ -21,6 +21,24 @@ In [Face.lean](Face.lean), `detects` concerns a change to the initial contrast a
 
 [Two vermilion deposits](../experiments/afterimage.mjs) exercise this difference with the working brush. At [the first touch after a minute away](../docs/reunion.md#the-first-touch), the hand in Flor chose a pressure inside the interval. The statements use real arithmetic and the current contact law. They make no claims about floating point, drying, the hand's choice of stroke or the colour a visitor sees. This part uses Mathlib in the same pinned environment as the basin proofs and has no dependency on Water.
 
+## Between sittings
+
+[Binding.lean](Binding.lean) treats exponential decay followed by immobilization at a cutoff. It can be used independently of the brush. `rest_add` gives the same final free amount for two successive rests as for one combined rest, at a fixed rate with no intervening contact. It says nothing about floating point or the date a sampled calculation first records the layer as set.
+
+[Return.lean](Return.lean) imports Binding and Yield. For two specimens with initial free amounts $0 < a < b$, fixed positive rate $k$, common positive mobile volume $h$, positive room on the brush and a common cutoff $0 < c < 0.35h$, `RedSky.Oil.window` gives **exactly** the times when some common pressure will lift paint from the second specimen and none from the first.
+
+$$
+\frac{\log(a/(0.35h))}{k} < t < \frac{\log(b/c)}{k}.
+$$
+
+The earlier endpoint is excluded because both mixtures are still saturated there. At the later endpoint both have set. Use only nonnegative times for a rest. The model takes $c$ to be five percent of the total oil. The theorem allows any cutoff in the stated range.
+
+In particular, `wait_and_test` starts with two saturated films whose pickup **amounts** agree under every immediate pressure test. A common wait can make a single contact distinguish them. The theorem compares independent copies, with no earlier probes. A test can itself disturb the specimen.
+
+Run [the rose madder experiment](../experiments/yield-window.mjs) with `node experiments/yield-window.mjs`. Two identical 50 nL charges are laid down a minute apart. Their window opens about 41.37 seconds after the second deposit and closes at 903.63 seconds. At 60 seconds, pressure 0.10 carries 1.09 nL from the younger charge to the next square and nothing from the older one. This is an example in the working contact model. The constants are studio choices.
+
+The [check script](check.sh) compiles both dependencies into a temporary search path. It uses the pinned Mathlib environment and leaves the upstream checkout alone.
+
 ## A question for A pulso
 
 [WorkWindow.lean](WorkWindow.lean) asks [how recently a row did positive work](../docs/work-window.md). The result concerns a hypothetical finite endpoint of the unforced periodic flow. The link to the basin is the choice of what to measure over time.

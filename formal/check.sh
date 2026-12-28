@@ -14,8 +14,17 @@ lake env lean -DwarningAsError=true --run examples/EmitWater.lean
 cmp site/motion.js "$here/../site/vendor/motion.js"
 cmp site/freeboard/reading.js "$here/../site/vendor/reading.js"
 cmp LICENSE "$here/../site/vendor/LICENSE"
+# Keep our local modules importable without installing them in A pulso.
+out=$(mktemp -d "${TMPDIR:-/tmp}/redsky-lean.XXXXXXXX")
+trap 'rm -f "$out"/*.olean; rmdir "$out"' EXIT
+export LEAN_PATH="$out:$(lake env printenv LEAN_PATH)"
+for module in Binding Yield; do
+  echo "Checking $module.lean"
+  lean -R "$here" -DwarningAsError=true -o "$out/$module.olean" "$here/$module.lean"
+done
 for file in "$here"/*.lean; do
+  case "${file##*/}" in Binding.lean|Yield.lean) continue ;; esac
   echo "Checking ${file##*/}"
-  lake env lean -DwarningAsError=true "$file"
+  lean -R "$here" -DwarningAsError=true "$file"
 done
 echo "Checked Red Sky against A pulso $expected"
