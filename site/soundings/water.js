@@ -1,4 +1,5 @@
 import { coastFace, columnRate, nx, nz, poolStep, pressureKick } from '../pool.js';
+import { paintStep } from '../simulation.js';
 import { clock, surfaceVelocity } from '../vendor/motion.js';
 import { fifthCurrent } from '../vendor/reading.js';
 import { fork, framesFor, index } from './state.js';
@@ -6,7 +7,8 @@ import { fork, framesFor, index } from './state.js';
 export function face(pool, x, z, axis) {
   if (!pool) throw Error('There is no pool at this seat');
   if (axis !== 'x' && axis !== 'z') throw RangeError('Choose x or z');
-  const i = index(x, z, nx, nz), j = i + (axis === 'x' ? 1 : nx);
+  const i = index(x, z, nx, nz);
+  const j = axis === 'x' ? index(x + 1, z, nx, nz) : index(x, z + 1, nx, nz);
   if (!pool.depth[i] || !pool.depth[j]) throw RangeError('Choose a face between wet cells');
   const h = (pool.depth[i] + pool.depth[j]) / 2;
   const [m, s, q, top, wind] = axis === 'x'
@@ -76,8 +78,13 @@ function playback(initial) {
 export function replyWind(source, x, z, axis, { seconds = 1, omit = 1 } = {}) {
   checkStep(omit);
   const frames = framesFor(seconds);
-  const predicted = (source.credit.pool + frames * 2 / 30 * source.rates.pool) / poolStep;
-  if (predicted > 36000 || frames > 9000) throw RangeError('Use a shorter reply');
+  if (!source?.prepared) throw Error('Prepare the world first');
+  const predicted = (source.credit.pool + frames * paintStep * source.rates.pool) / poolStep;
+  // Limit both the number of rows held in memory and the synchronous work.
+  if (Math.floor(predicted) > 36000 || frames > 9000) {
+    throw RangeError('Use a shorter reply (600 s maximum for either clock)');
+  }
+  if (omit > predicted + 1e-8) throw RangeError('Omitted step is outside the interval');
   face(source.pool, x, z, axis);
   const world = fork(source), pool = world.pool, live = fork(pool);
   const ref = face(pool, x, z, axis), alt = face(live, x, z, axis);

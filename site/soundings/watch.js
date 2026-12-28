@@ -1,42 +1,19 @@
-import { index, record } from './state.js';
+import { index, synchronous } from './state.js';
 import { face } from './water.js';
 
-function synchronous(value) {
-  if (typeof value?.then === 'function') {
-    Promise.resolve(value).catch(() => {});
-    throw TypeError('Use a synchronous observation');
-  }
-  return value;
-}
-
-export function watches(world, film, display, limit, date, ready, trigger) {
+export function watches(world, film, display, listen, date, ready) {
   const water = new Set(), exposures = new Set();
 
   function subscribe(list, read, before) {
-    const journal = record(limit);
-    let condition;
+    const journal = listen(() => list.delete(sensor));
     const sensor = {
       before,
       sample() {
-        const row = { ...date(), ...read() };
-        journal.add(row);
-        if (condition && synchronous(condition(journal.read.latest()))) {
-          condition = null;
-          trigger(journal.read.latest());
-        }
+        journal.add({ ...date(), ...read() });
       },
     };
     list.add(sensor);
-    return Object.freeze(Object.assign(journal.read, {
-      until(test) {
-        ready();
-        if (!list.has(sensor)) throw Error('Observer is disconnected');
-        if (typeof test !== 'function') throw TypeError('Expected a condition');
-        condition = test;
-        return this;
-      },
-      stop: () => list.delete(sensor),
-    }));
+    return Object.freeze(journal.read);
   }
 
   const watch = Object.freeze({

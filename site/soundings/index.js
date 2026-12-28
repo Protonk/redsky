@@ -1,7 +1,7 @@
 // Browser and Node share the same observers, continuations and pool clocks.
 import { poolStep } from '../pool.js';
 import { validateChange } from '../settings.js';
-import { fork, framesFor } from './state.js';
+import { fork, framesFor, recorder } from './state.js';
 import { followers } from './follow.js';
 import { watches } from './watch.js';
 import { checkStep, face, replyWind } from './water.js';
@@ -37,13 +37,15 @@ export function open(source, { film: original, samples, display: mount, limit = 
   function close() {
     if (!active) return false;
     active = false;
+    records.close();
     display?.close();
     return true;
   }
-  const observers = watches(world, film, display, limit, date, ready, (row) => {
+  const records = recorder(limit, ready, (row) => {
     hit ??= row;
   });
-  const follow = followers(film, limit, date, ready);
+  const observers = watches(world, film, display, records.listen, date, ready);
+  const follow = followers(film, records.listen, date, ready);
   const observer = {
     beforePool() {
       step++;
@@ -62,6 +64,7 @@ export function open(source, { film: original, samples, display: mount, limit = 
   function next() {
     frame++;
     const dt = world.exposure(observer);
+    if (!active) return;
     if (display) display.expose(dt);
     else if (film && dt > 0) film.apply(samples(frame, film.w, film.h), dt);
     observers.expose();
@@ -77,7 +80,7 @@ export function open(source, { film: original, samples, display: mount, limit = 
     const count = start(seconds);
     try {
       for (let i = 0; i < count && active && !hit; i++) next();
-      return stats();
+      return active ? stats() : false;
     } catch (error) {
       close();
       throw error;

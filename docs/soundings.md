@@ -35,7 +35,7 @@ At the fourth step the surface is going **−6.60 µm/s**. Its signed travel ove
 
 `reply.last.reply` is `liveDelta` minus `replayDelta`, about −0.0505 µm. The neighbouring water has answered. These are numerical differences in the model. The [generated column motion](coasts.md) and the [surrounding equations](model.md) have different mathematical status.
 
-Set `{ seconds: 2, omit: 7 }` as the fourth argument to omit the seventh **accepted pool step** in a two-second run. To let the optics and brushes encounter the responding basin, call `s.omit.wind(10, 17, 'z', 7)` on the same starting state, then `await s.advance(2)`. Only one omission may be pending. The scales above are small enough to disappear completely in paint.
+Reply builds its table synchronously, with limits of 9,000 exposures and 36,000 pool steps. Set `{ seconds: 2, omit: 7 }` as the fourth argument to omit the seventh **accepted pool step** in a two-second run. To let the optics and brushes encounter the responding basin, call `s.omit.wind(10, 17, 'z', 7)` on the same starting state, then `await s.advance(2)`. Only one omission may be pending. The scales above are small enough to disappear completely in paint.
 
 ## What did the painter have to work with?
 
@@ -76,14 +76,20 @@ Ray coordinates run from the **upper left** in fractions of the image. The [opti
 const oil = redsky.soundings
 const { x, y } = oil.follow.richest('flake white')
 const white = oil.follow.pigment(x, y, 'flake white')
-await oil.advance(1)
+white.until(e => e.kind === 'contact' && e.backNL > 0)
+const pickup = await oil.advance(1)
+console.log(pickup.hit)
 console.table(white.where())
 console.table(white.history().slice(0, 12))
 console.table([white.account()])
 oil.close()
 ```
 
+The stop condition asks for the first pickup by a brush. The row in `hit` describes the contact. The material account includes everything through the end of that exposure. A null hit means the interval passed without a pickup. Change the condition to `e => e.kind === 'contact' && e.outNL > 0` to catch a subsequent deposit.
+
 The label covers the mobile flake white already at that site. It never colours the picture. `follow.mixture(x, y)` tags the whole wet mixture, including binder. `follow.well(id, name)` starts at a zero-based well, with the whole mixture if you omit the name. Use a [palette name](../site/palette.js) or `'linseed oil'`. `richest` returns `null` when no such mobile material exists. A pile with a great deal of white can sit untouched for the entire experiment. The public hand keeps the canvas. Follow works with continuing studio painters B and C.
+
+Each transfer has a `from` and `to` location with zero-based IDs. At a site the ID is `x + width * y` and both coordinates are included. `outNL` moves from the first location to the second. `backNL` moves the other way in the same contact. The fractions come directly from the brush, including dilution when a well is refilled. The label counts volume even as oil binds. A `set` event fixes the whole remaining mobile share at that site. `oilSeconds` includes preparation.
 
 `where()` gives the distribution over brush heads, wells, mobile sites and set sites in nL. `account()` compares their sum with the original charge. The independent [limited painter test](../experiments/soundings.mjs) gives one well all 3.84 nL of vermilion in the room and checks the label against actual pigment at each destination over 60 exposures.
 

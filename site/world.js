@@ -72,6 +72,16 @@ export class World extends Simulation {
     });
     shores.set(this, shore);
   }
+  // The shore is held outside the stepping state. A continuation needs
+  // the analytic survey even when neither world has rendered a frame.
+  fork(copy) {
+    const branch = copy(this);
+    const shore = shoreOf(this);
+    const model = { ...shore, range: shore.range.slice() };
+    if (shore.shift) model.shift = branch.pool.shift;
+    shores.set(branch, model);
+    return branch;
+  }
   get terrain() {
     return this.map ??= shoreOf(this).survey();
   }

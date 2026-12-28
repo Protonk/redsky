@@ -6,9 +6,16 @@ const root = process.env.LIVE ? 'https://protonk.github.io/redsky/' : 'https://r
 const engine = process.env.ENGINE === 'chromium' ? chromium : webkit;
 
 async function check(browser, id) {
-  const p = await browser.newPage({ viewport: { width: 640, height: 420 } });
+  // Software WebGL on the hosted runner can take more than 30 s to
+  // compile and render the five preparatory exposures.
+  const scale = process.env.CI ? .5 : 1;
+  const p = await browser.newPage({ viewport: { width: 640 * scale, height: 420 * scale } });
+  p.setDefaultTimeout(180000);
   const errors = [];
   p.on('pageerror', (e) => errors.push(e.message));
+  p.on('console', (message) => {
+    if (message.type() === 'error') console.error(message.text());
+  });
   if (!process.env.LIVE) {
     await p.route('**/*', (r) => {
       const url = new URL(r.request().url());
@@ -20,7 +27,8 @@ async function check(browser, id) {
     });
   }
   await p.goto(root + id + '/?dev&paused&resolution=640');
-  await p.waitForFunction(() => !!globalThis.redsky?.soundings);
+  await p.waitForFunction(() => globalThis.redsky !== undefined || !!document.querySelector('body>img'));
+  assert.ok(await p.evaluate(() => !!globalThis.redsky?.soundings), id + ' failed to load Soundings');
   const results = await p.evaluate(async (id) => {
     const home = globalThis.redsky, s = home.soundings;
     const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -84,11 +92,34 @@ async function check(browser, id) {
   if (id === 'firline') {
     assert.equal(results.steps, 24);
     assert.ok(Math.abs(results.change - 1.563587418332399e-8) < 1e-16);
-    await p.evaluate(() => {
-      const home = globalThis.redsky;
+    const reopened = await p.evaluate(async () => {
+      const home = globalThis.redsky, s = home.soundings;
+      const original = home.capture(), controls = home.controls();
+      try {
+        await s.advance(-1);
+      } catch (error) {
+        if (!(error instanceof RangeError)) throw error;
+      }
+      if (s.current) throw Error('Failed advance parked the painting');
+      const ray = s.watch.ray(.52, .81);
+      const branch = s.current;
+      s.controls({ opacity: 1, gain: 1.08 });
+      await s.advance(1 / 15);
+      const changed = s.png();
+      s.close();
+      if (
+        home.capture().png !== original.png || JSON.stringify(home.controls()) !== JSON.stringify(controls)
+      ) {
+        throw Error('Edits leaked into original');
+      }
+      home.controls({ opacity: 1, gain: 1.08 });
+      home.advance(1 / 15);
+      const exact = home.capture().png === changed;
       home.pause(false);
-      home.soundings.controls({ rates: { sun: 0 } });
+      s.controls({ rates: { sun: 0 } });
+      return exact && !branch.active && !branch.close() && !!s.current && ray.count === 1;
     });
+    assert.ok(reopened, 'Reopen from a nonzero instant in light and try an optical change');
     await p.keyboard.press('Escape');
     await p.waitForFunction(() =>
       !globalThis.redsky.soundings.current && !globalThis.redsky.stats().paused &&

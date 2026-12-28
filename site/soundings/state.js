@@ -23,7 +23,7 @@ export function fork(source) {
     seen.set(x, value);
     return value;
   }
-  return copy(source);
+  return typeof source?.fork === 'function' ? source.fork(copy) : copy(source);
 }
 
 export function framesFor(seconds) {
@@ -41,24 +41,67 @@ export function index(x, y, w, h) {
   return x + y * w;
 }
 
-// Observers never retain a mutable view into the calculation. A trigger
-// is checked even when its sample would wrap the ring.
-export function record(limit) {
-  let count = 0;
-  const rows = [];
+export function synchronous(value) {
+  if (typeof value?.then === 'function') {
+    Promise.resolve(value).catch(() => {});
+    throw TypeError('Use a synchronous observation');
+  }
+  return value;
+}
+
+// A saved reading should keep its rows without keeping the morning alive.
+export function recorder(limit, ready, trigger) {
+  const stops = new Set();
   return {
-    add(row) {
-      rows[count++ % limit] = structuredClone(row);
+    listen(disconnect) {
+      const journal = record(limit, { ready, trigger, disconnect, stops });
+      stops.add(journal.read.stop);
+      return journal;
     },
-    read: {
-      get count() {
-        return count;
-      },
-      latest: () => count ? structuredClone(rows[(count - 1) % limit]) : null,
-      history() {
-        const start = count > limit ? count % limit : 0;
-        return structuredClone(rows.slice(start).concat(rows.slice(0, start)));
-      },
+    close() {
+      for (const stop of stops) stop();
+    },
+  };
+}
+
+function record(limit, link) {
+  let count = 0, condition;
+  const rows = [];
+  function stop() {
+    if (!link) return false;
+    link.disconnect();
+    link.stops.delete(stop);
+    link = condition = null;
+    return true;
+  }
+  const read = {
+    get count() {
+      return count;
+    },
+    latest: () => count ? structuredClone(rows[(count - 1) % limit]) : null,
+    history() {
+      const start = count > limit ? count % limit : 0;
+      return structuredClone(rows.slice(start).concat(rows.slice(0, start)));
+    },
+    until(test) {
+      if (!link) throw Error('Observer is disconnected');
+      link.ready();
+      if (typeof test !== 'function') throw TypeError('Expected a condition');
+      condition = test;
+      return read;
+    },
+    stop,
+  };
+  return {
+    read,
+    add(row) {
+      if (!link) return;
+      const saved = structuredClone(row);
+      rows[count++ % limit] = saved;
+      if (condition && synchronous(condition(structuredClone(saved)))) {
+        condition = null;
+        link?.trigger(saved);
+      }
     },
   };
 }

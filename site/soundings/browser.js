@@ -73,7 +73,14 @@ export function install(home, canvas, settings, signal) {
     const run = current ?? start();
     try {
       const receiver = path.length === 2 ? run[path[0]] : run;
-      return receiver[path.at(-1)](...args);
+      const value = receiver[path.at(-1)](...args);
+      if (fresh && value instanceof Promise) {
+        return value.catch((error) => {
+          run.close();
+          throw error;
+        });
+      }
+      return value;
     } catch (error) {
       if (fresh) run.close();
       throw error;
@@ -95,17 +102,26 @@ export function install(home, canvas, settings, signal) {
     omit: methods(['wind'], 'omit'),
   });
   signal.addEventListener('abort', close, { once: true });
-  screen.addEventListener('webglcontextlost', close, { signal });
+  screen.addEventListener('webglcontextlost', (event) => {
+    event.preventDefault();
+    close();
+  }, { signal });
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !e.repeat && !e.isComposing && !e.defaultPrevented) close();
   }, { signal });
-  const api = Object.create(home);
+  const api = Object.defineProperties({}, Object.getOwnPropertyDescriptors(home));
   api.soundings = soundings;
-  for (const key of ['advance', 'pause', 'controls', 'replay', 'record', 'compare', 'raw', 'resize']) {
+  for (const key of ['advance', 'frame', 'pause', 'replay', 'record', 'compare', 'raw', 'resize']) {
     api[key] = (...args) => {
       if (current) throw Error('The morning is parked. Use redsky.soundings or close it first.');
       return home[key](...args);
     };
   }
+  api.controls = (change) => {
+    if (current && change !== undefined) {
+      throw Error('The morning is parked. Use redsky.soundings.controls().');
+    }
+    return home.controls(change);
+  };
   return api;
 }
