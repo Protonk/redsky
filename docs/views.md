@@ -4,7 +4,7 @@
 
 The smallest experiments were especially useful. A link ending in `?speed` could freeze the morning. An incomplete list of pigments could replace it with a still. Rotating a phone kept the simulation running but lost the chosen exposure and cloud opacity. Replaying the bookmark then produced different pixels. These cases now have regression checks.
 
-On the design side, two separate tests for the title of the island painting selected its geometry and its shaders. Copying that profile under a new name gave it the wrong shore. The title, landscape and framing can now vary independently. Selecting a landscape also selects [lighting and reflection rules](dependencies.md). The old page also owned the only clock, world and canvas. An experiment can now instantiate and release each painting separately.
+On the design side, two separate tests for the title of the island painting selected its geometry and its shaders. Copying that profile under a new name gave it the wrong shore. The title, landscape and framing can now vary independently. An [audit](dependencies.md) found differences in lighting, reflection and the painter. Now each landscape supplies its geometry and surface properties to [one shared calculation](common.md). The old page also owned the only clock, world and canvas. An experiment can now instantiate and release each painting separately.
 
 ## Another study of an existing landscape
 
@@ -12,7 +12,7 @@ The [collection](https://protonk.github.io/redsky/paintings/) is complete. A new
 
 In `view`, eye height is measured in metres above the pool for the first three seats and above the sea for Flor. The field and minimum width determine the width on the projection plane one metre away. The horizon is measured up from the bottom. Portrait offsets scale with `max(0, 1 − width / height)`. When a narrow screen needs extra height to keep the plant in frame, `groundShare` in Flor allocates 35% of that height below the view and the rest above. Check the [narrowest framing](studio.md#headless-checks-and-stills) as well as landscape.
 
-Each collection link opens a live figure and the painting’s notes at `paintings/<id>/`. Full view keeps the original `/<id>/` address. Edit the [source and model descriptions](../experiments/painting-notes.mjs) separately from the simulation. Run `node experiments/pages.mjs --write` after edits to the notes or profiles. Commit the generated HTML with the changes. The Pages build checks for stale entries, missing posters and incomplete module maps.
+Each collection link opens a live figure and the painting’s notes at `paintings/<id>/`. Full view keeps the original `/<id>/` address. Edit the [source, model descriptions and reasons](../experiments/painting-notes.mjs) separately from the simulation. Run `node experiments/pages.mjs --write` after edits to the notes or profiles. Commit the generated HTML with the changes. The Pages build checks for stale entries, missing posters, incomplete module maps, undeclared inputs and missing reasons. The developer interface returns the catalogue key in `stats().profile`. The world itself carries the physical view and fields. Studies that need a fresh numerical basin can pass `shoreOf(world)` from `world.js` to the pool constructor.
 
 ## Independent paintings
 

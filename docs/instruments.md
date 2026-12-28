@@ -1,5 +1,7 @@
 # What changes when the seat changes?
 
+This is a record of an earlier sitting. See [the current calculation and comparison](common.md) for the four paintings under one instrument.
+
 [Four paintings](https://protonk.github.io/redsky/paintings/) · [Source at the sitting](https://github.com/Protonk/redsky/tree/a729642) · [Running experiments](studio.md#headless-checks-and-stills)
 
 [Jump to the trial on all four landscapes](#letting-all-four-keep-their-own-light) · [Audit and proposed changes](dependencies.md)
@@ -22,7 +24,7 @@ Look at the narrow band of orange just beyond the last tree. Much of what looks 
 
 ### Where the differences enter
 
-The [replay](../experiments/instruments.cjs) records five preparatory exposures and three ordinary ones, 1/15 s apart, on a 512 × 320 canvas. It reads the floating-point optical target before the meter. Each trial starts with a new film. We replay the same arrays, durations and preparation stages through the actual painter constructed for each seat. Firline’s last image and account must agree with an ordinary uninterrupted run.
+The [replay](https://github.com/Protonk/redsky/blob/19e4767/experiments/instruments.cjs) records five preparatory exposures and three ordinary ones, 1/15 s apart, on a 512 × 320 canvas. It reads the floating-point optical target before the meter. Each trial starts with a new film. We replay the same arrays, durations and preparation stages through the actual painter constructed for each seat. Firline’s last image and account must agree with an ordinary uninterrupted run.
 
 Each entry below counts distinct **histories**. For two to agree, the samples, film colours, accounts or displayed images in that column must agree at every exposure.
 
@@ -44,9 +46,12 @@ For the optical comparison we keep one set of Firline textures, camera, opacity,
 
 ### Repeat the comparison
 
-Use Node 24 and the [optional Playwright browsers](studio.md#headless-checks-and-stills).
+Use Node 24 and the [optional Playwright browsers](studio.md#headless-checks-and-stills) in a separate checkout of the version at this sitting. The current experiment has a different purpose.
 
 ```sh
+git worktree add --detach ../redsky-audit 19e4767
+cd ../redsky-audit
+npm install --no-save --package-lock=false playwright@1.62.1
 node experiments/shared.mjs
 STILLS=/tmp/redsky-instruments node experiments/instruments.cjs
 ENGINE=chromium node experiments/instruments.cjs

@@ -1,5 +1,7 @@
 # Instruments and limits
 
+This is a record of an earlier sitting. See [the current calculation and comparison](common.md) for the four paintings under one instrument.
+
 These notes describe the original instrument. Use `?sea=1` for its original clock settings. The [third sitting](sittings/morning.md) changes the [air](weather.md), [oil, brush and exposure](materials.md) together or separately. The same pool now has additional [formal results](columns.md) and an [optional tracer](pollen.md).
 
 All lengths are metres unless specified. The observer looks along positive z. The x axis points right and y up. Zero elevation is the resting pool surface. A seed selects initial conditions and fine geometry. The view and the coefficients below are choices for this sitting.

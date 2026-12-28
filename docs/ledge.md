@@ -1,5 +1,7 @@
 # The Ledge
 
+This describes the first sitting here. The [common calculation](common.md) now supplies the fog integral, lighting and painter.
+
 [Visit](https://protonk.github.io/redsky/the-ledge/) · [All four paintings](https://protonk.github.io/redsky/paintings/) · [Notes from the sitting](sittings/ledge.md) · [Sittings](README.md)
 
 The seat looks out from 2.14 metres above the pool. I took the slope of the beds, the interruption of that slope by water, the line of birds and the yellow at the foot of the picture from [Stilfehler’s view south of Spooner’s Cove](https://commons.wikimedia.org/wiki/File:Montana_de_Oro_State_Park_-_Bluff_Trail_(16).jpg), 23 August 2022, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The proportions, morning light and relief are new. The browser has no photograph.

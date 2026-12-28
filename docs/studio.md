@@ -20,16 +20,17 @@ The defaults and numerical checks below describe firline. See [the island study]
 
 ## The third sitting
 
-To repeat the original visit, use [Firline](https://protonk.github.io/redsky/firline/?studio&hand=looking&sea=1) or [the island](https://protonk.github.io/redsky/monkeys-birthday/?studio&hand=looking&sea=1) with `?studio&hand=looking&sea=1`. [Sittings](README.md#third-sitting) pairs the ordinary views with the current studio.
+The [third sitting](README.md#third-sitting) predates the common instrument. To try its earlier hand and clock with today’s light, use [Firline](https://protonk.github.io/redsky/firline/?studio&hand=looking&sea=1) or [the island](https://protonk.github.io/redsky/monkeys-birthday/?studio&hand=looking&sea=1). Exact comparisons require the source from the original sitting.
 
-Use [firline](https://protonk.github.io/redsky/firline/?studio&dev&paused) or [monkey’s birthday](https://protonk.github.io/redsky/monkeys-birthday/?studio&dev&paused). Those two ordinary views keep the historical hand, air and exposure. [The Ledge](https://protonk.github.io/redsky/the-ledge/?dev&paused) and [Flor](https://protonk.github.io/redsky/flor/?dev&paused) use the following hand and overlapping territories in both views. Their ordinary air and meter are historical and instant. Both ask for a set ground of flake white. `prime=0` exposes the original support. Flor has no pool. Its `stats().water` is null and the exchange and pollen switches have no effect there. The `studio` flag changes four defaults, each of which can also be set independently.
+All public views use the [same instrument](common.md). B keeps its oil film. The following hand works in overlapping territories on a ground of 5 µm of set white. `prime=0` exposes the original support. Flor has no pool. Its `stats().water` is null and the exchange and pollen switches have no effect there. The `studio` flag changes the air and the meter speed.
 
 | Parameter | Ordinary | With `studio` | Other choice |
 |---|---|---|---|
 | `air` | historical | coupled | |
-| `hand` | historical | following | looking, transfer |
-| `reach` | square | overlap | Applies to looking and following |
+| `hand` | following | following | looking, historical, transfer |
+| `reach` | overlap | overlap | square for looking and following |
 | `meter` | instant | slow | locked |
+| `response` | partial | partial | full for the earlier meter |
 
 Additional settings include `room=19` in °C for the oil, `rake=1` for relief under the display light and `pollen` to introduce the optional [tracer](pollen.md). A zero rake leaves the actual surface and the hand’s own view alone. With `air=coupled`, the atmosphere starts with 480 seconds of preparation. The [new hand](materials.md) has about 608 seconds of oil history compressed into its five preparatory exposures. The world and the painter then run with the clock rates below.
 
@@ -44,13 +45,13 @@ redsky.stats().pollen
 
 Deposits are indexed in brush sites from the **lower left**. The older `inspect` uses normalized coordinates from the **upper left**. Deposit volumes are nanolitres, height is micrometres, action times are seconds on the oil clock including preparation. Each ledger unit is 50 nL. The studio hands’ `serviceSeconds` sums service across heads, which can work concurrently. Pollen accounts use square metres. The raw view uses the same exposure key without advancing it.
 
-Bookmarks include the initial settings. For a bookmark from before the slower sea, match `mark.settings.hand` and `mark.settings.rates.sea`. The third sitting used `?studio&hand=looking&sea=1`. To isolate what the [following hand](materials.md#following-light) changes, compare the current studio with [the same sea under the earlier brush](https://protonk.github.io/redsky/firline/?studio&hand=looking). To revisit an earlier experimental hand that used square territories, add `&reach=square`. Changing an instrument is a new experiment.
+Bookmarks and optical recordings carry the instrument version, currently 3. Bookmark replay requires the same version, initial settings and final dimensions. A separate optical tape can supply older light to a new painter of matching dimensions. That comparison has a different purpose. For an old result use a checkout of its source. Selecting `hand=historical` alone leaves the new light and metering intact.
 
 ## Time and light
 
 Both the ordinary and studio links now start with `sea=.35`. Append `sea=1` for [proportional time](https://protonk.github.io/redsky/firline/?studio&sea=1) or `sea=0` to hold the open surface. The inlet, if enabled, sees the retimed waves. The closed tide pool keeps its independent solver and ripple clock. The five preparatory exposures still run in proportion, so a change of sea rate alone starts from the same image.
 
-The solver clock ticks 30 times per simulated second. The tree integrator uses 1/30 s and the pool 1/60 s. The sea evaluates analytic phases, the atmosphere advances in 4 s steps with interpolation, and the solar position follows the accumulated solar clock. The painter takes one exposure every two solver ticks. A browser refresh can present the last canvas again. A slow device accrues `lag` instead of increasing a physics step or discarding paint history. Hiding the tab suspends the clocks. A resize that keeps the aspect ratio and brush grid leaves the film alone. A change to either starts a fresh film at the current instant and preserves the live controls.
+The solver clock ticks 30 times per simulated second. Springs and masses determine how many substeps the trees take per tick. The pool step is 1/60 s. The sea evaluates analytic phases, the atmosphere advances in 4 s steps with interpolation, and the solar position follows the accumulated solar clock. The painter takes one exposure every two solver ticks. A browser refresh can present the last canvas again. A slow device accrues `lag` instead of increasing a physics step or discarding paint history. Hiding the tab suspends the clocks. With the ordinary grid, a change of backing dimensions starts a fresh film at the current instant and preserves the live controls. At fixed aspect the site count stays the same. A study with an explicit pixel pitch skips a reset when aspect and grid both stay unchanged.
 
 The historical atmosphere runs for 48 seconds before the other systems join it. Wave amplitudes start near wind equilibrium. The whole world runs for four seconds, then the brush takes five exposures spanning a further third of a second. Public time zero begins there. Reloading returns to the same initial conditions.
 
@@ -98,7 +99,7 @@ The pool cell comes from the displaced entry point. Use `redsky.world.pool.read(
 | `speed` | 1 | Requested wall-clock multiplier for the whole sitting, limited by throughput |
 | `painter` | B | A, B or C |
 | `stock` | See [Film](../site/paint.js) | Eight comma-separated site-equivalent amounts per canvas site, in palette order |
-| `pitch`, `grain`, `gain` | 2.9, 1, 1 | Contact spacing in buffer pixels, surface texture and exposure multiplier |
+| `pitch`, `grain`, `gain` | automatic, 1, 1 | 384 sites on the long side or explicit spacing in buffer pixels, surface texture and exposure multiplier |
 | `raw`, `resolution` | absent, 1440 | Show the unpainted reference, longest buffer side in pixels |
 
 Use [a faster sun](https://protonk.github.io/redsky/firline/?sun=90) to look through dawn in roughly twelve seconds. This changes the relative rate explicitly. The [ordinary painting](https://protonk.github.io/redsky/firline/) keeps the ordinary solar rate.
@@ -163,7 +164,7 @@ Following [Idiomatic.js](https://github.com/rwaldron/idiomatic.js), use two spac
 
 ## Headless checks and stills
 
-[Comparing the four sets of instruments](instruments.md#repeat-the-comparison) covers the field check, the eight-exposure replay, the upper cloud comparison and a trial meter.
+[Common instrument checks](common.md#checks) cover the fields, the recorded histories and the nine lighting passes. The [earlier meter comparison](instruments.md#repeat-the-comparison) uses the archived checkout.
 
 Run from the repository root with Node 24. Deno also runs the first two files. The browser test needs Playwright only for the developer. It intercepts requests at a private origin and serves this checkout in memory.
 
@@ -172,11 +173,16 @@ node experiments/check.mjs
 node experiments/hour.mjs
 npm install --no-save --package-lock=false playwright@1.62.1
 npx playwright install webkit chromium
+node experiments/boundaries.mjs
+node experiments/instruments.cjs --strict
+ENGINE=chromium node experiments/instruments.cjs --strict
 node experiments/browser.cjs '' before.png
 node experiments/browser.cjs raw light.png
 W=960 H=600 TAPE=19,20 node experiments/browser.cjs 'sun=130&weather=4&sea=1' film.png
 ENGINE=chromium W=480 H=975 CHECK=1 node experiments/browser.cjs '' phone.png
 ```
+
+The [route walkthrough](../experiments/entrance.cjs) uses WebKit by default. With `ENGINE=chromium` it requests Metal on macOS. Set `SOFTWARE=1` to request SwiftShader there. The strict Chromium replay uses SwiftShader for consistency with CI.
 
 The headless script accepts `profile=monkeys-birthday` to choose the corresponding page. `SECONDS_RUN` advances the live painter before the still. `INDEX` selects a zero-based tape exposure. `CHECK=1` runs a short intervention, exercises two canvases, tests replay across resizes and checks public links with and without scripting. The intervention changes the rates, so run the still experiment separately. To test the packaged site, run `node experiments/pages.mjs` first and set `PAGES=1` to verify that all modules use one release key. The optional `POSTER` path exports the fallback JPEG.
 
@@ -184,7 +190,7 @@ The one-hour run tests the solvers with the inlet enabled, independently of disp
 
 The [entrance walk](../experiments/entrance.cjs) checks the desktop with Reduce Motion, a phone and a browser without scripting. The local run hangs duplicate paintings in a temporary second row to check the layout. `LIVE=1` walks the published pages as they are.
 
-The [catalogue](https://protonk.github.io/redsky/studies/) contains no running experiments. To renew its stills, package the site, then use `node experiments/studies.cjs --plates` in WebKit. This also reconstructs the complete island at 120 seconds and checks every pixel of the selected area against the archived painting. The two rectangles come from the island observation window and the resting pool crop. The marks on the page stay separate from the optical and paint calculations. Rebuild the package after changing the plates.
+The [catalogue](https://protonk.github.io/redsky/studies/) contains no running experiments. To renew its stills, package the site, then use `node experiments/studies.cjs --plates` in WebKit. The image provenance check uses local Git at 19e4767. It reconstructs the complete island at 120 seconds and checks every pixel of the selected area against the archived painting. The two rectangles come from the island observation window and the resting pool crop. The marks on the page stay separate from the optical and paint calculations. Rebuild the package after changing the plates.
 
 ### Repeating the new trials
 

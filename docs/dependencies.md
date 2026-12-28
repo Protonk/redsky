@@ -1,5 +1,7 @@
 # What belongs to a painting?
 
+This is a record of an earlier sitting. See [the current calculation and comparison](common.md) for the four paintings under one instrument.
+
 [The four works](https://protonk.github.io/redsky/paintings/) · [Controlled comparisons and stills](instruments.md) · [Proposed changes and tests](#the-change-i-would-make)
 
 ## Findings from the visit
