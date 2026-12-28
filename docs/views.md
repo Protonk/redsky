@@ -15,7 +15,7 @@ On the design side, two separate tests for the title of the island painting sele
 
 ## Independent paintings
 
-[Figure 1](../site/index.html) and the [collection](../site/paintings/index.html) share [a host](../site/plates.js). It runs one calculation per visible plate and keeps each film while the plate is out of sight. The two-column layout accepts more profiles and becomes one column on a phone. Figure 1 caps its long side at 1,440 samples and the grouped paintings at 960 each. These change the brush grid. The time steps stay the same. When a reader requests reduced motion, these pages show the stills. Each full view starts its own morning.
+[Figure 1](../site/index.html) and the [collection](../site/paintings/index.html) share [a host](../site/plates.js). It runs one calculation per visible plate and keeps each film while the plate is out of sight. The two-column layout accepts more profiles and becomes one column on a phone. Figure 1 caps its long side at 1,440 samples and the grouped paintings at 960 each. These change the brush grid. The time steps stay the same. The paintings remain live with Reduce Motion enabled. The stills serve as fallbacks when JavaScript or WebGL is unavailable. Each full view starts its own morning.
 
 For a host beside `site/main.js`, this creates a second painting without starting a display loop.
 

@@ -8,7 +8,15 @@ const engine = process.env.ENGINE === 'chromium' ? chromium : webkit;
 const stills = process.env.STILLS;
 
 async function visit(b, width, height, js = true) {
-  const p = await b.newPage({ viewport: { width, height }, javaScriptEnabled: js });
+  // The work itself keeps moving on a desktop with Reduce Motion enabled.
+  const reducedMotion = width >= 1024 ? 'reduce' : 'no-preference';
+  const p = await b.newPage({ viewport: { width, height }, javaScriptEnabled: js, reducedMotion });
+  if (js) {
+    assert.equal(
+      await p.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches),
+      reducedMotion === 'reduce',
+    );
+  }
   const errors = [], versions = new Set();
   p.on('pageerror', (e) => errors.push(e.message));
   p.on('response', (r) => {

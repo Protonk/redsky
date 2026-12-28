@@ -1,15 +1,13 @@
 // The article and the collection share a host. Each plate has its own
 // world and canvas. Its ordinary link also works with only the still.
 import { getProfile } from './profiles.js';
+import { createPainting } from './main.js';
+import { settingsFrom } from './settings.js';
 
 const front = document.documentElement.hasAttribute('data-entrance');
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) await exhibit();
+exhibit();
 
-async function exhibit() {
-  const [{ createPainting }, { settingsFrom }] = await Promise.all([
-    import('./main.js'),
-    import('./settings.js'),
-  ]);
+function exhibit() {
   const paintings = new Map();
   const visible = new Set();
   let request;
