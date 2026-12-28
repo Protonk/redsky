@@ -80,7 +80,7 @@ async function run() {
         const tape = app.record(2);
         const test = app.compare(tape);
         const undisturbed = a.png === app.capture().png;
-        app.replay(a.mark);
+        app.replay(JSON.parse(JSON.stringify(a.mark)));
         const after = app.capture();
         return {
           hand: r.hand,

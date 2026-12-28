@@ -65,6 +65,20 @@ async function checkInstances() {
   const resized = snapshot(second);
   second.replay(JSON.parse(JSON.stringify(second.bookmark())));
   check(resized === snapshot(second), 'Resize replay');
+  const prior = JSON.parse(resized)[2];
+  for (const k of ['reach', 'hand', 'meterMode', 'weatherModel', 'studioTemperature', 'raking', 'pollen']) {
+    delete prior.settings[k];
+  }
+  second.replay(prior);
+  check(resized === snapshot(second), 'Pre-studio bookmark changed');
+  prior.settings.unknown = 1;
+  rejected = false;
+  try {
+    second.replay(prior);
+  } catch {
+    rejected = true;
+  }
+  check(rejected && resized === snapshot(second), 'Unknown setting ignored');
   second.compare(second.record(2));
   check(resized === snapshot(second), 'Comparison changed the held painting');
   check(second.gpu.gl.getError() === 0, 'WebGL error on second canvas');
@@ -122,11 +136,12 @@ async function run() {
         const pool = r.inspect(.5, .86);
         if (!sky.clouds.every((step) => Number.isFinite(step.opticalDepth))) throw Error('Invalid ray');
         if (pool.water?.bedHit) {
-          const { weight, reflection, transmittedOrScattered } = pool.water;
+          const { weight, reflection, transmittedOrScattered, grainCoverage = 0, grainRadiance } = pool.water;
           const error = Math.max(
-            ...pool.radiance.map((l, i) =>
-              Math.abs(l - weight * reflection[i] - (1 - weight) * transmittedOrScattered[i])
-            ),
+            ...pool.radiance.map((l, i) => {
+              const fluid = weight * reflection[i] + (1 - weight) * transmittedOrScattered[i];
+              return Math.abs(l - fluid * (1 - grainCoverage) - (grainRadiance?.[i] ?? 0) * grainCoverage);
+            }),
           );
           if (error > 1e-4) throw Error('Fresnel balance');
         }

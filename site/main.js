@@ -163,7 +163,8 @@ export function createPainting(canvas, initial, options = {}) {
     for (const [k, v] of Object.entries(defaults)) if (k in settings && !(k in saved)) saved[k] = v;
     if (
       (!legacy && mark.version !== 1) || mark.width !== canvas.width || mark.height !== canvas.height ||
-      Object.keys(saved).length !== Object.keys(settings).length ||
+      // JSON omits settings with undefined values, such as the default pigment budget.
+      Object.keys(saved).some((k) => !Object.hasOwn(settings, k)) ||
       Object.keys(settings).some((k) => JSON.stringify(saved[k]) !== JSON.stringify(settings[k]))
     ) {
       throw Error('Replay requires a matching bookmark, settings and final dimensions');
