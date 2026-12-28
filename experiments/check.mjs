@@ -174,6 +174,12 @@ assert.ok(island.weather.volume().some((x) => x > 0));
 console.log('Island profile, translated basin and canopy passed.');
 
 const fromURL = (args) => settingsFrom(profiles.firline, new URLSearchParams(args));
+assert.deepEqual(fromURL(''), fromURL('studio&air=historical&meter=instant&hand=historical&reach=square'));
+assert.deepEqual(fromURL('studio'), fromURL('air=coupled&meter=slow&hand=looking&reach=overlap'));
+assert.equal(fromURL('studio').pollen, false);
+assert.equal(fromURL('studio&pollen&weather=0').rates.weather, 0);
+assert.equal(fromURL('studio&pollen&weather=0').weatherModel, 'coupled');
+assert.equal(fromURL('pollen').pollen, true);
 assert.deepEqual(fromURL('elev&gain=&speed=+&wind&seed&paint'), fromURL(''));
 assert.equal(fromURL('speed=0').speed, 0);
 assert.equal(fromURL('sun=800').rates.sun, 600);

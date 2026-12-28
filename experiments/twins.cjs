@@ -7,7 +7,7 @@ const { parseArgs } = require('node:util');
 
 // Serve a minimal local page. Feed both ordinary B hands exactly the same samples,
 // including the five preparatory exposures. Display only at inspection times.
-async function sit({ id, weather }) {
+async function sit({ id, weather, reach }) {
   const { getProfile } = await import('/profiles.js');
   const { settingsFrom } = await import('/settings.js');
   const { World, paintStep, tick } = await import('/world.js');
@@ -21,7 +21,7 @@ async function sit({ id, weather }) {
   const args = [gpu, canvas.width, canvas.height];
   const optics = new Optics(gpu, world, canvas.width, canvas.height, opts);
   const hands = ['historical', 'looking'].map((hand) =>
-    new Painter(...args, { ...opts, hand, exposure: opts.gain, temperature: opts.studioTemperature })
+    new Painter(...args, { ...opts, hand, reach, exposure: opts.gain, temperature: opts.studioTemperature })
   );
   const meter = hands[0];
   function expose(dt, stage = -1) {
@@ -256,6 +256,7 @@ async function run() {
   const { values } = parseArgs({
     options: {
       coupled: { type: 'boolean' },
+      overlap: { type: 'boolean' },
       stills: { type: 'string' },
       times: { type: 'string', default: '0,60,120' },
     },
@@ -265,6 +266,7 @@ async function run() {
     throw Error('Use increasing whole seconds');
   }
   const weather = values.coupled ? 'coupled' : 'historical';
+  const reach = values.overlap ? 'overlap' : 'square';
   const root = path.resolve(__dirname, '../site'), origin = 'https://redsky.test';
   const browser = await webkit.launch();
   try {
@@ -284,7 +286,7 @@ async function run() {
         return route.fulfill({ path: file });
       });
       await page.goto(origin);
-      await page.evaluate(sit, { id, weather });
+      await page.evaluate(sit, { id, weather, reach });
       for (const t of times) {
         const stills = await page.evaluate(([t, images]) => globalThis.advanceTo(t, images), [
           t,
@@ -298,7 +300,16 @@ async function run() {
         }
         for (const hand of ['historical', 'looking']) {
           const result = await page.evaluate(inspect, hand);
-          console.log(JSON.stringify({ id, weather, t, hand, ...result }));
+          console.log(
+            JSON.stringify({
+              id,
+              weather,
+              t,
+              hand,
+              reach: hand === 'historical' ? 'square' : reach,
+              ...result,
+            }),
+          );
         }
       }
       await page.close();

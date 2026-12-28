@@ -55,3 +55,18 @@ Changing the light changes the result. At the **opening** with coupled weather t
 A separate `seams` reading asks whether the original 8 × 8 starting territories show through. Keep only adjacent pairs whose current optical samples differ by at most three counts in total. For each direction record the mean summed absolute gap in the incoming bytes and in the diffuse painted bytes by grid position modulo eight. Phase zero crosses a territory boundary in the original layout. The diagnostic includes set paint. It can also test alternative layouts against that same grid.
 
 At 120 seconds in Firline, y-neighbours at the boundary differ by 1.85 counts in the input against 1.79 inside. The historical film gives 6.18 against 5.75. The looking hand gives **11.31 against 6.72**. In x the looking hand gives 8.03 against 5.80. The island studio gives 10.87 against 7.53 in y and 6.98 against 5.64 in x. This is evidence of the grid in the film before the display shader. Matching current incident samples cannot equalize their pasts.
+
+### Sharing the edges
+
+Keep the wells, persistent charges, travel costs, assignment counts and all the incoming samples. Before the first stroke, exchange nearby starts in a single seeded pass. A brush still has to reach the beginning of every stroke from its last contact. It can encounter small pieces of its neighbours’ passages and take paint from them. The display does no additional blending.
+
+Repeat with `node experiments/twins.cjs --overlap --times=120`. At 120 seconds, with the same historical air and instantaneous meter as above, we found the following mean gaps. Each entry gives the gap **across the old grid / inside it**.
+
+| Seat | Horizontal neighbours | Vertical neighbours |
+|---|---:|---:|
+| firline | 7.83 / 7.47 | 9.50 / 8.26 |
+| monkey’s birthday | 7.11 / 6.92 | 9.58 / 8.69 |
+
+The boundary is less conspicuous. Other neighbours disagree more. Some regularity survives, particularly in the vertical direction. The strict double match still yielded two sites with a partner at least three counts away in firline and none on the island. The maximum spread in those groups was 3.69 and 0.25 counts respectively. The locations and the recipes of exceptional pairs depend on how the work is divided.
+
+We chose this arrangement for `?studio`. Append `&reach=square` for the earlier division of labour. The separate `?hand=looking` experiment retains the original squares. Use `?hand=looking&reach=overlap` to isolate the arrangement in the historical atmosphere.

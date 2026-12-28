@@ -8,7 +8,7 @@ async function run() {
   const engine = process.env.ENGINE === 'chromium' ? chromium : webkit;
   const b = await engine.launch(engine === webkit ? {} : { args: ['--enable-unsafe-swiftshader'] });
   try {
-    for (const id of ['firline', 'monkeys-birthday']) {
+    for (const id of process.env.SEAT ? [process.env.SEAT] : ['firline', 'monkeys-birthday']) {
       const p = await b.newPage({ viewport: { width: 960, height: 600 } });
       const errors = [];
       p.on('pageerror', (e) => errors.push(e.message));
@@ -29,8 +29,25 @@ async function run() {
       await p.waitForFunction(() => globalThis.redsky, null, { timeout: 10000 });
       const save = async (t) => {
         const data = await p.evaluate(() => {
-          const a = redsky.painter.film.account();
+          const { painter, world, optics } = redsky;
+          const f = painter.film;
+          const a = f.account();
+          const stats = redsky.stats();
+          const height = f.height.slice().sort();
+          let mean = 0;
+          for (let i = 0; i < f.color.length; i += 4) {
+            mean += .27 * f.color[i] + .62 * f.color[i + 1] + .11 * f.color[i + 2];
+          }
           return {
+            seed: world.seed,
+            frame: stats.frames,
+            sun: stats.sun.angle,
+            coupled: world.weather.coupled,
+            reach: a.reach,
+            meter: painter.meterMode,
+            instant: painter.measure(optics.light),
+            meanDiffuse: mean / height.length,
+            microns: [height[height.length >> 1] * 50, height.at(-1) * 50],
             set: a.setSites,
             wipes: a.wipes,
             retained: a.continued,
@@ -38,11 +55,13 @@ async function run() {
             failed: a.failed,
             prehistory: a.prehistory,
             error: Math.max(...a.rows.map((x) => Math.abs(x.error))),
-            stats: redsky.stats().lastCost,
-            exposure: redsky.stats().exposure,
+            stats: stats.lastCost,
+            exposure: stats.exposure,
           };
         });
         console.log(id, t, data);
+        assert.equal(data.frame, Math.round(t * 15));
+        assert.ok(data.microns.every(Number.isFinite) && data.exposure > 0);
         assert.ok(data.error < 1e-5 && data.set > 0 && data.retained > 0 && data.prehistory > 600);
         if (stills) {
           fs.mkdirSync(stills, { recursive: true });
@@ -79,7 +98,15 @@ async function run() {
           sample.undisturbed && sample.limited && sample.gl === 0,
       );
       for (const t of (process.env.TIMES || '1').split(',').map(Number)) {
-        await p.evaluate((t) => redsky.advance(t - redsky.stats().frames / 15), t);
+        let left = Math.round(15 * t) - await p.evaluate(() => redsky.stats().frames);
+        assert.ok(left >= 0);
+        while (left) {
+          const count = Math.min(150, left);
+          await p.evaluate((steps) => {
+            redsky.advance(steps / 15);
+          }, count);
+          left -= count;
+        }
         await save(t);
       }
       assert.deepEqual(errors, []);

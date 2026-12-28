@@ -1,4 +1,25 @@
-import { clamp } from './math.js';
+import { clamp, random } from './math.js';
+
+// Exchange neighbouring stroke starts once at setup. Every site still
+// belongs to exactly one brush, and each brush has the same number of
+// starts as before. Flights are charged from the actual last contact.
+export function overlap({ w, h, n, heads }) {
+  const rng = random(5763);
+  const assigned = Uint32Array.from({ length: n }, (_, i) => i);
+  for (let i = 0; i < n; i++) {
+    const x = i % w + Math.round((rng() - .5) * 5);
+    const y = Math.floor(i / w) + Math.round((rng() - .5) * 5);
+    if (x < 0 || x >= w || y < 0 || y >= h) continue;
+    const j = x + w * y, t = assigned[j];
+    assigned[j] = assigned[i];
+    assigned[i] = t;
+  }
+  for (const head of heads) {
+    head.sites = head.sites.map((i) => assigned[i]);
+    head.end = head.sites[0];
+  }
+}
+
 // A decision reads a view of the present canvas, an optical history, an
 // estimate of the relief, and the receipt from the previous application.
 // Nothing here can look up the pigment or set state of any site.

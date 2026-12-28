@@ -40,6 +40,7 @@ export function createPainting(canvas, initial, options = {}) {
       pitch,
       exposure,
       hand: settings.hand,
+      reach: settings.reach,
       temperature: settings.studioTemperature,
       meterMode: settings.meterMode,
       raking: settings.raking,
@@ -152,6 +153,7 @@ export function createPainting(canvas, initial, options = {}) {
     if (legacy) saved.resolution = settings.resolution;
     const defaults = {
       hand: 'historical',
+      reach: 'square',
       meterMode: 'instant',
       raking: 1,
       studioTemperature: 19,

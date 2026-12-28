@@ -119,6 +119,7 @@ export class Painter {
       pitch = 2.9,
       exposure = 1,
       hand = 'historical',
+      reach = 'square',
       temperature,
       meterMode = 'instant',
       raking = 1,
@@ -133,6 +134,7 @@ export class Painter {
     this.grain = grain;
     this.gain = exposure;
     this.hand = hand;
+    this.reach = reach;
     this.temperature = temperature;
     this.meterMode = meterMode;
     this.raking = raking;
@@ -165,7 +167,7 @@ export class Painter {
     this.film = this.fresh(mode, this.budget);
   }
   fresh(mode, budget) {
-    return makeFilm(this.w, this.h, mode, budget, this.hand, this.temperature);
+    return makeFilm(this.w, this.h, mode, budget, this.hand, this.temperature, this.reach);
   }
   measure(light) {
     const { gpu } = this;

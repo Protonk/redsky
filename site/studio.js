@@ -1,10 +1,10 @@
 import { Easel, Oil } from './oil.js';
 import { Brushes } from './box.js';
-import { Attention } from './attention.js';
+import { Attention, overlap } from './attention.js';
 import { Film } from './paint.js';
 
-export function makeFilm(w, h, mode, budget, hand = 'historical', temperature) {
-  if (hand === 'looking') return new Studio(w, h, mode, budget, temperature);
+export function makeFilm(w, h, mode, budget, hand = 'historical', temperature, reach) {
+  if (hand === 'looking') return new Studio(w, h, mode, budget, temperature, reach);
   const f = new Film(w, h, mode, budget);
   f.hand.requireTransfer = hand === 'transfer';
   return f;
@@ -14,8 +14,10 @@ export function makeFilm(w, h, mode, budget, hand = 'historical', temperature) {
 // visitor never sees these rests. The world and the meter keep their own clocks.
 const rests = [0, 344, 182, 78, 0];
 export class Studio {
-  constructor(w, h, mode = 'B', budget, temperature) {
+  constructor(w, h, mode = 'B', budget, temperature, reach = 'square') {
     this.surface = new Oil(w, h, mode, budget, temperature);
+    this.reach = reach;
+    if (reach === 'overlap') overlap(this.surface);
     this.w = w;
     this.h = h;
     this.mode = mode;
@@ -66,6 +68,7 @@ export class Studio {
     return {
       ...a,
       hand: 'looking',
+      reach: this.reach,
       prehistory: this.prehistory,
       temperature: this.surface.temperature,
       setSites: this.surface.drySpots,
