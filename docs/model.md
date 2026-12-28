@@ -9,7 +9,7 @@ The original parameters below describe **firline**. The second profile, **monkey
 * A warm surface at 27 °C and a vertically correlated moisture supply feed a lower bank of cumulus with a thinning upper layer. The base wind is 5.1 m/s and the sea has 7.3 km of fetch. The same pressure projection, phase transfer, dispersive modes and column coasts run in both views.
 * The [island geometry](../site/island.js) replaces the conifers with spreading, forked crowns and tufts of long curved blades. Their springs use the shared wind. A second projection of the moving stand and relief along the solar direction yields shadows on the sand. It covers a finite 16 × 22 m patch. The direct beam gets a separate cloud ray because the sun is outside the camera view.
 * The pool grid moves 2.54 m left and 1.42 m farther from the seat. The bed, wind sampling, reflection, optional inlet and probe follow the same translation. The reef drops away just beyond the pool, opening more water between the observer and the distant islands. The shallow-water colour is an approximation based on illumination and distance. The strand has a fixed slope and no sediment transport.
-* The horizon falls 63% of the way down the picture. The brighter daylight study uses a different exposure multiplier and a finer contact spacing. The painter receives the same optical inputs, with no profile or object identifier.
+* The horizon falls 63% of the way down a landscape frame. In portrait, the projection shifts toward the reef and raises the horizon to about 57% at 393 × 852. The brighter daylight study uses a different exposure multiplier and a finer contact spacing. The painter receives the same optical inputs, with no profile or object identifier.
 
 ## Weather
 

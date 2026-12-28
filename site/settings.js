@@ -1,0 +1,61 @@
+import { getProfile } from './profiles.js';
+import { proportional } from './world.js';
+import { validStock } from './paint.js';
+
+const clocks = Object.fromEntries(Object.keys(proportional).map((k) => [k, [0, k === 'sun' ? 600 : 32]]));
+const forcing = { wind: [0, 14], humidity: [-.6, .4], temperature: [-20, 45] };
+const controls = { rates: clocks, forcing, exchange: Boolean, opacity: [0, 24], gain: [.01, 100] };
+
+// A bad experiment link should still open a moving painting. Preserve explicit zeros.
+export function settingsFrom(profile = getProfile(), query = new URLSearchParams()) {
+  const num = (key, fallback, [lo, hi] = [-Infinity, Infinity]) => {
+    const raw = query.get(key)?.trim();
+    const n = Number(raw);
+    return raw && Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : fallback;
+  };
+  const amounts = query.get('stock')?.split(',').map((v) => v.trim() ? Number(v) : NaN);
+  const painter = query.get('painter');
+  return {
+    profile: profile.id,
+    seed: num('seed', profile.seed),
+    elevation: num('elev', profile.elevation, [-15, 40]),
+    exchange: query.has('exchange'),
+    rates: Object.fromEntries(
+      Object.entries(clocks).map(([k, range]) => [k, num(k, proportional[k], range)]),
+    ),
+    forcing: {
+      wind: num('wind', profile.wind, forcing.wind),
+      humidity: num('humidity', profile.humidity, forcing.humidity),
+    },
+    fetch: num('fetch', profile.fetch, [100, 100000]),
+    opacity: num('opacity', profile.opacity, controls.opacity),
+    haze: num('haze', profile.haze, [0, 6]),
+    gain: num('gain', profile.gain, controls.gain),
+    pitch: num('pitch', profile.pitch, [1, 15]),
+    grain: num('grain', 1, [0, 5]),
+    speed: num('speed', 1, [0, 16]),
+    mode: ['A', 'B', 'C'].includes(painter) ? painter : 'B',
+    budget: amounts && validStock(amounts) ? amounts : undefined,
+    resolution: num('resolution', 1440, [320, 3200]),
+  };
+}
+
+// Recorded interventions are strict. Validate the entire edit before changing any live value.
+export function validateChange(change) {
+  function check(values, schema, path) {
+    if (!values || Object.getPrototypeOf(values) !== Object.prototype) throw TypeError('Invalid ' + path);
+    for (const [key, value] of Object.entries(values)) {
+      const name = path + '.' + key;
+      if (!Object.hasOwn(schema, key)) throw RangeError('Unknown ' + name);
+      const rule = schema[key];
+      if (rule === Boolean) {
+        if (typeof value !== 'boolean') throw TypeError('Expected a boolean for ' + name);
+      } else if (Array.isArray(rule)) {
+        if (!Number.isFinite(value) || value < rule[0] || value > rule[1]) {
+          throw RangeError('Invalid ' + name);
+        }
+      } else check(value, rule, name);
+    }
+  }
+  check(change, controls, 'controls');
+}

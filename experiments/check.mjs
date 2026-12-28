@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { noise } from '../site/math.js';
 import { World } from '../site/world.js';
+import { getProfile, profiles } from '../site/profiles.js';
+import { settingsFrom, validateChange } from '../site/settings.js';
 import { H, N, phase, Weather } from '../site/weather.js';
 import { Forest } from '../site/forest.js';
 import { ds, nx, Pool, poolStep } from '../site/pool.js';
@@ -111,7 +113,7 @@ for (const [M, S, h] of [[1.7, -.22, .31], [0, 1, .23], [-.17, 1, .09]]) {
 const start = sun(0);
 assert.deepEqual(transmission(0, start.vector[1]), [0, 0, 0]);
 assert.ok(transmission(12, start.vector[1])[0] > 0);
-assert.ok(sun(1200).angle > 0);
+assert.ok(sun(1080).angle < 0 && sun(1140).angle > 0);
 assert.ok(transmission(0, .14)[0] > transmission(0, .14)[2]);
 
 const book = (f) => {
@@ -160,3 +162,47 @@ assert.ok(island.forest.members.slice(1).every((m) => Number.isFinite(m.u)));
 assert.ok(island.forest.members.slice(1).some((m) => Math.abs(m.u) > .005));
 assert.ok(island.weather.volume().some((x) => x > 0));
 console.log('Island profile, translated basin and canopy passed.');
+
+const fromURL = (args) => settingsFrom(profiles.firline, new URLSearchParams(args));
+assert.deepEqual(fromURL('elev&gain=&speed=+&wind&seed&paint'), fromURL(''));
+assert.equal(fromURL('speed=0').speed, 0);
+assert.equal(fromURL('sun=800').rates.sun, 600);
+assert.equal(fromURL('stock=1,2&painter=C').budget, undefined);
+assert.equal(fromURL('stock=1,2,3,4,5,6,7,').budget, undefined);
+assert.deepEqual(fromURL('stock=1,2,3,4,5,6,7,0').budget, [1, 2, 3, 4, 5, 6, 7, 0]);
+assert.throws(() => getProfile('monkeys-birthda'), RangeError);
+for (
+  const change of [
+    { rates: { constructor: 1 } },
+    { rates: { pool: 100000 } },
+    { opacity: -1 },
+    { forcing: { wind: '4' } },
+    { exchange: 1 },
+    { gain: NaN },
+    { opactiy: 1 },
+  ]
+) assert.throws(() => validateChange(change));
+validateChange({ forcing: { wind: 0, humidity: -.1 }, rates: { paint: 0 }, exchange: false });
+
+// A new title and initial exposure must not change the island's geometry or its physics.
+profiles.study = { ...profiles['monkeys-birthday'], id: 'study', name: 'study', gain: 1 };
+const study = new World(settingsFrom(profiles.study));
+delete profiles.study;
+const original = new World(settingsFrom(profiles['monkeys-birthday']));
+assert.deepEqual(study.pool.shift, original.pool.shift);
+assert.equal(study.forest.members.length, original.forest.members.length);
+let exposures = 0;
+study.prepare(() => exposures++);
+study.prepare(() => exposures++);
+original.prepare();
+assert.equal(exposures, 5);
+assert.equal(study.ticks, 0);
+assert.ok(Object.values(study.clocks).every((time) => time === 0));
+for (let i = 0; i < 6; i++) {
+  study.step();
+  original.step();
+}
+assert.deepEqual(study.sea.modes, original.sea.modes);
+assert.deepEqual(study.pool.eta, original.pool.eta);
+assert.deepEqual(study.forest.members, original.forest.members);
+console.log('Profile selection, prehistory, URL defaults and control validation passed.');

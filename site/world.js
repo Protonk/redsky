@@ -8,7 +8,12 @@ import { coast, seaLevel } from './shore.js';
 import { sun } from './light.js';
 
 export const tick = 1 / 30;
+export const paintStep = 2 * tick;
 export const proportional = { weather: 1, trees: 1, pool: 1, sea: 1, sun: 1, paint: 1 };
+const landscapes = {
+  coast: { shore: coast },
+  island: { shore: beach, plant: grove },
+};
 
 export class World {
   constructor(options = {}) {
@@ -21,19 +26,19 @@ export class World {
       exchange = false,
       fetch = profile.fetch,
     } = options;
-    const island = profile.id === 'monkeys-birthday';
+    const landscape = landscapes[profile.landscape];
     this.seed = seed;
     this.rates = { ...proportional, ...rates };
     this.elevation = elevation;
     this.exchange = exchange;
-    this.shore = island ? beach(seed) : coast(seed);
+    this.shore = landscape.shore(seed);
     this.weather = new Weather(seed, {
       wind: profile.wind,
       humidity: profile.humidity,
       temperature: profile.temperature,
       ...forcing,
     });
-    this.forest = new Forest(seed, island ? grove : undefined);
+    this.forest = new Forest(seed, landscape.plant);
     this.sea = new Sea(seed, this.weather.wind(0, 0), fetch);
     this.pool = new Pool(this.shore);
     this.clocks = { weather: 0, trees: 0, pool: 0, sea: 0, sun: 0, paint: 0 };
@@ -46,6 +51,21 @@ export class World {
   }
   get sun() {
     return sun(this.clocks.sun, this.elevation, this.profile.latitude, this.profile.bearing);
+  }
+  // Expose the last third of a second of prehistory once, even with several observers.
+  prepare(expose) {
+    if (this.prepared) return;
+    if (this.ticks) throw Error('Prepare the world before advancing it');
+    const count = 5;
+    for (const k in this.clocks) this.clocks[k] = -count * paintStep;
+    for (let i = 0; i < count; i++) {
+      this.step(proportional);
+      this.step(proportional);
+      expose?.(paintStep);
+    }
+    for (const k in this.clocks) this.clocks[k] = 0;
+    this.ticks = 0;
+    this.prepared = true;
   }
   step(rates = this.rates) {
     this.ticks++;

@@ -13,6 +13,8 @@ export const pigments = {
   'viridian': [37, 5.6, 15, .59],
 };
 const inks = Object.values(pigments), count = inks.length;
+export const validStock = (amounts) =>
+  amounts.length === count && amounts.every((x) => x >= 0 && Number.isFinite(x));
 const blank = () => new Float64Array(count);
 const bin = (rgb, p) => ((rgb[p] >> 5) * 64 + (rgb[p + 1] >> 5) * 8 + (rgb[p + 2] >> 5)) * count;
 const inverse = (q) => 1 / (1 + q + Math.sqrt(q * (q + 2)));
@@ -92,9 +94,7 @@ export class Film {
     this.initial = blank();
     if (mode === 'C') {
       const amounts = budget || [.85, .37, .095, .12, .053, .22, .19, .105];
-      if (amounts.length !== count || !amounts.every((x) => x >= 0 && Number.isFinite(x))) {
-        throw Error('Invalid stock');
-      }
+      if (!validStock(amounts)) throw Error('Invalid stock');
       this.stock.set(amounts.map((x) => x * this.n));
       this.initial.set(this.stock);
     }

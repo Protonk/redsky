@@ -19,6 +19,10 @@ export class GPU {
     for (const remove of this.resources) remove();
     this.resources = [];
   }
+  dispose() {
+    this.clear();
+    this.gl.deleteVertexArray(this.quad);
+  }
   program(fs, vs = vertex) {
     const g = this.gl, p = this.create('Program');
     for (const [type, src] of [[g.VERTEX_SHADER, vs], [g.FRAGMENT_SHADER, fs]]) {

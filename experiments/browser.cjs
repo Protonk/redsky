@@ -5,6 +5,73 @@ const fs = require('node:fs');
 const { webkit, chromium } = require('playwright');
 const save = (file, url) => fs.writeFileSync(file, Buffer.from(url.split(',')[1], 'base64'));
 
+// Exercise an independent, manually stepped instance alongside the page's painting.
+async function checkInstances() {
+  const { createPainting } = await import('./main.js');
+  const { settingsFrom } = await import('./settings.js');
+  const { getProfile } = await import('./profiles.js');
+  const live = globalThis.redsky;
+  const snapshot = (r) => {
+    const { png, account, mark } = r.capture();
+    return JSON.stringify([png, account, mark, r.controls()]);
+  };
+  const check = (ok, what) => {
+    if (!ok) throw Error(what);
+  };
+  const before = snapshot(live);
+  const canvas = document.createElement('canvas');
+  const settings = settingsFrom(getProfile('monkeys-birthday'), new URLSearchParams('painter=C&pitch=4'));
+  const make = () => createPainting(canvas, settings, { width: 318, height: 159, paused: true });
+  const second = make();
+  let rejected = false;
+  try {
+    make();
+  } catch {
+    rejected = true;
+  }
+  check(rejected, 'Duplicate owner');
+  const stable = snapshot(second);
+  second.resize(320, 160);
+  check(stable === snapshot(second), 'A CSS-only change used paint');
+  rejected = false;
+  try {
+    second.controls({ gain: 2, forcing: { wind: NaN } });
+  } catch {
+    rejected = true;
+  }
+  check(rejected && stable === snapshot(second), 'Partial control change');
+  second.advance();
+  const step = snapshot(second);
+  check(before === snapshot(live), 'First painting changed');
+  live.advance();
+  check(step === snapshot(second), 'Second painting changed');
+  second.controls({ gain: 2.3, opacity: 1.25, forcing: { wind: 4.4 } });
+  second.resize(350, 200);
+  second.advance();
+  second.controls({ rates: { paint: 0 } });
+  second.resize(220, 360);
+  second.controls({ gain: 1.2 });
+  second.advance();
+  check(second.controls().opacity === 1.25 && second.controls().forcing.wind === 4.4, 'Lost controls');
+  const resized = snapshot(second);
+  second.replay(JSON.parse(JSON.stringify(second.bookmark())));
+  check(resized === snapshot(second), 'Resize replay');
+  second.compare(second.record(2));
+  check(resized === snapshot(second), 'Comparison changed the held painting');
+  check(second.gpu.gl.getError() === 0, 'WebGL error on second canvas');
+  second.dispose();
+  const replacement = make();
+  replacement.advance();
+  check(step === snapshot(replacement), 'Reused canvas differs from first run');
+  replacement.dispose();
+  const legacy = JSON.parse(before)[2];
+  delete legacy.version;
+  delete legacy.settings.resolution;
+  live.replay(legacy);
+  check(before === snapshot(live), 'Legacy bookmark changed');
+  live.dispose();
+}
+
 async function run() {
   const type = process.env.ENGINE === 'chromium' ? chromium : webkit;
   const browser = await type.launch(type === webkit ? {} : { args: ['--enable-unsafe-swiftshader'] });
@@ -22,7 +89,7 @@ async function run() {
     page.on('console', (m) => {
       if (m.type() === 'error') errors.push(m.text());
     });
-    await page.route('**/*', (route) => {
+    const serve = (route) => {
       const url = new URL(route.request().url());
       if (url.origin !== 'https://redsky.test') return route.abort();
       if (published && url.pathname.endsWith('.js')) versions.add(url.searchParams.get('v'));
@@ -30,7 +97,8 @@ async function run() {
       return route.fulfill({
         path: path.join(__dirname, published ? '../dist' : '../site', file),
       });
-    });
+    };
+    await page.route('**/*', serve);
     const file = process.argv[3] || 'redsky.png';
     await page.goto('https://redsky.test/?dev&paused&' + (process.argv[2] || ''));
     await page.waitForFunction(() => globalThis.redsky, null, { timeout: 15000 });
@@ -118,8 +186,34 @@ async function run() {
       assert.notEqual(trial.C.png, trial.B.png);
     }
     if (process.env.CHECK) {
+      await page.evaluate(checkInstances);
+      const quiet = await browser.newPage({
+        javaScriptEnabled: false,
+        viewport: { width: 393, height: 852 },
+      });
+      await quiet.route('**/*', serve);
+      await quiet.goto('https://redsky.test/profiles/');
+      await quiet.locator('a[href="../monkeys-birthday/"]').click();
+      await quiet.locator('img').waitFor();
+      assert.ok(
+        await quiet.locator('img').evaluate((img) =>
+          img.naturalWidth > 0 && img.src.endsWith('monkeys-birthday.jpg')
+        ),
+      );
+      assert.ok(await quiet.locator('canvas').isHidden());
+      await quiet.close();
+      await page.goto('https://redsky.test/?profile=typo');
+      await page.waitForURL('https://redsky.test/profiles/');
+      await page.goto('https://redsky.test/?dev&paused&painter=C&stock=1,2&speed&gain');
+      await page.waitForFunction(() => !!globalThis.redsky);
+      assert.deepEqual(
+        await page.evaluate(
+          () => [redsky.painter.film.mode, redsky.painter.gain, redsky.bookmark().settings.speed],
+        ),
+        ['C', 1, 1],
+      );
       await page.goto('https://redsky.test/');
-      await page.waitForFunction(() => document.querySelector('canvas')?.width > 300);
+      await page.waitForFunction(() => document.querySelector('canvas')?.hasAttribute('width'));
       assert.ok(
         await page.evaluate(() =>
           !globalThis.redsky && !document.body.innerText.trim() &&
@@ -130,7 +224,7 @@ async function run() {
       for (const [id, elevation] of [['monkeys-birthday', 35], ['firline', -3]]) {
         await page.goto('https://redsky.test/profiles/');
         await page.locator('nav a[href="../' + id + '/"]').click();
-        await page.waitForFunction(() => document.querySelector('canvas')?.width > 300);
+        await page.waitForFunction(() => document.querySelector('canvas')?.hasAttribute('width'));
         assert.equal(page.url(), 'https://redsky.test/' + id + '/');
         for (const link of [page.url() + '?', 'https://redsky.test/?profile=' + id + '&']) {
           await page.goto(link + 'dev&paused');

@@ -14,7 +14,7 @@ uniform sampler2D solarPath;
 uniform vec2 probe;
 vec4 surfaceData=vec4(0),reflectedData=vec4(0),throughData=vec4(0),hitData=vec4(0);
 #endif
-const float eye=1.15;
+uniform float eye;
 float rand(vec2 p){return texture(detail,vec3(p,.374)).r;}
 vec3 distant(vec3 d){
   vec2 st=address(d);

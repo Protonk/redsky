@@ -1,240 +1,270 @@
-import { pageProfile } from './profiles.js';
 import { GPU } from './gpu.js';
-import { proportional, tick, World } from './world.js';
+import { paintStep, tick, World } from './world.js';
+import { validateChange } from './settings.js';
 import { Optics } from './optics.js';
 import { Painter } from './painter.js';
 import { Film } from './paint.js';
 
-const query = new URLSearchParams(location.search);
-const num = (key, fallback, lo = -Infinity, hi = Infinity) => {
-  const n = Number(query.get(key));
-  return query.has(key) && Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : fallback;
-};
-const dev = query.has('dev') || query.has('toys');
-const mode = ['A', 'B', 'C'].includes(query.get('painter')) ? query.get('painter') : 'B';
-const profile = pageProfile();
-const settings = {
-  profile: profile.id,
-  seed: num('seed', profile.seed),
-  elevation: num('elev', profile.elevation, -15, 40),
-  exchange: query.has('exchange'),
-  rates: Object.fromEntries(
-    Object.entries(proportional).map(([key, r]) => [key, num(key, r, 0, key === 'sun' ? 600 : 32)]),
-  ),
-  forcing: { wind: num('wind', profile.wind, 0, 14), humidity: num('humidity', profile.humidity, -.6, .4) },
-  fetch: num('fetch', profile.fetch, 100, 100000),
-  opacity: num('opacity', profile.opacity, 0, 24),
-  haze: num('haze', profile.haze, 0, 6),
-  gain: num('gain', profile.gain, .01, 100),
-  pitch: num('pitch', profile.pitch, 1, 15),
-  grain: num('grain', 1, 0, 5),
-  speed: num('speed', 1, 0, 16),
-  mode,
-  budget: query.has('stock') ? query.get('stock').split(',').map(Number) : undefined,
-};
-const canvas = document.querySelector('canvas');
-const gpu = new GPU(canvas);
-const paintStep = 2 * tick;
-let world = new World(settings), painter, optics, reference = query.has('raw');
-let paused = dev && query.has('paused');
-let frames = 0, lag = 0, stamp = 0, scheduled = false, lastCost = 0, edits = [];
-function size() {
-  const scale = Math.min(
-    devicePixelRatio,
-    num('resolution', 1440, 320, 3200) / Math.max(innerWidth, innerHeight),
-  );
-  const w = Math.max(1, Math.round(innerWidth * scale)), h = Math.max(1, Math.round(innerHeight * scale));
-  if (canvas.width === w && canvas.height === h && optics) return;
-  gpu.clear();
-  canvas.width = w;
-  canvas.height = h;
-  optics = new Optics(gpu, world, w, h, settings);
-  painter = new Painter(gpu, w, h, { ...settings, exposure: settings.gain });
-  if (!world.prepared) prepare(world, paint);
-  else paint(0, true);
-}
-function prepare(scene, expose) {
-  // Let the painter encounter the moving world before the first visible frame.
-  const count = 5;
-  for (const k in scene.clocks) scene.clocks[k] = -count * paintStep;
-  for (let i = 0; i < count; i++) {
-    scene.step(proportional);
-    scene.step(proportional);
-    if (expose) expose(paintStep, true);
+const owners = new WeakSet();
+
+// A host supplies the canvas and the times of display refreshes. This module
+// installs no handlers and can run deterministically without any refreshes.
+export function createPainting(canvas, initial, options = {}) {
+  if (owners.has(canvas)) throw Error('Canvas already in use');
+  const settings = structuredClone(initial);
+  const { mode, budget, pitch, grain } = settings;
+  const gpu = new GPU(canvas);
+  let world = new World(settings), painter, optics;
+  let reference = !!options.raw, paused = !!options.paused, disposed = false;
+  let frames = 0, lag = 0, stamp = 0, lastCost = 0, edits = [];
+
+  function requireActive() {
+    if (disposed) throw Error('Painting disposed');
   }
-  for (const k in scene.clocks) scene.clocks[k] = 0;
-  scene.ticks = 0;
-  scene.prepared = true;
-}
-function paint(dt, first = false) {
-  const light = optics.render(world);
-  if (first || dt > 0) painter.paint(light, dt);
-  if (reference) painter.reference(light);
-}
-function next() {
-  const start = performance.now();
-  world.step();
-  world.step();
-  paint(paintStep * world.rates.paint);
-  frames++;
-  lastCost = performance.now() - start;
-}
-function frame(now) {
-  if (!paused && !document.hidden && stamp) {
-    lag += (now - stamp) * .001 * settings.speed;
-    // Keep every scheduled physical and paint step. Lag is observable in stats().
-    if (lag >= paintStep) {
-      next();
-      lag -= paintStep;
+  function resize(w, h) {
+    requireActive();
+    if (![w, h].every((n) => Number.isInteger(n) && n > 0)) throw RangeError('Invalid canvas dimensions');
+    // A tiny CSS resize that preserves both framing and contact grid needs no new exposure.
+    if (
+      optics && w * canvas.height === h * canvas.width &&
+      Math.ceil(w / pitch) === painter.w && Math.ceil(h / pitch) === painter.h
+    ) return;
+    const opacity = optics?.opacity ?? settings.opacity, exposure = painter?.gain ?? settings.gain;
+    gpu.clear();
+    canvas.width = w;
+    canvas.height = h;
+    optics = new Optics(gpu, world, w, h, { haze: settings.haze, opacity });
+    painter = new Painter(gpu, w, h, { mode, budget, grain, pitch, exposure });
+    if (!world.prepared) world.prepare(paint);
+    else {
+      edits.push({ frame: frames, reset: true });
+      paint(0, true);
     }
-  }
-  stamp = now;
-  requestAnimationFrame(frame);
-}
-function pause(value = true) {
-  paused = value;
-  stamp = 0;
-}
-function advance(seconds = paintStep) {
-  pause();
-  for (let i = 0; i < Math.round(seconds / paintStep); i++) next();
-  return stats();
-}
-function stats() {
-  return {
-    profile: profile.id,
-    frames,
-    lag,
-    lastCost,
-    paused,
-    ticks: world.ticks,
-    clocks: { ...world.clocks },
-    sun: world.sun,
-    water: world.pool.inspect(),
-  };
-}
-function controls(
-  { rates = {}, forcing = {}, exchange = world.exchange, opacity = optics.opacity, gain = painter.gain } = {},
-  save = true,
-) {
-  for (const [k, v] of Object.entries(rates)) {
-    if (!(k in proportional) || !Number.isFinite(v) || v < 0) throw Error('Bad clock rate');
-  }
-  Object.assign(world.rates, rates);
-  Object.assign(world.weather.forcing, forcing);
-  world.exchange = exchange;
-  optics.opacity = opacity;
-  painter.gain = gain;
-  if (save) {
-    edits.push({ frame: frames, change: structuredClone({ rates, forcing, exchange, opacity, gain }) });
-  }
-}
-function bookmark() {
-  return structuredClone({ settings, frames, edits, width: canvas.width, height: canvas.height });
-}
-function replay(mark = bookmark()) {
-  pause();
-  if (
-    mark.width !== canvas.width || mark.height !== canvas.height ||
-    JSON.stringify(mark.settings) !== JSON.stringify(settings)
-  ) throw Error('Replay requires the original URL and dimensions');
-  world = new World(settings);
-  frames = 0;
-  lag = 0;
-  painter.reset(mode);
-  painter.gain = settings.gain;
-  optics.opacity = settings.opacity;
-  prepare(world, paint);
-  edits = structuredClone(mark.edits);
-  for (const e of edits) {
-    while (frames < e.frame) next();
-    controls(e.change, false);
-  }
-  while (frames < mark.frames) next();
-  return stats();
-}
-function capture() {
-  pause();
-  const { light } = optics;
-  return {
-    mark: bookmark(),
-    png: canvas.toDataURL(),
-    account: painter.film.account(),
-    rgb: gpu.read(light),
-    stats: stats(),
-  };
-}
-// An explicit optical recording. Stride is simulation ticks between exposures.
-// Sparse tapes run a new painting experiment and do not imitate omitted strokes.
-function record(count = 8, stride = 2) {
-  pause();
-  if (!Number.isInteger(count) || count < 1 || !Number.isInteger(stride) || stride < 1) {
-    throw Error('Invalid sampling');
-  }
-  const copy = new World(settings);
-  prepare(copy);
-  Object.assign(copy.rates, world.rates);
-  Object.assign(copy.weather.forcing, world.weather.forcing);
-  copy.exchange = world.exchange;
-  const tape = { w: canvas.width, h: canvas.height, frames: [] };
-  for (let i = 0; i < count; i++) {
-    if (i) { for (let j = 0; j < stride; j++) copy.step(); }
-    const light = optics.render(copy);
-    tape.frames.push({ dt: i ? tick * stride * copy.rates.paint : 0, rgb: gpu.read(light) });
-  }
-  optics.render(world);
-  return tape;
-}
-function compare(tape, index = tape.frames.length - 1, budget = settings.budget) {
-  pause();
-  if (
-    tape.w !== canvas.width || tape.h !== canvas.height || !Number.isInteger(index) || !tape.frames[index]
-  ) {
-    throw Error('Invalid tape size or frame');
-  }
-  const films = ['A', 'B', 'C'].map((m) => new Film(painter.w, painter.h, m, budget));
-  const old = painter.film;
-  const result = {};
-  for (let i = 0; i <= index; i++) {
-    const frame = tape.frames[i];
-    gpu.upload(optics.light, frame.rgb);
-    const samples = painter.sample(optics.light);
-    for (const film of films) film.apply(samples, frame.dt);
-  }
-  painter.reference(optics.light);
-  result.reference = canvas.toDataURL();
-  for (const film of films) {
-    painter.film = film;
-    painter.show();
-    result[film.mode] = { png: canvas.toDataURL(), account: film.account() };
-  }
-  painter.film = old;
-  optics.render(world);
-  painter.sample(optics.light);
-  if (reference) painter.reference(optics.light);
-  else painter.show();
-  return result;
-}
-size();
-addEventListener('resize', () => {
-  if (scheduled) return;
-  scheduled = true;
-  setTimeout(() => {
-    size();
-    scheduled = false;
     stamp = 0;
-  }, 180);
-});
-document.addEventListener('visibilitychange', () => {
-  stamp = 0;
-});
-canvas.addEventListener('webglcontextlost', (e) => {
-  e.preventDefault();
-  pause();
-});
-canvas.addEventListener('webglcontextrestored', () => location.reload());
-if (dev) {
-  globalThis.redsky = {
+  }
+  function paint(dt, first = false) {
+    const light = optics.render(world);
+    if (first || dt > 0) painter.paint(light, dt);
+    if (reference) painter.reference(light);
+  }
+  function next(expose = true) {
+    const start = performance.now();
+    world.step();
+    world.step();
+    if (expose) paint(paintStep * world.rates.paint);
+    frames++;
+    lastCost = performance.now() - start;
+  }
+  function frame(now) {
+    if (paused || disposed || !now) {
+      stamp = 0;
+      return;
+    }
+    if (stamp) {
+      lag += (now - stamp) * .001 * settings.speed;
+      // Keep every scheduled physical and paint step. Lag is observable in stats().
+      if (lag >= paintStep) {
+        next();
+        lag -= paintStep;
+      }
+    }
+    stamp = now;
+  }
+  function pause(value = true) {
+    paused = value;
+    stamp = 0;
+  }
+  function advance(seconds = paintStep) {
+    requireActive();
+    const steps = Math.round(seconds / paintStep);
+    if (!Number.isSafeInteger(steps) || seconds < 0) throw RangeError('Invalid interval');
+    pause();
+    for (let i = 0; i < steps; i++) next();
+    return stats();
+  }
+  function stats() {
+    return {
+      profile: settings.profile,
+      frames,
+      lag,
+      lastCost,
+      paused,
+      ticks: world.ticks,
+      clocks: { ...world.clocks },
+      sun: world.sun,
+      water: world.pool.inspect(),
+    };
+  }
+  function apply({ rates, forcing, exchange, opacity, gain }) {
+    Object.assign(world.rates, rates);
+    Object.assign(world.weather.forcing, forcing);
+    if (exchange !== undefined) world.exchange = exchange;
+    if (opacity !== undefined) optics.opacity = opacity;
+    if (gain !== undefined) painter.gain = gain;
+  }
+  function controls(change) {
+    requireActive();
+    if (change === undefined) {
+      return {
+        rates: { ...world.rates },
+        forcing: { ...world.weather.forcing },
+        exchange: world.exchange,
+        opacity: optics.opacity,
+        gain: painter.gain,
+      };
+    }
+    const copy = structuredClone(change);
+    validateChange(copy);
+    apply(copy);
+    edits.push({ frame: frames, change: copy });
+  }
+  function bookmark() {
+    return structuredClone({
+      version: 1,
+      settings,
+      frames,
+      edits,
+      width: canvas.width,
+      height: canvas.height,
+    });
+  }
+  function replay(mark = bookmark()) {
+    requireActive();
+    // Original bookmarks predate the version field and the explicit resolution cap.
+    const legacy = mark.version === undefined;
+    const saved = legacy ? { ...mark.settings, resolution: settings.resolution } : mark.settings;
+    if (
+      (!legacy && mark.version !== 1) || mark.width !== canvas.width || mark.height !== canvas.height ||
+      JSON.stringify(saved) !== JSON.stringify(settings)
+    ) {
+      throw Error('Replay requires a matching bookmark, settings and final dimensions');
+    }
+    const history = structuredClone(mark.edits);
+    if (!Array.isArray(history) || !Number.isSafeInteger(mark.frames) || mark.frames < 0) {
+      throw Error('Invalid bookmark');
+    }
+    let last = 0;
+    for (const e of history) {
+      if (!Number.isSafeInteger(e.frame) || e.frame < last || e.frame > mark.frames) {
+        throw Error('Invalid edit frame');
+      }
+      if (e.reset === true) {
+        if (e.change !== undefined) throw Error('Ambiguous reset');
+      } else {
+        if (e.reset !== undefined || !e.change) throw Error('Invalid edit');
+        validateChange(e.change);
+      }
+      last = e.frame;
+    }
+    pause();
+    world = new World(settings);
+    frames = lag = lastCost = 0;
+    painter.reset(mode);
+    painter.gain = settings.gain;
+    optics.opacity = settings.opacity;
+    edits = history;
+    // No information flows from the film back to the world. Advance through discarded
+    // canvases without painting them, keeping same-frame edits in their original order.
+    const reset = edits.findLastIndex((e) => e.reset);
+    world.prepare(reset < 0 ? paint : undefined);
+    for (const [index, e] of edits.entries()) {
+      while (frames < e.frame) next(index > reset);
+      if (index === reset) paint(0, true);
+      else if (!e.reset) apply(e.change);
+    }
+    while (frames < mark.frames) next();
+    return stats();
+  }
+  function capture() {
+    requireActive();
+    pause();
+    return {
+      mark: bookmark(),
+      png: canvas.toDataURL(),
+      account: painter.film.account(),
+      rgb: gpu.read(optics.light),
+      stats: stats(),
+    };
+  }
+  // An explicit optical recording. Stride is simulation ticks between exposures.
+  // Sparse tapes run a new painting experiment and do not imitate omitted strokes.
+  function record(count = 8, stride = 2) {
+    requireActive();
+    pause();
+    if (!Number.isSafeInteger(count) || count < 1 || !Number.isSafeInteger(stride) || stride < 1) {
+      throw Error('Invalid sampling');
+    }
+    const copy = new World(settings);
+    copy.prepare();
+    Object.assign(copy.rates, world.rates);
+    Object.assign(copy.weather.forcing, world.weather.forcing);
+    copy.exchange = world.exchange;
+    const tape = { w: canvas.width, h: canvas.height, frames: [] };
+    try {
+      for (let i = 0; i < count; i++) {
+        if (i) { for (let j = 0; j < stride; j++) copy.step(); }
+        const light = optics.render(copy);
+        tape.frames.push({ dt: i ? tick * stride * copy.rates.paint : 0, rgb: gpu.read(light) });
+      }
+    } finally {
+      optics.render(world);
+    }
+    return tape;
+  }
+  function compare(tape, index = tape.frames.length - 1, stock = budget) {
+    requireActive();
+    pause();
+    if (
+      tape.w !== canvas.width || tape.h !== canvas.height || !Number.isInteger(index) || !tape.frames[index]
+    ) {
+      throw Error('Invalid tape size or frame');
+    }
+    const films = ['A', 'B', 'C'].map((m) => new Film(painter.w, painter.h, m, stock));
+    const old = painter.film, impressions = gpu.read(painter.impressions);
+    const result = {};
+    try {
+      for (let i = 0; i <= index; i++) {
+        const sample = tape.frames[i];
+        gpu.upload(optics.light, sample.rgb);
+        const samples = painter.sample(optics.light);
+        for (const film of films) film.apply(samples, sample.dt);
+      }
+      painter.reference(optics.light);
+      result.reference = canvas.toDataURL();
+      for (const film of films) {
+        painter.film = film;
+        painter.show();
+        result[film.mode] = { png: canvas.toDataURL(), account: film.account() };
+      }
+    } finally {
+      painter.film = old;
+      optics.render(world);
+      gpu.upload(painter.impressions, impressions);
+      raw(reference);
+    }
+    return result;
+  }
+  function raw(on = true) {
+    requireActive();
+    reference = on;
+    if (on) painter.reference(optics.light);
+    else painter.show();
+  }
+  function dispose() {
+    if (disposed) return;
+    disposed = true;
+    gpu.dispose();
+    owners.delete(canvas);
+  }
+
+  owners.add(canvas);
+  try {
+    resize(options.width ?? canvas.width, options.height ?? canvas.height);
+  } catch (error) {
+    dispose();
+    throw error;
+  }
+  return {
     get world() {
       return world;
     },
@@ -248,18 +278,19 @@ if (dev) {
     stats,
     pause,
     advance,
+    frame,
+    resize,
     controls,
     bookmark,
     replay,
     capture,
     record,
     compare,
-    inspect: (x, y) => optics.probe(x, y),
-    raw(on = true) {
-      reference = on;
-      if (on) painter.reference(optics.light);
-      else painter.show();
+    raw,
+    dispose,
+    inspect(x, y) {
+      requireActive();
+      return optics.probe(x, y);
     },
   };
 }
-requestAnimationFrame(frame);

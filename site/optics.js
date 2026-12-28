@@ -70,7 +70,7 @@ export class Optics {
     this.haze = haze;
     this.opacity = opacity;
     const profile = world.profile;
-    const island = profile.id === 'monkeys-birthday';
+    const island = profile.landscape === 'island';
     this.shader = (source) =>
       island ? source.replace('#version 300 es', '#version 300 es\n#define ISLAND') : source;
     this.clear = gpu.program(this.shader(clearSky));
@@ -84,13 +84,16 @@ export class Optics {
       );
     }
     const rng = random(world.seed + 43);
-    const width = Math.max(1.12, Math.min(2.58, w / h * profile.field));
+    const { eye, minWidth, field, horizon, portraitShift, portraitLift } = profile.view;
+    const portrait = Math.max(0, 1 - w / h);
+    const width = Math.max(minWidth, Math.min(2.58, w / h * field));
     const size = [width, width * h / w];
     const light = gpu.texture(256, 128, transmittanceTable(haze));
     const f = world.forest;
     this.env = {
       columns: light,
-      center: [.5 + profile.portraitShift * Math.max(0, 1 - w / h), profile.horizon],
+      eye,
+      center: [.5 + portraitShift * portrait, horizon + portraitLift * portrait],
       shadowMap: island ? gpu.target(768, 768, 'RGBA16F', true) : null,
       poolShift: world.pool.shift,
       solarPath: island ? gpu.target(1, 1) : null,
@@ -161,13 +164,12 @@ export class Optics {
       gpu.bind(target);
       g.clearColor(0, 0, 0, 0);
       g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
-      env.eye = target === env.land ? 1.15 : -1.15;
       if (target === env.land) {
         env.wood = false;
         gpu.draw(this.land, target, env, this.terrain);
       }
       env.wood = true;
-      gpu.draw(this.land, target, env, this.limbs);
+      gpu.draw(this.land, target, target === env.land ? env : { ...env, eye: -env.eye }, this.limbs);
     }
     g.disable(g.DEPTH_TEST);
     gpu.draw(this.view, this.light, env);
@@ -257,8 +259,8 @@ export class Optics {
       sunTransmission: transmission(0, env.sun[1], env.haze),
       poolCell: sy < 0
         ? [
-          Math.floor((2.56 - env.poolShift[0] - 1.15 * sx / sy) / ds),
-          Math.floor((-1.15 / sy - 2 - env.poolShift[1]) / ds),
+          Math.floor((2.56 - env.poolShift[0] - env.eye * sx / sy) / ds),
+          Math.floor((-env.eye / sy - 2 - env.poolShift[1]) / ds),
         ]
         : null,
     };
