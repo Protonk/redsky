@@ -123,6 +123,7 @@ export class Painter {
       temperature,
       meterMode = 'instant',
       raking = 1,
+      prime = 0,
     } = {},
   ) {
     this.gpu = gpu;
@@ -138,6 +139,7 @@ export class Painter {
     this.temperature = temperature;
     this.meterMode = meterMode;
     this.raking = raking;
+    this.prime = prime;
     this.preview = gpu.program(header + tone + 'void main(){frag=vec4(see(uv),1.);}');
     this.brush = gpu.program(sampleBrush);
     const oil = usesOil(hand);
@@ -167,7 +169,7 @@ export class Painter {
     this.film = this.fresh(mode, this.budget);
   }
   fresh(mode, budget) {
-    return makeFilm(this.w, this.h, mode, budget, this.hand, this.temperature, this.reach);
+    return makeFilm(this.w, this.h, mode, budget, this.hand, this.temperature, this.reach, this.prime);
   }
   measure(light) {
     const { gpu } = this;

@@ -6,6 +6,7 @@ export { pigments, recipe, reflectance, validStock } from './palette.js';
 // Volumes in one 50 µm coat on a 1 mm² site (0.05 µL). The last
 // constituent is oil. Free oil is a subset of total oil, never extra volume.
 export const oil = 8, stride = 9, capacity = 8;
+export const whiteDemand = .44;
 const names = [...Object.keys(pigments), 'linseed oil'];
 const blank = () => new Float64Array(stride);
 const decayTime = 140;
@@ -14,7 +15,9 @@ const decayTime = 140;
 const span = 8;
 
 export class Film {
-  constructor(w, h, mode = 'B', budget) {
+  constructor(w, h, mode = 'B', budget, prime = 0) {
+    if (!Number.isFinite(prime) || prime < 0) throw RangeError('Invalid priming thickness');
+    this.prime = prime;
     this.w = w;
     this.h = h;
     this.n = w * h;
@@ -98,10 +101,35 @@ export class Film {
     }
     this.direction.fill(128);
     this.under.fill(128);
+    const support = this.prime ? this.primeGround() : ground;
     for (let i = 0; i < this.n; i++) {
-      this.base.set(ground, i * 3);
+      this.base.set(support, i * 3);
       this.read(i);
     }
+  }
+  // A single, fully set flake-white coat before the first look. Charge
+  // every canvas, including every fresh start. A short box thins the
+  // whole coat. Nothing about a site or its light enters this decision.
+  primeGround() {
+    const want = this.n * this.prime / 50 / (1 + whiteDemand);
+    const white = this.mode === 'C' ? Math.min(want, this.stock[0], this.stock[oil] / whiteDemand) : want;
+    const binder = white * whiteDemand;
+    if (this.mode === 'C') {
+      this.stock[0] -= white;
+      this.stock[oil] = Math.max(0, this.stock[oil] - binder);
+    } else {
+      this.supplied[0] += white;
+      this.supplied[oil] += binder;
+    }
+    for (let k = 0; k < this.setMass.length; k += stride) {
+      this.setMass[k] = white / this.n;
+      this.setMass[k + oil] = binder / this.n;
+    }
+    this.dry.fill((white + binder) / this.n);
+    this.primerMicrons = this.dry[0] * 50;
+    const support = new Float64Array(3);
+    layer(this.setMass, 0, ground, 0, support);
+    return support;
   }
   read(i) {
     layer(this.mass, i * stride, this.base, i * 3, this.linear, 3 * i);
@@ -277,6 +305,7 @@ export class Film {
     });
     return {
       mode: this.mode,
+      ...(this.prime ? { primerMicrons: this.primerMicrons } : {}),
       time: this.time,
       strokes: this.strokes,
       contacts: this.contacts,

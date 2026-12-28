@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { Easel, Oil } from '../site/oil.js';
+import { makeFilm } from '../site/studio.js';
 import { Brushes } from '../site/box.js';
 import { drawdowns } from '../site/studies/swatch.js';
 
@@ -9,6 +10,34 @@ const put = (f, i, m, v) => {
   f.contact(i, 128, .08, v);
   f.lift();
 };
+// The pale ground is paid, fully set and the same at every site.
+// An empty or undersupplied C starts with less. A primes every fresh canvas.
+const primed = new Oil(4, 2, 'B', undefined, 19, 7);
+assert.ok(primed.height.every((h) => Math.abs(50 * h - 7) < 1e-6));
+assert.ok(primed.drySpots === 8 && primed.mobile.every((x) => x === 0));
+assert.ok(primed.color[0] > new Oil(1, 1, 'B').color[0]);
+const coat = primed.account();
+assert.ok(Math.abs(coat.rows[0].added - 8 * 7 / 72) < 1e-12);
+assert.ok(coat.rows.every((row) => Math.abs(row.error) < 1e-12 && Math.abs(row.set - row.added) < 1e-12));
+put(primed, 2, black, .12);
+primed.clear();
+assert.deepEqual(primed.account(), coat);
+for (const supply of [0, .04, .12]) {
+  const c = new Oil(3, 2, 'C', white.map((x) => x * supply), 19, 7);
+  const a = c.account();
+  assert.ok(Math.abs(a.primerMicrons - Math.min(supply * 72, 7)) < 1e-9);
+  assert.ok(a.rows.every((row) => row.added === 0 && row.stock >= 0 && Math.abs(row.error) < 1e-12));
+}
+for (const hand of ['historical', 'following']) {
+  const fresh = makeFilm(4, 4, 'A', undefined, hand, 19, 'overlap', 7);
+  const gray = new Uint8Array(64).fill(132);
+  const first = fresh.apply(gray, 1 / 15).slice();
+  const next = fresh.apply(gray, 1 / 15);
+  assert.deepEqual(next, first);
+  const book = fresh.account();
+  assert.ok(Math.abs(book.primerMicrons - 7) < 1e-10);
+  assert.ok(book.rows.every((row) => Math.abs(row.error) < 1e-9));
+}
 const twins = drawdowns().map(({ mixture }) => {
   const f = new Oil(1, 1, 'B');
   put(f, 0, mixture, 1);

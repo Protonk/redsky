@@ -44,6 +44,7 @@ export function createPainting(canvas, initial, options = {}) {
       temperature: settings.studioTemperature,
       meterMode: settings.meterMode,
       raking: settings.raking,
+      prime: settings.prime,
     });
     if (!world.prepared) prepare();
     else {
@@ -156,6 +157,7 @@ export function createPainting(canvas, initial, options = {}) {
       reach: 'square',
       meterMode: 'instant',
       raking: 1,
+      prime: 0,
       studioTemperature: 19,
       weatherModel: 'historical',
       pollen: false,

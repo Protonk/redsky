@@ -199,12 +199,17 @@ export class Optics {
       gpu.bind(target);
       g.clearColor(0, 0, 0, 0);
       g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
-      if (target === env.land) {
-        env.wood = false;
-        gpu.draw(this.land, target, env, this.terrain);
+      // With the high seat, most reflected slopes would be above the
+      // ordinary frame. Put its horizon at the complementary height.
+      const pass = target === env.land
+        ? env
+        : { ...env, eye: -env.eye, center: this.fogSky ? [env.center[0], 1 - env.center[1]] : env.center };
+      if (target === env.land || this.fogSky) {
+        pass.wood = false;
+        gpu.draw(this.land, target, pass, this.terrain);
       }
-      env.wood = true;
-      gpu.draw(this.land, target, target === env.land ? env : { ...env, eye: -env.eye }, this.limbs);
+      pass.wood = true;
+      gpu.draw(this.land, target, pass, this.limbs);
     }
     g.disable(g.DEPTH_TEST);
     return this.waterPass(world.pool);
@@ -234,7 +239,7 @@ export class Optics {
       this.meters = {
         water: program(water),
         clouds: program(clouds),
-        ray: gpu.target(env.fogField ? 9 : env.pollen ? 7 : 6, 1, 'RGBA32F'),
+        ray: gpu.target(env.fogField ? 11 : env.pollen ? 7 : 6, 1, 'RGBA32F'),
         path: gpu.target(52, 3, 'RGBA32F'),
       };
     }
@@ -268,6 +273,13 @@ export class Optics {
           }
           : { surfacePoint: vector(12), roughness: data[11] }),
       };
+    }
+    if (env.fogField && result.water) {
+      result.water.fog = { added: vector(36), through: data[39] };
+      if (!result.water.bedHit) {
+        result.water.glint = vector(33);
+        result.water.foam = { radiance: vector(40), fraction: data[43] };
+      }
     }
     // Nearest sky-map ray, including the reflected direction for water.
     const { w, h } = env.upper ?? env.sky;

@@ -6,9 +6,9 @@ import { Film } from './paint.js';
 
 export const usesOil = (hand) => hand === 'looking' || hand === 'following';
 
-export function makeFilm(w, h, mode, budget, hand = 'historical', temperature, reach) {
-  if (usesOil(hand)) return new Studio(w, h, mode, budget, temperature, reach, hand);
-  const f = new Film(w, h, mode, budget);
+export function makeFilm(w, h, mode, budget, hand = 'historical', temperature, reach, prime = 0) {
+  if (usesOil(hand)) return new Studio(w, h, mode, budget, temperature, reach, hand, prime);
+  const f = new Film(w, h, mode, budget, prime);
   f.hand.requireTransfer = hand === 'transfer';
   return f;
 }
@@ -17,8 +17,8 @@ export function makeFilm(w, h, mode, budget, hand = 'historical', temperature, r
 // visitor never sees these rests. The world and the meter keep their own clocks.
 const rests = [0, 344, 182, 78, 0];
 export class Studio {
-  constructor(w, h, mode = 'B', budget, temperature, reach = 'square', hand = 'looking') {
-    this.surface = new Oil(w, h, mode, budget, temperature);
+  constructor(w, h, mode = 'B', budget, temperature, reach = 'square', hand = 'looking', prime = 0) {
+    this.surface = new Oil(w, h, mode, budget, temperature, prime);
     this.hand = hand;
     this.reach = reach;
     if (reach === 'overlap') overlap(this.surface);

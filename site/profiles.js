@@ -60,11 +60,12 @@ export const profiles = {
     fetch: 20200,
     opacity: 3.6,
     haze: 1.3,
-    gain: 4.55,
+    gain: 5.06,
     pitch: 2.56,
+    prime: 7,
     hand: 'following',
     reach: 'overlap',
-    view: { eye: 2.14, field: 1.03, minWidth: .84, horizon: .769, portraitShift: -.23, portraitLift: -.15 },
+    view: { eye: 2.14, field: 1.03, minWidth: .70, horizon: .769, portraitShift: -.32, portraitLift: -.15 },
   },
 };
 

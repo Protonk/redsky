@@ -26,9 +26,10 @@ vec2 mist(vec3 p){
 // Relative radiance under the overcast. Treat repeated scattering as
 // diffuse transmission through the local overhead column. Cold water
 // returns less red light into the lowest few metres.
-vec4 airPath(vec3 ray,float distanceM){
+vec4 airPath(vec3 origin,vec3 ray,float distanceM){
   vec3 down=direct(.18,sun.y)*max(0.,sun.y)*.31831;
-  vec3 high=texture(upper,vec2(.52,.63)).rgb;
+  vec3 high=.25*(texture(upper,vec2(.39,.83)).rgb+texture(upper,vec2(.87,.54)).rgb+
+    texture(upper,vec2(.13,.55)).rgb+texture(upper,vec2(.59,.38)).rgb);
   vec3 source=.32*down+1.5*diffuse()+.55*high;
   vec3 added=vec3(0);
   float through=1.;
@@ -37,11 +38,12 @@ vec4 airPath(vec3 ray,float distanceM){
   for(int i=1;i<=32;i++){
     float f=float(i)/32.;
     float next=min(stop,limit*f*f*f);
-    vec3 p=vec3(0,eye,0)+ray*(.5*(last+next));
+    vec3 p=origin+ray*(.5*(last+next));
     vec2 m=mist(p);
     float transmission=exp(-m.x*(next-last));
-    vec3 fill=mix(vec3(.64,.85,1.),vec3(1.),1.-exp(-p.y*.044));
-    vec3 lit=source*fill*(.025+2.94/(1.+.69*m.y));
+    vec3 fill=mix(vec3(.7,.865,1.),vec3(1.),1.-exp(-p.y*.044));
+    float flux=.94/(1.+.54*m.y)+2.86*exp(-.43*m.y);
+    vec3 lit=source*fill*flux;
     added+=through*(1.-transmission)*lit;
     through*=transmission;
     if(next>=stop||through<.00001)break;
@@ -57,7 +59,7 @@ uniform float eye;
 uniform sampler3D detail;
 ` + transport + `
 void main(){
-  vec4 path=airPath(skyDir(uv),limit);
+  vec4 path=airPath(vec3(0,eye,0),skyDir(uv),limit);
   vec4 incident=texture(upper,uv);
   frag=vec4(path.rgb+path.a*incident.rgb,path.a*incident.a);
 }`;

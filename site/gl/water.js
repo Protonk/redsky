@@ -26,6 +26,10 @@ uniform float eye;
 ` + transport + coastal + `
 #ifdef LEDGE
 float rangeM=limit;
+#ifdef READ_RAY
+vec4 returnPath=vec4(0.),foamLayer=vec4(0.);
+vec3 sparkle=vec3(0.);
+#endif
 #endif
 float rand(vec2 p){return texture(detail,vec3(p,.374)).r;}
 vec3 distant(vec3 d){
@@ -54,14 +58,40 @@ vec3 distant(vec3 d){
 vec3 environment(vec3 p, vec3 d,float level) {
   // Project the reflected ray from the mirrored eye, correcting for parallax at 12 m.
   vec2 slope=d.xy/max(.1,d.z);
+#ifdef LEDGE
+  // Start on the unrefracted mirror ray. Use the measured depth to
+  // correct parallax from a tilted facet, rejecting hits behind it.
+  vec2 origin=vec2(center.x,1.-center.y);
+  vec2 shift=p.xy+vec2(0.,eye)-slope*p.z;
+  vec2 st=origin+(slope+shift/max(8.,p.z))/size;
+  vec4 trees=texture(mirror,st);
+  if(trees.a>p.z) {
+    st=origin+(slope+shift/trees.a)/size;
+    trees=texture(mirror,st);
+  }
+  bool covered=trees.a>p.z && all(greaterThan(st,vec2(.0))) && all(lessThan(st,vec2(1.)));
+#else
   vec2 st=center+(p.xy+vec2(0,eye-2.*level)+slope*(12.-p.z))/(size*12.);
   vec4 trees=texture(mirror,st);
   bool covered=trees.a>.2 && all(greaterThan(st,vec2(.0))) && all(lessThan(st,vec2(1.)));
+#endif
 #ifdef READ_RAY
   reflectedRay=vec4(d,covered?1.:0.);
 #endif
+#ifdef LEDGE
+  vec3 r=vec3(d.x,abs(d.y),d.z);
+  // From the wave onward the atmosphere starts at p. Reusing the sky
+  // seen from the seat would integrate the nearby fog twice at grazing.
+  vec4 path=airPath(p,r,covered?(trees.a-p.z)/max(.01,r.z):limit);
+#ifdef READ_RAY
+  returnPath=path;
+  reflectedRay.xyz=r;
+#endif
+  return path.rgb+path.a*(covered?trees.rgb:texture(upper,address(r)).rgb);
+#else
   if(covered) return trees.rgb;
   return distant(vec3(d.x,abs(d.y),d.z));
+#endif
 }
 vec3 bed(vec2 xz) {
   vec4 r=texture(relief,(xz*vec2(32,40)+vec2(256.5,.5))/513.);
@@ -188,6 +218,11 @@ vec3 openSea(vec3 d,vec3 dir,vec4 solid) {
   slope+=.08*capillary*(1.-smoothstep(.12,2.6,footprint));
   vec3 n=normalize(vec3(-slope.x,1.,-slope.y));
   vec3 r=reflect(d,n);
+  float rough=smoothstep(.16,3.8,footprint);
+#ifdef LEDGE
+  // The unresolved slope distribution tends to its mean normal.
+  r=normalize(mix(r,vec3(d.x,-d.y,d.z),rough));
+#endif
   vec3 reflection=environment(p,r,seaLevel);
   float fres=.021+.979*pow(1.-clamp(dot(n,-d),0.,1.),5.);
   vec3 scatter=vec3(.067,.19,.21)*(diffuse()+.21*texture(sky,vec2(.5,.37)).rgb);
@@ -209,23 +244,34 @@ vec3 openSea(vec3 d,vec3 dir,vec4 solid) {
   vec3 pass=exp(-vec3(1.05,.19,.115)*depth*(inward+outward));
   scatter+=incoming*mix(vec3(.007,.057,.091),bottom,pass);
 #endif
-  float rough=smoothstep(.16,3.8,footprint);
+#ifdef LEDGE
+  // Unresolved roughness approaches the radiance at grazing incidence.
+  float weight=mix(fres,.021+.979*pow(1.+d.y,5.),rough);
+#else
   reflection=mix(reflection,distant(vec3(r.x,.18,r.z)),.45*rough);
+  float weight=fres*(1.-.29*rough);
+#endif
 #ifdef READ_RAY
   surfaceData=vec4(n,2.);
-  reflectedData=vec4(reflection,fres*(1.-.29*rough));
+  reflectedData=vec4(reflection,weight);
   throughData=vec4(scatter,rough);
   hitData=vec4(p,0.);
 #endif
-  vec3 L=mix(scatter,reflection,fres*(1.-.29*rough));
+  vec3 L=mix(scatter,reflection,weight);
   float glitter=pow(max(dot(r,sun),0.),2400.);
-  L+=glitter*direct(0.,sun.y)*texture(sky,address(sun)).a*1.8;
+  vec3 glint=glitter*direct(0.,sun.y)*texture(sky,address(sun)).a*1.8;
+  L+=glint;
   vec2 q=p.xz;
 #ifdef LEDGE
   float bubbles=surf(q).r;
   float froth=rand(q*.043)+.43*rand(q*.175)+.28*rand(q*.39);
   float foam=smoothstep(.17,1.1,bubbles*(.16+froth)+.93*crest);
-  return mix(L,ambient*(.73+.29*froth),foam);
+  vec3 broken=ambient*(.73+.29*froth);
+#ifdef READ_RAY
+  sparkle=glint;
+  foamLayer=vec4(broken,foam);
+#endif
+  return mix(L,broken,foam);
 #else
   if(z<12. && abs(q.x)<7.95){
     float depth=p.y-bed(q).x;
@@ -275,7 +321,7 @@ void main(){
     else L=openSea(d,dir,solid);
   }
 #ifdef LEDGE
-  vec4 path=airPath(d,rangeM);
+  vec4 path=airPath(vec3(0,eye,0),d,rangeM);
   L=path.rgb+path.a*L;
 #endif
 #ifdef READ_RAY
@@ -284,7 +330,9 @@ void main(){
   if(i==5)frag=reflectedRay;
 #ifdef LEDGE
   if(i==7)frag=path;
-  if(i==8)frag=vec4(rangeM,0.,0.,0.);
+  if(i==8)frag=vec4(rangeM,sparkle);
+  if(i==9)frag=returnPath;
+  if(i==10)frag=foamLayer;
 #endif
 #ifdef POLLEN
   if(i==6)frag=grainData;

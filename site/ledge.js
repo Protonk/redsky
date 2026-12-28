@@ -6,8 +6,10 @@ export function bluff(seed) {
   const n = noise(seed + 303);
   const shift = [.94, 2.39];
   function edge(x, z) {
-    const across = (x - .79 * (z - 5.02)) / .68, along = (z - 6.01) / 1.46;
-    return across * across + along ** 4 - 1 + .18 * n(4 * x, 5 * z) + .13 * n(9 * x, 12 * z);
+    const across = (x - .79 * (z - 5.02) - .065 * n(z * 1.9, 3)) /
+        (.612 + .109 * n(1.5 * z, 9) + .04 * n(z * 6, 3)),
+      along = (z - 6.01) / 1.46;
+    return across * across + along ** 4 - 1 + .34 * n(3.4 * x, 3.2 * z) + .24 * n(7 * x, 8 * z);
   }
   const bedding = (x, z) => .79 * x - .34 * z + .075 * n(.87 * x, .63 * z) + .019 * n(3 * x, 1.64 * z);
   function height(x, z) {
@@ -17,7 +19,12 @@ export function bluff(seed) {
     const crack = .12 * n(x * 1.3, z * .83) + .058 * n(x * 2.7, 2.2 * z) + grain;
     const u = .624 * z - 4.26 - x + .231 * n(z * .76, x * .5) + .092 * n(x * 3, z * 2.13) +
       .09 * n(z * 6.2, x * 5.83);
-    const top = .94 + .084 * (z - 10) - .053 * x + .17 * n(x * .38, z * .55) + .06 * n(x * .73, z * 1.31) +
+    // A shallow break in the cap runs across the strike, dying out
+    // before the line of resting birds.
+    const scarp = z + .29 * x - 6.46 + .42 * n(x * .33, z * .45);
+    const drop = .105 * (1 - Math.tanh(scarp / .73));
+    const top = .94 - drop + .084 * (z - 10) - .053 * x + .17 * n(x * .38, z * .55) +
+      .06 * n(x * .73, z * 1.31) +
       .035 * n(x * 2, z * 2) + grain;
     const face = Math.min(
       top,
@@ -48,9 +55,9 @@ export function bluff(seed) {
     );
     const d = edge(x, z);
     if (d > .32) return base;
-    const stone = .154 * clamp(1 - ((x - .36) / .29) ** 2 - ((z - 5.21) / .31) ** 2);
+    const stone = .189 * clamp(1 - ((x + .026) / .29) ** 2 - ((z - 5.22) / .22) ** 2);
     const floor = Math.max(.30 * d, -.182 + joint + .032 * n(x * 4, z * 3) + stone);
-    return mix(floor, Math.max(base, .034), clamp(d / .32));
+    return mix(floor, Math.max(base, .061 + joint * .35), clamp(d / .32));
   }
   return { n, edge, shift, height, material: bedding, inclined: true };
 }
@@ -73,11 +80,25 @@ export function headland({ seed, member, point, limb, range, rng }) {
   for (let x = -3.8; x < 1.35; x += range(.188, .423)) {
     const z = range(9.39, 9.94);
     const y = shore.height(x, z) + .027;
-    const r = range(.077, .107), d = rng() < .72 ? 1 : -1;
-    limb(x, y - .018, x, y + r, z, .006, .007, -.55, 0, 0, 0);
+    const r = range(.086, .135), d = rng() < .72 ? 1 : -1;
+    limb(x, y - .039, x, y + r, z, .007, .009, -.55, 0, 0, 0);
     oval(x, y + r, z, r, r * .5, .18 * d, 4.1);
     oval(x - .23 * r * d, y + r, z - .003, r * .95, r * .33, .24 * d, range(3, 3.55));
-    oval(x + .72 * d * r, y + range(1.3, 1.79) * r, z - .004, .32 * r, .33 * r, 0, 4.3);
+    const crown = y + range(1.3, 1.75) * r;
+    oval(x + .72 * d * r, crown, z - .004, .32 * r, .37 * r, 0, 4.3);
+    limb(
+      x + .93 * d * r,
+      crown,
+      x + 1.34 * d * r,
+      crown - .04 * r,
+      z - .006,
+      .086 * r,
+      .012 * r,
+      3.26,
+      0,
+      0,
+      0,
+    );
   }
   for (let i = 0; i < 122; i++) {
     const x = range(-.026, 3.84);
@@ -85,7 +106,9 @@ export function headland({ seed, member, point, limb, range, rng }) {
     const y = shore.height(x, z) - .055;
     const h = range(.16, .405) * (.9 + .38 * shore.n(x * 2, z * 1.78));
     const trunk = member(0, 0, x, y + h * .54, z, .15, range(1.26, 1.8), .023);
-    const gray = rng() < .29, blooming = !gray && rng() < .61;
+    // Variation in rooting pockets leaves both bare and flowering clumps.
+    const pockets = shore.n(x * 1.7, z * 1.4);
+    const gray = rng() < .29, blooming = !gray && rng() < .32 + .39 * pockets;
     for (let j = 0; j < 11; j++) {
       const dx = range(-.74, .74) * h, dy = h * (1.06 - .43 * Math.abs(dx) / h) * range(.63, 1.23);
       const tip = member(trunk, .73, x + dx, y + dy, z, .024, range(2, 3.3), .006);
@@ -106,11 +129,11 @@ export function headland({ seed, member, point, limb, range, rng }) {
       if (blooming && rng() < .57) {
         const petals = Math.ceil(range(2, 6));
         for (let k = 0; k < petals; k++) {
-          const q = range(.009, .023);
+          const q = range(.007, .023) * (.92 + .28 * pockets);
           oval(
             x + dx + range(-.048, .048),
             y + dy + range(-.029, .045),
-            z - .10,
+            z - range(.03, .091),
             q,
             q * .76,
             .23,

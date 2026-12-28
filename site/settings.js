@@ -57,6 +57,7 @@ export function settingsFrom(profile = getProfile(), query = new URLSearchParams
       query.has('studio') ? 'overlap' : profile.reach ?? 'square',
     ),
     raking: num('rake', 1, [0, 10]),
+    prime: num('prime', profile.prime ?? 0, [0, 50]),
     studioTemperature: num('room', 19, [0, 40]),
     weatherModel: select('air', ['historical', 'coupled'], query.has('studio') ? 'coupled' : 'historical'),
   };

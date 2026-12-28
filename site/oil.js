@@ -1,33 +1,34 @@
-import { Film, oil, stride } from './paint.js';
+import { Film, oil, stride, whiteDemand } from './paint.js';
 import { clamp } from './math.js';
 
 // Studio estimates in palette order. Ratios relative to the historical 140 s.
 // Oil demand is the volume of binder per pigment volume in fresh paint.
 export const drying = [.68, 1.95, 1.15, .81, 1.8, .86, 1.3, 1.04];
-export const demand = [.44, .92, .42, .61, .96, .58, .78, .64];
+export const demand = [whiteDemand, .92, .42, .61, .96, .58, .78, .64];
 
 // The working surface. A layer is a local mobile mixture over an ordered diffuse backing.
 // Temperature is a condition of the studio, in degrees Celsius.
 export class Oil extends Film {
-  constructor(w, h, mode, budget, temperature = 19) {
-    super(w, h, mode, budget);
+  constructor(w, h, mode, budget, temperature = 19, prime = 0) {
+    super(w, h, mode, budget, prime);
     this.temperature = temperature;
     this.thermal = 2 ** ((20 - temperature) / 12);
     this.height = new Float32Array(this.n);
     this.rate = new Float64Array(this.n);
     this.lastSet = new Float64Array(this.n).fill(-Infinity);
     this.lastMove = new Float64Array(this.n).fill(-Infinity);
-    this.drySpots = 0;
+    this.resetRelief();
+  }
+  resetRelief() {
+    this.height.set(this.dry);
+    this.rate.fill(0);
+    this.lastMove.fill(-Infinity);
+    this.lastSet.fill(this.dry[0] > 0 ? 0 : -Infinity);
+    this.drySpots = this.dry[0] > 0 ? this.n : 0;
   }
   clear() {
     super.clear();
-    if (this.height) {
-      this.height.fill(0);
-      this.rate.fill(0);
-      this.lastMove.fill(-Infinity);
-      this.lastSet.fill(-Infinity);
-      this.drySpots = 0;
-    }
+    if (this.height) this.resetRelief();
   }
   // Recompute chemistry only on changed mixtures. height is in 50 μm coats,
   // including set material. Never use the clipped historical alpha to infer relief.

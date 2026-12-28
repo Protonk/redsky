@@ -60,6 +60,9 @@ out vec4 frag;
 uniform bool wood;
 uniform sampler3D detail;
 uniform sampler2D sky;
+#ifdef LEDGE
+uniform float eye;
+#endif
 #ifdef ISLAND
 uniform sampler2D solarPath, shadowMap;
 float shadeAt(vec2 uv,float height){
@@ -75,12 +78,13 @@ void main(){
   vec3 fog=texture(sky,vec2(.5+p.x/(3.2*p.z),.015)).rgb;
   vec3 L;
 #ifdef LEDGE
+  if(eye<0. && p.y<=0.)discard;
   vec3 skyLight=overcast();
   t=0.; // Integrate the actual view path once in the water pass.
   if(wood){
     vec3 albedo;
     if(pigment>=3.)albedo=vec3(.016,.014,.019)+vec3(.37)*pow(pigment-3.,2.);
-    else if(pigment>2.)albedo=vec3(.68,.29,.002)*(.55+pigment-2.);
+    else if(pigment>2.)albedo=vec3(.56,.255,.009)*(.31+pigment-2.);
     else if(pigment<-1.)albedo=vec3(.076,.067,.043)*pow(-pigment-1.,1.5);
     else if(pigment<0.)albedo=vec3(.055,.032,.019)*(-pigment);
     else albedo=vec3(.036,.057,.006)*pow(pigment,1.65);
@@ -90,10 +94,16 @@ void main(){
     float grain=texture(detail,p*.29).r;
     float fleck=texture(detail,p*.14).r;
     float soil=smoothstep(.66,.91,p.y-.092*p.z+.91+.14*fleck)*smoothstep(.47,.95,a.y);
+    float inland=.624*p.z-4.26-p.x;
+    float earthDepth=smoothstep(.18,.57,inland+.18*fleck);
+    soil=max(soil,earthDepth*smoothstep(.28,.72,a.y));
     float grit=texture(detail,p*.042).r+.31*grain+.34*fleck;
     vec3 earth=vec3(.143,.076,.04)*(.16+.58*grit);
     float oxide=texture(detail,p*.018).r;
     earth*=.39+.91*oxide+.24*grain;
+    float cap=p.y-.084*(p.z-10.)+.053*p.x;
+    earth*=mix(1.,.61+.61*smoothstep(.64,1.02,cap),earthDepth);
+    earth*=1.+.55*a.z*earthDepth;
     vec3 rock=shale(p,pigment);
     rock*=.31+1.16*oxide+.23*fleck;
     float seam=texture(detail,vec3(p.x*.015,(p.y-pigment)*.18,.02*p.z)).r;

@@ -12,7 +12,10 @@ export const extinction = .15; // m²/g, geometric optics for 10 µm water drops
 // drier air above. Continue the exponential above the texture in GLSL.
 export function liquid(y, fraction) {
   const cloud = 1 - Math.exp(-Math.max(0, y - 7) / 39);
-  return (.033 + .103 * cloud + (.026 + .39 * cloud) * fraction) *
+  // A second, shallow maximum over cold water in the wettest parcels.
+  // It can obscure the distant surface while overhead weather differs.
+  const low = .055 * (1 - cloud) ** 3 * fraction ** 2;
+  return (.033 + low + .081 * cloud + (.018 + .69 * cloud) * fraction) *
     Math.exp(-Math.max(0, y - 62) / 54);
 }
 
@@ -36,7 +39,7 @@ export class MarineLayer {
     const X = x - this.travel[2 * j] / spacing, Z = z - this.travel[2 * j + 1] / spacing;
     const broad = n(X / 4.8 + .18 * j, Z / 4.3 - .13 * j);
     const eddy = n(X / 1.7 - .34 * j, Z / 1.6 + .26 * j);
-    return clamp(.46 + .64 * broad + .36 * eddy + air.forcing.humidity);
+    return clamp(.32 + 1.23 * broad + .48 * eddy + air.forcing.humidity);
   }
   step(air) {
     const { a, b } = this;
