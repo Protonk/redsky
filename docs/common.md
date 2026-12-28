@@ -1,10 +1,12 @@
 # One instrument, four mornings
 
-[See the paintings together](https://protonk.github.io/redsky/paintings/) · [The audit](dependencies.md) · [Repeat a sitting](studio.md)
+[See the paintings together](https://protonk.github.io/redsky/paintings/) · [The audit](dependencies.md) · [Repeat a sitting](studio.md) · [Light from the beach](return.md)
+
+These stills record the first shared instrument. The [next sitting](return.md) follows light from the beach into the grove and compares all four again.
 
 Look just above the left side of Flor’s beach. The island still has a peak in the middle column. In the last column I can barely make out where it was. We can now ask two separate questions. How much contrast survived the trip through the air? What did the hand do with what arrived?
 
-| Seat | Earlier oil | Present light | Present oil |
+| Seat | Earlier oil | Shared light | Shared oil |
 |---|---|---|---|
 | [Firline](https://protonk.github.io/redsky/paintings/firline/) | ![Earlier painting](stills/instruments/firline-public.jpg) | ![Incident image](stills/common/firline-raw.jpg) | ![Common oil film](stills/common/firline-oil.jpg) |
 | [Monkey’s birthday](https://protonk.github.io/redsky/paintings/monkeys-birthday/) | ![Earlier painting](stills/instruments/monkeys-birthday-public.jpg) | ![Incident image](stills/common/monkeys-birthday-raw.jpg) | ![Common oil film](stills/common/monkeys-birthday-oil.jpg) |
@@ -96,11 +98,11 @@ All four run the same Sun, direct and diffuse occlusion, solid and mirror passes
 
 In a [12 s check on The Ledge](../experiments/veil.cjs) the largest transmission on three horizon rays was 0.0000098. After removing each row’s mean, the median temporal span of 27 sky patches in the diffuse paint was 1.41 counts out of 255. This checks for small changes under opaque fog. It says little about a long sitting.
 
-The shadow maps follow the clearance of the eye over nearby ground. They have finite reach. The mirror has one depth per direction, corrects parallax once and uses a representative air path for the spread of reflected directions. The low-air source, the continuation beyond the chart, diffuse sky sampling and the three colour bands are approximations. The reference view and the ray readout remain available in [the studio](studio.md#time-and-light).
+One shadow map follows the clearance of the eye over nearby ground. Another covers the projection of the standing geometry. Both have finite reach. A [survey of light leaving the ground](return.md) supplies a single diffuse bounce through four layers of moving plant matter. The mirror has one depth per direction, corrects parallax once and uses a representative air path for the spread of reflected directions. The low-air source, the continuation beyond the chart, diffuse sky sampling and the three colour bands are approximations. The reference view and the ray readout remain available in [the studio](studio.md#time-and-light).
 
 ### Oil
 
-[Instrument 3](../site/instrument.js) gives every public host B, the following hand, overlapping brush territories, 171 wells, the oil film at 19 °C and 5 µm of set flake white with binder. A site occupies 1 mm². There are 384 along the long side, equivalent to 2.5 pixels per site at 960 pixels. The display can have more pixels without buying more paint. Rotation starts a new canvas at the current time.
+[Instrument 5](../site/instrument.js) gives every public host B, the following hand, overlapping brush territories, 171 wells, the oil film at 19 °C and 5 µm of set flake white with binder. A site occupies 1 mm². There are 384 along the long side, equivalent to 2.5 pixels per site at 960 pixels. The display can have more pixels without buying more paint. Rotation starts a new canvas at the current time.
 
 Only the linear image, its dimensions, paint interval and preparation stage cross the easel. The meter measures the geometric mean luminance M with a small floor and uses exposure `0.20 × (M / 0.001)^0.25 / M`. Four stops of input difference retain one stop before tone mapping. Adaptation is instant. The [preparation](../site/studio.js) includes rests of 344, 182 and 78 paint seconds. The oil’s drying, pickup, return and burial proceed through the same code everywhere. Old bookmarks are rejected. Historical brushes and clocks are explicit study choices. The original Clearing crop retains its [earlier source](https://github.com/Protonk/redsky/tree/19e4767) for pixel verification.
 
@@ -113,6 +115,7 @@ deno task style
 node experiments/boundaries.mjs
 node experiments/shared.mjs
 node experiments/pages.mjs
+node experiments/return.cjs
 node experiments/instruments.cjs --strict
 ENGINE=chromium node experiments/instruments.cjs --strict
 node experiments/entrance.cjs
@@ -121,8 +124,8 @@ ENGINE=chromium node experiments/entrance.cjs
 
 * [Boundaries](../experiments/boundaries.mjs) checks resolved module edges, publishing fields, reasons, aliases and the slopes of a neutral plane. [Fields](../experiments/shared.mjs) holds forcing fixed across the four models, crosses an air update in both solvers and checks the basins. The page generator refuses stale HTML.
 * [Replay](../experiments/instruments.cjs) first intercepts the settings requested by Figure 1, the collection, each note and each full view. With the real renderer it takes five preparations and three later exposures from each actual public constructor at 257 × 161. Each of the four recipients sees the exact same eight arrays for that source. The test checks the samples, meter, height, directions, wet and set ingredients, wells, charges, action history, ledger and displayed pixels at every step. It also turns the canvas and replays the resulting bookmark.
-* The same test reads the shader sources attached to the linked programs. It reruns each set over one neutral shore, including the bed, and compares nine buffers. It checks the zero-droplet limit, a dark source, a change in fog, an offscreen beam on land and an isolated glint. Deliberate errors include a private gain, a second hand, a changed fetch, a missing reason and a concealed cloud multiplier.
-* The check demands equality **within** one engine. At this sitting WebKit counted 89,475 strokes on the Firline history and Chromium counted 89,309. Every recipient in the same engine agreed. The [route walkthrough](../experiments/entrance.cjs) uses Metal for headless Chromium on macOS. SwiftShader passed the small replay but exceeded a 30 s click timeout on the full four-canvas collection here. Use `SOFTWARE=1 ENGINE=chromium` to try that walk. Phone tests resize a browser viewport and rotate it. Native phone throughput remains unmeasured.
+* The same test reads the shader sources attached to the linked programs. It reruns each set over one neutral shore, including the bed, and compares twelve buffers. It checks the extent of the shadows, the area carried by the moving layers, and the light returned by white, dark, shaded and submerged surfaces. It checks the zero-droplet limit, a dark source, a change in fog, an offscreen beam on land and an isolated glint. Deliberate errors include a private gain, a second hand, a changed fetch, a missing reason and a concealed cloud multiplier.
+* The check demands equality **within** one engine. With instrument 5 WebKit counted 89,002 strokes on the Firline history and Chromium counted 89,191. Every recipient in the same engine agreed. The [route walkthrough](../experiments/entrance.cjs) uses Metal for headless Chromium on macOS. SwiftShader passed the small replay but exceeded a 30 s click timeout on the full four-canvas collection here. Use `SOFTWARE=1 ENGINE=chromium` to try that walk. Phone tests resize a browser viewport and rotate it. Native phone throughput remains unmeasured.
 
 A human still needs to judge whether a claimed material is defensible and what was lost. A passing test cannot do that.
 
