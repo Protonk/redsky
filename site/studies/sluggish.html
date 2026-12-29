@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sluggish light · Red Sky</title>
+<meta name="description" content="Follow fifty seconds of fog light through a cross section of the tide pool at The Ledge.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./studio.css">
+<style>
+  header{padding-bottom:1.3rem}
+  #section{background:#101925;cursor:crosshair;touch-action:pan-y}
+  #section:focus-visible{outline:2px solid var(--umber);outline-offset:3px}
+  .sight{width:19px;height:19px;filter:drop-shadow(0 0 1px #070f16) drop-shadow(0 0 1px #070f16)}
+  .sight:before{top:9px}
+  .sight:after{left:9px}
+  .controls{justify-content:space-between;margin:.8rem 0}
+  .controls .slider{min-width:100px}
+  .controls input{margin:.5rem 0}
+  #play{width:5.2em;background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  #clock{font:1.13em Georgia,serif;font-variant-numeric:tabular-nums;min-width:3.35em}
+  #layers{margin-top:1.4rem;padding-top:1.15rem;border-top:1px solid var(--line)}
+  #sample{display:flex;gap:1.8em;align-items:center;margin-top:1.25em}
+  #rose{width:min(26%,170px)}
+  #sample h2{font-size:1.55rem;margin:.2em 0}
+  #sample p{margin:.4rem 0}
+  #place{position:relative}
+  #place img{aspect-ratio:8/5}
+  #place svg{position:absolute;top:0;left:0;width:100%}
+  .grid{gap:2rem;align-items:center}
+  table{margin:1em 0}
+  #events{margin-bottom:.75em}
+  #events td{font-size:1.1em}
+  #events th:nth-child(2){color:#9e4028}
+  #events th:nth-child(3){color:#476448}
+  #events th:nth-child(4){color:#29587f}
+  #status{font:15px system-ui,sans-serif}
+  @media(max-width:730px){
+    .controls{font-size:14px;gap:.55rem}
+    #layers{justify-content:flex-start;gap:.8rem 1.1rem}
+    .controls label{gap:.43em}
+    #sample{gap:1em}
+    #sample h2{font-size:1.3rem}
+    #rose{width:28%}
+    .grid{grid-template-columns:1fr;gap:0}
+    #events td{font-size:1em}
+  }
+  @media(max-width:520px){
+    .controls .slider{order:-1;flex-basis:100%}
+    #sample{align-items:flex-start}
+    #sample p{font-size:13px}
+    #layers label{width:100%;justify-content:space-between}
+    #layers select{width:72%}
+    .small{font-size:13px}
+    #events tr>*:first-child{max-width:8em}
+    #events{font-size:12px}
+  }
+</style>
+</head>
+<body>
+<header><a href="../">Red Sky</a> / <a href="./#sluggish">Studies</a></header>
+<main>
+<div class="tag">Study VI &nbsp; / &nbsp; The Ledge</div>
+<h1>Sluggish light</h1>
+<p>Give the pool fifty seconds of light from the fog. Close the sky. How long will the stone go on sending light back?</p>
+<p id="status" role="status">Taking a section through the pool…</p>
+<noscript>This study needs JavaScript.</noscript>
+<div id="desk" hidden>
+<figure>
+  <div class="aim">
+    <canvas id="section" width="1536" height="384" tabindex="0" aria-label="Light in a vertical section of the pool. Choose a cell by touch or with the arrow keys." aria-describedby="placeName reading"></canvas>
+    <span class="sight" aria-hidden="true" id="cursor"></span>
+  </div>
+  <figcaption>1.60 m across and 40 cm high. The fine line marks the water. The light in each square travels between neighbours. The stone is hatched.</figcaption>
+</figure>
+<div class="controls">
+  <button id="play">Play</button>
+  <button id="start">Rewind</button>
+  <label class="slider"><input aria-label="Elapsed time" id="time" type="range" min="0" max="192" step="1" value="48"><output id="clock" for="time"></output></label>
+  <select id="rate" aria-label="Playback speed"><option value="1">1×</option><option value="10">10×</option><option value="30" selected>30×</option><option value="60">60×</option></select>
+</div>
+<div class="controls" id="layers">
+  <label>Show <select id="layer"><option value="all">All light</option><option value="first">Before stone</option><option value="rock">After stone</option><option value="under">Reflected from below</option></select></label>
+  <label>Bed <select id="stone"><option value="shale">Shale</option><option value="grey">Greyscale shale</option></select></label>
+  <label>Loss <select id="loss"><option value="clear">Pure water</option><option value="pool">As in the pool</option></select></label>
+</div>
+<div id="sample">
+  <canvas id="rose" width="360" height="360" aria-label="Direction of travel at the selected square"></canvas>
+  <div>
+    <div class="tag">At the cross</div>
+    <h2 id="placeName"></h2>
+    <p id="reading" class="small"></p>
+    <p class="small">Pick a square or use the arrow keys. The area of each wedge shows the share travelling that way. The reading gives mean energy per band and square metre. Both diagrams follow the selected light.</p>
+  </div>
+</div>
+<section>
+  <div class="tag">All light &nbsp; / &nbsp; Since the opening</div>
+  <h2>Up through the water</h2>
+  <p>The sky gives us more blue than red. Compare what gets back into the air over shale and over grey stone.</p>
+  <table id="events">
+    <thead><tr><th>Relative energy</th><th>Red</th><th>Green</th><th>Blue</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="small">The last row is part of the one above it. That light met the water surface from below, turned back down, reached stone again and eventually crossed into the air.</p>
+  <details>
+    <summary>Account for the exposure</summary>
+    <table id="ledger"><thead><tr><th>Relative energy</th><th>Red</th><th>Green</th><th>Blue</th></tr></thead><tbody></tbody></table>
+    <p class="small">What has left through the top includes reflections from the outside of the pool. The upward counts above are observations inside the section. Adding them to the losses would count the same light twice.</p>
+  </details>
+</section>
+</div>
+<section class="grid">
+  <figure>
+    <div id="place">
+      <img src="../the-ledge.jpg" alt="The Ledge with a fine mark across the pool just above a submerged stone." width="1440" height="900">
+      <svg viewBox="0 0 1440 900" aria-hidden="true"><path d="M611 550v32m0-16h268m0-16v32" fill="none" stroke="#192e3a" stroke-width="10"/><path d="M611 550v32m0-16h268m0-16v32" fill="none" stroke="#fff8dd" stroke-width="5"/></svg>
+    </div>
+    <figcaption>The cut across <a href="../the-ledge/">The Ledge</a>.</figcaption>
+  </figure>
+  <div>
+    <h2>One moment of fog</h2>
+    <p>Hold the morning still. Let light move a millimetre and a quarter each second in air, a little less in water.</p>
+    <p class="small">The pool supplies the bed, its colours and the slope of the surface. We keep the waterline level. Light travels in 32 directions. Each band loses a different share in the water. All three bend alike.</p>
+    <p class="small">The section shows energy on a fixed compressed scale. During play we interpolate between steps of 6¼ seconds. The paintings still use the view from the seat.</p>
+  </div>
+</section>
+</main>
+<footer><a href="./#sluggish">All studies</a> · <a href="https://github.com/Protonk/redsky/blob/main/docs/sluggish.md">The calculation and its limits</a></footer>
+<script type="module">import './sluggish.js'</script>
+</body>
+</html>

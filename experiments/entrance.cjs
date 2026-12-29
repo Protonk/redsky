@@ -86,6 +86,7 @@ async function visit(b, width, height, js = true) {
         ['light', 'light'],
         ['hand', 'clearing'],
         ['return', 'sitting'],
+        ['sluggish', 'sluggish'],
       ]
     ) {
       await follow('#' + id + ' figure a', 'studies/' + file + '.html');

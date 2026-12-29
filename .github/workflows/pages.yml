@@ -43,6 +43,8 @@ jobs:
         run: node experiments/soundings.cjs firline
       - if: matrix.suite == 'paintings'
         run: node experiments/section-sky.cjs
+      - if: matrix.suite == 'paintings'
+        run: node experiments/sluggish.cjs
       - if: matrix.suite == 'sitting'
         run: node experiments/sitting-return.cjs flor
 
