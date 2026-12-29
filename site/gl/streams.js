@@ -17,7 +17,7 @@ vec4 slab(float optical,float mu){
   float p=.5*(1.+gDrop*min(1.,2.*mu)),q=1.-p;
   float f=mu*omega/(1.-kFlux*kFlux*mu*mu);
   float d=-f*((1.+aFlux*mu)*p+bFlux*mu*q);
-  float u=f*((1.-aFlux*mu)*q+bFlux*mu*p);
+  float u=f*((1.-aFlux*mu)*q-bFlux*mu*p);
   float t=exp(-optical/mu);
   return vec4(tr,r,max(0.,d*(t-tr)-r*u*t),max(0.,u*(1.-tr*t)-r*d));
 }

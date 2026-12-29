@@ -24,7 +24,7 @@ jobs:
     timeout-minutes: 15
     strategy:
       matrix:
-        suite: [paintings, sitting, direction]
+        suite: [paintings, sitting, direction, observers]
     env:
       ENGINE: chromium
     steps:
@@ -39,6 +39,8 @@ jobs:
       - if: matrix.suite == 'paintings'
         run: node experiments/instruments.cjs --strict
       - run: node experiments/pages.mjs
+      - if: matrix.suite == 'observers'
+        run: node experiments/opposite.cjs
       - if: matrix.suite == 'paintings'
         run: node experiments/soundings.cjs firline
       - if: matrix.suite == 'paintings'
@@ -70,6 +72,7 @@ jobs:
       - run: node experiments/soundings.mjs
       - run: node experiments/precision.mjs
       - run: node experiments/shared.mjs
+      - run: node experiments/inshore.mjs
       - run: node experiments/refraction.mjs
       - run: node experiments/light-field.mjs
       - run: node experiments/aperture.mjs

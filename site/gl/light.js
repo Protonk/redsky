@@ -5,6 +5,7 @@ uniform vec3 sun;
 uniform float irradiance;
 uniform float haze;
 uniform bool hemisphere;
+uniform float facing;
 uniform sampler2D columns, clearLight;
 const float R=6371.;
 const vec3 beta=vec3(.0058,.0135,.0331);
@@ -20,9 +21,9 @@ vec3 skyDir(vec2 st){
     float a=6.28318530718*(st.x-.5),r=sqrt(max(0.,1.-st.y*st.y));
     return vec3(r*sin(a),st.y,r*cos(a));
   }
-  return normalize(vec3((st.x-.5)*3.2,1.54*st.y,1));
+  return normalize(vec3((st.x-.5)*3.2*facing,1.54*st.y,facing));
 }
-vec2 address(vec3 d){return vec2(.5,0)+d.xy/max(.01,d.z)/vec2(3.2,1.54);}
+vec2 address(vec3 d){return vec2(.5,0)+vec2(d.x*facing,d.y)/max(.01,d.z*facing)/vec2(3.2,1.54);}
 float phase(float g,float c){
   return .07958*(1.-g*g)/pow(max(.001,1.+g*g-2.*g*c),1.5);
 }

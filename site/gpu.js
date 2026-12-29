@@ -87,7 +87,8 @@ export class GPU {
   bind(tex) {
     const g = this.gl;
     g.bindFramebuffer(g.FRAMEBUFFER, tex?.fbo ?? null);
-    g.viewport(0, 0, tex?.w ?? g.canvas.width, tex?.h ?? g.canvas.height);
+    if (!tex && this.viewport) g.viewport(...this.viewport);
+    else g.viewport(0, 0, tex?.w ?? g.canvas.width, tex?.h ?? g.canvas.height);
   }
   draw(program, target, uniforms, geometry) {
     const g = this.gl;

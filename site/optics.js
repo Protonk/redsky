@@ -129,6 +129,8 @@ export class Optics {
       hasPool: !!world.pool,
       hasFog: !!world.fog,
       hemisphere: false,
+      station: [0, 0],
+      facing: 1,
       clearDome: gpu.target(48, 12, precision),
       dome: gpu.target(48, 12, precision),
       domeMean: gpu.target(1, 1, precision),
@@ -214,20 +216,13 @@ export class Optics {
     gpu.upload(env.plantArea, this.columns(this.joints));
     g.enable(g.DEPTH_TEST);
     g.depthFunc(g.LEQUAL);
-    const geometry = (program, target, pass, clear, mesh = this.limbs.all) => {
-      gpu.bind(target);
-      g.clearColor(clear, 0, 0, target === env.groundLight ? -600 : 0);
-      g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
-      gpu.draw(program, target, { ...pass, mesh: false }, this.terrain);
-      gpu.draw(program, target, { ...pass, mesh: true }, mesh);
-    };
-    geometry(this.cast, env.shadowMap, env, -600);
-    geometry(this.cast, env.outerShadow, { ...env, shadowFrame: env.outerFrame }, -600);
-    geometry(this.cast, env.overhead, { ...env, sun: [0, 1, 0] }, -600, this.limbs.ground);
+    this.geometry(this.cast, env.shadowMap, env, -600);
+    this.geometry(this.cast, env.outerShadow, { ...env, shadowFrame: env.outerFrame }, -600);
+    this.geometry(this.cast, env.overhead, { ...env, sun: [0, 1, 0] }, -600, this.limbs.ground);
     // First illuminate the shore with no surveyed return. Re-inject the
     // escaping light into the column for one further ground encounter.
     // Rebuild from scratch at every exposure, even on a frozen clock.
-    geometry(
+    this.geometry(
       this.ground,
       env.groundLight,
       { ...env, upward: env.black, fromAbove: true },
@@ -238,11 +233,49 @@ export class Optics {
     gpu.draw(this.lift, env.upward, env);
     gpu.draw(this.fogSky, env.sky, env);
     g.enable(g.DEPTH_TEST);
-    if (env.hasFog) geometry(this.ground, env.groundLight, { ...env, fromAbove: true }, 0, this.limbs.ground);
-    geometry(this.land, env.land, env, 0);
-    geometry(this.land, env.mirror, { ...env, eye: -env.eye, center: [env.center[0], 1 - env.center[1]] }, 0);
+    if (env.hasFog) {
+      this.geometry(this.ground, env.groundLight, { ...env, fromAbove: true }, 0, this.limbs.ground);
+    }
+    return this.observe(env, this.light);
+  }
+  geometry(program, target, pass, clear, mesh = this.limbs.all) {
+    const { env, gpu } = this, g = gpu.gl;
+    gpu.bind(target);
+    g.clearColor(clear, 0, 0, target === env.groundLight ? -600 : 0);
+    g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
+    gpu.draw(program, target, { ...pass, mesh: false }, this.terrain);
+    gpu.draw(program, target, { ...pass, mesh: true }, mesh);
+  }
+  observe(env, light) {
+    const { gpu } = this, g = gpu.gl;
+    g.enable(g.DEPTH_TEST);
+    g.depthFunc(g.LEQUAL);
+    this.geometry(this.land, env.land, env, 0);
+    this.geometry(this.land, env.mirror, {
+      ...env,
+      eye: -env.eye,
+      center: [env.center[0], 1 - env.center[1]],
+    }, 0);
     g.disable(g.DEPTH_TEST);
-    return this.waterPass();
+    gpu.draw(this.view, light, env);
+    return light;
+  }
+  // Call after render. Only the view-dependent projections are replaced.
+  // Both observers share the irradiance, weather, pool, shadows and return.
+  other(camera) {
+    const { gpu, env } = this;
+    const { w, h, fmt } = this.light;
+    const targets = this.targets ??= {
+      land: gpu.target(w, h, fmt, true),
+      mirror: gpu.target(w, h, fmt, true),
+      clearLight: gpu.target(env.clearLight.w, env.clearLight.h, fmt),
+      upper: gpu.target(env.upper.w, env.upper.h, fmt),
+      light: gpu.target(w, h, fmt),
+    };
+    const view = { ...env, ...targets, ...camera };
+    gpu.draw(this.clear, view.clearLight, view);
+    gpu.draw(this.cloud, view.upper, view);
+    return this.observe(view, targets.light);
   }
   uploadPool(p) {
     if (!p) return;

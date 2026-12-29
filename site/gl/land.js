@@ -8,7 +8,8 @@ import { canopy, movement } from './canopy.js';
 export const landVertex = `#version 300 es
 precision highp float;
 precision highp sampler2D;
-uniform vec2 size,center;
+uniform vec2 size,center,station;
+uniform float facing;
 uniform vec3 sun;
 uniform vec4 shadowFrame, groundFrame;
 uniform float eye;
@@ -42,8 +43,9 @@ void main(){
     gl_Position=vec4((p.xz-groundFrame.xy)/groundFrame.z,-(p.y-groundFrame.w)/(6.*groundFrame.z),1.);
     return;
   }
-  vec2 screen=vec2(p.x,p.y-eye)/size;
-  gl_Position=vec4(2.*screen+(center*2.-1.)*p.z,p.z-.24,p.z);
+  vec2 view=(p.xz-station)*facing;
+  vec2 screen=vec2(view.x,p.y-eye)/size;
+  gl_Position=vec4(2.*screen+(center*2.-1.)*view.y,view.y-.24,view.y);
 #endif
 }`;
 
@@ -174,6 +176,7 @@ vec3 lowerLight(vec3 origin,vec3 a,float thin){
 }`;
 
 export const landFragment = illumination + gather + `
+uniform vec2 station;
 void main(){
   vec3 a=facet();
   if(eye<0. && p.y<=seaLevel)discard;
@@ -182,7 +185,7 @@ void main(){
   vec3 light=incident(a,material.a,ambient)+lowerLight(p,a,material.a);
   vec3 L=wetGrain(material.rgb,wet)*light;
   L+=wet*ambient*.054*pow(max(0.,a.y),6.);
-  frag=vec4(L,p.z);
+  frag=vec4(L,(p.z-station.y)*facing);
 }`;
 
 // Integrate the actual upper surfaces over a small footprint before

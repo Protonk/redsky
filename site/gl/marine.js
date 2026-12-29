@@ -98,10 +98,11 @@ vec4 toSurface(vec3 origin,vec3 ray,float distanceM){
 
 export const fogSky = header + shared + `
 uniform float eye;
+uniform vec2 station;
 uniform sampler3D detail;
 ` + transport + `
 void main(){
-  vec4 path=airPath(vec3(0,eye,0),skyDir(uv),limit);
+  vec4 path=airPath(vec3(station.x,eye,station.y),skyDir(uv),limit);
   vec4 incident=texture(upper,uv);
   frag=vec4(path.rgb+path.a*incident.rgb,path.a*incident.a);
 }`;

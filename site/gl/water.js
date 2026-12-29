@@ -5,7 +5,8 @@ import { shared } from './light.js';
 import { coastal, transport } from './marine.js';
 
 export const water = header + shared + `
-uniform vec2 size, pixels,center;
+uniform vec2 size,pixels,center,station;
+
 uniform sampler2D sky, land, mirror, pool;
 uniform sampler3D detail;
 uniform vec4 waves[32], ripples[8];
@@ -24,6 +25,7 @@ vec4 grainData=vec4(0);
 vec4 surfaceData=vec4(0),reflectedData=vec4(0),throughData=vec4(0),hitData=vec4(0),entryData=vec4(0);
 #endif
 uniform float eye;
+vec3 observer(){return vec3(station.x,eye,station.y);}
 ` + transport + coastal + chart + `
 float rangeM=limit;
 #ifdef READ_RAY
@@ -32,14 +34,15 @@ vec3 sparkle=vec3(0.);
 #endif
 float slopeVariance=0.;
 vec3 environment(vec3 p,vec3 d){
-  vec2 slope=d.xy/max(.1,d.z);
+  vec2 view=(p.xz-station)*facing;
+  vec2 slope=vec2(d.x*facing,d.y)/max(.1,d.z*facing);
   // Start on the unrefracted mirror ray. Use the measured depth to
   // correct parallax from a tilted facet, rejecting hits behind it.
   vec2 origin=vec2(center.x,1.-center.y);
-  vec2 shift=p.xy+vec2(0.,eye)-slope*p.z;
-  vec2 st=origin+(slope+shift/max(8.,p.z))/size;
+  vec2 shift=vec2(view.x,p.y+eye)-slope*view.y;
+  vec2 st=origin+(slope+shift/max(8.,view.y))/size;
   vec4 trees=texture(mirror,st);
-  if(trees.a>p.z) {
+  if(trees.a>view.y) {
     st=origin+(slope+shift/trees.a)/size;
     trees=texture(mirror,st);
   }
@@ -60,7 +63,7 @@ vec3 environment(vec3 p,vec3 d){
     vec4 hit=texture(mirror,uvM);
     vec2 offset=vec2(max(.08,r.y),1.)*q*2.*sigma;
     skySum+=texture(upper,address(r)+offset/vec2(3.2,1.54)).rgb;
-    if(hit.a>p.z && all(greaterThan(uvM,vec2(.0))) && all(lessThan(uvM,vec2(1.)))){
+    if(hit.a>view.y && all(greaterThan(uvM,vec2(.0))) && all(lessThan(uvM,vec2(1.)))){
       hits+=hit;
       count+=1.;
     }
@@ -69,7 +72,7 @@ vec3 environment(vec3 p,vec3 d){
   vec3 reflected=path.rgb+path.a*skySum/float(rays);
   if(count>0.){
     hits/=count;
-    vec4 foot=toSurface(p,r,(hits.a-p.z)/max(.01,r.z));
+    vec4 foot=toSurface(p,r,(hits.a-view.y)/max(.01,r.z*facing));
     reflected=mix(reflected,foot.rgb+foot.a*hits.rgb,count/float(rays));
     path=mix(path,foot,count/float(rays));
   }
@@ -108,7 +111,7 @@ float bedDistance(vec3 p,vec3 ray){
   vec3 stone=texture(matter,chartAt(hit)).rgb;
   vec3 a=normalize(vec3(floor.y,1.,floor.z));
   vec3 env=overcast(p);
-  rangeM=length(p-vec3(0,eye,0));
+  rangeM=length(p-observer());
   vec3 beam=sunlight(p);
   vec2 ex=vec2(.08,0.);
   float lap=(gradient(p.xz+ex).x+gradient(p.xz+ex.yx).y-base.x-base.y)/.08;
@@ -148,7 +151,7 @@ vec3 openSea(vec3 d,vec3 dir,vec4 solid) {
   float footprint=z*z/(eye-seaLevel)*size.y/pixels.y;
   for(int i=0;i<32;i++){
     vec4 w=waves[i];
-    float a=dot(dir.xz*z,w.xy)+w.w;
+    float a=dot(station+dir.xz*z,w.xy)+w.w;
     float k=length(w.xy);
     float f=w.z*(1.-smoothstep(.61,5.2,k*footprint));
     variance+=.5*w.z*w.z;
@@ -159,7 +162,8 @@ vec3 openSea(vec3 d,vec3 dir,vec4 solid) {
   }
   z+=(h/dir.y);
   if(solid.a>.1 && solid.a<z)return solid.rgb;
-  vec3 p=vec3(dir.x*z,seaLevel+h,z);
+  vec3 p=observer()+dir*z;
+  p.y=seaLevel+h;
   rangeM=z*length(dir);
   // Residual roughness in the last retained octave.
   vec2 capillary=vec2(0);
@@ -183,7 +187,7 @@ vec3 openSea(vec3 d,vec3 dir,vec4 solid) {
   vec4 floor=texture(relief,st);
   // Continue the bottom beyond the sampled shore, fading out the last
   // measured material instead of extending the end row to the horizon.
-  float outside=max(0.,z-section(512.).x)+max(0.,depthChart.x-z);
+  float outside=max(0.,p.z-section(512.).x)+max(0.,depthChart.x-p.z);
   float depth=max(.0,p.y-floor.r)+.11*outside;
   vec3 bottom=texture(matter,st).rgb;
   float inward=1./max(.65,-refract(-sun,vec3(0.,1.,0.),1./1.333).y);
@@ -213,7 +217,7 @@ void main(){
 #else
   vec2 image=uv;
 #endif
-  vec3 dir=vec3((image-center)*size,1.);
+  vec3 dir=vec3((image-center)*size,1.)*vec3(facing,1.,facing);
   vec3 d=normalize(dir);
   vec4 solid=texture(land,image);
   vec3 L;
@@ -222,20 +226,20 @@ void main(){
     L=solid.a>.1 ? solid.rgb : texture(upper,address(d)).rgb;
   } else {
     float z=-eye/dir.y;
-    vec2 b=basin(dir.xz*z);
+    vec2 b=basin(station+dir.xz*z);
     bool nearPool=hasPool&&all(greaterThan(b,vec2(-.05)))&&all(lessThan(b,vec2(1.05)));
     if(nearPool){
       // Small-slope fixed point. The short band contributes to the
       // normal only. Compare visibility against the displaced surface.
-      for(int i=0;i<3;i++)z=(waterAt(dir.xz*z).r-eye)/dir.y;
-      b=basin(dir.xz*z);
+      for(int i=0;i<3;i++)z=(waterAt(station+dir.xz*z).r-eye)/dir.y;
+      b=basin(station+dir.xz*z);
     }
-    vec3 p=dir*z+vec3(0.,eye,0.);
+    vec3 p=dir*z+observer();
     if (solid.a>.1 && solid.a<z) L=solid.rgb;
     else if(nearPool&&all(greaterThan(b,vec2(0.)))&&all(lessThan(b,vec2(1.)))&&waterAt(p.xz).g>.012)L=tide(p,d);
     else L=openSea(d,dir,solid);
   }
-  vec4 path=rangeM==limit?airPath(vec3(0,eye,0),d,limit):toSurface(vec3(0,eye,0),d,rangeM);
+  vec4 path=rangeM==limit?airPath(observer(),d,limit):toSurface(observer(),d,rangeM);
   L=path.rgb+path.a*L;
 #ifdef READ_RAY
   int i=int(gl_FragCoord.x);

@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const { webkit, chromium } = require('playwright');
 
-async function inspect() {
+async function inspect(cases) {
   const { createPainting } = await import('/main.js');
   const { profiles } = await import('/profiles.js');
   const { settingsFrom } = await import('/settings.js');
@@ -211,6 +211,43 @@ async function inspect() {
   // Put one neutral material on the mesh, shore and submerged bed.
   // All programs are recompiled in one context over the SAME input buffers.
   const device = new GPU(document.createElement('canvas'));
+  // Move the cut through the same column, reconstruct both exterior
+  // faces from the two internal streams and check the shader against RK4.
+  const { streams } = await import('/gl/streams.js');
+  const { header } = await import('/gl/screen.js');
+  const cuts = device.program(
+    header + streams + `
+  uniform sampler2D trial;
+  void main(){
+    vec3 v=texelFetch(trial,ivec2(int(gl_FragCoord.x),0),0).xyz;
+    vec3 sky=vec3(1,0,0), floorIn=vec3(0,1,0), solar=vec3(0,0,1);
+    vec3 d,u,beam;
+    crossing(v.y,v.z,v.x,sky,floorIn,solar,d,u,beam);
+    vec4 top=slab(v.z,v.x),base=slab(v.y-v.z,v.x);
+    vec3 lower=base.x*d+base.y*floorIn+base.z*beam;
+    vec3 upper=top.x*u+top.y*sky+top.w*solar;
+    int row=int(gl_FragCoord.y);
+    frag=vec4(row==0?d:row==1?u:row==2?lower:upper,1.);
+  }`,
+  );
+  const trial = device.texture(
+    cases.length,
+    1,
+    new Float32Array(cases.flatMap((c) => [...c.args, 0])),
+    'RGBA32F',
+  );
+  const boundary = device.target(cases.length, 4, 'RGBA32F');
+  device.draw(cuts, boundary, { trial });
+  const measured = device.read(boundary);
+  let error = 0;
+  for (const [i, { expected }] of cases.entries()) {
+    for (const [j, rgb] of expected.entries()) {
+      for (let b = 0; b < 3; b++) {
+        error = Math.max(error, Math.abs(rgb[b] - measured[4 * (i + j * cases.length) + b]));
+      }
+    }
+  }
+  check(error < .00005, 'Displaced boundary ' + error);
   const fixed = group[0].app.world;
   const ground = fixed.terrain;
   ground.matter.fill(0);
@@ -405,7 +442,7 @@ async function inspect() {
   near(deep[3], 1, 'Water exit height');
   check(!device.gl.getError(), 'Ray controls');
   device.dispose();
-  return { results, version: instrument.version, passes: fields.length + 1, glint: lit[0] };
+  return { error, results, version: instrument.version, passes: fields.length + 1, glint: lit[0] };
 }
 // Stop precisely at the host boundary to observe what each real entry
 // requests. The separate entrance walkthrough renders the actual canvases.
@@ -472,7 +509,9 @@ async function run() {
       return req.fulfill({ path: path.join(__dirname, '../site', url.pathname) });
     });
     await page.goto('https://redsky.test/');
-    const result = await page.evaluate(inspect);
+    const { cases } = await import('./cut.mjs');
+    const result = await page.evaluate(inspect, cases());
+    console.log('Worst stream error at 150 cuts', result.error);
     assert.equal(result.results.length, 4);
     console.table(result.results);
     console.log(

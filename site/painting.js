@@ -20,7 +20,9 @@ async function start(canvas, profile) {
   ]);
   const settings = settingsFrom(profile, query);
   const dev = query.has('dev') || query.has('toys');
-  const instruments = dev ? await import('./soundings/browser.js') : null;
+  const pair = query.has('pair');
+  const make = pair ? (await import('./opposite.js')).createPair : createPainting;
+  const instruments = dev && !pair ? await import('./soundings/browser.js') : null;
   function dimensions() {
     const scale = Math.min(devicePixelRatio, settings.resolution / Math.max(innerWidth, innerHeight));
     return {
@@ -28,7 +30,7 @@ async function start(canvas, profile) {
       height: Math.max(1, Math.round(innerHeight * scale)),
     };
   }
-  const painting = createPainting(canvas, settings, {
+  const painting = make(canvas, settings, {
     ...dimensions(),
     paused: dev && query.has('paused'),
     raw: query.has('raw'),
@@ -57,7 +59,8 @@ async function start(canvas, profile) {
     request = requestAnimationFrame(refresh);
   }
   request = requestAnimationFrame(refresh);
-  if (dev) {
+  if (dev && pair) globalThis.redsky = painting;
+  if (instruments) {
     const dispose = painting.dispose;
     painting.dispose = () => {
       events.abort();
