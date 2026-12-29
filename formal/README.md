@@ -19,7 +19,7 @@ In [Face.lean](Face.lean), `detects` concerns a change to the initial contrast a
 
 [Refraction.lean](Refraction.lean) uses the same [transport lemma](Transport.lean) as pollen. Count absorption and escape as destinations. `Optics.inventory` accounts for repeated transfers with a changing source. A separate result concerns one flat face. Partition the coordinate $p=n\sin\theta$ on each side. Give each overlapping pair a common nonnegative transmission weight bounded in aggregate by each bin’s width. The reflected fraction stays in its original angular bin. `Interface.balance` conserves flux and `equilibrium` preserves a uniform density per unit $p$. A water bin without overlap returns all its light.
 
-[The numerical test](../experiments/refraction.mjs) checks the weights produced by [the interval calculation](../site/refraction.js). The proof assumes their bounds and reciprocity. It does not derive Fresnel transmission, establish reciprocity for tilted faces, or certify floating point.
+[Sluggish light](../docs/sluggish.md) puts this interface between air and water in a section of The Ledge. [The numerical test](../experiments/refraction.mjs) checks the weights produced by [the interval calculation](../site/refraction.js). The proof assumes their bounds and reciprocity. It does not derive Fresnel transmission, establish reciprocity for tilted faces, or certify floating point.
 
 ## On the brush
 

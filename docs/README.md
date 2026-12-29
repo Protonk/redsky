@@ -8,6 +8,12 @@ These notes keep the paintings, observations and conditions of each visit togeth
 
 [All four under one instrument](common.md) · [What belongs to a painting?](dependencies.md) · [The same morning painted four times](instruments.md) · [One meter on four different mornings](instruments.md#letting-all-four-keep-their-own-light)
 
+## Sluggish light
+
+[Study VI](https://protonk.github.io/redsky/studies/sluggish.html) · [Twenty minutes at the waterline](sluggish.md) · [An interface in Lean](../formal/README.md#across-an-optical-interface)
+
+At The Ledge, admit fifty seconds of fog light and let it travel very slowly. Can we read the shape of the bed in the time it takes to come back?
+
 ## A second sitting
 
 [Study V](https://protonk.github.io/redsky/studies/sitting.html) · [Two visits](second-sitting.md) · [Between sittings in Lean](../formal/README.md#between-sittings)

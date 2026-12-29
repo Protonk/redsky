@@ -2,7 +2,7 @@
 
 [Red Sky](../README.md) · [Sittings](README.md)
 
-The [illustrated catalogue](https://protonk.github.io/redsky/studies/) opens each study on its own page. [IV · The clearing](sittings/clearing.md) and [V · A second sitting](second-sitting.md) have their own field notes. The studies use the painting’s modules and leave the visitor’s canvas alone. The interface changes the conditions of a repeatable trial. It never sends object identities to the painter.
+The [illustrated catalogue](https://protonk.github.io/redsky/studies/) opens each study on its own page. [IV · The clearing](sittings/clearing.md), [V · A second sitting](second-sitting.md) and [VI · Sluggish light](sluggish.md) have their own field notes. The studies use the painting’s modules and leave the visitor’s canvas alone. The interface changes the conditions of a repeatable trial. It never sends object identities to the painter.
 
 ## I · [A brush on ochre](https://protonk.github.io/redsky/studies/swatch.html)
 
