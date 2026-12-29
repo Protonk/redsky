@@ -204,6 +204,8 @@ The short Node checks are listed in the [Pages workflow](../.github/workflows/pa
 node experiments/pages.mjs
 node experiments/entrance.cjs
 node experiments/studies.cjs
+node experiments/thread.cjs --four
+STILLS=/tmp/redsky-crossing node experiments/crossing.cjs
 node experiments/atmosphere.mjs --long
 node experiments/work.mjs --long
 node experiments/direction.mjs --long

@@ -22,6 +22,8 @@ The brush quickly gets the angle right. It can take a long time to lose a line.
 
 Both hands work on every exposure, even when you are looking at the light. You can change the subject to [Firline](https://protonk.github.io/redsky/studies/thread.html?scene=firline), [Monkey’s birthday](https://protonk.github.io/redsky/studies/thread.html?scene=monkeys-birthday), [The Ledge](https://protonk.github.io/redsky/studies/thread.html?scene=the-ledge) or [Flor](https://protonk.github.io/redsky/studies/thread.html?scene=flor). All four public canvases use **Bundle** from instrument 8 onward. The study keeps Point available on the same light history.
 
+At any of the four seats, pause and choose **Work on**. The last light stays on the easel. Press **Play** to resume the morning with the paint now on each canvas. [Four details and a travelling wave](bundle.md) follows the change to the public hand.
+
 ### How far can the bearing be trusted?
 
 I borrowed the [colour structure tensor from Weickert](https://www-public.imtbs-tsp.eu/~rougon/IMA4509/Exam/Sujets/Weickert-IVC-1999.pdf#page=3). We use it to ask how little the light would change under a short movement. There is no diffusion step. If $g$ is a two-dimensional colour gradient, a displacement $d$ costs $(g \cdot d)^2$. Sum these costs across bristles and colour channels. The least costly unit direction is the eigenvector of the smaller eigenvalue of $M = \sum w g g^T$. It determines an axis. A stroke in either direction along it scores the same.

@@ -2,7 +2,7 @@
 
 [See the paintings together](https://protonk.github.io/redsky/paintings/) · [The audit](dependencies.md) · [Repeat a sitting](studio.md) · [Light from the beach](return.md)
 
-These stills record the first shared instrument. The [next sitting](return.md) follows light from the beach into the grove and compares all four again.
+These stills record the first shared instrument. The [next sitting](return.md) follows light from the beach into the grove and compares all four again. [Four details at thirty seconds](bundle.md) compares the two most recent hands.
 
 Look just above the left side of Flor’s beach. The island still has a peak in the middle column. In the last column I can barely make out where it was. We can now ask two separate questions. How much contrast survived the trip through the air? What did the hand do with what arrived?
 

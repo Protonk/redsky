@@ -10,7 +10,7 @@ These notes keep the paintings, observations and conditions of each visit togeth
 
 ## A thread of blue
 
-[Study VIII](https://protonk.github.io/redsky/studies/thread.html) · [Where the straight line went](thread.md) · [Travel and the direction of a material line](../formal/Bearing.lean)
+[Study VIII](https://protonk.github.io/redsky/studies/thread.html) · [Where the straight line went](thread.md) · [Four details and a travelling wave](bundle.md) · [Travel and the direction of a material line](../formal/Bearing.lean)
 
 Two brushes follow the same stripe of dye. Stop the water and leave them at work.
 

@@ -14,6 +14,15 @@ In `view`, eye height is measured in metres above the pool for the first three s
 
 Each collection link opens a live figure and the painting’s notes at `paintings/<id>/`. Full view keeps the original `/<id>/` address. Edit the [source, model descriptions and reasons](../experiments/painting-notes.mjs) separately from the simulation. Run `node experiments/pages.mjs --write` after edits to the notes or profiles. Commit the generated HTML with the changes. The Pages build checks for stale entries, missing posters, incomplete module maps, undeclared inputs and missing reasons. The developer interface returns the catalogue key in `stats().profile`. The world itself carries the physical view and fields. Studies that need a fresh numerical basin can pass `shoreOf(world)` from `world.js` to the pool constructor.
 
+### The tab
+
+The [sunrise](../site/favicon.svg) is a drawing for the browser tab. The [pinned tab](../site/pinned-tab.svg) uses a separate silhouette in [Apple’s mask format](https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/pinnedTabs/pinnedTabs.html). The page check resolves the icon links at each depth under `/redsky/`. To renew both raster sizes with librsvg, leave the corners square for the home screen.
+
+```sh
+rsvg-convert -w 32 -h 32 -o site/favicon.png site/favicon.svg
+sed 's/rx="6"/rx="0"/' site/favicon.svg | rsvg-convert -w 180 -h 180 -o site/apple-touch-icon.png
+```
+
 ## Independent paintings
 
 [Figure 1](../site/index.html), the individual notes and the [collection](../site/paintings/index.html) share [a host](../site/plates.js). It runs one calculation per visible plate and keeps each film while the plate is out of sight. The four paintings hang in two rows on a wide screen and one column on a phone. Figure 1 and the individual notes cap their long side at 1,440 samples and the grouped paintings at 960 each. These change the brush grid. The time steps stay the same. The paintings remain live with Reduce Motion enabled. The stills serve as fallbacks when JavaScript or WebGL is unavailable. Each full view starts its own morning.
