@@ -1,5 +1,5 @@
 import { blend, coastRange, edge as grade, mapped, tint } from './survey.js';
-import { clamp, mix, noise, tau } from './math.js';
+import { clamp, mix, noise, random, tau } from './math.js';
 import { rosette } from './rosette.js';
 
 // The hill and the distant land meet only along sight lines. The first
@@ -57,7 +57,17 @@ export function desert(seed, eye) {
     const strand = tint([.66, .422, .314], (.96 + .11 * fold) * (1 - .54 * gravel));
     return [y, blend(rock, strand, sand)];
   }
+  // The negative end of the material strip runs from green sheaths to straw.
+  const grass = [[.012, .025, .013], [.041, .098, .052], [.122, .164, .08], [.262, .177, .075], [
+    .408,
+    .32,
+    .169,
+  ]];
   function material(m) {
+    if (m < -.1) {
+      const f = Math.max(0, m + 3.9), i = Math.floor(f);
+      return tint(blend(grass[i], grass[i + 1], f - i), 1, .16);
+    }
     if (m < 2) return tint([.24, .136, .116], .24 + .66 * m);
     if (m < 4) return tint(blend([.009, .023, .013], [.165, .264, .195], (m - 2) ** 2), 1, .11);
     if (m < 6) {
@@ -80,7 +90,9 @@ export function desert(seed, eye) {
 }
 
 export function flowering(tools) {
-  const { point, range, rng, shore } = tools;
+  const { point, shore } = tools;
+  let rng = tools.rng;
+  const range = (lo, hi) => mix(lo, hi, rng());
   const { eye, ground, n } = shore;
   // Opaque triangles, loaded into the same depth buffer as the island.
   const vertex = (x, y, z, tone, id = 0, weight = 0) => [x, eye + y, z, tone, id, weight];
@@ -153,6 +165,10 @@ export function flowering(tools) {
   }
   tools.endGround();
   rosette({ ...tools, vertex, face, quad });
+  // Start the rim at the same draw as the original planting at seed 173.
+  // Changing the grass must not rearrange the dry stalks or the last stones.
+  rng = random(tools.seed + 404642651);
+  tussock({ member: tools.member, ground, vertex, quad }, rng.fork());
   // A spent flower stalk behind the rosette, and sparse dry spines at the rim.
   function spike(x, z, h, w, full) {
     const y = ground(x, z), sway = full ? .008 : range(-.1, .1);
@@ -174,22 +190,6 @@ export function flowering(tools) {
       );
     }
   }
-  // Pockets of low growth in the scree.
-  for (let k = 0; k < 56; k++) {
-    const x = range(-1.15, 1.2), z = range(.4, 1.2);
-    if (Math.abs(x) < .32 || x / z > .9) continue;
-    const y = ground(x, z) + .016;
-    const hue = range(.32, .73);
-    for (let j = 0; j < 55; j++) {
-      const dx = range(-.046, .046), dz = range(-.042, .042);
-      const h = range(.027, .118) * (.91 - .29 * Math.abs(dx) / .046);
-      face(
-        vertex(x + dx, y, z + dz, 2.24),
-        vertex(x + dx + .006, y, z + dz, 2.235),
-        vertex(x + 1.54 * dx + .015, y + h, z + dz, 2 + hue + range(-.07, .27)),
-      );
-    }
-  }
   spike(-.28, 1.087, .236, .039, true);
   for (let i = 0; i < 29; i++) {
     const x = range(-1.48, 1.5);
@@ -200,4 +200,66 @@ export function flowering(tools) {
   stone(.086, .372, .033);
   stone(.188, .448, .025);
   stone(.022, .39, .026);
+}
+
+// A crown shares one transverse spring. Older blades start farther
+// from its centre, lie closer to the ground and dry towards their tips.
+function tussock({ member, ground, vertex, quad }, shoot) {
+  const segments = 6;
+  const pick = (lo, hi) => mix(lo, hi, shoot());
+  function tuft(x, z, height, count, drought) {
+    const y = ground(x, z) - .003;
+    const scale = height / .09;
+    const id = member(0, 0, x, height * .72, z, .002 * scale, 4.3, .00066 * scale ** 2);
+    const phase = pick(0, tau);
+    for (let i = 0; i < count; i++) {
+      const age = Math.sqrt((i + shoot()) / count);
+      const a = phase + i * 2.39996 + pick(-.24, .24);
+      const ux = Math.cos(a), uz = Math.sin(a);
+      const radius = height * .175 * age, length = height * pick(.68, 1.22) * (1.05 - .55 * age ** 2);
+      const width = pick(.0014, .0032) * (.8 + .2 * scale);
+      const lift = 1.61 - .97 * age ** 2 + pick(-.18, .2);
+      const fall = pick(.18, .48) + age * pick(.55, 1.99), twist = pick(-1, 1);
+      const dry = clamp(drought + .98 * age ** 3 + pick(-.2, .15));
+      const tone = .58 + pick(-.23, .47) + 2.28 * dry;
+      const step = length / segments;
+      const flex = Math.min(1, length / height);
+      let bx = x + radius * ux, by = y, bz = z + radius * uz;
+      let prev;
+      for (let j = 0; j <= segments; j++) {
+        const s = j / segments;
+        if (j) {
+          const pitch = lift - fall * ((j - .5) / segments) ** 1.43;
+          const run = step * Math.cos(pitch);
+          bx += run * ux + .098 * step;
+          by += step * Math.sin(pitch);
+          bz += run * uz;
+        }
+        const w = width * Math.pow(1 - .995 * s, .52);
+        const angle = a + twist * s;
+        const shade = .12 + tone * Math.sqrt(s) + dry * s ** 3;
+        const rib = (side) =>
+          vertex(
+            bx - Math.sin(angle) * w * side,
+            by + Math.abs(side) * .39 * w,
+            bz + Math.cos(angle) * w * side,
+            -3.89 + Math.min(3.7, shade + .34 * Math.abs(side)),
+            id,
+            (s * flex) ** 2,
+          );
+        const row = [rib(-1), rib(0), rib(1)];
+        if (prev) {
+          quad(prev[0], prev[1], row[1], row[0]);
+          quad(prev[1], prev[2], row[2], row[1]);
+        }
+        prev = row;
+      }
+    }
+  }
+  tuft(-.452, .789, .097, 102, 0);
+  tuft(-.481, .762, .064, 66, .21);
+  tuft(-.421, .805, .062, 53, .09);
+  tuft(-.449, .715, .040, 29, .49);
+  tuft(-.511, .765, .044, 43, .35);
+  tuft(-.534, .813, .048, 36, .12);
 }
