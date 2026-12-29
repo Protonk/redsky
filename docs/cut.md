@@ -56,6 +56,14 @@ These are observations of a joint change. Several parts of the transport changed
 
 The [second observer](../site/opposite.js) looks back across the mean position of the wet cells at the same height as the first. The second window is oblique so it stays on the surveyed ground. Flor has no pool. There the seat shifts sideways by half the clearance above the ground. The two observers share one world, one clock, shadows and the light escaping the shore. Each has a meter and a persistent film. Turning the device resizes both canvases and starts their paint again in the continuing weather. The reverse view is an experiment. The geometry was built for the original seat.
 
+### A white strip at the rock
+
+The second seat at [Firline](https://protonk.github.io/redsky/firline/?pair) shows a pale bar by one stone. The [water pass](../site/gl/water.js) tries the displaced pool surface. If it misses the wet cells, it can still accept an open-sea crest inside the enclosed shore. That path can show foam. The basin exchanges no mass in this run.
+
+I recorded the horizontal coordinates accepted by the sea pass and tested them with the shore’s signed boundary. At 640 × 420 per seat in WebKit the opening had 125 such pixels in the original seat and 593 across the pool. Repeating the original view at [the preceding revision](https://github.com/Protonk/redsky/tree/f2f189e) also gave 125. Five seconds in, both views of Firline had zero. Monkey’s birthday had five in its original seat then. I found none at The Ledge at 0, 0.2, 5, 15, 30, 60 or 120 seconds. These samples leave other times open.
+
+At the opening of [paused Firline](https://protonk.github.io/redsky/firline/?dev&paused) with a 640 × 420 canvas, try `redsky.inspect(.42890625, .875).water`. The open-sea hit is near (−0.442, −0.136, 3.519) m. Its foam fraction is 1. The shore’s edge function there is −0.848, well inside the pool perimeter. This older defect is still present for the comparison.
+
 ## The calculation
 
 ### Air
