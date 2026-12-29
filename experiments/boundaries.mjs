@@ -10,7 +10,7 @@ const root = new URL('../site/', import.meta.url);
 const library = {
   base: ['math', 'gl/screen', 'vendor/motion', 'vendor/reading'],
   policy: ['instrument'],
-  transport: ['refraction', 'light-field'],
+  transport: ['refraction', 'light-field', 'immersion'],
   material: ['survey'],
   models: ['firs', 'shore', 'island', 'ledge', 'flor', 'rosette'],
   motion: [

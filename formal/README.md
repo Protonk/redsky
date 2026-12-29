@@ -21,6 +21,8 @@ In [Face.lean](Face.lean), `detects` concerns a change to the initial contrast a
 
 [Sluggish light](../docs/sluggish.md) puts this interface between air and water in a section of The Ledge. [The numerical test](../experiments/refraction.mjs) checks the weights produced by [the interval calculation](../site/refraction.js). The proof assumes their bounds and reciprocity. It does not derive Fresnel transmission, establish reciprocity for tilted faces, or certify floating point.
 
+[Immersion.lean](Immersion.lean) treats one band of light between a diffuse bed and a water surface. Given nonnegative coefficients for light from above and light returned to the bed, together at most one and with some escape, the repeated exchange has a unique fixed point. Its response lies between zero and the rock's reflectance. A white bed and a lossless interface preserve uniform illumination. `Cavity.residual` gives the exact remainder after any number of steps. [The test](../experiments/immersion.mjs) checks the numerical angular integrals separately.
+
 ## On the brush
 
 [Yield.lean](Yield.lean) concerns a single contact in [the oil calculation](../site/paint.js). At fixed positive mobile volume and spare brush capacity, `RedSky.Oil.all_pressures` characterizes what can be recovered by measuring pickup across all pressures. The response determines the free oil fraction up to saturation. `distinguish` gives a pressure interval where only one film yields. `pigment` follows one constituent onto the hairs.
