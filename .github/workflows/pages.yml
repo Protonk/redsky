@@ -45,6 +45,8 @@ jobs:
         run: node experiments/section-sky.cjs
       - if: matrix.suite == 'paintings'
         run: node experiments/sluggish.cjs
+      - if: matrix.suite == 'paintings'
+        run: node experiments/seam.cjs
       - if: matrix.suite == 'sitting'
         run: node experiments/sitting-return.cjs flor
 
@@ -70,6 +72,7 @@ jobs:
       - run: node experiments/light-field.mjs
       - run: node experiments/aperture.mjs
       - run: node experiments/immersion.mjs
+      - run: node experiments/lip.mjs
       - run: node experiments/ledge.mjs
       - run: node experiments/flor.mjs
       - run: node experiments/film.mjs

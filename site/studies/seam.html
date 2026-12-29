@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One seam · Red Sky</title>
+<meta name="description" content="Lean over the water at The Ledge. Follow one dark line through the shale as it gets wet and disappears under the surface.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./studio.css">
+<style>
+  header{padding-bottom:1.3rem}
+  fieldset{padding:0;border:0;margin:0;min-width:0}
+  fieldset:disabled{opacity:.65}
+  .controls{margin:1rem 0;justify-content:space-between}
+  .choices{display:flex;gap:.2rem}
+  .choices label{position:relative;cursor:pointer}
+  .choices span{padding:.43em .65em;border-radius:4px}
+  .choices input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+  .choices input:checked+span,#play{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .choices input:focus-visible+span{outline:2px solid var(--umber);outline-offset:2px}
+  .choices input:not(:checked)+span:hover{background:#e3ded2}
+  #play{width:5em}
+  #clock{font:1.13em Georgia,serif;font-variant-numeric:tabular-nums;min-width:3em;text-align:left}
+  #view{background:var(--ink) url('./plates/seam.png') center/cover}
+  #marks{position:absolute;inset:0;width:100%;pointer-events:none;filter:drop-shadow(0 1px 2px #000)}
+  #marks path{fill:none;stroke:#fff8dc;stroke-width:2}
+  #marks text{fill:#fff8dc;font:22px Georgia,serif}
+  @media(max-width:570px){
+    #marks text{font-size:32px}
+    #marks path{stroke-width:3}
+  }
+  #marks[hidden],#numbers[hidden],#status[hidden]{display:none}
+  #status{font:14px system-ui,sans-serif;color:var(--umber)}
+  #rail{border-bottom:1px solid var(--line);padding-bottom:1.1rem}
+  #rail .slider{min-width:200px}
+  #rail .slider + .slider{margin-left:.35em}
+  #rail .slider input{width:0}
+  #height{min-width:3.7em}
+  @media(max-width:940px){
+    #rail .slider{flex-basis:42%;order:-1}
+  }
+  #offset{min-width:5.15em}
+  #bench{margin-top:1.4em}
+  #slice{align-items:center;margin-top:1rem}
+  #slice svg{display:block;width:100%;font:38px Georgia,serif;fill:var(--ink)}
+  #slice p{margin:.55em 0}
+  #straight{color:var(--umber)}
+  #bent{color:#205776}
+  #tools{justify-content:flex-start;gap:1.4em 2em}
+  details p{max-width:48em}
+  #numbers{margin-top:1rem}
+  h2{margin:.35em 0}
+  @media(max-width:670px){
+    .controls{font-size:14px;gap:.5rem}
+    #switches{font-size:13px}
+    .choices{gap:0}
+    .choices span{padding:.58em .49em}
+    #rail .slider{flex-basis:100%}
+    #rail .slider + .slider{margin-left:0}
+    #rail .slider output{min-width:5.15em}
+    #rail input{margin:.7rem 0}
+    #tools{gap:.7rem;align-items:flex-start;flex-direction:column}
+    .grid{grid-template-columns:1fr;gap:0}
+    td,th{font-size:12px}
+  }
+  @media(max-width:440px){
+    #switches{gap:.3rem;font-size:12px}
+    .choices span{padding:.75em .4em}
+    #switches .choices{justify-content:space-between}
+  }
+</style>
+</head>
+<body>
+<header><a href="../">Red Sky</a> / <a href="./#seam">Studies</a></header>
+<main>
+<div class="tag">Study VII &nbsp; / &nbsp; The Ledge</div>
+<h1>One seam</h1>
+<p>Follow the dark line from the near lip of the pool. Where does it turn? Drain the water and look again.</p>
+<fieldset id="bench" disabled aria-label="Look into the pool">
+  <div class="controls" id="switches">
+    <div class="choices" role="group" aria-label="Condition">
+      <label><input type="radio" name="state" value="0"><span>Dry</span></label>
+      <label><input type="radio" name="state" value="1"><span>Drained</span></label>
+      <label><input type="radio" name="state" value="2"><span>Still</span></label>
+      <label><input type="radio" name="state" value="3" checked><span>Ripples</span></label>
+    </div>
+    <div class="choices" role="group" aria-label="Depiction">
+      <label><input type="radio" name="view" value="light" checked><span>Light</span></label>
+      <label><input type="radio" name="view" value="oil"><span>Oil</span></label>
+    </div>
+  </div>
+  <div class="aim" id="view">
+    <canvas id="image" width="960" height="540" role="img" aria-label="A dark bed of ochre shale winding down into a shallow rock pool."></canvas>
+    <svg id="marks" viewBox="0 0 960 540" aria-hidden="true" hidden></svg>
+  </div>
+  <p id="status" role="status" hidden>Taking a closer survey of the rock…</p>
+  <div class="controls" id="rail">
+    <button type="button" id="play">Play</button>
+    <output id="clock" aria-label="Seconds in the pool" aria-live="off">0.0 s</output>
+    <button type="button" id="reset">Rewind</button>
+    <label class="slider">Height <input type="range" id="level" min="27" max="73" step="1" value="73" aria-label="Eye above the water in centimetres"><output id="height" for="level">73 cm</output></label>
+    <label class="slider">Across <input type="range" id="eye" min="-32.5" max="32.5" step=".5" value="0" aria-label="Eye position in millimetres"><output id="offset" for="eye">0 mm</output></label>
+    <button type="button" id="swap">Other side</button>
+  </div>
+  <details id="measures">
+    <summary>Measure three places along the seam</summary>
+    <div id="numbers">
+      <table>
+        <thead><tr><th>Cut</th><th>Depth</th><th>Span</th><th>Area</th><th>Light</th><th id="shown">Screen</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="small">The two end marks are 70 mm apart in plan. Span is their distance in the picture, in pixels. Area compares the image of a small square of rock with its image through air from the same seat.</p>
+      <p class="small">The last two columns give the contrast of the centre against its neighbours, first in the light reaching you, then on the screen. Zero means the line has vanished into its surroundings by this measure. A dash means a mark is out of sight. Area needs all three marks in both views.</p>
+      <details id="section">
+        <summary>See the near lip and cut C in section</summary>
+        <div class="grid" id="slice">
+          <svg id="crossing" role="img" aria-label="Profile from the eye on the left to the far mark C. A dashed line goes straight there. A blue line bends at still water."></svg>
+          <div>
+            <p id="straight"></p>
+            <p id="bent"></p>
+            <p class="small">The dashed line joins your eye to the centre of C through air. The blue line bends at still water. Both trials use the current eye position. The gaps are vertical distances at the tightest point over exposed rock.</p>
+          </div>
+        </div>
+      </details>
+    </div>
+    <p id="hold" class="small" hidden>Pause to take a reading.</p>
+  </details>
+  <details>
+    <summary>Change the rock or the water</summary>
+    <div id="tools" class="controls">
+      <label>Shale <select id="stone"><option value="fine">With fractures and grains</option><option value="bare">Original beds</option></select></label>
+      <label>Loss in water <select id="loss"><option value="clear">Pure water</option><option value="pool">The paintings’ rates</option></select></label>
+    </div>
+    <p class="small">Both surveys use the same beds as the painting, sampled every five millimetres. The smaller breaks and flecks are a guess at what we might find this close. Both waters reflect the same sky. Neither adds light from suspended particles.</p>
+  </details>
+</fieldset>
+<noscript>The picture shows the opening instant. The experiment requires JavaScript and WebGL 2.</noscript>
+<section class="grid">
+  <div>
+    <h2>Two ways to move</h2>
+    <p>Hold the water still and move your head a little. Then keep your head still and let the wind move the water.</p>
+    <p class="small">Lower the eye and the view narrows to keep the far end in sight. You can move 65 mm from side to side at any height. Play starts the ripples. The same moment of fog lights every trial, with exposure set once on dry rock.</p>
+  </div>
+  <div>
+    <h2>Two ways to get wet</h2>
+    <p>Drain the pool and the pores of the stone stay full. Fill it again and some of the light coming up from the bed turns back down.</p>
+    <p class="small">Each new view starts with five passes of the same brush used in <a href="../the-ledge/">The Ledge</a>. During play the oil stays on the canvas. The marks and measurements never reach the brush.</p>
+  </div>
+</section>
+</main>
+<footer><a href="./#seam">All studies</a> · <a href="./sluggish.html">Sluggish light</a> · <a href="https://github.com/Protonk/redsky/blob/main/docs/seam.md">The calculation and its limits</a></footer>
+<script type="module">import './seam.js'</script>
+</body>
+</html>

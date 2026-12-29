@@ -12,6 +12,20 @@ export const extent = 2.4, origin = [-1.35, 3.74], count = 481;
 export const camera = { x: -.29, z: 4.82, height: .73, tangent: .60, span: 1.6 };
 const pitch = extent / (count - 1);
 
+// The eye follows an arc about the same point on the still surface.
+// Keep that point centred and the same patch of water at the far
+// edge of the picture. The field narrows as the eye gets lower.
+export function seat(height) {
+  if (!(height >= .27 && height <= camera.height)) throw RangeError('Outside the survey');
+  const { height: h, tangent, span } = camera;
+  const distance = Math.hypot(h, h * tangent);
+  const back = Math.sqrt(distance ** 2 - height ** 2);
+  const half = span * 9 / 32;
+  const far = distance ** 2 * half / (h - half * h * tangent);
+  const scale = (distance ** 2 + far * h * tangent) / (distance ** 2 + far * back);
+  return { ...camera, height, tangent: back / height, span: span * height / h * scale };
+}
+
 // An eight-azimuth horizon quadrature of max(0,normal · direction)
 // over the visible upper hemisphere. Integrate elevation analytically.
 function visible(height, x, z) {
@@ -192,9 +206,13 @@ vec3 reflection(vec3 ray, vec3 pos){
   vec3 m=project(eye+v);
   vec2 st=.5+m.xy/m.z;
   for(int j=0;j<2;j++){
-    if(any(lessThan(st,vec2(0)))||any(greaterThan(st,vec2(1))))return L;
-    vec4 hit=texture(reflected,st);
-    if(hit.a<=pos.z||v.z<=0.)return L;
+    if(any(lessThan(st,vec2(0)))||any(greaterThanEqual(st,vec2(1))))return L;
+    // Interpolating the bank's depth with empty sky would create
+    // bright pinholes along the reflecting edge.
+    vec4 hit=texelFetch(reflected,ivec2(st*vec2(textureSize(reflected,0))),0);
+    // Zero marks sky. At the contact line a valid mirrored point
+    // can round to the same depth as the surface in the half float.
+    if(hit.a<=0.||v.z<=0.)return L;
     if(j==1)return hit.rgb;
     vec3 w=vec3(pos.x,-pos.y,pos.z)+v*(hit.a-pos.z)/v.z;
     m=project(w);
@@ -295,7 +313,8 @@ export class Lens {
       pool: gpu.texture(nx, nz),
       reflected: gpu.target(w, h, 'RGBA16F', true),
     };
-    this.sources.set(true, { heightMap: this.env.heightMap, dry: this.dry, damp: this.damp });
+    this.heights = height;
+    this.sources.set(true, { height, heightMap: this.env.heightMap, dry: this.dry, damp: this.damp });
     this.place(0);
   }
   grains(fine) {
@@ -303,17 +322,22 @@ export class Lens {
       const { height, dry, damp } = survey(this.sample);
       const g = this.gpu;
       this.sources.set(fine, {
+        height,
         heightMap: g.texture(count, count, height, 'R32F'),
         dry: g.texture(count, count, dry),
         damp: g.texture(count, count, damp),
       });
     }
     const source = this.sources.get(fine);
+    this.heights = source.height;
     this.env.heightMap = source.heightMap;
     this.dry = source.dry;
     this.damp = source.damp;
     this.env.fine = fine;
     this.prepared = false;
+  }
+  get terrain() {
+    return { origin, pitch, count, at: (i, j) => this.heights[i + j * count] };
   }
   place(shift, view = camera) {
     const { height, tangent, x, z, span } = view;
