@@ -10,7 +10,7 @@ function discrepancy(a, b) {
   return d;
 }
 
-function observe({ pool, weather, forest }, dx, dz) {
+function observe({ pool, local: weather, forest }, dx, dz) {
   // In mesh coordinates the trees and wet cells move by the opposite
   // translation. Copy displacements on each tick from the same stand.
   const local = { members: forest.members.map((m) => ({ ...m, x: m.x - dx, z: m.z - dz })) };

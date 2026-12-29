@@ -141,10 +141,13 @@ function pair(x, z, axis, omit, options = {}) {
   return result;
 }
 
-const { last, rows } = pair(10, 17, 'z', 1);
-near(last.liveDelta, 1.56358741833e-8, 1e-13);
-near(last.replayDelta, 6.61408363014e-8, 1e-13);
-assert.ok(rows[3].original.surface < 0 && rows[3].original.travel > 0);
+const { last } = pair(10, 17, 'z', 1);
+near(last.liveDelta, 8.50006652202e-7, 1e-13);
+near(last.replayDelta, 3.59558731283e-6, 1e-13);
+// With the local wind the old face no longer reverses within this second.
+// The instantaneous and integrated signs still disagree on this neighbour.
+const { rows } = pair(13, 20, 'z', 1);
+assert.ok(rows[16].original.surface < 0 && rows[16].original.travel > 0);
 console.log('One missed push in Firline, µm', last.replayDelta * 1e6, last.liveDelta * 1e6);
 assert.deepEqual(home.pool.inspect(), checkPoint);
 assert.equal(home.ticks, 12);

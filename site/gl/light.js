@@ -4,6 +4,7 @@ export const shared = `
 uniform vec3 sun;
 uniform float irradiance;
 uniform float haze;
+uniform bool hemisphere;
 uniform sampler2D columns, clearLight;
 const float R=6371.;
 const vec3 beta=vec3(.0058,.0135,.0331);
@@ -14,7 +15,13 @@ vec3 direct(float altitude,float mu){
   if(mu<0. && mu*mu*(R+h)*(R+h)>h*(2.*R+h))return vec3(0.);
   return irradiance*solar*texture(columns,(vec2(mu+.24,sqrt(h*.01))*vec2(255,127)+.5)/vec2(256,128)).rgb;
 }
-vec3 skyDir(vec2 st){return normalize(vec3((st.x-.5)*3.2,1.54*st.y,1));}
+vec3 skyDir(vec2 st){
+  if(hemisphere){
+    float a=6.28318530718*(st.x-.5),r=sqrt(max(0.,1.-st.y*st.y));
+    return vec3(r*sin(a),st.y,r*cos(a));
+  }
+  return normalize(vec3((st.x-.5)*3.2,1.54*st.y,1));
+}
 vec2 address(vec3 d){return vec2(.5,0)+d.xy/max(.01,d.z)/vec2(3.2,1.54);}
 float phase(float g,float c){
   return .07958*(1.-g*g)/pow(max(.001,1.+g*g-2.*g*c),1.5);
@@ -100,7 +107,7 @@ void main(){
   vec3 background=texture(clearLight,image).rgb;
   float c=dot(ray,sun);
   float sunspot=1.-smoothstep(.003,.008,length(ray-sun));
-  background+=direct(0.,sun.y)*sunspot*19.;
+  if(!hemisphere)background+=direct(0.,sun.y)*sunspot*19.;
   vec3 L=vec3(0);
   float T=1.;
   float maxDist=min(48.,9./max(.001,ray.y));

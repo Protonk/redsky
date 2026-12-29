@@ -77,10 +77,12 @@ const [record] = records.values();
 assert.equal(record.studio.frames, 6);
 record.version = 6;
 await assert.rejects(takeDown());
-record.version = 7;
-const earlier = await takeDown();
-assert.equal(earlier.version, 7);
-assert.equal(earlier.studio.frames, 6);
+for (const version of [7, 8]) {
+  record.version = version;
+  const earlier = await takeDown();
+  assert.equal(earlier.version, version);
+  assert.equal(earlier.studio.frames, 6);
+}
 record.version = instrument.version;
 copy.brush.station = copy.brush.station.slice();
 await assert.rejects(putAway({ ...work, frames: 2, studio: copy }));

@@ -1,4 +1,5 @@
 import { MarineLayer } from './marine.js';
+import { Inshore } from './inshore.js';
 import { Weather } from './weather.js';
 import { Sea } from './sea.js';
 import { poolStep } from './pool.js';
@@ -25,6 +26,7 @@ export class Simulation {
       datum,
       air,
       liquid,
+      surface,
       forest,
       pool,
       wash,
@@ -43,6 +45,7 @@ export class Simulation {
     this.forest = forest;
     this.sea = new Sea(seed, this.weather.wind(0, 0), fetch);
     if (liquid > 0) this.fog = new MarineLayer(seed, this.weather, liquid);
+    this.local = new Inshore(seed, this.weather, this.fog, surface);
     if (wash) this.wash = wash.attach(this.sea);
     if (pool) this.pool = pool;
     this.clocks = { weather: 0, trees: 0, pool: 0, sea: 0, sun: 0, paint: 0 };
@@ -82,15 +85,16 @@ export class Simulation {
     this.weather.advance(tick * rates.weather);
     this.sea.advance(tick * rates.sea, this.weather.wind(0, 0));
     this.fog?.advance(tick * rates.weather, this.weather);
+    this.local.advance(tick * rates.weather);
     this.wash?.advance(tick * rates.sea, this.sea);
     this.credit.trees += tick * rates.trees;
     while (this.credit.trees >= tick) {
-      this.forest.step(tick, this.weather);
+      this.forest.step(tick, this.local);
       this.credit.trees -= tick;
     }
     if (!this.pool) return;
     this.credit.pool += tick * rates.pool;
-    if (this.credit.pool >= poolStep) this.pool.stress(this.weather);
+    if (this.credit.pool >= poolStep) this.pool.stress(this.local);
     const head = this.exchange
       ? this.sea.sample(0.45 + this.pool.shift[0], 4.65 + this.pool.shift[1]).height + this.seaLevel
       : null;
@@ -98,7 +102,7 @@ export class Simulation {
       observer?.beforePool(head);
       this.pool.step(head);
       // Fresh stock on the first pool tick after prehistory, as in tracers.mjs.
-      if (this.prepared) this.pool.pollen?.step(this.forest, this.weather);
+      if (this.prepared) this.pool.pollen?.step(this.forest, this.local);
       this.credit.pool -= poolStep;
       observer?.afterPool();
     }

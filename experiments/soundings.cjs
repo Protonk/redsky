@@ -133,7 +133,7 @@ async function check(browser, id, variant = false) {
   if (id === 'firline' && !variant) {
     assert.equal(results.steps, 24);
     assert.ok(results.picked.initialNL > 0 && Math.abs(results.picked.errorNL) < 1e-9);
-    assert.ok(Math.abs(results.change - 1.563587418332399e-8) < 1e-13);
+    assert.ok(Math.abs(results.change - 8.50006652202e-7) < 1e-13);
     const reopened = await p.evaluate(async () => {
       const home = globalThis.redsky, s = home.soundings;
       const original = home.capture(), controls = home.controls();

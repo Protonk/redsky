@@ -18,9 +18,9 @@ function check(ok) {
 // Only these six known positions can regain a prototype. Check the graph in
 // place rather than constructing a second full-sized studio to compare it with.
 function support(record, restore) {
-  // The change from 7 to 8 was upstream of the stored studio. Its complete
-  // material and attention graph is unchanged. Resume it with its old hand.
-  const legacy = instrument.version === 8 && record?.version === 7;
+  // 8 changed the bearing and 9 changed the incident light. Both retain
+  // the complete stored studio. The next sitting uses today's weather.
+  const legacy = instrument.version === 9 && [7, 8].includes(record?.version);
   check(record?.schema === schema && (record.version === instrument.version || legacy));
   const { id, frames, leftAt, studio: s } = record;
   check(typeof id === 'string' && Object.hasOwn(profiles, id));

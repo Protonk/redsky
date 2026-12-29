@@ -1,6 +1,8 @@
 import { shared } from './light.js';
 import { coastal, transport } from './marine.js';
-import { chart } from './surface.js';
+import { mineral } from './bed.js';
+import { header } from './screen.js';
+import { chart, poolGrid, poolSlopes } from './surface.js';
 import { canopy, movement } from './canopy.js';
 
 export const landVertex = `#version 300 es
@@ -62,14 +64,24 @@ uniform bool mesh;
 uniform sampler3D detail;
 uniform sampler2D sky;
 uniform float eye,seaLevel;
-` + shared + transport + coastal + canopy + `
+` + shared + transport + coastal + canopy + mineral + `
 vec3 facet(){
   vec3 plane=-cross(dFdx(p),dFdy(p));
   return normalize(mesh && dot(plane,plane)>1.e-18?plane:normal);
 }
+uniform vec2 poolShift;
+uniform bool hasPool;
+uniform sampler2D pool;
+uniform vec4 ripples[8];
+` + poolGrid + `
+bool basinCell(){
+  vec2 b=basin(p.xz);
+  return hasPool && all(greaterThan(b,vec2(0.))) && all(lessThan(b,vec2(1.))) && waterAt(p.xz).g>.012;
+}
 float damp(){
   // The wash is a memory of the ground. A high surface crossing a
   // previously flooded column stays dry.
+  if(basinCell())return 1.-smoothstep(.0,.05,p.y-waterAt(p.xz).r);
   float height=p.y-seaLevel;
   return max(surf(p.xz).g*(1.-smoothstep(.12,.45,height)),1.-smoothstep(-.09,.105,height));
 }
@@ -88,10 +100,23 @@ vec3 incident(vec3 a,float thin,vec3 ambient){
 // the upper face and its height relative to the datum. No recursion.
 export const groundFragment = illumination + `
 void main(){
-  vec3 a=facet(),ambient=overcast();
+  vec3 a=facet(),ambient=overcast(p);
   float y=max(p.y,seaLevel);
   vec3 L;
-  if(p.y<seaLevel){
+  if(basinCell() && waterAt(p.xz).r>p.y){
+` + poolSlopes + `
+    vec3 n=normalize(vec3(-s.x,1.,-s.y));
+    y=fluid.r;
+    vec3 surface=vec3(p.x,y,p.z);
+    float depth=y-p.y;
+    // Equivalent upward diffuse radiance. The return to air includes
+    // near-normal exit from the same bed and a hemispheric reflection.
+    vec3 skyIn=overcast(surface)*visible(surface,n,0.);
+    vec3 beam=sunlight(surface);
+    vec3 returned=bedLight(material.rgb,a,n,skyIn,beam,depth,depth,1.);
+    L=(1.-fresnel(n.y))*returned+.066*skyIn+
+       fresnel(max(0.,dot(sun,n)))*beam*max(0.,dot(sun,n))*.31831;
+  }else if(p.y<seaLevel){
     // Mean water level, vertical exit and the refracted solar direction.
     // This diffuse estimate omits glints, foam and wave curvature.
     vec3 surface=vec3(p.x,y,p.z);
@@ -99,7 +124,7 @@ void main(){
     vec3 light=ambient*visible(surface,vec3(0.,1.,0.),0.)+.31831*sunlight(surface)*max(0.,sun.y);
     L=.979*shallowReturn(material.rgb,(y-p.y)*(1.+inward),light);
   }else{
-    L=material.rgb*incident(a,0.,ambient)*(1.-.51*damp());
+    L=wetGrain(material.rgb,damp())*incident(a,0.,ambient);
   }
   frag=vec4(L,y-groundFrame.w);
 }`;
@@ -152,10 +177,25 @@ export const landFragment = illumination + gather + `
 void main(){
   vec3 a=facet();
   if(eye<0. && p.y<=seaLevel)discard;
-  vec3 ambient=overcast();
+  vec3 ambient=overcast(p);
   float wet=damp();
   vec3 light=incident(a,material.a,ambient)+lowerLight(p,a,material.a);
-  vec3 L=material.rgb*light*(1.-.51*wet);
+  vec3 L=wetGrain(material.rgb,wet)*light;
   L+=wet*ambient*.054*pow(max(0.,a.y),6.);
   frag=vec4(L,p.z);
+}`;
+
+// Integrate the actual upper surfaces over a small footprint before
+// returning them to the air. A hole in the chart admits no ground light.
+export const lift = header + `
+uniform sampler2D groundLight,plantArea;
+void main(){
+  vec3 sum=vec3(0.);
+  ivec2 start=4*ivec2(gl_FragCoord.xy);
+  for(int y=0;y<4;y++)for(int x=0;x<4;x++){
+    vec4 v=texelFetch(groundLight,start+ivec2(x,y),0);
+    sum+=v.rgb;
+  }
+  float area=dot(texture(plantArea,uv),vec4(1.));
+  frag=vec4(sum*(exp(-.5*area)/16.),1.);
 }`;

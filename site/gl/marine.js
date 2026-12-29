@@ -3,49 +3,85 @@ import { shared } from './light.js';
 import { dz, levels, side, spacing } from '../marine.js';
 import { dx, height, start, width } from '../wash.js';
 
-// The texture holds the local extinction per metre and optical thickness
-// to space. The last sample continues upwards as a decaying tail.
-export const transport = `
-uniform sampler3D fogField;
-uniform vec2 lowTravel;
-uniform sampler2D upper;
+import { coastGrid } from '../inshore.js';
+import { streams } from './streams.js';
+
+// A beam-free hemisphere. Weight the equal solid angles by projected area.
+export const meanSky = header + `
+uniform sampler2D dome;
+void main(){
+  vec3 sum=vec3(0.);
+  for(int j=0;j<12;j++)for(int i=0;i<48;i++){
+    sum+=texelFetch(dome,ivec2(i,j),0).rgb*(float(j)+.5);
+  }
+  frag=vec4(sum*(2./(48.*12.*12.)),1.);
+}`;
+
+const { n, h, dx: widthM, dy: heightM } = coastGrid;
+// Both textures hold extinction, depth to space, and whole column depth.
+// Blend the columns horizontally. No volume is counted twice.
+export const transport = streams + `
+uniform sampler3D fogField, nearFog;
+uniform sampler2D upper, domeMean, solarPath, upward;
+uniform vec4 returnFrame;
 uniform bool hasFog;
 const float limit=7400.;
-vec2 mist(vec3 p){
-  // Lift the column with the unresolved, wind-carried relief of the
-  // inversion. Translate both the local value and its integral.
-  vec2 pos=p.xz-lowTravel;
-  float curl=texture(detail,vec3(pos*.00043,.43)).r-.5;
-  vec2 q=pos+curl*29.;
-  float lift=32.*curl+17.*(texture(detail,vec3(q*.00105,.82)).r-.5)
-    +6.*(texture(detail,vec3(q*.0024,.19)).r-.5);
-  float h=p.y+lift;
-  vec2 a=texture(fogField,vec3(.5+p.xz/${side * spacing}.,h/${dz * levels}.)).rg;
-  a.y+=a.x*max(0.,7.-h);
-  return a*exp(-max(0.,h-${dz * (levels - .5)}.)/54.);
+vec3 mist(vec3 p){
+  float y=max(0.,p.y);
+  vec3 a=texture(fogField,vec3(.5+p.xz/${side * spacing}.,y/${dz * levels}.)).rgb;
+  a.y+=a.x*max(0.,7.-y);
+  a.xy*=exp(-max(0.,y-${dz * (levels - .5)}.)/54.);
+  float f=1.-smoothstep(48.,98.,length(p.xz));
+  if(f>0.){
+    vec3 b=texture(nearFog,vec3(.5+p.xz/${n * widthM}.,y/${h * heightM}.)).rgb;
+    b.y+=b.x*max(0.,${heightM / 2}.-y);
+    b.xy*=exp(-max(0.,y-${heightM * (h - .5)}.)/${heightM / 2}.);
+    a=mix(a,b,f);
+  }
+  return a;
 }
-// Quadrature on the actual path in metres. The background upper sky
-// already includes the clear column. Only finite targets need airlight.
+float solarCosine(){return max(.001,sun.y);}
+vec3 topBeam(){return .318309886*direct(0.,sun.y)*texture(solarPath,vec2(.5)).a;}
+vec3 outgoing(vec3 p,vec3 offshore){
+  vec2 st=.5+.5*(p.xz-returnFrame.xy)/returnFrame.z;
+  float edge=max(abs(st.x-.5),abs(st.y-.5));
+  // Beyond the survey use the diffuse return of optically deep water.
+  // A raised parcel sees a widening patch of the lower boundary.
+  float weight=(1.-smoothstep(.4,.5,edge))/(1.+max(0.,p.y-returnFrame.w)/returnFrame.z);
+  return mix(offshore,texture(upward,st).rgb,weight);
+}
+vec3 overcast(vec3 p){
+  vec3 high=texture(domeMean,vec2(.5)).rgb;
+  if(!hasFog)return high;
+  vec3 m=mist(p);
+  vec3 down,up,beam;
+  crossing(m.z,m.y,solarCosine(),high,outgoing(p,.07*high),topBeam(),down,up,beam);
+  return down;
+}
+// Along a sightline use the same local streams and phase law. The
+// unscattered beam retains its direction. Directions point towards light.
 vec4 airPath(vec3 origin,vec3 ray,float distanceM){
-  vec3 added=vec3(0);
+  vec3 added=vec3(0.);
   float stop=min(limit,distanceM),through=1.;
   if(hasFog){
-    vec3 down=direct(.18,sun.y)*max(0.,sun.y)*.31831;
-    vec3 high=.25*(texture(upper,vec2(.39,.83)).rgb+texture(upper,vec2(.87,.54)).rgb+
-      texture(upper,vec2(.13,.55)).rgb+texture(upper,vec2(.59,.38)).rgb);
-    vec3 source=.35*down+1.4*diffuse()+.57*high;
+    vec3 high=texture(domeMean,vec2(.5)).rgb, solarIn=topBeam();
+    float fraction=.5*(1.+gDrop*clamp(2.*ray.y,-1.,1.));
+    float forward=3.14159265*phase(gDrop,dot(ray,sun));
     float last=0.;
     for(int i=1;i<=24;i++){
       float f=float(i)/24.;
       float next=stop*f*f*f;
       vec3 p=origin+ray*(.5*(last+next));
-      vec2 m=mist(p);
-      float transmission=exp(-m.x*(next-last));
-      vec3 fill=mix(vec3(.7,.865,1.),vec3(1.),1.-exp(-max(0.,p.y)*.044));
-      float flux=1./(1.+.51*m.y)+2.65*exp(-.43*m.y)*(1.-exp(-m.y));
-      added+=through*(1.-transmission)*source*fill*flux;
-      through*=transmission;
-      if(through<.00001)break;
+      vec3 m=mist(p);
+      if(m.x>0.){
+        vec3 down,up,beam;
+        crossing(m.z,m.y,solarCosine(),high,outgoing(p,.07*high),solarIn,down,up,beam);
+        vec3 source=omega*(mix(up,down,fraction)+beam*forward);
+        float t=exp(-m.x*(next-last));
+        added+=through*(1.-t)*source;
+        through*=t;
+        if(through<.00001)break;
+      }
       last=next;
     }
   }
@@ -71,7 +107,7 @@ void main(){
 }`;
 
 export const coastal = `
-uniform sampler2D solarPath, shadowMap, outerShadow, overhead;
+uniform sampler2D shadowMap, outerShadow, overhead;
 uniform vec4 shadowFrame, outerFrame;
 // Highest depth on the projection normal to the sun, and straight up.
 // A bias of a few texels prevents a face from shadowing itself.
@@ -114,7 +150,7 @@ float coveredSky(vec3 p){
 // the local marine column and the nearest solid occluders.
 float sunFraction(vec3 p){
   float depth=hasFog?mist(p).y:0.;
-  return texture(solarPath,vec2(.5)).a*exp(-depth/max(.05,sun.y))*(1.-castAt(p));
+  return texture(solarPath,vec2(.5)).a*exp(-depth/solarCosine())*(1.-castAt(p));
 }
 vec3 sunlight(vec3 p){
   return direct(p.y*.001,sun.y)*sunFraction(p);
@@ -124,10 +160,6 @@ vec2 surf(vec2 p) {
   vec2 st=(p+vec2(${width * dx / 2}.,-${start}.))/vec2(${width * dx}.,${height * dx}.);
   vec2 fade=smoothstep(vec2(0.),vec2(.07),min(st,1.-st));
   return texture(wash,st).rg*fade.x*fade.y;
-}
-vec3 overcast(){
-  return .31*texture(sky,vec2(.82,.34)).rgb+.26*texture(sky,vec2(.23,.48)).rgb
-        +.43*texture(sky,vec2(.47,.93)).rgb;
 }
 // Diffuse bed and volume return in open water. The two secants are
 // lengths in water per metre of depth, including refraction.

@@ -3,13 +3,29 @@ import { ds, nx, nz } from './pool.js';
 import { H, interval, N } from './weather.js';
 import { transmission, transmittanceTable } from './light.js';
 import { clearSky, clouds } from './gl/light.js';
-import { groundFragment, landFragment, landVertex, shadowFragment } from './gl/land.js';
+import { groundFragment, landFragment, landVertex, lift, shadowFragment } from './gl/land.js';
 import { columns, footprints } from './gl/canopy.js';
 import { water } from './gl/water.js';
-import { fogSky } from './gl/marine.js';
-import { levels, side } from './marine.js';
+import { fogSky, meanSky } from './gl/marine.js';
+import { coastGrid } from './inshore.js';
+import { dz, levels, side } from './marine.js';
 import { height as washHeight, width as washWidth } from './wash.js';
 
+// Pack whole-column optical depth alongside the local coefficients.
+// Linear interpolation in space and weather time preserves that account.
+function uploadFog(gpu, texture, volume, height) {
+  const count = texture.w * texture.h;
+  const out = texture.scratch ??= new Float32Array(4 * count * texture.depth);
+  for (let i = 0; i < count; i++) {
+    const total = volume[2 * i + 1] + height * .5 * volume[2 * i];
+    for (let j = i; j < volume.length / 2; j += count) {
+      out[4 * j] = volume[2 * j];
+      out[4 * j + 1] = volume[2 * j + 1];
+      out[4 * j + 2] = total;
+    }
+  }
+  gpu.upload(texture, out);
+}
 function terrain(gpu) {
   const g = gpu.gl;
   const vao = gpu.create('VertexArray');
@@ -79,6 +95,8 @@ export class Optics {
       this.shader(landVertex).replace('#version 300 es', '#version 300 es\n#define CAST'),
     );
     this.fogSky = gpu.program(fogSky);
+    this.lift = gpu.program(lift);
+    this.meanSky = gpu.program(meanSky);
     const rng = random(world.seed + 43);
     const { eye, minWidth, field, horizon, portraitShift, portraitLift } = world.view;
     const portrait = Math.max(0, 1 - w / h);
@@ -110,12 +128,19 @@ export class Optics {
       outerShadow: gpu.target(768, 768, 'R16F', true),
       hasPool: !!world.pool,
       hasFog: !!world.fog,
-      lowTravel: [0, 0],
+      hemisphere: false,
+      clearDome: gpu.target(48, 12, precision),
+      dome: gpu.target(48, 12, precision),
+      domeMean: gpu.target(1, 1, precision),
+      returnFrame: ground,
+      upward: gpu.target(96, 96, precision),
+      black: gpu.texture(1, 1),
+      nearFog: gpu.texture(coastGrid.n, coastGrid.n, null, 'RGBA16F', coastGrid.h),
       ripples: new Float32Array(32),
       wash: world.wash ? gpu.texture(washWidth, washHeight, null, 'RG16F') : gpu.texture(1, 1, null, 'RG16F'),
       fogField: world.fog
-        ? gpu.texture(side, side, null, 'RG16F', levels, 'sides')
-        : gpu.texture(1, 1, null, 'RG16F', 1),
+        ? gpu.texture(side, side, null, 'RGBA16F', levels, 'sides')
+        : gpu.texture(1, 1, null, 'RGBA16F', 1),
       columns: light,
       eye,
       center: [.5 + portraitShift * portrait, mix(level, world.view.groundShare ?? level, extra)],
@@ -178,12 +203,14 @@ export class Optics {
     gpu.draw(this.clear, env.clearLight, env);
     gpu.draw(this.cloud, env.upper, env);
     gpu.draw(this.cloud, env.solarPath, { ...env, towardSun: true });
-    if (world.fog) {
-      env.lowTravel = Array.from(world.fog.lowTravel);
-      gpu.upload(env.fogField, world.fog.volume());
-    }
+    gpu.draw(this.clear, env.clearDome, { ...env, hemisphere: true });
+    gpu.draw(this.cloud, env.dome, { ...env, hemisphere: true, clearLight: env.clearDome });
+    gpu.draw(this.meanSky, env.domeMean, env);
+    env.hasFog = !!world.fog || world.local.cloudy;
+    if (world.fog) uploadFog(gpu, env.fogField, world.fog.volume(), dz);
+    if (env.hasFog) uploadFog(gpu, env.nearFog, world.local.volume(), coastGrid.dy);
     if (world.wash) gpu.upload(env.wash, world.wash.volume());
-    gpu.draw(this.fogSky, env.sky, env);
+    this.uploadPool(world.pool);
     gpu.upload(env.plantArea, this.columns(this.joints));
     g.enable(g.DEPTH_TEST);
     g.depthFunc(g.LEQUAL);
@@ -197,19 +224,29 @@ export class Optics {
     geometry(this.cast, env.shadowMap, env, -600);
     geometry(this.cast, env.outerShadow, { ...env, shadowFrame: env.outerFrame }, -600);
     geometry(this.cast, env.overhead, { ...env, sun: [0, 1, 0] }, -600, this.limbs.ground);
-    geometry(this.ground, env.groundLight, { ...env, fromAbove: true }, 0, this.limbs.ground);
+    // First illuminate the shore with no surveyed return. Re-inject the
+    // escaping light into the column for one further ground encounter.
+    // Rebuild from scratch at every exposure, even on a frozen clock.
+    geometry(
+      this.ground,
+      env.groundLight,
+      { ...env, upward: env.black, fromAbove: true },
+      0,
+      this.limbs.ground,
+    );
+    g.disable(g.DEPTH_TEST);
+    gpu.draw(this.lift, env.upward, env);
+    gpu.draw(this.fogSky, env.sky, env);
+    g.enable(g.DEPTH_TEST);
+    if (env.hasFog) geometry(this.ground, env.groundLight, { ...env, fromAbove: true }, 0, this.limbs.ground);
     geometry(this.land, env.land, env, 0);
     geometry(this.land, env.mirror, { ...env, eye: -env.eye, center: [env.center[0], 1 - env.center[1]] }, 0);
     g.disable(g.DEPTH_TEST);
-    return this.waterPass(world.pool);
+    return this.waterPass();
   }
-  // The held surroundings can be used for paired measurements.
-  waterPass(p) {
+  uploadPool(p) {
+    if (!p) return;
     const { gpu, env } = this;
-    if (!p) {
-      gpu.draw(this.view, this.light, env);
-      return this.light;
-    }
     this.waterData.fill(0);
     env.ripples = p.ripples;
     for (const i of p.wet) {
@@ -220,6 +257,11 @@ export class Optics {
     }
     gpu.upload(env.pool, this.waterData);
     if (env.pollen) gpu.upload(env.pollen, p.pollen.coverage);
+  }
+  // Controlled studies may hold the illuminated surroundings fixed.
+  waterPass(p) {
+    this.uploadPool(p);
+    const { gpu, env } = this;
     gpu.draw(this.view, this.light, env);
     return this.light;
   }

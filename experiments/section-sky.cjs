@@ -67,7 +67,14 @@ async function run() {
     assert.equal(await page.locator('body>img').count(), 0, 'The Ledge fell back to its poster');
     const measured = await page.evaluate(sky);
     assert.ok(measured.samples.every((x) => x > 0 && Number.isFinite(x)));
-    const file = path.join(__dirname, '../site/studies/records/section-sky.json');
+    // The controlled exposures in VI and VII retain their recorded
+    // diffuse sky. The moving column can now admit a direct beam.
+    const diffuse = JSON.parse(
+      fs.readFileSync(path.join(__dirname, '../site/studies/records/section-sky.json')),
+    );
+    assert.ok(diffuse.beamMax < 1e-6 && diffuse.samples.length === measured.samples.length);
+    assert.equal(diffuse.seed, measured.seed);
+    const file = path.join(__dirname, 'inshore-sky.json');
     if (process.argv.includes('--write')) fs.writeFileSync(file, JSON.stringify(measured) + '\n');
     const record = JSON.parse(fs.readFileSync(file, 'utf8'));
     const change = Math.max(...record.samples.map((x, i) => Math.abs(x / measured.samples[i] - 1)));
@@ -81,7 +88,10 @@ async function run() {
     );
     assert.equal(record.seed, measured.seed);
     assert.deepEqual(record.sky, measured.sky);
-    assert.ok(measured.beamMax < 1e-6 && record.beamMax < 1e-6, 'Unmodelled solar beam');
+    assert.ok(
+      record.beamMax > 0 && Math.abs(measured.beamMax / record.beamMax - 1) < .03,
+      'Solar beam at the cut',
+    );
     assert.ok(change < .03);
   } finally {
     await browser.close();

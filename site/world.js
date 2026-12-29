@@ -10,6 +10,7 @@ import { Pool } from './pool.js';
 import { Pollen } from './pollen.js';
 import { coast } from './shore.js';
 import { Simulation } from './simulation.js';
+import { shoreline } from './inshore.js';
 export { paintStep, proportional, tick } from './simulation.js';
 
 const landscapes = {
@@ -66,6 +67,7 @@ export class World extends Simulation {
       datum,
       air: { weatherModel: options.weatherModel, wind, humidity, temperature, ...forcing },
       liquid,
+      surface: shoreline(shore, seaLevel, pool),
       forest: vegetation(profile, seed, shore),
       pool,
       wash,

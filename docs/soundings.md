@@ -18,24 +18,26 @@ Start with Firline. The face between cells (10, 17) and (10, 18) is in about fiv
 const s = redsky.soundings
 await s.advance(.4)
 const flow = s.watch.face(10, 17, 'z')
+const other = s.watch.face(13, 20, 'z')
 const reply = s.reply.wind(10, 17, 'z')
 await s.advance(1)
 console.table(flow.history().slice(0, 4))
+console.table(other.history().slice(15, 18))
 console.table(reply.last)
 s.close()
 ```
 
-At the fourth step of that interval (step 28 since opening) the surface is going **−6.60 µm/s**. Its signed travel over those four steps was **+0.346 µm**. Replacing the integral by the last velocity would even get the direction wrong. This is a reading at a fixed face. A grain that moves into another column would have another history.
+In instrument 8 the first face showed a reversal on the fourth step. With the new coastal wind, the two signs agree there. At the second face, on step 17 of this interval, the surface is going **−2.25 µm/s**. Its signed travel since the start of the interval was **+0.938 µm**. Replacing the integral by the last velocity would even get the direction wrong. This is a reading at a fixed face. A grain that moves into another column would have another history.
 
-`reply.wind` asks what would happen if the wind missed this face on the next pool step. It runs offscreen from the instant of the call and leaves the visible continuation where it was. In `reply.rows` each row contains three readings.
+`reply.wind` asks what would happen if the wind missed the first face on the next pool step. It runs offscreen from the instant of the call and leaves the visible continuation where it was. In `reply.rows` each row contains three readings.
 
 | Reading | What is allowed to change | Difference in signed travel after one second |
 |---|---|---|
 | `original` | The unedited basin evolves | Reference |
-| `replay` | The column misses the impulse and receives the original sequence of pressure kicks | `replayDelta` ≈ +0.0661 µm |
-| `live` | The basin misses the same impulse and computes its own pressure gradients and inlet exchange | `liveDelta` ≈ +0.0156 µm |
+| `replay` | The column misses the impulse and receives the original sequence of pressure kicks | `replayDelta` ≈ +3.596 µm |
+| `live` | The basin misses the same impulse and computes its own pressure gradients and inlet exchange | `liveDelta` ≈ +0.850 µm |
 
-`reply.last.reply` is `liveDelta` minus `replayDelta`, about −0.0505 µm. The neighbouring water has answered. These are numerical differences in the model. The [generated column motion](coasts.md) and the [surrounding equations](model.md) have different mathematical status.
+`reply.last.reply` is `liveDelta` minus `replayDelta`, about −2.746 µm. The neighbouring water has answered. These are numerical differences in the model. The [generated column motion](coasts.md) and the [surrounding equations](model.md) have different mathematical status.
 
 `reply.start` gives the exact starting date. `row.step` counts accepted steps since the sounding opened, matching Watch. `row.offset` counts from this particular question, starting at one. `row.replay.windKick` and `row.live.windKick` record the applied impulses, including zero on the missing step.
 
@@ -126,7 +128,7 @@ Each transfer has a `from` and `to` location with zero-based IDs. At a site the 
 - `s.open({ limit: 2048 })` explicitly opens a continuation and sets the number of recent rows kept **per instrument**. `s.current` gives the open run or `null`. Save the handle when taking several readings. A stopped or closed reading still has `.history()`, `.latest()` and a lifetime `.count`. `latest()` is `null` until the first new observation. Editing a returned row leaves the record alone.
 - `await s.advance(seconds)` rounds to the nearest 1/15 s exposure and yields between batches so Escape still works. Both forms take a single exposure when called without an interval. `advanceSync` blocks until done. Cancelling an asynchronous advance returns `false`. A hidden tab can take much longer. `stats()` reports relative exposure `frame`, absolute solver `tick`, relative accepted pool `step`, `poolSeconds` and the individual clocks. `s.controls()` and `s.controls(change)` inspect and edit the continuation using the [usual validation](studio.md). `s.raw()` shows light, `s.raw(false)` shows paint, and `s.png()` returns a data URL.
 - A face has an integer cell and a positive `'x'` or `'z'` neighbour. Both must be wet. Flor has no pool. A face records each 1/60 s pool step. `h` and `rise` are face depth and positive neighbour’s elevation above rest in metres. `pressure` and `windKick` are discharge increments in m²/s. `leftBefore` and `rightBefore` give both elevations used for the pressure kick, before either cell was updated. `rise` is measured after the step. `clock` is the dimensionless column decay exponent. `mean`, `contrast`, `fifth`, `surface` and `surfaceMean` are in m/s. `travel` starts at installation and integrates the signed surface velocity in metres.
-- Ray and deposit watches record once per exposure. `s.watch.sample(w => w.weather.wind(0, 3, .5))` records a custom value. Use a synchronous reader and treat the private world as read-only. `flow.until(r => r.surface < 0)` ends an advance at the first matching exposure. `stats().hit` retains the triggering row even if more pool steps were needed to finish the exposure. `stats().hits` lists every match in the final exposure, including simultaneous ones. Match each entry’s `observer` to the instrument’s `id` and inspect `row`. Each condition disarms after a match. `flow.stop()` disconnects just that observer.
+- Ray and deposit watches record once per exposure. `s.watch.sample(w => w.local.wind(0, 3, .5))` records a custom value. Use a synchronous reader and treat the private world as read-only. `flow.until(r => r.surface < 0)` ends an advance at the first matching exposure. `stats().hit` retains the triggering row even if more pool steps were needed to finish the exposure. `stats().hits` lists every match in the final exposure, including simultaneous ones. Match each entry’s `observer` to the instrument’s `id` and inspect `row`. Each condition disarms after a match. `flow.stop()` disconnects just that observer.
 - Exceptions in a reader or condition, including results that cannot be cloned, end the run. Keep custom readings small. A resize that changes backing dimensions, loss of context or disposal closes a sounding. Usual resize rules still apply to the original. The browser needs a second WebGL 2 context and enough memory for a second morning. Compare runs in the same browser at the same dimensions. A different GPU can send a brush elsewhere.
 
 ## Node

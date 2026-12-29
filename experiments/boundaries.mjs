@@ -19,6 +19,7 @@ const library = {
     'gusts',
     'weather',
     'marine',
+    'inshore',
     'forest',
     'sea',
     'pool',
@@ -27,7 +28,17 @@ const library = {
     'light',
     'simulation',
   ],
-  optics: ['gl/surface', 'gl/light', 'gl/land', 'gl/marine', 'gl/water', 'gl/canopy', 'optics'],
+  optics: [
+    'gl/surface',
+    'gl/light',
+    'gl/land',
+    'gl/marine',
+    'gl/water',
+    'gl/canopy',
+    'gl/streams',
+    'gl/bed',
+    'optics',
+  ],
   film: [
     'absence',
     'attention',
@@ -44,7 +55,7 @@ const library = {
     'studies/pair',
   ],
 };
-const allowed = { models: ['material'], optics: ['motion'], film: ['policy'] };
+const allowed = { models: ['material'], optics: ['motion', 'transport'], film: ['policy'] };
 const modules = new Map();
 for (const [group, files] of Object.entries(library)) {
   for (const file of files) modules.set(new URL(file + '.js', root).href, group);

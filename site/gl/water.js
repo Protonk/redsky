@@ -1,3 +1,4 @@
+import { mineral } from './bed.js';
 import { chart, poolGrid, poolSlopes } from './surface.js';
 import { header } from './screen.js';
 import { shared } from './light.js';
@@ -96,7 +97,7 @@ float bedDistance(vec3 p,vec3 ray){
   }
   return .5*(lo+hi);
 }
-` + poolGrid + `vec3 tide(vec3 p,vec3 d) {
+` + poolGrid + mineral + `vec3 tide(vec3 p,vec3 d) {
 ` + poolSlopes + `  vec3 n=normalize(vec3(-s.x,1.,-s.y));
   vec3 reflected=environment(p,reflect(d,n));
   vec3 ray=refract(d,n,1./1.333);
@@ -106,7 +107,7 @@ float bedDistance(vec3 p,vec3 ray){
   float depth=max(0.,p.y-floor.x);
   vec3 stone=texture(matter,chartAt(hit)).rgb;
   vec3 a=normalize(vec3(floor.y,1.,floor.z));
-  vec3 env=overcast();
+  vec3 env=overcast(p);
   rangeM=length(p-vec3(0,eye,0));
   vec3 beam=sunlight(p);
   vec2 ex=vec2(.08,0.);
@@ -114,13 +115,8 @@ float bedDistance(vec3 p,vec3 ray){
   // Small-slope Jacobian of the refracted pencil on a local horizontal bed.
   mat2 map=mat2(1.)+.25*depth*(curvature+mat2(.5*lap));
   float focus=clamp(1./max(.2,abs(determinant(map))),.25,4.);
-  vec3 extinction=vec3(2.8,1.68,1.39);
-  vec3 down=refract(-sun,vec3(0.,1.,0.),1./1.333);
-  vec3 lit=stone*(env*exp(-extinction*depth)*(.19+.76*max(0.,a.y))+
-    .25*beam*exp(-extinction*depth/max(.65,-down.y))*focus*max(0.,dot(a,-down)));
-  vec3 trans=exp(-extinction*distanceInWater);
-  float fres=.021+.979*pow(1.-clamp(dot(-d,n),0.,1.),5.);
-  vec3 fromBed=lit*trans+.063*env*(1.-trans);
+  float fres=fresnel(clamp(dot(-d,n),0.,1.));
+  vec3 fromBed=bedLight(stone,a,n,env,beam,depth,distanceInWater,focus);
 #ifdef READ_RAY
   surfaceData=vec4(n,1.);
   reflectedData=vec4(reflected,fres);
@@ -179,8 +175,8 @@ vec3 openSea(vec3 d,vec3 dir,vec4 solid) {
   slopeVariance=max(0.,slopeVariance);
   float rough=clamp(4.*sqrt(slopeVariance),0.,1.);
   vec3 reflection=environment(p,r);
-  float fres=.021+.979*pow(1.-clamp(dot(n,-d),0.,1.),5.);
-  vec3 ambient=overcast();
+  float fres=fresnel(clamp(dot(n,-d),0.,1.));
+  vec3 ambient=overcast(p);
   vec3 beam=sunlight(p);
   vec3 sunward=beam*max(.0,sun.y)*.31831;
   vec2 st=chartAt(p.xz);

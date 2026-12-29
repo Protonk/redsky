@@ -78,6 +78,11 @@ export class MarineLayer {
     }
     [this.a, this.b] = [b, a];
   }
+  sample(x, z, y) {
+    const j = clamp(Math.floor(y / dz), 0, levels - 1);
+    const k = j * plane + Math.floor(side / 2 + x / spacing) + side * Math.floor(side / 2 + z / spacing);
+    return mix(this.b[k], this.a[k], this.clock / interval);
+  }
   advance(dt, air) {
     const [u, w] = air.wind(0, 0, 24);
     this.lowTravel[0] += dt * u;

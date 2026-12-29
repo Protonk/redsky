@@ -13,7 +13,7 @@ async function inspect() {
   const { Painter } = await import('/painter.js');
   const { Optics } = await import('/optics.js');
   const { GPU } = await import('/gpu.js');
-  const opticsPrograms = ['clear', 'cloud', 'cast', 'ground', 'land', 'view', 'fogSky'];
+  const opticsPrograms = ['clear', 'cloud', 'cast', 'ground', 'land', 'view', 'fogSky', 'lift', 'meanSky'];
   const width = 257, height = 161;
   function check(ok, where) {
     if (!ok) throw Error(where);
@@ -222,6 +222,9 @@ async function inspect() {
   const { env } = test;
   const fields = [
     'solarPath',
+    'dome',
+    'domeMean',
+    'upward',
     'clearLight',
     'upper',
     'sky',
@@ -255,12 +258,12 @@ async function inspect() {
   check(!same(first.upper, read().upper), 'Hidden coefficient did not affect the measured cloud');
   test.cloud = cloud;
   // The zero-filled field must give the same image as clear air.
-  env.hasFog = true;
+  fixed.fog = { volume: () => new Float32Array([0, 0]) };
   equal(first, read(), 'Zero liquid');
-  device.upload(env.fogField, new Float32Array([.007, 1.2]));
+  fixed.fog.volume = () => new Float32Array([.007, 1.2]);
   const mist = read();
   check(!same(first.sky, mist.sky) && !same(first.light, mist.light), 'Unresponsive fog');
-  env.hasFog = false;
+  delete fixed.fog;
   test.opacity = 0;
   const clear = read();
   check(!same(first.upper, clear.upper), 'Upper cloud control');
@@ -339,7 +342,7 @@ async function inspect() {
   const uniform = {
     ...env,
     mesh: false,
-    sky: unit,
+    domeMean: unit,
     plantArea: zero,
     overhead: solid(-600),
     wash: zero,
@@ -372,7 +375,7 @@ async function inspect() {
   near(white[0], 1, 'White floor');
   near(illuminate(0)[0], 0, 'Black floor');
   near(illuminate(.4)[0], .4, 'Diffuse floor');
-  near(illuminate(1, { sky: zero })[0], 0, 'Dark floor');
+  near(illuminate(1, { domeMean: zero })[0], 0, 'Dark floor');
   near(illuminate(1, { plantArea: solid(4) })[0], 0, 'Dense overhead screen');
   const whiteFloor = device.texture(1, 1, white, 'RGBA32F');
   for (const normal of [[1, 0, 0], [0, 1, 0], [0, -1, 0], [.8, .6, 0]]) {
