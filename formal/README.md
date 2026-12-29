@@ -23,6 +23,8 @@ In [Face.lean](Face.lean), `detects` concerns a change to the initial contrast a
 
 [Immersion.lean](Immersion.lean) treats one band of light between a diffuse bed and a water surface. Given nonnegative coefficients for light from above and light returned to the bed, together at most one and with some escape, the repeated exchange has a unique fixed point. Its response lies between zero and the rock's reflectance. A white bed and a lossless interface preserve uniform illumination. `Cavity.residual` gives the exact remainder after any number of steps. [The test](../experiments/immersion.mjs) checks the numerical angular integrals separately.
 
+[Lip.lean](Lip.lean) compares two paths in the same vertical section from a point on a bed to an eye. One goes straight. The other obeys Snell's law at a flat surface, with the larger index below. Given the crossing, `Crossing.gain` gives the triangular difference in height between the paths. `Crossing.preserves` says that any intervening height field cleared by the straight path is also cleared by the bent path. Visibility here means geometric clearance. The result says nothing about how much of the light reaches the eye. It assumes a crossing and leaves its numerical construction, the terrain and the moving surface to [Study VII](../docs/seam.md).
+
 ## On the brush
 
 [Yield.lean](Yield.lean) concerns a single contact in [the oil calculation](../site/paint.js). At fixed positive mobile volume and spare brush capacity, `RedSky.Oil.all_pressures` characterizes what can be recovered by measuring pickup across all pressures. The response determines the free oil fraction up to saturation. `distinguish` gives a pressure interval where only one film yields. `pigment` follows one constituent onto the hairs.
