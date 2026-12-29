@@ -1,5 +1,6 @@
 import { profiles } from '../profiles.js';
 import { paintStep } from '../simulation.js';
+import { atLimit } from '../relief.js';
 import { Sitting } from './sittings.js';
 import { clearShelf, putAway, takeDown } from './shelf.js';
 
@@ -18,6 +19,7 @@ for (const { id, name } of Object.values(profiles)) {
 }
 
 let room, view = 'one', playing = false, saved = false, storage = true;
+let pair = 'mobile';
 let last = 0, lag = 0, timer, request;
 function schedule() {
   cancelAnimationFrame(request);
@@ -62,13 +64,18 @@ function step() {
   room.step(view);
   clock();
   if (room.first?.length === 2 && room.frames === room.departure.frames + 1) {
-    const amount = (f) => f.laidUL.toFixed(2) + ' µL and lifted ' + f.liftedUL.toFixed(2) + ' µL';
+    const amount = (f) =>
+      f.laidUL.toFixed(2) + ' µL and lifted ' + f.liftedUL.toFixed(2) +
+      ' µL. Paint moved on ' + f.transfers.toLocaleString() + ' of ' + f.contacts.toLocaleString() +
+      ' contacts';
     get('pass').textContent = 'In the first fifteenth of a second, the brushes in I laid down ' +
       amount(room.first[0]) + '. In II they laid down ' + amount(room.first[1]) + '.';
     const [a, b] = room.first.map((r) => r.first);
+    const transfer = (f) =>
+      ' laid down ' + f.giveNL.toFixed(3) + ' nL and lifted ' + f.takeNL.toFixed(3) + ' nL.';
     get('touch').textContent = a && b && a.i === b.i && a.pressure === b.pressure
       ? 'At the very first touch, on the same square at pressure ' + a.pressure.toFixed(3) +
-        ', I lifted ' + a.takeNL.toFixed(3) + ' nL and II lifted ' + b.takeNL.toFixed(3) + ' nL.'
+        ', I' + transfer(a) + ' II' + transfer(b)
       : '';
   }
 }
@@ -105,6 +112,7 @@ function away() {
 async function start(record) {
   phase('busy');
   view = 'one';
+  pair = 'mobile';
   room?.gpu.dispose();
   const id = record?.id ?? choice.value;
   choice.value = id;
@@ -149,19 +157,41 @@ async function leave() {
   away();
 }
 
-function resume(duration, side) {
+function resume(duration, side, selection = pair) {
   phase('return');
-  room.returnAfter(duration);
+  // A single rule compares open and sealed. Two rules compare open
+  // canvases after the same absence. Keep untried menu edits separate.
+  const menu = get('pair');
+  menu.value = selection;
+  if (!menu.value) menu.value = 'mobile';
+  pair = menu.value;
+  const [one, two] = pair.split('-'), sealed = !two;
+  room.returnAfter(duration, one, two ?? one, sealed);
   setView(side);
   clock();
   const { boundNL, setSites } = room.receipt;
-  get('hint').textContent = 'I and II begin with the picture you left. Switch between them at any time.';
+  get('hint').textContent = pair === 'mobile'
+    ? 'I and II begin with the picture you left. Switch between them at any time.'
+    : menu.selectedOptions[0].parentElement.label + ' · ' + menu.selectedOptions[0].textContent;
   get('binding').textContent = duration
     ? 'While you were away (' + seconds(duration) + '), ' +
-      (boundNL / 1000).toFixed(2) + ' µL of oil bound in I. Paint set at ' +
-      setSites.toLocaleString() + ' sites. The canvas in II stayed sealed.'
-    : 'No time passed. These two returns should give you exactly the same painting.';
+      (boundNL / 1000).toFixed(2) + ' µL of oil bound ' + (sealed ? 'in I' : 'on each canvas') +
+      '. Paint set at ' + setSites.toLocaleString() + ' sites.' +
+      (sealed ? ' The canvas in II stayed sealed.' : '')
+    : 'No time passed. ' +
+      (sealed
+        ? 'These two returns should give you exactly the same painting.'
+        : 'The brushes begin on identical films.');
   get('pass').textContent = '';
+  get('limit').textContent = room.hands.flatMap((hand, k) => {
+    if (hand.brush.relief !== 'ground') return [];
+    const f = hand.surface;
+    return [
+      'In ' + (k ? 'II' : 'I') +
+      ' the set paint alone reached the largest thickness the brush can request at ' +
+      atLimit(f).toLocaleString() + ' of ' + f.n.toLocaleString() + ' sites.',
+    ];
+  }).join(' ');
   get('touch').textContent = 'The brushes have yet to touch the canvas.';
 }
 
@@ -202,6 +232,11 @@ get('return').onclick = () => {
   resume(value === 'clock' ? elapsed() : Number(value), 'one');
 };
 get('replay').onclick = () => resume(room.receipt.seconds, view === 'two' ? 'two' : 'one');
+get('try').onclick = () => {
+  resume(room.receipt.seconds, 'one', get('pair').value);
+  get('play').focus({ preventScroll: true });
+  canvas.scrollIntoView({ block: 'nearest' });
+};
 get('again').onclick = away;
 get('erase').onclick = () => reset().catch(fail);
 document.addEventListener('visibilitychange', () => {
@@ -218,7 +253,7 @@ function fail(error) {
 
 // A link from the sitting notes repeats the recorded protocol locally.
 // Leave any work the reader has on the shelf entirely alone.
-async function visit(id) {
+async function visit(id, selection) {
   phase('busy');
   choice.value = id;
   canvas.setAttribute('aria-label', choice.selectedOptions[0].textContent + ' on the easel');
@@ -238,12 +273,12 @@ async function visit(id) {
   }
   get('status').textContent = '';
   room.setAside(Date.now());
-  resume(8 * 3600, 'one');
+  resume(8 * 3600, 'one', selection);
 }
 
 async function open() {
-  const id = new URLSearchParams(location.search).get('visit');
-  if (Object.hasOwn(profiles, id)) return visit(id);
+  const query = new URLSearchParams(location.search), id = query.get('visit');
+  if (Object.hasOwn(profiles, id)) return visit(id, query.get('pair') ?? 'mobile');
   let record;
   try {
     record = await takeDown();

@@ -49,6 +49,9 @@ const light = Uint8Array.from({ length: 4 * studio.surface.n }, (_, i) => (i % 4
 for (let i = 0; i < 6; i++) studio.apply(light, 1 / 15, i < 5 ? i : -1);
 const work = { id: 'flor', frames: 1, leftAt: 1790000000000, studio };
 assert.equal(await takeDown(), null);
+studio.brush.relief = 'level';
+await assert.rejects(putAway(work));
+delete studio.brush.relief;
 await putAway(work);
 await assert.rejects(putAway({ ...work, frames: 2 }));
 abort = true;

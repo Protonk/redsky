@@ -58,6 +58,13 @@ async function visit(browser, profile, width, remember) {
     p.evaluate((n) => {
       for (let i = 0; i < n; i++) document.querySelector('#step').click();
     }, count);
+  async function change(pair) {
+    await p.click('#record summary');
+    await p.selectOption('#pair', pair);
+    await p.click('#try');
+    assert.equal(await p.inputValue('#pair'), pair);
+    assert.equal(await p.textContent('#time'), '0.00 s');
+  }
   await p.waitForSelector('#moving');
   if (profile !== 'flor') await p.selectOption('#painting', profile);
   await p.waitForFunction(() => parseFloat(document.querySelector('#time').textContent) > .2);
@@ -71,22 +78,33 @@ async function visit(browser, profile, width, remember) {
   await snap('away');
   if (remember) {
     assert.match(await p.innerText('#hint'), /Saved in this browser/);
-    if (process.env.REFERENCE) {
+    const directory = process.env.RELIEF ?? process.env.REFERENCE;
+    if (directory) {
       // Independent WebKit recording on the same device. Repeating the visit
       // must leave the reader's own saved departure untouched.
       const match = async (name) => {
-        const bytes = readFileSync(path.join(process.env.REFERENCE, profile, name + '.png'));
+        const bytes = readFileSync(path.join(directory, profile, name + '.png'));
         assert.ok(bytes.equals(Buffer.from((await still()).split(',')[1], 'base64')), name);
       };
-      await p.goto(root + 'studies/sitting.html?visit=' + profile);
+      const relief = !!process.env.RELIEF;
+      await p.goto(root + 'studies/sitting.html?visit=' + profile + (relief ? '&pair=mobile-level' : ''));
       await p.waitForSelector('#views', { timeout: 240000 });
-      await match('past900');
-      await go(60);
-      await match('open60');
-      await select('two');
-      await match('sealed60');
-      await select('light');
-      await match('light60');
+      for (
+        const pair of relief
+          ? ['mobile-level', 'ground', 'half-level', 'level', 'half', 'mobile-ground', 'mobile']
+          : ['mobile']
+      ) {
+        if (await p.inputValue('#pair') !== pair) await change(pair);
+        assert.equal(!!(await p.textContent('#limit')), pair.includes('ground'));
+        await match(relief ? 'departure' : 'past900');
+        await go(60);
+        const [one, two] = pair.split('-');
+        await match(relief ? one + '-open60' : 'open60');
+        await select('two');
+        await match(relief ? (two ? two + '-open60' : one + '-sealed60') : 'sealed60');
+        await select('light');
+        await match('light60');
+      }
       console.log(profile, 'matched the recorded departure and four-second views');
     }
     await p.close();
@@ -119,6 +137,12 @@ async function visit(browser, profile, width, remember) {
   await resume('clock');
   await go(1);
   assert.match(await p.textContent('#pass'), /µL/);
+  await change('mobile-level');
+  assert.ok((await still()) === original);
+  await go(1);
+  assert.ok((await still()) !== (await select('two')), 'The change of brush had no effect');
+  await p.click('#replay');
+  assert.equal(await p.inputValue('#pair'), 'mobile-level');
   p.on('dialog', (d) => d.accept());
   await p.click('#erase');
   await p.waitForSelector('#leave');

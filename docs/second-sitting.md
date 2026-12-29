@@ -85,6 +85,8 @@ In [the brush](../site/box.js), the target thickness refers to **mobile paint**.
 
 That choice matters to the look of a return. It leaves a question for another sitting. How much of the sudden freshness would survive if the hand cared more about the total thickness it was leaving behind?
 
+We tried this in [What the brush leaves](relief.md). The comparisons are available under **What happened in the studio?** after you return.
+
 The branches can then acquire different loads, histories and movements. Each is free to prefer a different next mark. The painter receives no cues about any of the places the visitors mentioned.
 
 At The Ledge the open return brought out rusty bands across the bluff at some cost to the even grey of the stone. In Monkey’s birthday a little more light came through under the high crown. I found it harder to hold on to the broad cool shadow there. These observations concern the four-second pictures. The public paintings have the same clocks as before.

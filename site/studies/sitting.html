@@ -30,6 +30,8 @@ button:disabled{cursor:default;opacity:.55}
 #views button[aria-pressed=false]{text-decoration:underline;text-underline-offset:.27em;text-decoration-color:#bba88d}
 details{padding-top:.95rem;border-top:1px solid var(--line)}
 details p{font:16px/1.5 Georgia,serif}
+#trial{border-top:1px solid var(--line);padding-top:1em;margin-top:1.3em}
+#trial label{flex-wrap:wrap}
 #status:empty{display:none}
 #erase{font-size:.9rem}
 @media(min-width:720px) and (max-height:900px){
@@ -94,9 +96,33 @@ details p{font:16px/1.5 Georgia,serif}
 <details id="record" hidden>
   <summary>What happened in the studio?</summary>
   <p id="binding"></p>
+  <p id="limit"></p>
   <p id="pass"></p>
   <p id="touch"></p>
   <p>The brushes and their paint box stayed sealed in both rooms. The hand kept its place and its memory. Both hands now see the same impressions, fifteen per second.</p>
+  <div id="trial">
+    <div class="tag">How thick a mark?</div>
+    <p>The ordinary brush asks for a thickness of mobile paint. Try measuring the whole film above the primer, or giving equal weight to the mobile target and the height of neighbouring marks. Half the change makes the same compromise with the site's own height.</p>
+    <div class="tools">
+      <label>Next return
+        <select id="pair">
+          <optgroup label="I open · II sealed">
+            <option value="mobile">Mobile paint</option>
+            <option value="ground">Above the primer</option>
+            <option value="level">Neighbours</option>
+            <option value="half">Half the change</option>
+          </optgroup>
+          <optgroup label="Both canvases open">
+            <option value="mobile-ground">Mobile / primer</option>
+            <option value="mobile-level">Mobile / neighbours</option>
+            <option value="half-level">Half / neighbours</option>
+          </optgroup>
+        </select>
+      </label>
+      <button id="try">Rewind and try</button>
+    </div>
+    <a href="https://github.com/Protonk/redsky/blob/main/docs/relief.md">Read the experiment</a>
+  </div>
 </details>
 <div class="tools" id="restart" hidden>
   <button id="again">Change time away</button>

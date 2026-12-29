@@ -26,6 +26,8 @@ function support(record, restore) {
   check(s.mode === 'B' && s.hand === 'following' && s.reach === instrument.reach);
   const { surface: f, easel: e, mind: m, brush: b } = s;
   const box = b?.box;
+  // Experiments begin only on copies after the return.
+  check(b?.relief === undefined);
   const parts = [[s, Studio], [f, Oil], [e, Easel], [m, Following], [b, Brushes], [box, Box]];
   check(new Set(parts.map(([obj]) => obj)).size === parts.length);
   for (const [obj, type] of parts) {

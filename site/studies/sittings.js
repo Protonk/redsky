@@ -10,9 +10,11 @@ import { World } from '../world.js';
 
 // Read the first returning impression without changing the hand's choices.
 function firstPass(hand, sample, dt) {
-  let first, lifted = 0, laid = 0;
-  hand.surface.observe = (i, give, take, pressure) => {
-    first ??= { i, pressure, takeNL: take * 50 };
+  let first, lifted = 0, laid = 0, contacts = 0, transfers = 0;
+  hand.surface.observe = (i, give, take, pressure, moved) => {
+    first ??= { i, pressure, giveNL: give * 50, takeNL: take * 50 };
+    contacts++;
+    if (moved) transfers++;
     lifted += take;
     laid += give;
   };
@@ -21,7 +23,7 @@ function firstPass(hand, sample, dt) {
   } finally {
     delete hand.surface.observe;
   }
-  return { first, liftedUL: lifted * .05, laidUL: laid * .05 };
+  return { first, contacts, transfers, liftedUL: lifted * .05, laidUL: laid * .05 };
 }
 
 // One exposure for both hands. Nothing in the world depends on the hand
@@ -65,7 +67,7 @@ export class Sitting {
     return this.departure;
   }
 
-  returnAfter(seconds) {
+  returnAfter(seconds, one = 'mobile', two = 'mobile', sealed = true) {
     const { studio, frames } = this.departure;
     // Keep the departure itself untouched through every rewind.
     this.start ??= this.world;
@@ -73,7 +75,9 @@ export class Sitting {
     this.frames = frames;
     this.hands = [fork(studio), fork(studio)];
     this.receipt = attendLater(this.hands[0], seconds);
-    attendLater(this.hands[1], seconds, true);
+    attendLater(this.hands[1], seconds, sealed);
+    this.hands[0].brush.relief = one;
+    this.hands[1].brush.relief = two;
     this.first = [];
     this.optics.render(this.world);
     this.show();

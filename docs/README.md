@@ -14,6 +14,8 @@ These notes keep the paintings, observations and conditions of each visit togeth
 
 Leave a painting in the browser and come back to it. Two canvases look exactly as you left them. What will the first brush pick up?
 
+[What the brush leaves](relief.md) follows one speck of gold through seven contacts and compares four ways to measure thickness on returning.
+
 ## Soundings
 
 [A minute away](reunion.md) · [Six visits to two paintings](sittings/soundings.md) · [What held the gap open?](minute.md) · [One more step at a wet face](precision.md) · [The console](soundings.md)
