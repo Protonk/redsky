@@ -31,6 +31,7 @@ const library = {
   film: [
     'absence',
     'attention',
+    'bearing',
     'box',
     'following',
     'historical',
@@ -40,6 +41,7 @@ const library = {
     'painter',
     'relief',
     'studio',
+    'studies/pair',
   ],
 };
 const allowed = { models: ['material'], optics: ['motion'], film: ['policy'] };
