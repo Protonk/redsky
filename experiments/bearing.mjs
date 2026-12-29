@@ -39,6 +39,40 @@ for (const scale of [1e-6, 1, 1e3]) {
 }
 assert.throws(() => hand.turn([], samples), RangeError);
 
+// Turn a rectangular field counterclockwise. No interpolation, crop or
+// change of exposure. The fallback is deliberately fixed to the canvas.
+function quarterTurn(light) {
+  const rotated = new Float32Array(light.length);
+  const index = (i) => (i % w) * h + (h - 1 - Math.floor(i / w));
+  for (let i = 0; i < w * h; i++) {
+    rotated.set(light.subarray(4 * i, 4 * i + 4), 4 * index(i));
+  }
+  const other = new Bearings(h, w);
+  const a = hand.turn(light, samples), b = other.turn(rotated, samples);
+  let turned = 0;
+  for (let i = 0; i < w * h; i++) {
+    const j = index(i);
+    assert.equal(hand.accepted[i], other.accepted[j]);
+    const delta = Math.abs(a[4 * i + 3] - b[4 * j + 3]);
+    if (hand.accepted[i]) {
+      // 255 intervals in a half turn. A quarter turn costs 127 or 128.
+      assert.ok(delta === 127 || delta === 128, 'Axis stayed with the canvas');
+      turned++;
+    } else {
+      assert.equal(delta, 0);
+      assert.equal(a[4 * i + 3], samples[4 * i + 3]);
+    }
+  }
+  return turned;
+}
+for (const level of [0, .001, 1, 100]) {
+  assert.equal(quarterTurn(new Float32Array(samples.length).fill(level)), 0);
+}
+const bent = transmit(new Float32Array(samples.length), w, h, coast(2.4));
+const turned = quarterTurn(bent);
+assert.ok(turned > h && turned < w * h);
+console.log('Turned with the dye', turned, 'deferred', w * h - turned);
+
 // On the centreline and both flanks, across the full bend, including
 // unfavourable grid phases. All angles are compared modulo half a turn.
 for (const reverse of [false, true]) {

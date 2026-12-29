@@ -1,7 +1,8 @@
 // A site is 1 mm² on the support. At 960 pixels a contact spans 2.5 px.
 // A smaller display samples the same canvas. A study can specify pixel pitch.
 export const instrument = Object.freeze({
-  version: 7,
+  version: 8,
+  bearing: 'bundle',
   longSide: 384,
   mode: 'B',
   hand: 'following',

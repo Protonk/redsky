@@ -49,7 +49,7 @@ redsky.stats().pollen
 
 Deposits are indexed in brush sites from the **lower left**. The older `inspect` uses normalized coordinates from the **upper left**. Deposit volumes are nanolitres, height is micrometres, action times are seconds on the oil clock including preparation. Each ledger unit is 50 nL. The studio hands’ `serviceSeconds` sums service across heads, which can work concurrently. Pollen accounts use square metres. The raw view uses the same exposure key without advancing it.
 
-Bookmarks and optical recordings carry the instrument version, currently 7. Bookmark replay requires the same version, initial settings and final dimensions. A separate optical tape can supply older light to a new painter of matching dimensions. That comparison has a different purpose. For an old result use a checkout of its source. Selecting `hand=historical` alone leaves the new light and metering intact.
+Bookmarks and optical recordings carry the instrument version, currently 8. Instrument 8 uses [Bundle](thread.md) for every public painting. The historical and transfer hands keep Point. A saved version 7 departure in A second sitting retains its full studio and resumes with Point. Bookmark replay requires the same version, initial settings and final dimensions. A separate optical tape can supply older light to a new painter of matching dimensions. That comparison has a different purpose. For an old result use a checkout of its source. Selecting `hand=historical` alone leaves the new light and metering intact.
 
 ## Time and light
 

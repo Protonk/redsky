@@ -1,4 +1,5 @@
 import { contactGrid, exposureAt, instrument } from './instrument.js';
+import { Bearings } from './bearing.js';
 import { header } from './gl/screen.js';
 import { makeFilm, usesOil } from './studio.js';
 
@@ -47,6 +48,10 @@ void main(){
   body=mix(body,vec3(.997,.981,.957),smoothstep(.89,1.17,max(body.r,max(body.g,body.b)))*.63);
   frag=vec4(body,angle/3.14159265+.5);
 }`;
+// The second reading has no meter, jitter or knowledge of the subject.
+const centres = header + `
+uniform sampler2D light;
+void main(){frag=texture(light,uv);}`;
 const depict = header + tool + `
 uniform sampler2D film, direction;
 #ifdef OIL
@@ -120,6 +125,7 @@ export class Painter {
       pitch,
       exposure = instrument.gain,
       hand = instrument.hand,
+      bearing = usesOil(hand) ? instrument.bearing : 'point',
       reach = instrument.reach,
       temperature = instrument.studioTemperature,
       meterMode = instrument.meterMode,
@@ -137,6 +143,7 @@ export class Painter {
     this.grain = grain;
     this.gain = exposure;
     this.hand = hand;
+    this.bearing = bearing;
     this.reach = reach;
     this.temperature = temperature;
     this.meterMode = meterMode;
@@ -162,6 +169,11 @@ export class Painter {
     );
     this.probes = gpu.target(20, 14);
     this.impressions = gpu.target(this.w, this.h, 'RGBA8');
+    if (bearing === 'bundle') {
+      this.bearings = new Bearings(this.w, this.h);
+      this.centres = gpu.program(centres);
+      this.sites = gpu.target(this.w, this.h);
+    } else if (bearing !== 'point') throw RangeError('Unknown brush bearing');
     this.texture = gpu.texture(this.w, this.h, null, 'RGBA8');
     this.direction = gpu.texture(this.w, this.h, null, 'R8');
     this.reset(mode);
@@ -197,7 +209,18 @@ export class Painter {
   }
   sample(light, exposure = this.reading(light)) {
     this.gpu.draw(this.brush, this.impressions, { light, exposure, grid: this.grid });
-    return this.gpu.read(this.impressions);
+    return this.bearings ? this.turn(light) : this.gpu.read(this.impressions);
+  }
+  // Study VIII can supply the same Point impression to both hands.
+  // In ordinary use issue both draws before waiting for either result.
+  turn(light, original) {
+    const { gpu, centres, sites, bearings, impressions } = this;
+    gpu.draw(centres, sites, { light });
+    const point = original ?? gpu.read(impressions);
+    const samples = bearings.turn(gpu.read(sites), point);
+    // Record the actual proposal, including the bearing that reaches the oil.
+    gpu.upload(impressions, samples);
+    return samples;
   }
   paint(light, dt, stage = -1) {
     const samples = this.sample(light, this.expose(light, dt));

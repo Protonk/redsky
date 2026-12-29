@@ -100,6 +100,7 @@ export function createPainting(canvas, initial, options = {}) {
       pollen: world.pool?.pollen?.inspect(),
       exposure: painter.key === null ? null : painter.key * painter.gain,
       hand: painter.hand,
+      bearing: painter.bearing,
     };
   }
   function apply({ rates, forcing, exchange, opacity, gain }) {
@@ -232,6 +233,7 @@ export function createPainting(canvas, initial, options = {}) {
     const films = ['A', 'B', 'C'].map((m) => painter.fresh(m, stock));
     const key = painter.key;
     const old = painter.film, impressions = gpu.read(painter.impressions);
+    const accepted = painter.bearings?.accepted.slice();
     const result = {};
     try {
       painter.key = null;
@@ -253,6 +255,7 @@ export function createPainting(canvas, initial, options = {}) {
       painter.key = key;
       optics.render(world);
       gpu.upload(painter.impressions, impressions);
+      if (accepted) painter.bearings.accepted.set(accepted);
       raw(reference);
     }
     return result;

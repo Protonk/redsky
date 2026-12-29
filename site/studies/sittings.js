@@ -1,6 +1,6 @@
 import { attendLater } from '../absence.js';
 import { GPU } from '../gpu.js';
-import { paintOptions } from '../instrument.js';
+import { instrument, paintOptions } from '../instrument.js';
 import { Optics } from '../optics.js';
 import { Painter } from '../painter.js';
 import { getProfile } from '../profiles.js';
@@ -36,7 +36,10 @@ export class Sitting {
     this.gpu = new GPU(canvas);
     this.world = new World(settings);
     this.optics = new Optics(this.gpu, this.world, w, h, settings);
-    this.painter = new Painter(this.gpu, w, h, paintOptions(settings));
+    this.version = saved?.version ?? instrument.version;
+    const options = paintOptions(settings);
+    if (this.version === 7) options.bearing = 'point';
+    this.painter = new Painter(this.gpu, w, h, options);
     this.frames = 0;
     if (saved) {
       this.world.prepare();
@@ -63,7 +66,13 @@ export class Sitting {
   }
 
   setAside(leftAt) {
-    this.departure = { id: this.id, leftAt, frames: this.frames, studio: this.painter.film };
+    this.departure = {
+      version: this.version,
+      id: this.id,
+      leftAt,
+      frames: this.frames,
+      studio: this.painter.film,
+    };
     return this.departure;
   }
 

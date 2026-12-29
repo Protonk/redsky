@@ -18,7 +18,10 @@ function check(ok) {
 // Only these six known positions can regain a prototype. Check the graph in
 // place rather than constructing a second full-sized studio to compare it with.
 function support(record, restore) {
-  check(record?.schema === schema && record.version === instrument.version);
+  // The change from 7 to 8 was upstream of the stored studio. Its complete
+  // material and attention graph is unchanged. Resume it with its old hand.
+  const legacy = instrument.version === 8 && record?.version === 7;
+  check(record?.schema === schema && (record.version === instrument.version || legacy));
   const { id, frames, leftAt, studio: s } = record;
   check(typeof id === 'string' && Object.hasOwn(profiles, id));
   check(Number.isSafeInteger(leftAt) && leftAt >= 0 && Number.isSafeInteger(frames) && frames >= 0);
@@ -101,7 +104,7 @@ function support(record, restore) {
     for (const [obj, type] of parts) Object.setPrototypeOf(obj, type.prototype);
   }
   attendLater(s, 0); // Clock, parked brush and mobile film checks, without aging.
-  return { id, frames, leftAt, studio: s };
+  return { id, frames, leftAt, studio: s, version: record.version };
 }
 
 function access(mode, request) {
@@ -132,8 +135,8 @@ function access(mode, request) {
   });
 }
 
-export async function putAway({ id, frames, leftAt, studio }) {
-  const record = { schema, version: instrument.version, id, frames, leftAt, studio };
+export async function putAway({ id, frames, leftAt, studio, version = instrument.version }) {
+  const record = { schema, version, id, frames, leftAt, studio };
   await access('readwrite', (store) => {
     support(record, false);
     return store.put(record, key);

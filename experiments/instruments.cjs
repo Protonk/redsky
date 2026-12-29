@@ -95,7 +95,8 @@ async function inspect() {
     for (const name of opticsPrograms) {
       programs[name] = compiled(app.gpu, app.optics[name]);
     }
-    for (const name of ['meter', 'brush', 'display', 'preview']) {
+    check(app.painter.bearing === 'bundle', 'Public hand must use Bundle');
+    for (const name of ['meter', 'brush', 'centres', 'display', 'preview']) {
       programs[name] = compiled(app.gpu, app.painter[name]);
     }
     const image = () => canvas.toDataURL();

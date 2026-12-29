@@ -50,7 +50,7 @@ jobs:
       - if: matrix.suite == 'sitting'
         run: node experiments/sitting-return.cjs flor
       - if: matrix.suite == 'sitting'
-        run: node experiments/thread.cjs
+        run: node experiments/thread.cjs --four
 
   build:
     runs-on: ubuntu-latest

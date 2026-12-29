@@ -1,29 +1,16 @@
 import { Painter } from '../painter.js';
-import { Bearings } from '../bearing.js';
-import { header } from '../gl/screen.js';
 
 // Two separate stocks, heads, memories and films. One meter and one
 // original impression. Turning the hand cannot change the colour request.
 export class Pair {
   constructor(gpu, width, height, options) {
-    this.point = new Painter(gpu, width, height, options);
-    this.bundle = new Painter(gpu, width, height, options);
-    const { w, h } = this.point;
-    this.bearings = new Bearings(w, h);
-    this.sites = gpu.target(w, h);
-    this.program = gpu.program(
-      header + `
-      uniform sampler2D light;
-      void main(){frag=texture(light,uv);}
-    `,
-    );
+    this.point = new Painter(gpu, width, height, { ...options, bearing: 'point' });
+    this.bundle = new Painter(gpu, width, height, { ...options, bearing: 'bundle' });
+    this.bearings = this.bundle.bearings;
   }
   read(light, exposure) {
-    const { point, bearings, program, sites } = this;
-    const { gpu } = point;
-    const original = point.sample(light, exposure);
-    gpu.draw(program, sites, { light });
-    this.samples = [original, bearings.turn(gpu.read(sites), original)];
+    const original = this.point.sample(light, exposure);
+    this.samples = [original, this.bundle.turn(light, original)];
     this.exposure = exposure;
     this.light = light;
   }

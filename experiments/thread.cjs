@@ -1,5 +1,5 @@
 // --plate makes the catalogue image from source. --four also compares
-// the control against the actual public entry point on all four seats.
+// Bundle against the actual public entry point on all four seats.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -204,16 +204,30 @@ async function visit(browser) {
           control.advance();
           const { pair } = globalThis.study.trial;
           const same = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+          const { painter, gpu } = control;
+          const { film } = pair.bundle;
+          const samples = gpu.read(painter.impressions);
+          pair.show('bundle');
           return {
-            light: same(control.gpu.read(control.optics.light), pair.point.gpu.read(pair.light)),
-            oil: same(control.painter.film.surface.mass, pair.point.film.surface.mass),
-            angle: same(control.painter.film.direction, pair.point.film.direction),
+            bearing: painter.bearing,
+            light: same(gpu.read(control.optics.light), pair.bundle.gpu.read(pair.light)),
+            samples: same(samples, pair.samples[1]) && !same(samples, pair.samples[0]),
+            oil: same(painter.film.surface.mass, film.surface.mass),
+            angle: same(painter.film.direction, film.direction),
+            pixels: other.toDataURL() === canvas.toDataURL(),
           };
         } finally {
           control.dispose();
         }
       }, id);
-      assert.deepEqual(match, { light: true, oil: true, angle: true }, id);
+      assert.deepEqual(match, {
+        bearing: 'bundle',
+        light: true,
+        samples: true,
+        oil: true,
+        angle: true,
+        pixels: true,
+      }, id);
       for (const kind of ['light', 'point', 'bundle']) {
         await view(kind);
         await capture(id + '-' + kind);
