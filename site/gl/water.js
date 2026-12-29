@@ -1,4 +1,4 @@
-import { chart } from './surface.js';
+import { chart, poolGrid, poolSlopes } from './surface.js';
 import { header } from './screen.js';
 import { shared } from './light.js';
 import { coastal, transport } from './marine.js';
@@ -96,24 +96,8 @@ float bedDistance(vec3 p,vec3 ray){
   }
   return .5*(lo+hi);
 }
-vec2 basin(vec2 xz) {return (xz-poolShift-vec2(-2.56,2.))/vec2(5.12,3.2);}
-vec4 waterAt(vec2 xz){return texture(pool,basin(xz));}
-vec2 gradient(vec2 p) {
-  vec2 h=vec2(.047,0.);
-  return vec2(waterAt(p+h).r-waterAt(p-h).r,waterAt(p+h.yx).r-waterAt(p-h.yx).r)/.094;
-}
-vec3 tide(vec3 p,vec3 d) {
-  vec4 fluid=waterAt(p.xz);
-  vec2 base=gradient(p.xz), s=base;
-  mat2 curvature=mat2(0.);
-  for(int i=0;i<8;i++){
-    vec4 mode=ripples[i];
-    float a=dot(p.xz-fluid.ba,mode.xy)+mode.w;
-    float amp=mode.z*smoothstep(.025,.11,fluid.g);
-    s+=mode.xy*amp*sin(a);
-    curvature+=outerProduct(mode.xy,mode.xy)*amp*cos(a);
-  }
-  vec3 n=normalize(vec3(-s.x,1.,-s.y));
+` + poolGrid + `vec3 tide(vec3 p,vec3 d) {
+` + poolSlopes + `  vec3 n=normalize(vec3(-s.x,1.,-s.y));
   vec3 reflected=environment(p,reflect(d,n));
   vec3 ray=refract(d,n,1./1.333);
   float distanceInWater=bedDistance(p,ray);

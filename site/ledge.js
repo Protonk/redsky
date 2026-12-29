@@ -70,7 +70,7 @@ export function bluff(seed) {
     const cap = y - .084 * (z - 10) + .053 * x;
     const soil = grade(.18, .57, .624 * z - 4.26 - x + .14 * grain) * grade(.31, .72, cap);
     const earth = tint([.143, .076, .04], .76 + .28 * oxide + .22 * grain + .16 * n(x * 3, z * 2));
-    return [y, blend(rock, earth, soil)];
+    return [y, blend(rock, earth, soil), d];
   }
   function material(m) {
     if (m >= 3) return [.016, .014, .019, 0].map((c, i) => i === 3 ? 0 : c + .37 * (m - 3) ** 2);
@@ -79,7 +79,8 @@ export function bluff(seed) {
     if (m < 0) return tint([.055, .032, .019], -m);
     return tint([.036, .057, .006], m ** 1.65, .23);
   }
-  return { n, edge, shift, height, ...mapped(shelf, sample, material, height(0, .5)) };
+  // The close study takes a finer survey of this same rock.
+  return { n, edge, shift, height, sample, ...mapped(shelf, sample, material, height(0, .5)) };
 }
 
 // Low salt-pruned plants. A woody support carries several lighter shoots.
