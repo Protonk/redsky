@@ -6,6 +6,8 @@ These notes keep the paintings, observations and conditions of each visit togeth
 
 ## The four paintings
 
+[The air between](cut.md) follows the light from the ground back into the fog. [Compare all four in light and oil](cut.md#all-four-at-the-same-age) or [sit in two places](cut.md#sit-twice).
+
 [All four under one instrument](common.md) · [What belongs to a painting?](dependencies.md) · [The same morning painted four times](instruments.md) · [One meter on four different mornings](instruments.md#letting-all-four-keep-their-own-light)
 
 ## A thread of blue

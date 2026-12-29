@@ -6,6 +6,8 @@
 
 [Soundings](soundings.md) lets you watch a private continuation, omit a wind impulse or follow a measure of wet paint. Escape returns you to the original morning.
 
+Add `?pair` to a painting for [two seats](cut.md#sit-twice) in one world. Use `?pair&raw` for both incoming images. The diagnostic pair has its own `?pair&dev&paused` mode. Each `redsky.advance()` there takes one exposure on both films. Use the single view for soundings and the [air readings](cut.md).
+
 ## Profiles
 
 [See the collection](https://protonk.github.io/redsky/paintings/) or open [Firline](https://protonk.github.io/redsky/firline/), [Monkey’s birthday](https://protonk.github.io/redsky/monkeys-birthday/), [The Ledge](https://protonk.github.io/redsky/the-ledge/) or [Flor](https://protonk.github.io/redsky/flor/). The [front page](https://protonk.github.io/redsky/) and collection use the public settings. Append experimental parameters to the individual painting’s URL. Its path determines the profile.
@@ -49,7 +51,7 @@ redsky.stats().pollen
 
 Deposits are indexed in brush sites from the **lower left**. The older `inspect` uses normalized coordinates from the **upper left**. Deposit volumes are nanolitres, height is micrometres, action times are seconds on the oil clock including preparation. Each ledger unit is 50 nL. The studio hands’ `serviceSeconds` sums service across heads, which can work concurrently. Pollen accounts use square metres. The raw view uses the same exposure key without advancing it.
 
-Bookmarks and optical recordings carry the instrument version, currently 8. Instrument 8 uses [Bundle](thread.md) for every public painting. The historical and transfer hands keep Point. A saved version 7 departure in A second sitting retains its full studio and resumes with Point. Bookmark replay requires the same version, initial settings and final dimensions. A separate optical tape can supply older light to a new painter of matching dimensions. That comparison has a different purpose. For an old result use a checkout of its source. Selecting `hand=historical` alone leaves the new light and metering intact.
+Bookmarks and optical recordings carry the instrument version, currently 9. The [coastal air and returning light](cut.md) change the world behind a saved departure. All four paintings retain [Bundle](thread.md) from instrument 8. The historical and transfer hands keep Point. A saved version 7 departure in A second sitting retains its full studio and resumes with Point. Bookmark replay requires the same version, initial settings and final dimensions. A separate optical tape can supply older light to a new painter of matching dimensions. That comparison has a different purpose. For an old result use a checkout of its source. Selecting `hand=historical` alone leaves the new light and metering intact.
 
 ## Time and light
 
