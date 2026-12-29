@@ -8,6 +8,12 @@ These notes keep the paintings, observations and conditions of each visit togeth
 
 [All four under one instrument](common.md) · [What belongs to a painting?](dependencies.md) · [The same morning painted four times](instruments.md) · [One meter on four different mornings](instruments.md#letting-all-four-keep-their-own-light)
 
+## One seam
+
+[Study VII](https://protonk.github.io/redsky/studies/seam.html) · [A line behind the lip](seam.md) · [The geometric result](../formal/Lip.lean)
+
+At a low seat the pool lets us see a patch of rock that the empty basin hides. Where did its colour go in the painting?
+
 ## Sluggish light
 
 [Study VI](https://protonk.github.io/redsky/studies/sluggish.html) · [Twenty minutes at the waterline](sluggish.md) · [An interface in Lean](../formal/README.md#across-an-optical-interface)
