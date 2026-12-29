@@ -41,6 +41,8 @@ jobs:
       - run: node experiments/pages.mjs
       - if: matrix.suite == 'paintings'
         run: node experiments/soundings.cjs firline
+      - if: matrix.suite == 'paintings'
+        run: node experiments/section-sky.cjs
       - if: matrix.suite == 'sitting'
         run: node experiments/sitting-return.cjs flor
 
@@ -63,6 +65,7 @@ jobs:
       - run: node experiments/precision.mjs
       - run: node experiments/shared.mjs
       - run: node experiments/refraction.mjs
+      - run: node experiments/light-field.mjs
       - run: node experiments/ledge.mjs
       - run: node experiments/flor.mjs
       - run: node experiments/film.mjs
