@@ -27,6 +27,8 @@ In [Face.lean](Face.lean), `detects` concerns a change to the initial contrast a
 
 ## On the brush
 
+[Bearing.lean](Bearing.lean) follows a vertical thread in one attained two-mode column. `attained` integrates the horizontal velocity at every depth. `tangent` differentiates that travel with respect to depth, and `stripe` computes the directional derivative of an advected dye profile. For locally parallel gradients with any nonzero signal, `axis` characterizes the directions with zero summed squared change. The [numerical check](../experiments/shear.mjs) compares [the section](../site/studies/shear.js) with direct quadrature. The proof ends before sampling, finite brush width, lighting and paint.
+
 [Yield.lean](Yield.lean) concerns a single contact in [the oil calculation](../site/paint.js). At fixed positive mobile volume and spare brush capacity, `RedSky.Oil.all_pressures` characterizes what can be recovered by measuring pickup across all pressures. The response determines the free oil fraction up to saturation. `distinguish` gives a pressure interval where only one film yields. `pigment` follows one constituent onto the hairs.
 
 [Two vermilion deposits](../experiments/afterimage.mjs) exercise this difference with the working brush. At [the first touch after a minute away](../docs/reunion.md#the-first-touch), the hand in Flor chose a pressure inside the interval. The statements use real arithmetic and the current contact law. They make no claims about floating point, drying, the hand's choice of stroke or the colour a visitor sees. This part uses Mathlib in the same pinned environment as the basin proofs and has no dependency on Water.

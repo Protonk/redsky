@@ -88,6 +88,7 @@ jobs:
       - run: node experiments/column.mjs
       - run: node experiments/work.mjs
       - run: node experiments/direction.mjs
+      - run: node experiments/shear.mjs
       - run: node experiments/atmosphere.mjs
       - run: node experiments/pollen.mjs
       - run: node experiments/tracers.mjs
