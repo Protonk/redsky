@@ -68,6 +68,7 @@ jobs:
       - run: node experiments/shared.mjs
       - run: node experiments/refraction.mjs
       - run: node experiments/light-field.mjs
+      - run: node experiments/aperture.mjs
       - run: node experiments/ledge.mjs
       - run: node experiments/flor.mjs
       - run: node experiments/film.mjs
