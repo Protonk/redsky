@@ -18,12 +18,12 @@ cmp LICENSE "$here/../site/vendor/LICENSE"
 out=$(mktemp -d "${TMPDIR:-/tmp}/redsky-lean.XXXXXXXX")
 trap 'rm -f "$out"/*.olean; rmdir "$out"' EXIT
 export LEAN_PATH="$out:$(lake env printenv LEAN_PATH)"
-for module in Binding Yield; do
+for module in Binding Yield Transport; do
   echo "Checking $module.lean"
   lean -R "$here" -DwarningAsError=true -o "$out/$module.olean" "$here/$module.lean"
 done
 for file in "$here"/*.lean; do
-  case "${file##*/}" in Binding.lean|Yield.lean) continue ;; esac
+  case "${file##*/}" in Binding.lean|Yield.lean|Transport.lean) continue ;; esac
   echo "Checking ${file##*/}"
   lean -R "$here" -DwarningAsError=true "$file"
 done

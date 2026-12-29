@@ -62,6 +62,7 @@ jobs:
       - run: node experiments/soundings.mjs
       - run: node experiments/precision.mjs
       - run: node experiments/shared.mjs
+      - run: node experiments/refraction.mjs
       - run: node experiments/ledge.mjs
       - run: node experiments/flor.mjs
       - run: node experiments/film.mjs

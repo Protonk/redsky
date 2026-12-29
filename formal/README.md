@@ -15,6 +15,12 @@ In [Face.lean](Face.lean), `detects` concerns a change to the initial contrast a
 * [Travel.lean](Travel.lean) integrates the signed surface reading over [one coast](../docs/coasts.md) including the hidden fifth mode.
 * [Transport.lean](Transport.lean) follows [a passive tracer](../docs/pollen.md) through successive exchanges.
 
+## Across an optical interface
+
+[Refraction.lean](Refraction.lean) uses the same [transport lemma](Transport.lean) as pollen. Count absorption and escape as destinations. `Optics.inventory` accounts for repeated transfers with a changing source. A separate result concerns one flat face. Partition the coordinate $p=n\sin\theta$ on each side. Give each overlapping pair a common nonnegative transmission weight bounded in aggregate by each bin’s width. The reflected fraction stays in its original angular bin. `Interface.balance` conserves flux and `equilibrium` preserves a uniform density per unit $p$. A water bin without overlap returns all its light.
+
+[The numerical test](../experiments/refraction.mjs) checks the weights produced by [the interval calculation](../site/refraction.js). The proof assumes their bounds and reciprocity. It does not derive Fresnel transmission, establish reciprocity for tilted faces, or certify floating point.
+
 ## On the brush
 
 [Yield.lean](Yield.lean) concerns a single contact in [the oil calculation](../site/paint.js). At fixed positive mobile volume and spare brush capacity, `RedSky.Oil.all_pressures` characterizes what can be recovered by measuring pickup across all pressures. The response determines the free oil fraction up to saturation. `distinguish` gives a pressure interval where only one film yields. `pigment` follows one constituent onto the hairs.
@@ -51,7 +57,7 @@ In particular, `wait_and_test` starts with two saturated films whose pickup **am
 
 Run [the rose madder experiment](../experiments/yield-window.mjs) with `node experiments/yield-window.mjs`. Two identical 50 nL charges are laid down a minute apart. Their window opens about 41.37 seconds after the second deposit and closes at 903.63 seconds. At 60 seconds, pressure 0.10 carries 1.09 nL from the younger charge to the next square and nothing from the older one. This is an example in the working contact model. The constants are studio choices.
 
-The [check script](check.sh) compiles both dependencies into a temporary search path. It uses the pinned Mathlib environment and leaves the upstream checkout alone.
+The [check script](check.sh) compiles the local dependencies into a temporary search path. It uses the pinned Mathlib environment and leaves the upstream checkout alone.
 
 ## A question for A pulso
 
