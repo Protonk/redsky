@@ -4,6 +4,12 @@
 
 These notes keep the paintings, observations and conditions of each visit together. The instruments continue to change.
 
+## Eight looks at Firline
+
+[Sixteen tiny diaries](sittings/diaries.md) · [What each visitor saw](sittings/looks.md)
+
+We let one morning run, held it still, interrupted it, or let only part of the picture advance. Each visitor wrote a line before receiving the next look.
+
 ## The four paintings
 
 [The air between](cut.md) follows the light from the ground back into the fog. [Compare all four in light and oil](cut.md#all-four-at-the-same-age) or [sit in two places](cut.md#sit-twice).
