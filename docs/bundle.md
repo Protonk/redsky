@@ -67,15 +67,86 @@ The short integration and the [longer memory](../site/attention.js) dim the sign
 
 At Firline I counted 131,686 occasions on which a site qualified for work, 16,914 contacts and 12,797 transfers in either direction. At the island the counts were 22,697, 8,068 and 5,283. An unattended site may qualify repeatedly. A contact may move very little, and a brush may pick up as well as lay down. These observations cannot separate the effects of scheduling, pressure, mixing and coverage.
 
-The next question I would ask is how much of a travelling mark a loaded brush can afford to replace before another passage, such as the stem in Flor, begins to suffer.
-
 ### How to read the numbers
 
 The observer alone knows the two rectangles. They start at (470, 395) and (110, 430) in display pixels and measure 160 × 40. Average four sites across per bin, giving 16 columns and 16 rows. Weight RGB by 0.27, 0.62 and 0.11. Remove each bin’s temporal mean and then the instantaneous change common to the rows of its column. RMS is the root mean square of what remains, in counts. Each strip shows just column nine, with neutral grey at 128 and five display counts per residual count, clipped. The table uses all columns.
 
 For travel, pair each residual with the one a row nearer nine exposures later. Divide the sum of products by the product of the two Euclidean norms. Subtract the same correlation with near and far exchanged. The difference ranges from −2 to 2. It can be high in a very faint signal. It measures neither speed nor the fraction of a wave retained. Nine exposures span 0.6 s of painting and 0.21 s on the unaltered sea clock. Reversing the strip reverses the sign. The experiment checks reversal, a stationary field and a synthetic moving stripe, and reports four other lags. These are two windows in one morning.
 
-### Repeat
+## Give a wave a minute
+
+I made two copies of the same wet film at 30 s, down to the last load on each brush. I let one keep looking at the morning at 30 s and showed the other the morning at 30.6 s. I held each light still and gave the brushes another minute.
+
+How much of the difference between those two mornings appears in the paint? Take the difference in requested grey across the same sea window and remove the mean of each column. Call this pattern $d$. Do the same for the two films to get $p$. The number below is $(p \cdot d)/(d \cdot d)$. Zero means no difference along that pattern. One means the full contrast of the difference, even if other marks also changed.
+
+| Time to work | Firline, oil | Monkey’s birthday, oil |
+|---|---:|---:|
+| 0.6 s | 0.014 | 0.002 |
+| 3 s | 0.091 | 0.011 |
+| 10 s | 0.149 | 0.025 |
+| 30 s | 0.243 | 0.056 |
+| 60 s | 0.321 | 0.088 |
+
+The surprise for me is the island. By the end the difference between the two aims scores 1.000. The aims at the last attempts score 0.923. The paint has barely begun to distinguish the two mornings. Firline has a stronger signal to start with, 15.04 counts RMS against 6.92. This is one pair of exposures per seat. It includes all changes in the light, and the reading ends at the colour of the deposits, before display.
+
+<details>
+<summary>Repeat the two held lights</summary>
+
+Open [Firline](https://protonk.github.io/redsky/studies/thread.html?scene=firline&dev) or [Monkey’s birthday](https://protonk.github.io/redsky/studies/thread.html?scene=monkeys-birthday&dev). Leave the study paused at zero. Run once in the console and reload before using the controls again.
+
+```js
+const { fork } = await import('../fork.js');
+const { paintStep } = await import('../world.js');
+const { trial } = study;
+const { pair } = trial;
+const { w, h } = pair.bundle;
+const [left, top] = new URLSearchParams(location.search).get('scene') === 'firline'
+  ? [188, 158] : [44, 172];
+const tick = () => new Promise(requestAnimationFrame);
+for (let i = 0; i < 450; i++) {
+  trial.next();
+  if (i % 15 === 14) await tick();
+}
+const a = fork(pair.bundle.film), b = fork(pair.bundle.film);
+const early = pair.samples[1].slice();
+for (let i = 0; i < 9; i++) trial.next();
+const late = pair.samples[1].slice();
+function difference(u, v) {
+  const out = new Float64Array(256);
+  for (let x = 0; x < 16; x++) {
+    let mean = 0;
+    for (let y = 0; y < 16; y++) {
+      let p = 4 * ((h - 1 - top - y) * w + left + 4 * x);
+      const delta = (j) => v[j] - u[j];
+      const i = 16 * y + x;
+      for (let k = 0; k < 4; k++, p += 4) {
+        out[i] += (.27 * delta(p) + .62 * delta(p + 1) + .11 * delta(p + 2)) / 4;
+      }
+      mean += out[i] / 16;
+    }
+    for (let i = x; i < 256; i += 16) out[i] -= mean;
+  }
+  return out;
+}
+const d = difference(early, late);
+const dot = (p) => p.reduce((sum, value, i) => sum + value * d[i], 0);
+const score = (u, v) => dot(difference(u, v)) / dot(d);
+for (let i = 1; i <= 900; i++) {
+  a.apply(early, paintStep);
+  b.apply(late, paintStep);
+  if ([9, 45, 150, 450, 900].includes(i)) {
+    console.log(i * paintStep, score(a.mind.aim, b.mind.aim),
+      score(a.mind.intent, b.mind.intent), score(a.color, b.color));
+  }
+  if (i % 15 === 0) await tick();
+}
+```
+
+</details>
+
+How much of a travelling mark can a loaded brush afford to replace before another passage, such as the stem in Flor, begins to suffer?
+
+### Repeat the rotation and crossing
 
 With Playwright and WebKit available, run from the repository root.
 
