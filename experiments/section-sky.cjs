@@ -50,6 +50,12 @@ async function run() {
   const browser = await type.launch(type === webkit ? {} : { args: ['--enable-unsafe-swiftshader'] });
   try {
     const page = await browser.newPage({ viewport: { width: 1120, height: 700 } });
+    // The full opening uses software WebGL on the Linux runner.
+    page.setDefaultTimeout(180000);
+    page.on('pageerror', (e) => console.error(e.message));
+    page.on('console', (m) => {
+      if (m.type() === 'error') console.error(m.text());
+    });
     await page.route('**/*', (r) => {
       const name = new URL(r.request().url()).pathname;
       return r.fulfill({
@@ -57,7 +63,8 @@ async function run() {
       });
     });
     await page.goto('https://redsky.test/the-ledge/?dev&paused&resolution=1120');
-    await page.waitForFunction(() => globalThis.redsky);
+    await page.waitForFunction(() => globalThis.redsky !== undefined || !!document.querySelector('body>img'));
+    assert.equal(await page.locator('body>img').count(), 0, 'The Ledge fell back to its poster');
     const measured = await page.evaluate(sky);
     assert.ok(measured.samples.every((x) => x > 0 && Number.isFinite(x)));
     const file = path.join(__dirname, '../site/studies/records/section-sky.json');

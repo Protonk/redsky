@@ -91,9 +91,9 @@ for (const colour of [0, 1]) {
 }
 
 const world = opening();
-const report = [];
-function trial(width, bins, medium = 'clear', grey = false) {
-  const { field, step, seconds } = sitting(world, record, { width, bins, medium, grey });
+const report = [], arrivals = [];
+function trial(width, bins, medium = 'clear', grey = false, flat = false) {
+  const { field, step, seconds } = sitting(world, record, { width, bins, medium, grey, flat });
   let maxError = 0;
   for (let k = 0; k < 600 / seconds; k++) {
     step();
@@ -114,16 +114,32 @@ function trial(width, bins, medium = 'clear', grey = false) {
     assert.ok(a.afterTurn[b] > 0 && a.afterTurn[b] < a.turned[b] && a.afterTurn[b] < a.emerged[b]);
   }
   const percent = (v) => v.map((x, i) => +(100 * x / a.input[i]).toFixed(3));
+  const label = [width + '×' + width / 4, 2 * bins, medium, grey ? 'grey' : flat ? 'flat' : 'shale'].join(
+    ' ',
+  );
   report.push({
-    width,
-    bins,
-    medium,
-    grey,
+    label,
     emerged: percent(a.emerged),
     water: percent(a.water),
     afterTurn: a.afterTurn.map((v, i) => +(100 * v / a.emerged[i]).toFixed(3)),
     maxError: maxError.toExponential(2),
   });
+  // Compare arrivals in the first and second ten minutes. Restrict
+  // the denominator to the observed window. Light is still in flight.
+  for (let k = 0; k < 600 / seconds; k++) step();
+  const end = field.account();
+  const fraction = (x, y) => x.map((v, i) => +(100 * v / y[i]).toFixed(3));
+  const up = fraction(a.emerged, end.emerged), turned = fraction(a.afterTurn, end.afterTurn);
+  const late = fraction(
+    end.afterTurn.map((v, i) => v - a.afterTurn[i]),
+    end.emerged.map((v, i) => v - a.emerged[i]),
+  );
+  arrivals.push({ label, up, turned, late });
+  for (let i = 0; i < 3; i++) {
+    assert.ok(turned[i] > 0 && turned[i] < up[i] && up[i] < 100);
+    assert.ok(Math.abs(end.error[i]) / a.input[i] < 1e-10);
+    close(a.input[i], end.input[i]);
+  }
   return a;
 }
 const base = trial(128, 16);
@@ -133,7 +149,17 @@ const many = trial(128, 32);
 const fine = trial(256, 16);
 const neutral = trial(128, 16, 'clear', true);
 const pool = trial(128, 16, 'pool');
+const flat = trial(128, 16, 'clear', false, true);
 console.table(report);
+console.log(
+  'Percent of twenty-minute returns already through at ten (all, after a turn), then percent of late returns after a turn.',
+);
+console.table(arrivals);
+console.log(
+  'Effect of held pool normals on ten-minute return versus flat (%)',
+  base.emerged.map((v, i) => 100 * (v / flat.emerged[i] - 1)),
+);
+assert.notDeepEqual(flat.emerged, base.emerged);
 for (const run of [coarse, few, many, fine, base]) {
   assert.ok(run.input[2] > run.input[0] && run.emerged[0] > run.emerged[2]);
   for (let b = 0; b < 3; b++) close(run.input[b], base.input[b]);
