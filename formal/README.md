@@ -31,6 +31,7 @@ At a single contact let $L$ be the load, $R$ the spare room **before** delivery 
 * `best_contact` gives the two-goal result for that exchange. It is a local optimum for those specified losses. The choice of goals, the route and the overall picture remain open.
 * `sensitive` characterizes when increasing the request changes the net addition. The interval must have positive width and the requests must span some of its interior. `delivery` gives the corresponding test for the outgoing charge.
 * `exchange` shows why those readings differ. With full hairs and sufficient pickup, changing the requested reduction can change the quantity exchanged at exactly zero net addition.
+* `blocked` gives a sufficient condition for the primer experiment to exclude delivery. Once the set paint above the primer reaches the largest possible target here, the brush can only take. This uses the bound that pickup cannot exceed the whole mobile layer. As long as set paint stays in place, the exclusion persists.
 
 The statements use real arithmetic. They leave the mixture, displayed colour, numerical cutoffs and future contacts to experiment.
 

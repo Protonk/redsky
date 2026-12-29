@@ -37,6 +37,7 @@ const library = {
     'paint',
     'palette',
     'painter',
+    'relief',
     'studio',
   ],
 };

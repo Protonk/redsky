@@ -1,6 +1,7 @@
 import { demand } from './oil.js';
 import { reflectance } from './palette.js';
 import { capacity, oil, stride } from './paint.js';
+import { request } from './relief.js';
 
 // Fixed piles cut with white before looking. Complementary pairs give several greys.
 const piles = [
@@ -225,7 +226,7 @@ export class Brushes {
     const f = this.f;
     // Yield and capacity are physical responses local to this contact.
     const lift = f.movable(i, pressure);
-    const give = Math.max(0, target * f.tooth[i] - f.mobile[i] + lift);
+    const give = Math.max(0, request(f, i, target, this.relief) + lift);
     const moved = f.contact(i, angle, pressure, give, cost);
     if (!moved) this.failed++;
     return moved;

@@ -1,4 +1,5 @@
 import { clamp, random } from './math.js';
+import { revisionTarget } from './relief.js';
 
 // Exchange neighbouring stroke starts once at setup. Every site still
 // belongs to exactly one brush, and each brush has the same number of
@@ -104,7 +105,7 @@ export class Attention {
       // attempt failed. The local surface decides how much can be exchanged.
       const effort = clamp((score[i] - 13) / 170);
       const pressure = first ? .58 : clamp(.22 + .64 * effort + .12 * this.strength[i], .2, .94);
-      const target = first ? .78 : .042 + .66 * effort;
+      const target = first ? .78 : revisionTarget(effort);
       brush.begin(head, target * length * 1.1 + .15);
       brush.mixTime += service;
       let prev = i;

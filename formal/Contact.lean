@@ -101,6 +101,15 @@ theorem delivery {load pull x y : ℝ} (xy : x < y) :
     give load pull x < give load pull y ↔ 0 < load ∧ 0 < y + pull ∧ x + pull < load :=
   response (add_lt_add_left xy pull)
 
+/-- If the set paint alone meets every target above the primer,
+even lifting the entire mobile layer cannot make room for delivery.
+The bound persists for as long as the set layer can only grow. -/
+theorem blocked {load pull mobile target limit dry : ℝ} (hl : 0 ≤ load)
+    (hp : pull ≤ mobile) (ht : target ≤ limit) (hd : limit ≤ dry) :
+    give load pull (target - mobile - dry) = 0 := by
+  unfold give
+  rw [max_eq_left (by linarith : target - mobile - dry + pull ≤ 0), min_eq_right hl]
+
 /-- Mobile fill and the change needed to meet the surrounding surface
 can disagree. No other admissible net change has as small a total cost. -/
 theorem best_contact {load room pull z : ℝ} (a b : ℝ)
