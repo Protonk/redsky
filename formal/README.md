@@ -21,6 +21,19 @@ In [Face.lean](Face.lean), `detects` concerns a change to the initial contrast a
 
 [Two vermilion deposits](../experiments/afterimage.mjs) exercise this difference with the working brush. At [the first touch after a minute away](../docs/reunion.md#the-first-touch), the hand in Flor chose a pressure inside the interval. The statements use real arithmetic and the current contact law. They make no claims about floating point, drying, the hand's choice of stroke or the colour a visitor sees. This part uses Mathlib in the same pinned environment as the basin proofs and has no dependency on Water.
 
+## What the brush can leave
+
+[Contact.lean](Contact.lean) starts with a reusable fact about projection onto a real interval. Given two requested changes, their mean projected onto the interval uniquely minimizes the sum of squared misses. Using one request twice gives the ordinary nearest feasible change.
+
+At a single contact let $L$ be the load, $R$ the spare room **before** delivery and $P$ the potential pickup at this pressure. Assume all three are nonnegative. Express them in the same volume units. If the desired net addition is $x$, the brush releases $g=\min(L,\max(0,x+P))$ and takes $\min(P,R+g)$. The extra room created by releasing paint matters.
+
+* `RedSky.Contact.is_projection` gives the net addition as the projection of $x$ onto $[\max(-R,-P),\max(-R,L-P)]$. The interval can collapse. The result applies to any source of the three volumes, including a potential pickup larger than the brush capacity.
+* `best_contact` gives the two-goal result for that exchange. It is a local optimum for those specified losses. The choice of goals, the route and the overall picture remain open.
+* `sensitive` characterizes when increasing the request changes the net addition. The interval must have positive width and the requests must span some of its interior. `delivery` gives the corresponding test for the outgoing charge.
+* `exchange` shows why those readings differ. With full hairs and sufficient pickup, changing the requested reduction can change the quantity exchanged at exactly zero net addition.
+
+The statements use real arithmetic. They leave the mixture, displayed colour, numerical cutoffs and future contacts to experiment.
+
 ## Between sittings
 
 [Binding.lean](Binding.lean) treats exponential decay followed by immobilization at a cutoff. It can be used independently of the brush. `rest_add` gives the same final free amount for two successive rests as for one combined rest, at a fixed rate with no intervening contact. It says nothing about floating point or the date a sampled calculation first records the layer as set.
