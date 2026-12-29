@@ -88,6 +88,7 @@ async function visit(b, width, height, js = true) {
         ['return', 'sitting'],
         ['sluggish', 'sluggish'],
         ['seam', 'seam'],
+        ['thread', 'thread'],
       ]
     ) {
       await follow('#' + id + ' figure a', 'studies/' + file + '.html');

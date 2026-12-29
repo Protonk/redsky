@@ -8,6 +8,12 @@ These notes keep the paintings, observations and conditions of each visit togeth
 
 [All four under one instrument](common.md) · [What belongs to a painting?](dependencies.md) · [The same morning painted four times](instruments.md) · [One meter on four different mornings](instruments.md#letting-all-four-keep-their-own-light)
 
+## A thread of blue
+
+[Study VIII](https://protonk.github.io/redsky/studies/thread.html) · [Where the straight line went](thread.md) · [Travel and the direction of a material line](../formal/Bearing.lean)
+
+Two brushes follow the same stripe of dye. Stop the water and leave them at work.
+
 ## One seam
 
 [Study VII](https://protonk.github.io/redsky/studies/seam.html) · [A line behind the lip](seam.md) · [The geometric result](../formal/Lip.lean)

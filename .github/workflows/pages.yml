@@ -49,6 +49,8 @@ jobs:
         run: node experiments/seam.cjs
       - if: matrix.suite == 'sitting'
         run: node experiments/sitting-return.cjs flor
+      - if: matrix.suite == 'sitting'
+        run: node experiments/thread.cjs
 
   build:
     runs-on: ubuntu-latest

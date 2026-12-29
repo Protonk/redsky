@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A thread of blue · Red Sky</title>
+<meta name="description" content="Two brushes follow one thread of dye. Compare the turn of a stroke in a column of water, a fold in the rock and four moving paintings.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./studio.css">
+<style>
+  [hidden]{display:none!important}
+  header{padding-bottom:1.2rem}
+  fieldset{padding:0;border:0;margin:0;min-width:0}
+  fieldset:disabled{opacity:.65}
+  #rail,#time{justify-content:space-between}
+  .controls{margin:1rem 0;gap:.55rem .8rem}
+  #views{display:flex;gap:.15em}
+  #views label{position:relative;cursor:pointer}
+  #views input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+  #views input:focus-visible+span{outline:2px solid var(--umber);outline-offset:2px}
+  #views span{padding:.46em .85em;border-radius:4px}
+  #views input:checked+span,#play{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  #views input:not(:checked)+span:hover{background:#e3ded2}
+  #image{background:#bdb4a2}
+  #actions{display:flex;flex-wrap:wrap;gap:.55rem}
+  #clock{font:1.12em Georgia,serif;font-variant-numeric:tabular-nums}
+  #options{border-top:1px solid var(--line);padding-top:.45rem}
+  #options label{gap:.38em}
+  #status{color:var(--umber)}
+  #numbers p{max-width:46em}
+  details{border-top:1px solid var(--line);padding-top:1rem}
+  #scene{min-width:10.5em}
+  table{margin:.7rem 0}
+  @media(max-width:570px){
+    #rail{gap:.8rem}#views{margin-left:auto}
+    #time{font-size:13px}#actions{gap:.35rem}#actions button{padding:.65em .55em}
+    #clock{font-size:14px;text-align:left}
+    #options label{font-size:13px}
+    .controls{gap:.55rem}
+  }
+</style>
+</head>
+<body>
+<header><a href="../">Red Sky</a> / <a href="./#thread">Studies</a></header>
+<main>
+<div class="tag" id="tag">Study VIII &nbsp; / &nbsp; Direction</div>
+<h1 id="title">A thread of blue</h1>
+<p id="intro">Two brushes paint a thread of dye. One takes its bearing at a point and the other across a bundle of bristles. Watch the thread bend. How long does the straight line last?</p>
+<fieldset id="bench" disabled aria-label="Compare the two hands">
+  <div class="controls" id="rail">
+    <label><select id="scene" aria-label="Subject">
+      <option value="dye">Dye in water</option>
+      <option value="seam">One seam</option>
+      <optgroup label="Paintings">
+        <option value="firline">Firline</option>
+        <option value="monkeys-birthday">Monkey’s birthday</option>
+        <option value="the-ledge">The Ledge</option>
+        <option value="flor">Flor</option>
+      </optgroup>
+    </select></label>
+    <div id="views" role="group" aria-label="View">
+      <label><input name="view" type="radio" value="light"><span>Light</span></label>
+      <label><input name="view" type="radio" value="point"><span>Point</span></label>
+      <label><input name="view" type="radio" value="bundle" checked><span>Bundle</span></label>
+    </div>
+  </div>
+  <canvas width="960" height="460" id="image" role="img" aria-label="A blue curve on a warm ground"></canvas>
+  <div class="controls" id="time">
+    <div id="actions">
+      <button id="play">Watch it bend</button>
+      <button id="reset">Paint it still</button>
+      <button id="step" hidden>One step</button>
+      <button id="continue">Work on</button>
+    </div>
+    <output id="clock" aria-live="off"></output>
+  </div>
+  <p class="small" id="note"></p>
+  <div id="options" hidden>
+    <div class="controls">
+      <label>Eye <select id="level">
+        <option value="27">27 cm</option><option value="33" selected>33 cm</option>
+        <option value="37">37 cm</option><option value="73">73 cm</option>
+      </select></label>
+      <label>Water <select id="state">
+        <option value="1">Drained</option><option value="2">Still</option><option value="3">Ripples</option>
+      </select></label>
+      <label>Rock <select id="stone">
+        <option value="fine">Fractured</option><option value="bare">Original beds</option>
+        <option value="coarse">Coarse colour</option>
+      </select></label>
+    </div>
+  </div>
+</fieldset>
+<p class="small" role="status" id="status">Preparing two canvases…</p>
+<details id="measure">
+  <summary>Measure the marks</summary>
+  <p id="wait" class="small" hidden>Pause to read the two films.</p>
+  <div id="numbers">
+    <div id="dye">
+      <p class="small">The flow gives us the tilt of the thread at each depth. Compare it with the proposed angle and then with the stroke direction stored in the oil at the same places. A brush can have the right angle and leave almost no blue.</p>
+      <table>
+        <thead><tr><th>Angle error</th><th>Point</th><th>Bundle</th></tr></thead>
+        <tbody id="angles"></tbody>
+      </table>
+      <p class="small" id="sites"></p>
+      <p class="small">How dark is the thread on the screen? In two stretches away from the crossing, subtract its brightness from the mean 6 mm to either side. Positive values mean a dark mark. The second row looks where the dye began.</p>
+      <table>
+        <thead><tr><th>Contrast / 255</th><th>Light</th><th>Point</th><th>Bundle</th></tr></thead>
+        <tbody id="darkness"></tbody>
+      </table>
+    </div>
+    <table>
+      <thead><tr><th>Since preparation began</th><th>Point</th><th>Bundle</th></tr></thead>
+      <tbody id="accounts"></tbody>
+    </table>
+    <p id="vote" class="small"></p>
+  </div>
+</details>
+<details id="how">
+  <summary>What the brush can see</summary>
+  <p>Slide a brush a little way along a stripe. The bristles see roughly the same colours. Slide it across and the colours change. The bundle tries to find the direction of least change.</p>
+  <p>The two edges of a dark stripe go from light to dark and back again. Squaring the changes lets the edges agree. When the light is too uniform or the bristles disagree, the bundle leaves the original angle alone.</p>
+  <p>Both hands ask for exactly the same colours. Each has its own stock of paint and its own canvas. Changing a stroke changes what the next brush picks up.</p>
+  <p>In the water, two currents start out opposed. A calculation from <a href="https://github.com/Protonk/a-pulso">A pulso</a> tells us how far the dye travels in each layer. The brush sees the light coming through it. Only the observer sees the calculation.</p>
+</details>
+</main>
+<footer><a href="./seam.html">One seam</a> &ensp;·&ensp; <a href="https://github.com/Protonk/redsky/blob/main/docs/thread.md">Field notes</a></footer>
+<script type="module">import './thread-lab.js'</script>
+</body>
+</html>
