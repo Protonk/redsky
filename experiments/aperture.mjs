@@ -4,10 +4,12 @@ import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { interfaceRows } from '../site/refraction.js';
-import { opening, sitting } from '../site/studies/section.js';
+import { left, opening, sitting } from '../site/studies/section.js';
 
 const record = JSON.parse(readFileSync(new URL('../site/studies/records/section-sky.json', import.meta.url)));
-const { field: f, step, cut, seconds } = sitting(opening(), record);
+const air = Number(process.argv.find((arg) => arg.startsWith('--air='))?.slice(6) ?? .2);
+assert.ok(air >= .1375 && air <= .5, 'Enter the sky height in metres above the highest rock');
+const { field: f, step, cut, seconds } = sitting(opening(), record, { air });
 const { width, bins, level, stride } = f;
 const surfaces = [];
 for (let x = 0; x < width; x++) {
@@ -39,15 +41,30 @@ const groups = ['0–22.5°', '22.5–67.5°', '67.5–90°'].map((angle) => ({
   again: sum(),
 }));
 const frames = [];
+const windows = [null, 0, .325].flatMap((center) =>
+  groups.map(({ angle }, group) => ({
+    angle,
+    group,
+    center,
+    mirror: [],
+    up: [],
+  }))
+);
 const total = (v) => v.reduce((s, x) => s + x, 0);
 for (let i = 1; i <= 1200 / seconds; i++) {
   const row = Array(9 * width).fill(0);
+  for (const w of windows) {
+    w.mirror.push(0);
+    w.up.push(0);
+  }
   for (const { x, base, group, down, part } of surfaces) {
     const g = groups[group], offset = 9 * x;
+    let flux = 0;
     for (let b = 0; b < 3; b++) {
       const k = base + b;
       const weight = part * (down ? 1 : 1 - f.removed[b]);
       const value = weight * (f.first[k] + f.returned[k] + f.under[k]);
+      flux += value;
       if (down) g.mirror[b] += value;
       else {
         g.up[b] += value;
@@ -56,6 +73,12 @@ for (let i = 1; i <= 1200 / seconds; i++) {
       }
       if (group === 0) row[offset + b] += value;
       if (group === 2) row[offset + 3 + b] += value;
+    }
+    const at = left + (x + .5) * f.spacing;
+    for (const w of windows) {
+      if (w.group === group && (w.center === null || Math.abs(w.center - at) < .05)) {
+        (down ? w.mirror : w.up)[i - 1] += flux;
+      }
     }
   }
   frames.push(row);
@@ -75,6 +98,19 @@ for (let i = 1; i <= 1200 / seconds; i++) {
     second: total(again) / total(up),
   })));
 }
+
+function halfArrival(series) {
+  let sum = 0;
+  const half = .5 * total(series);
+  return seconds * (1 + series.findIndex((v) => (sum += v) >= half));
+}
+console.log('Seconds to half of each twenty-minute total, with entrance at', air, 'm');
+console.table(windows.map(({ angle, center, mirror, up }) => ({
+  angle,
+  centre: center ?? 'whole',
+  mirror: halfArrival(mirror),
+  up: halfArrival(up),
+})));
 
 // A space-time plot of actual transfers. All three panels share one
 // intensity scale. The small profile at the top gives the bed height.
@@ -142,6 +178,7 @@ function plot({ frames, bed, first, last, spacing }) {
   return canvas.toDataURL().split(',')[1];
 }
 if (process.argv.includes('--write')) {
+  assert.equal(air, .2, 'Record the plate at the published entrance height');
   const { webkit } = createRequire(import.meta.url)('playwright');
   const browser = await webkit.launch();
   try {

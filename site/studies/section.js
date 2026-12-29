@@ -75,10 +75,17 @@ export function incident(record, bins) {
 export function sitting(
   world,
   record,
-  { width = 128, bins = 16, medium = 'clear', flat = false, grey = false } = {},
+  { width = 128, bins = 16, medium = 'clear', flat = false, grey = false, air = .2 } = {},
 ) {
   if (record.seed !== world.seed || !Object.hasOwn(losses, medium)) throw Error('Mismatched exposure');
   const cut = section(world, width);
+  // A different entrance plane changes travel in air. Keep it
+  // aligned with the grid and leave the bottom and waterline fixed.
+  const rows = Math.round(air / cut.spacing);
+  if (!Number.isFinite(air) || Math.abs(rows * cut.spacing - air) > 1e-10) {
+    throw RangeError('Unresolved sky height');
+  }
+  cut.height = cut.level + rows;
   if (flat) cut.tilt.fill(0);
   if (grey) {
     const a = cut.albedo;
