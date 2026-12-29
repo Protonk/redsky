@@ -110,7 +110,7 @@
         <tbody id="rows"></tbody>
       </table>
       <p class="small">The two end marks are 70 mm apart in plan. Span is their distance in the picture, in pixels. Area compares the image of a small square of rock with its image through air from the same seat.</p>
-      <p class="small">The last two columns give the contrast of the centre against its neighbours, first in the light reaching you, then on the screen. Zero means the line has vanished into its surroundings by this measure. A dash means a mark is out of sight. Area needs all three marks in both views.</p>
+      <p class="small">The last two columns give the contrast of the centre against its neighbours, first in the light reaching you, then on the screen. At zero the centre matches the mean of its neighbours. Below zero it is lighter. A dash means a mark is out of sight. Area needs all three marks in both views.</p>
       <details id="section">
         <summary>See the near lip and cut C in section</summary>
         <div class="grid" id="slice">
@@ -128,10 +128,11 @@
   <details>
     <summary>Change the rock or the water</summary>
     <div id="tools" class="controls">
-      <label>Shale <select id="stone"><option value="fine">With fractures and grains</option><option value="bare">Original beds</option></select></label>
+      <label>Shale <select id="stone"><option value="fine">With fractures and grains</option><option value="bare">Original beds</option><option value="coarse">Original beds, coarse colour</option></select></label>
       <label>Loss in water <select id="loss"><option value="clear">Pure water</option><option value="pool">The paintings’ rates</option></select></label>
     </div>
-    <p class="small">Both surveys use the same beds as the painting, sampled every five millimetres. The smaller breaks and flecks are a guess at what we might find this close. Both waters reflect the same sky. Neither adds light from suspended particles.</p>
+    <p class="small">The smaller breaks and flecks are a guess at what we might find this close. Choose Original beds to remove them. Coarse colour takes the colour samples from the painting’s survey. The shape of the original beds stays fixed at five millimetre spacing.</p>
+    <p class="small">Both waters reflect the same sky. Neither adds light from suspended particles.</p>
   </details>
 </fieldset>
 <noscript>The picture shows the opening instant. The experiment requires JavaScript and WebGL 2.</noscript>

@@ -5,7 +5,7 @@ import { header } from '../gl/screen.js';
 import { hemisphere, scatteringRatio, soaked, waterIndex } from '../immersion.js';
 import { passage } from '../refraction.js';
 import { nx, nz } from '../pool.js';
-import { incident, losses } from './section.js';
+import { incident, losses, shelfSample } from './section.js';
 
 // Survey a fixed square in world space. Columns run east, rows seaward.
 export const extent = 2.4, origin = [-1.35, 3.74], count = 481;
@@ -314,26 +314,31 @@ export class Lens {
       reflected: gpu.target(w, h, 'RGBA16F', true),
     };
     this.heights = height;
-    this.sources.set(true, { height, heightMap: this.env.heightMap, dry: this.dry, damp: this.damp });
+    this.sources.set('fine', { height, heightMap: this.env.heightMap, dry: this.dry, damp: this.damp });
     this.place(0);
   }
-  grains(fine) {
-    if (!this.sources.has(fine)) {
-      const { height, dry, damp } = survey(this.sample);
+  stone(kind, terrain) {
+    if (!this.sources.has(kind)) {
+      // Change just the reflectance between the two unweathered
+      // trials. Sampling height more coarsely would also move the lip.
+      const read = kind === 'coarse'
+        ? (x, z) => [this.sample(x, z)[0], shelfSample(terrain, x, z)[1]]
+        : this.sample;
+      const { height, dry, damp } = survey(read);
       const g = this.gpu;
-      this.sources.set(fine, {
+      this.sources.set(kind, {
         height,
         heightMap: g.texture(count, count, height, 'R32F'),
         dry: g.texture(count, count, dry),
         damp: g.texture(count, count, damp),
       });
     }
-    const source = this.sources.get(fine);
+    const source = this.sources.get(kind);
     this.heights = source.height;
     this.env.heightMap = source.heightMap;
     this.dry = source.dry;
     this.damp = source.damp;
-    this.env.fine = fine;
+    this.env.fine = kind === 'fine';
     this.prepared = false;
   }
   get terrain() {

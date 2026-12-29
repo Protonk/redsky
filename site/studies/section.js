@@ -40,18 +40,28 @@ function slope(pool, x) {
   return Math.atan(s);
 }
 
-export function section(world, width) {
-  // The regular part of the Ledge survey is 31.25 by 25 mm.
-  const { relief, matter, depthChart, widthChart } = world.terrain;
+// Bilinear read of the painting's own near survey. The regular part
+// of the Ledge chart is 31.25 by 25 mm. Studies VI and VII share it.
+export function shelfSample({ relief, matter, depthChart, widthChart }, x, z) {
   const row = (z - depthChart[0]) / depthChart[1];
-  if (row > depthChart[2] || widthChart[1] !== 0) throw RangeError('Section outside the regular shelf');
+  if (row < 0 || row > depthChart[2] || Math.abs(x) > widthChart[0] || widthChart[1] !== 0) {
+    throw RangeError('Section outside the regular shelf');
+  }
+  const at = (read) => sample(513, 513, 256 + 256 * x / widthChart[0], row, read);
+  return [
+    at((k) => relief[4 * k]),
+    [0, 1, 2].map((b) => at((k) => matter[4 * k + b]) / 255),
+  ];
+}
+
+export function section(world, width) {
   const bed = [], albedo = [], tilt = [];
   const spacing = span / width;
   for (let i = 0; i < width; i++) {
     const x = left + (i + .5) * spacing;
-    const at = (read) => sample(513, 513, 256 + 256 * x / widthChart[0], row, read);
-    bed.push(at((k) => relief[4 * k]));
-    for (let b = 0; b < 3; b++) albedo.push(at((k) => matter[4 * k + b]) / 255);
+    const [height, colour] = shelfSample(world.terrain, x, z);
+    bed.push(height);
+    albedo.push(...colour);
     tilt.push(slope(world.pool, x));
   }
   return { width, height: width / 4, level: width / 8, spacing, bed, albedo, tilt };

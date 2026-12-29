@@ -181,14 +181,16 @@ async function start() {
     el('eye').value = Number(el('eye').value) <= 0 ? 32.5 : -32.5;
     move();
   };
+  function chooseStone() {
+    const kind = el('stone').value;
+    lens.stone(kind, kind === 'coarse' ? world.terrain : undefined);
+    reference = null;
+  }
   el('bench').onchange = ({ target }) => {
     if (target.name === 'view') show();
     else if (target.name === 'state' || target.id === 'loss' || target.id === 'stone') {
       pause();
-      if (target.id === 'stone') {
-        reference = null;
-        lens.grains(target.value === 'fine');
-      }
+      if (target.id === 'stone') chooseStone();
       newView();
     }
   };
@@ -196,7 +198,7 @@ async function start() {
   el('section').ontoggle = () => {
     if (el('section').open) drawSection(lens);
   };
-  if (el('stone').value === 'bare') lens.grains(false);
+  chooseStone();
   move();
   el('status').hidden = true;
   el('bench').disabled = false;

@@ -4,6 +4,7 @@ import { waterIndex } from '../site/immersion.js';
 import { crossing, section } from '../site/studies/lip.js';
 import { camera, count, extent, origin, seat } from '../site/studies/lens.js';
 import { cuts, measure } from '../site/studies/marks.js';
+import { shelfSample } from '../site/studies/section.js';
 import { weathered } from '../site/studies/shale.js';
 
 const close = (x, y, tolerance = 1e-10) => assert.ok(Math.abs(x - y) < tolerance, x + ' vs ' + y);
@@ -19,7 +20,29 @@ for (const d of [.003, .05, .14, .3]) {
   }
 }
 
-const source = bluff(137).sample;
+// Which distinctions are still available before introducing light?
+// Sample the same discs in plan as the image measurement.
+const shore = bluff(137), source = shore.sample, chart = shore.survey();
+function compare(read) {
+  return cuts.map(([x, z]) => {
+    const [a, b, c] = [-.035, 0, .035].map((dx) => {
+      let y = 0;
+      for (let j = -25; j <= 25; j++) {
+        for (let i = -25; i <= 25; i++) {
+          if (i * i + j * j > 625) continue;
+          const [, [r, g, b]] = read(x + dx + i * .0002, z + j * .0002);
+          y += .27 * r + .62 * g + .11 * b;
+        }
+      }
+      return y;
+    });
+    return Math.round(100 * (a + c - 2 * b) / (a + c + 2 * b));
+  });
+}
+const original = compare(source), coarse = compare((x, z) => shelfSample(chart, x, z));
+assert.deepEqual(original, [90, 89, 84]);
+assert.deepEqual(coarse, [70, 36, -1]);
+console.log('Reflectance contrast in percent at A, B, C.', { original, coarse });
 const pitch = extent / (count - 1);
 const seen = [];
 for (const rock of [source, weathered(source, 137)]) {

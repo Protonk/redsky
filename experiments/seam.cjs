@@ -142,6 +142,12 @@ async function visit(browser, width, height) {
   await eye('level', 73);
   await click(3);
   await still('beds');
+  await at('#stone').selectOption('coarse');
+  const coarse = await readings();
+  console.log('Coarse colour', coarse);
+  assert.deepEqual(raw.map((r) => r.slice(0, 3)), coarse.map((r) => r.slice(0, 3)));
+  assert.ok(coarse[2][3] < raw[2][3]);
+  await still('coarse');
   await at('#stone').selectOption('fine');
   assert.ok(first === await picture(), 'Survey switch changed the light');
   const gl = await at('#image').evaluate((c) => c.getContext('webgl2').getError());
