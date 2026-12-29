@@ -24,7 +24,7 @@ jobs:
     timeout-minutes: 15
     strategy:
       matrix:
-        suite: [paintings, sitting]
+        suite: [paintings, sitting, direction]
     env:
       ENGINE: chromium
     steps:
@@ -49,7 +49,7 @@ jobs:
         run: node experiments/seam.cjs
       - if: matrix.suite == 'sitting'
         run: node experiments/sitting-return.cjs flor
-      - if: matrix.suite == 'sitting'
+      - if: matrix.suite == 'direction'
         run: node experiments/thread.cjs --four
 
   build:

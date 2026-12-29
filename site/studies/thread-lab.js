@@ -61,8 +61,8 @@ function show() {
 function controls() {
   el('options').hidden = !seam();
   el('step').hidden = dye();
-  el('continue').hidden = !dye();
-  el('continue').disabled = frame !== bend || run === 'moving';
+  el('continue').hidden = seam();
+  el('continue').disabled = (dye() && frame !== bend) || run === 'moving';
   el('play').textContent = run === 'moving' ? 'Pause' : dye() && frame === bend ? 'Watch it bend' : 'Play';
   el('continue').textContent = run === 'held' ? 'Pause' : 'Work on';
   el('reset').textContent = dye() ? 'Paint it still' : 'Start over';
@@ -120,7 +120,8 @@ async function prepare(straight = false) {
         'Only Ripples changes the light as the hands work.';
     } else {
       trial = landscape(gpu, el('scene').value);
-      el('note').textContent = 'Both canvases keep receiving each exposure. Switch between them at any time.';
+      el('note').textContent = 'Both canvases keep receiving each exposure. Pause and choose Work on ' +
+        'to hold the light while the brushes continue. Play sets the morning moving again.';
     }
     show();
     controls();
