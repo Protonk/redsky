@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>Red Sky</title>
+  <defs>
+    <linearGradient id="air" x2="0" y2="1">
+      <stop stop-color="#d6ccd0"/>
+      <stop offset=".6" stop-color="#ffe3b3"/>
+    </linearGradient>
+    <clipPath id="edge"><rect width="32" height="32" rx="6"/></clipPath>
+  </defs>
+  <g clip-path="url(#edge)">
+    <rect width="32" height="32" fill="url(#air)"/>
+    <circle cx="20.5" cy="15" r="9.3" fill="#e53723"/>
+    <path fill="#182633" d="M0 13l1.8 1.2 2-4-1.8.6L5 2l3 8.8-1.8-.6 3.3 5.9-2-.6L9 18l2-4-1.7.5L12 7l2.7 7.5-1.6-.5 2.2 4.4L20 20H32v12H0Z"/>
+    <path fill="#ffd39d" d="M9 20h23v1l-11.5 1.3H13l4.5-1.1zM16 24l12-1-5 2H11z"/>
+    <path fill="#ff6042" d="M14 27l11-1-2 1.5-9 1z"/>
+  </g>
+</svg>

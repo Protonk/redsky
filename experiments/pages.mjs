@@ -10,6 +10,12 @@ import { notes } from './painting-notes.mjs';
 
 const entries = Object.values(profiles);
 assert.deepEqual(Object.keys(notes).sort(), Object.keys(profiles).sort(), 'Every painting needs notes');
+const icons = (base) => [
+  `<link rel="icon" href="${base}favicon.png" type="image/png" sizes="32x32">`,
+  `<link rel="icon" href="${base}favicon.svg" type="image/svg+xml" sizes="any">`,
+  `<link rel="apple-touch-icon" href="${base}apple-touch-icon.png" sizes="180x180">`,
+  `<link rel="mask-icon" href="${base}pinned-tab.svg" color="#c93324">`,
+];
 const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 const page = (title, css, body, { id, article } = {}) =>
   `<!doctype html>
@@ -21,7 +27,7 @@ const page = (title, css, body, { id, article } = {}) =>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="${id ? '#19212e' : '#ffffff'}">
 <title>Red Sky · ${escape(title)}</title>
-<link rel="icon" href="data:,">
+${icons(css.slice(0, css.lastIndexOf('/') + 1)).join('\n')}
 <link rel="stylesheet" href="${css}">
 <body>
 ${body}
@@ -152,9 +158,10 @@ const pages = [];
 for (const file of globSync('**/*.html', { cwd: 'site' })) {
   const src = readFileSync('site/' + file, 'utf8');
   checkLinks(file, src);
+  const base = file.includes('/') ? '../'.repeat(file.split('/').length - 1) : './';
+  for (const link of icons(base)) assert.ok(src.includes(link), 'Missing site icon in ' + file);
   const tag = '<script type="module">';
   if (!src.includes(tag)) continue;
-  const base = file.includes('/') ? '../'.repeat(file.split('/').length - 1) : './';
   const imports = {};
   for (const module of modules) imports[base + module] = base + module + '?v=' + revision;
   const map = '<script type="importmap">' + JSON.stringify({ imports }) + '</script>';
