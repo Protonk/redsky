@@ -32,7 +32,7 @@ function renderer(w, h) {
 }
 
 // The display calculation gets a copy of a cut. It cannot enter the next decision.
-function show(ctx, cut, w, h, oil) {
+function show(ctx, cut, w, h, oil, opening) {
   if (oil) {
     oil.film = cut;
     oil.show();
@@ -42,7 +42,10 @@ function show(ctx, cut, w, h, oil) {
   const image = ctx.createImageData(w, h);
   for (let i = 0; i < w * h; i++) {
     const j = 4 * ((h - 1 - Math.floor(i / w)) * w + i % w);
-    image.data.set(cut.color.subarray(4 * i, 4 * i + 3), j);
+    for (let c = 0; c < 3; c++) {
+      const x = 4 * i + c;
+      image.data[j + c] = opening ? opening.color[x] + 6 * (cut.color[x] - opening.color[x]) : cut.color[x];
+    }
     image.data[j + 3] = 255;
   }
   ctx.putImageData(image, 0, 0);
@@ -55,6 +58,18 @@ function table({ reports, second }, frame) {
     tr.append(node('th', name), ...reports.map((r) => node(tag, get(r))));
   }
   row('Painter', (r) => r.rule.name, 'th');
+  function tools(read) {
+    for (
+      const [label, key] of [
+        ['Readings', 'samples'],
+        ['Offers used', 'uses'],
+        ['Starts relayed', 'grants'],
+        ['Tests', 'probes'],
+      ]
+    ) {
+      if (reports.some((r) => r.totals[key])) row(label, (r) => read(r)[key]);
+    }
+  }
   if (frame) {
     const cut = (r) => r.intervals[frame - 1];
     for (
@@ -70,6 +85,12 @@ function table({ reports, second }, frame) {
     row('With transfer', (r) => cut(r).transfers);
     row('Without transfer', (r) => cut(r).contacts - cut(r).transfers);
     row('Of those, resisted', (r) => cut(r).resisted);
+    tools(cut);
+    const card = (r) => r.tools?.cards.find((c) => c.frame === frame);
+    if (reports.some(card)) {
+      row('Card RGB', (r) => card(r)?.rgb.join(', ') ?? '—');
+      row('Sample · nL', (r) => card(r)?.liftNL.toFixed(3) ?? '—');
+    }
     return t;
   }
   row('Brushes', (r) => r.brushes);
@@ -82,6 +103,12 @@ function table({ reports, second }, frame) {
   row('With transfer', (r) => r.totals.transfers);
   row('Without transfer', (r) => r.totals.misses);
   row('Of those, resisted', (r) => r.totals.resisted);
+  tools((r) => r.totals);
+  if (reports.some((r) => r.rule.balance === 'debt')) row('Still owed · s', (r) => r.totals.debt.toFixed(4));
+  if (reports.some((r) => r.totals.probes)) {
+    row('Sampler · s', (r) => r.totals['sampler-seconds'].toFixed(3));
+    row('Removed · nL', (r) => r.totals['card-nl'].toFixed(3));
+  }
   row('Free oil · nL', (r) => r.totals['free-oil'].toFixed(2));
   row('Mean film · µm', (r) => r.totals['mean-height'].toFixed(3));
   return t;
@@ -90,8 +117,14 @@ function table({ reports, second }, frame) {
 function present(run, cuts) {
   const { reports, input, pairs } = run.evidence;
   const { w, h, frames } = input;
-  const oil = w > 1 && renderer(w, h);
-  const contexts = [];
+  const strip = h === 1;
+  const oil = !strip && renderer(w, h);
+  const contexts = [], readings = [];
+  const site = el('site'), amplify = el('amplify');
+  el('strip').hidden = !strip || w === 1;
+  site.max = String(w - 1);
+  site.value = String(pairs.find((p) => p.first.rgb)?.first.rgb.x ?? 0);
+  amplify.checked = false;
   pictures.replaceChildren();
   views.replaceChildren();
   pictures.style.setProperty('--columns', reports.length === 4 ? 2 : reports.length);
@@ -108,7 +141,8 @@ function present(run, cuts) {
     const caption = document.createElement('figcaption');
     canvas.width = oil ? screen.width : w;
     canvas.height = oil ? screen.height : h;
-    canvas.style.aspectRatio = '3 / 2';
+    canvas.style.aspectRatio = strip && w > 1 ? '6 / 1' : '3 / 2';
+    if (strip) canvas.style.imageRendering = 'pixelated';
     canvas.setAttribute('aria-label', input.source + ' · ' + r.rule.name);
     contexts.push(canvas.getContext('2d'));
     caption.append(
@@ -117,6 +151,11 @@ function present(run, cuts) {
         (r.places === 1 ? ' place' : ' places'),
       node('div', conditions(r.rule, run.evidence)),
     );
+    if (strip) {
+      const label = node('div', '');
+      readings.push(label);
+      caption.append(label);
+    }
     figure.append(canvas, caption);
     pictures.append(figure);
     const toggle = node('button', r.rule.name);
@@ -130,8 +169,18 @@ function present(run, cuts) {
     output.textContent = k + ' / ' + frames;
     el('exposure-label').textContent = k ? 'During exposure ' + k : 'At the opening';
     el('exposure-table').replaceChildren(k ? table(run.evidence, k) : 'Measured work begins here.');
-    contexts.forEach((ctx, i) => show(ctx, cuts[k][i], w, h, oil));
+    const x = Number(site.value);
+    contexts.forEach((ctx, i) => {
+      const cut = cuts[k][i];
+      show(ctx, cut, w, h, oil, amplify.checked && cuts[0][i]);
+      if (strip) {
+        const rgb = cut.color.subarray(4 * x, 4 * x + 3).join(', ');
+        readings[i].textContent = 'Site ' + x + ' · RGB ' + rgb + ' · ' + (50 * cut.height[x]).toFixed(2) +
+          ' µm';
+      }
+    });
   };
+  site.oninput = amplify.oninput = frame.oninput;
   frame.oninput();
   select(matchMedia('(max-width:700px)').matches ? 0 : -1);
   el('caption').textContent = beginning(run.evidence) + ' · ' + input.source + ' · ' + w + ' × ' + h +
@@ -171,7 +220,7 @@ async function start(file) {
   try {
     let prior;
     if (file) {
-      if (file.size > 1024 * 1024) throw Error('Choose a comparison under 1 MB');
+      if (file.size > 4 * 1024 * 1024) throw Error('Choose a comparison under 4 MB');
       prior = readReceipt(await file.text());
       editor.value = prior.text;
       pick.value = Object.values(examples).includes(editor.value) ? editor.value : '';

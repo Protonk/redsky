@@ -119,7 +119,7 @@ export function install(home, canvas, settings, signal) {
     controls: (change) => change === undefined ? current?.controls() ?? null : call(['controls'], [change]),
     png: () => current?.png() ?? null,
     account: () => current?.account() ?? null,
-    ...methods(['advance', 'advanceSync', 'raw']),
+    ...methods(['advance', 'advanceSync', 'raw', 'equip']),
     watch: methods(['face', 'deposit', 'ray', 'sample'], 'watch'),
     follow: methods(['pickup', 'pigment', 'mixture', 'well', 'richest'], 'follow'),
     reply: methods(['wind'], 'reply'),

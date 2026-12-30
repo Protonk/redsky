@@ -1,6 +1,7 @@
 // Browser and Node share the same observers, continuations and pool clocks.
 import { paintStep } from '../simulation.js';
 import { poolStep } from '../pool.js';
+import { compilePainter } from '../compare/program.js';
 import { validateChange } from '../settings.js';
 import { fork, framesFor, options, recorder } from './state.js';
 import { followers } from './follow.js';
@@ -33,6 +34,7 @@ export function open(source, input = {}) {
 // after the last in-flight exposure, even when a predicate calls close().
 function continuation(state, limit) {
   let last, exposing = false;
+  let meter, travel = 0;
   let active = true, busy = false, frame = 0, step = 0, hits = [], skip = null, omitted = null, restore;
   function ready() {
     if (!active) throw Error('Sounding closed');
@@ -61,7 +63,7 @@ function continuation(state, limit) {
     state.film = null;
     state.samples = null;
     state.display = null;
-    skip = restore = null;
+    skip = restore = meter = null;
   }
   function close() {
     if (!active) return false;
@@ -73,6 +75,32 @@ function continuation(state, limit) {
   const records = recorder(limit, ready, (match) => hits.push(match));
   const observers = watches(state, records.listen, date, ready);
   const labels = followers(state, records.listen, date, ready);
+  // Only the parked copy can change hands. Resolve the program and any
+  // water connection before touching the loaded brushes or their memory.
+  function equip(text, input = {}) {
+    ready();
+    if (frame) throw Error('Equip before the first exposure');
+    const { film, world } = state;
+    if (film?.hand !== 'following' || film.mode !== 'B') {
+      throw Error('Equip a continuing B studio with the following hand');
+    }
+    const { face: site } = options(input, ['face']);
+    const rule = compilePainter(text);
+    if (rule.stroke !== 'exposure') throw Error('Soundings need exposure strokes');
+    if (
+      rule.reach !== film.reach || rule.room !== film.surface.temperature ||
+      rule.ground !== film.surface.prime
+    ) throw Error('Keep the current reach, room and ground');
+    const flow = rule.tools.some((t) => t.weight === 'flow');
+    if (flow && (!Array.isArray(site) || site.length !== 3)) {
+      throw Error('Flow needs a face [x, z, axis]');
+    }
+    if (!flow && site !== undefined) throw Error('A face needs a flow instrument');
+    const probe = flow ? face(world.pool, ...site) : null;
+    film.equip(rule);
+    meter = probe;
+    return rule.name;
+  }
   const observer = {
     beforePool() {
       step++;
@@ -88,6 +116,7 @@ function continuation(state, limit) {
     afterPool() {
       restore?.();
       restore = null;
+      if (meter) travel += meter.read().surfaceMean * poolStep;
       observers.afterPool();
     },
   };
@@ -96,8 +125,12 @@ function continuation(state, limit) {
     try {
       frame++;
       const { world, film, display, samples } = state;
+      travel = 0;
       const dt = world.exposure(observer);
       if (!active) return;
+      // Integrate signed surface motion first. Reversals within a look
+      // cancel. Only the magnitude in metres reaches the hand.
+      if (meter) film.tools.flow = Math.abs(travel);
       if (display) display.expose(dt);
       else if (film && dt > 0) film.apply(samples(frame, film.w, film.h), dt);
       labels.check();
@@ -149,6 +182,7 @@ function continuation(state, limit) {
   return Object.freeze({
     watch: observers.watch,
     follow: labels.follow,
+    equip,
     account() {
       ready();
       if (!state.film) throw Error('No film');

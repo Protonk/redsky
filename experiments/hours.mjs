@@ -3,7 +3,8 @@ import { Studio } from '../site/studio.js';
 import { interval, second, Workshop } from '../site/studies/workshop.js';
 import { readFileSync } from 'node:fs';
 import { profiles } from '../site/profiles.js';
-import { choices, Sitting } from '../site/studies/hours-clock.js';
+import { choices, height, hoursRule, Sitting, width } from '../site/studies/hours-clock.js';
+import { places as countPlaces } from '../site/compare/program.js';
 import { random } from '../site/math.js';
 function start(w, h) {
   const s = new Studio(w, h, 'B', undefined, 19, 'overlap', 'following', 5);
@@ -95,12 +96,30 @@ for (const k of [1, 5, 12]) {
   assert.deepEqual(x, trial(k));
   assert.equal(x.time.waiting > 0, k < 12);
 }
-// Probe the source dates without involving the renderer or a painting.
-for (const seconds of [30, 60, 120, 600]) {
+// The study compiles the workshop settings. Compare a full-size opening
+// and the first pair against the earlier hand-built, two-look clock.
+{
+  const light = (n) => new Uint8Array(width * height * 4).fill(n);
+  const p = new Sitting(Array(5).fill(light(140)), 120, 768);
+  const direct = new Workshop(start(width, height), 768);
+  const a = light(140), b = light(40);
+  p.span(a, b);
+  for (const sample of [a, a, b, b]) direct.apply(sample);
+  assert.deepEqual(p.read().ledger, direct.ledger());
+  assert.deepEqual(p.read().rows, direct.studio.account().rows);
+  for (const field of ['color', 'height', 'direction', 'free', 'mass']) {
+    assert.deepEqual(p.workshop.studio.surface[field], direct.studio.surface[field]);
+  }
+}
+// Probe every choice and source date without involving the renderer.
+assert.throws(() => hoursRule(600, 384), RangeError);
+for (const [seconds, k] of choices) {
   const seen = [];
   let cut;
   const p = Object.create(Sitting.prototype);
-  p.seconds = seconds;
+  p.schedule = hoursRule(seconds, k);
+  assert.equal(p.schedule.rule.stroke, 'committed');
+  assert.equal(countPlaces(p.schedule.rule.places, 1536), k);
   p.frame = 0;
   p.workshop = { apply: (i) => seen.push(i), reunite: () => cut = seen.length };
   for (let j = 0; j < 960; j += 2) p.span(j, j + 1);

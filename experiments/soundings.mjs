@@ -153,6 +153,55 @@ console.log('One missed push in Firline, µm', last.replayDelta * 1e6, last.live
 assert.deepEqual(home.pool.inspect(), checkPoint);
 assert.equal(home.ticks, 12);
 assert.equal(home.rates.pool, 1);
+
+// A tool may count each contact by the net displacement of a wet face.
+// The watch integrates independently across all looks, including reversals.
+{
+  const text = `(instrument tide (at contact)
+    (remember aim (weighted-by flow) (scope brush))
+    (offer mean-colour (at next-mix)))
+  (painter mine plain (tools tide))`;
+  const site = [13, 20, 'z'];
+  const film = new Studio(16, 12, 'B', undefined, 19, 'overlap', 'following', 5);
+  const samples = (i) => new Uint8Array(16 * 12 * 4).fill(i % 2 ? 220 : 50);
+  for (let i = 0; i < 5; i++) film.apply(samples(i), paintStep, i);
+  const initial = film.account();
+  const s = open(home, { film, samples });
+  assert.throws(() => s.equip('(painter mine proposed)'), /exposure/);
+  for (const spec of ['reach square', 'room 20', 'ground 4']) {
+    assert.throws(() => s.equip('(painter mine plain (' + spec + '))'), /reach, room and ground/);
+  }
+  assert.throws(() => s.equip('(painter mine plain)', { face: site }), /flow/);
+  assert.throws(() => s.equip(text), /face/);
+  assert.throws(() => s.equip(text, { face: [0, 0, 'x'] }), /wet/);
+  assert.deepEqual(s.account(), initial);
+  assert.equal(s.equip(text, { face: site }), 'mine');
+  const watch = s.watch.face(...site);
+  let previous = s.account(), travel = 0, reversed = false;
+  // An invalid replacement leaves the first tool and its clock connected.
+  assert.throws(() => s.equip(text, { face: [10, 17, 'y'] }), /x or z/);
+  for (let i = 1; i <= 8; i++) {
+    s.advanceSync();
+    const next = s.account(), current = watch.latest().travel;
+    const n = next.contacts - previous.contacts;
+    const delta = next.tools.instruments[0].weight - previous.tools.instruments[0].weight;
+    near(delta, n * Math.abs(current - travel), 1e-16);
+    if (n && watch.history().slice(-4).some((r) => r.surfaceMean * (current - travel) < 0)) reversed = true;
+    previous = next;
+    travel = current;
+  }
+  assert.ok(reversed && previous.tools.uses > 0);
+  // A parked pool supplies zero weight even when the hand keeps moving.
+  s.controls({ rates: { pool: 0 } });
+  s.advanceSync();
+  assert.ok(s.account().contacts > previous.contacts);
+  assert.equal(s.account().tools.samples, previous.tools.samples);
+  assert.throws(() => s.equip('(painter mine plain)'), /first exposure/);
+  s.close();
+  assert.deepEqual(film.account(), initial);
+  assert.deepEqual(home.pool.inspect(), checkPoint);
+}
+
 home.pool.qx[10 + 17 * nx] = 1e-6;
 pair(10, 17, 'x', 7, { rates: { pool: 1.375 }, exchange: true });
 
@@ -201,6 +250,7 @@ pair(10, 17, 'x', 7, { rates: { pool: 1.375 }, exchange: true });
   const film = make(), reference = make();
   const samples = (i) => new Uint8Array(16 * 12 * 4).fill(i % 2 ? 220 : 50);
   const s = open(home, { film, samples, limit: 128 });
+  assert.throws(() => s.equip('(painter mine plain)'), /continuing B/);
   const tag = s.follow.well(11, 'vermilion');
   const lifted = s.follow.pickup('vermilion');
   const absent = s.follow.pickup('flake white');

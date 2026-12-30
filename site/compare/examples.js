@@ -4,6 +4,14 @@ const cool = `(painter cool proposed (room 12))
   (ask (same rgb))
   (ask (more free-oil)))`;
 
+function sampler(name, where, view) {
+  return `(instrument ${name}-card
+  (at card (site 0) (pressure 500) (where ${where}) (view ${view}))
+  (remember reading)
+  (offer mean-colour (at next-mix)))
+(painter ${name} plain (tools ${name}-card))`;
+}
+
 export const examples = {
   'The Ledge Below': `(compare present proposed
   (on the-ledge)
@@ -35,4 +43,35 @@ export const examples = {
   (on monkeys-birthday)
   (ask (more transfers))
   (ask (more resisted)))`,
+  'Firline · a missed colour': `(instrument echo
+  (at contact) (when miss)
+  (remember aim (weighted-by distance))
+  (offer mean-colour (at next-mix)))
+(painter entire plain (tools echo))
+(compare plain present entire
+  (from plain) (on firline)
+  (require (same budget))
+  (ask (more uses))
+  (ask (same rgb)))`,
+  'Rose · a borrowed start': `(painter owing plain
+  (balance debt) (span 37) (departure together))
+(painter sent owing (relay target))
+(painter awake sent (wait visible))
+(compare owing sent awake
+  (from plain) (on rose 17)
+  (require (same budget))
+  (ask (same height))
+  (ask (same rgb)))`,
+  'One site · four test cards': [
+    sampler('neither', 'fork', 'blind'),
+    sampler('see', 'fork', 'sighted'),
+    sampler('lift', 'live', 'blind'),
+    sampler('both', 'live', 'sighted'),
+    `(compare neither see lift both
+  (from plain) (on pulse)
+  (require (same budget))
+  (require (same sampler-seconds))
+  (ask (more card-nl))
+  (ask (same rgb)))`,
+  ].join('\n'),
 };

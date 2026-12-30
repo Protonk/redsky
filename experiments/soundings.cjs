@@ -143,6 +143,25 @@ async function check(browser, id, variant = false) {
         if (!(error instanceof RangeError)) throw error;
       }
       if (s.current) throw Error('Failed advance parked the painting');
+      const text = `(instrument tide (at contact)
+        (remember aim (weighted-by flow)) (offer mean-colour (at next-mix)))
+      (painter mine plain (tools tide))`;
+      try {
+        s.equip(text);
+      } catch (error) {
+        if (!error.message.includes('face')) throw error;
+      }
+      if (s.current) throw Error('Failed equip parked the painting');
+      s.equip(text, { face: [10, 17, 'z'] });
+      const water = s.watch.face(10, 17, 'z');
+      const before = s.account().contacts;
+      await s.advance();
+      const { contacts, tools } = s.account();
+      const expected = (contacts - before) * Math.abs(water.latest().travel);
+      if (!(expected > 0 && Math.abs(tools.instruments[0].weight - expected) < 1e-10)) {
+        throw Error('Wrong flow clock');
+      }
+      s.close();
       const ray = s.watch.ray(.52, .81);
       const branch = s.current;
       s.controls({ opacity: 1, gain: 1.08 });

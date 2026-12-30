@@ -45,6 +45,31 @@ Reply builds its table synchronously, with limits of 9,000 exposures and 36,000 
 
 On the same face on step 25, try changing the initial layer contrast by one more representable step. The [paired trials](precision.md) compare the result in a whole pool with the real signal in Lean.
 
+## Can the pool keep time for a brush?
+
+In paused Firline, let each brush remember its intended colours across many looks. Give the colours more weight on looks when the water travels farther. At the next mix let this memory supply a quarter of the aim.
+
+```js
+const trial = redsky.soundings
+const face = [13, 20, 'z']
+trial.equip(`(instrument tide (at contact)
+  (remember aim (weighted-by flow) (scope brush))
+  (offer mean-colour (at next-mix) (share 1/4))
+  (forget never))
+(painter mine plain (tools tide))`, { face })
+const gauge = trial.watch.face(...face)
+await trial.advance(2)
+console.table(gauge.history().slice(0, 4))
+console.table(trial.account().tools.instruments)
+trial.close()
+```
+
+For this sounding we let **one extra number** cross into the studio. Sum the signed surface displacement at the selected face over the accepted pool steps in one exposure, then take its absolute value in metres. A reversal can cancel much of the motion. A stopped pool contributes zero. Each contact on that exposure receives the same weight, wherever it falls. The instrument ledger sums weights over contacts. The face coordinates and the direction of travel stay outside.
+
+Try `(weighted-by count)` in place of `(weighted-by flow)` and omit the `{ face }` argument. Leaving the memory in place across looks matters here. A common factor cancels out of a mean taken over a single look.
+
+`equip` accepts [painter declarations](compare.md) before the first advance. It keeps the canvas, loads, clocks and the hand’s optical history, and starts fresh instrument memories. Use the continuing B studio with the following hand, exposure strokes and the existing reach, room and ground. A rejected program leaves the copy unchanged. Only a sounding can supply a wet face. Recorded light alone cannot run a flow instrument.
+
 ## What did the painter have to work with?
 
 On any of the paused pages, compare two continuations of the same prepared morning. Run each example by itself. Try changing the direction of the comparison or looking through a gap between branches.
@@ -117,7 +142,9 @@ The label covers the mobile flake white already at that site. It never colours t
 
 Each transfer has a `from` and `to` location with zero-based IDs. At a site the ID is `x + width * y` and both coordinates are included. `outNL` moves from the first location to the second. `backNL` moves the other way in the same contact. The fractions come directly from the brush, including dilution when a well is refilled. The label counts volume even as oil binds. A `set` event fixes the whole remaining mobile share at that site. `oilSeconds` includes preparation.
 
-`where()` gives the distribution over brush heads, wells, mobile sites and set sites in nL. The tag’s `account()` compares their sum with the original charge. Read the date on these results to see when a stopped observer last checked the inventory. For the whole painting, `run.account()` returns a copy of the painter’s ledger in 50 nL units.
+`where()` gives the distribution over brush heads, wells, mobile sites, set sites and test cards in nL. The tag’s `account()` compares their sum with the original charge. Read the date on these results to see when a stopped observer last checked the inventory. For the whole painting, `run.account()` returns a copy of the painter’s ledger in 50 nL units.
+
+In a studio with a [test card](../site/card.js), a live sample carries a share of the tagged mixture away from the canvas. A `card` event gives the source site and the volume deposited on the card. All used cards share one inventory, at ID 0. The independent sampler never triggers a brush’s `follow.pickup()`. Testing a disposable copy leaves the parent’s label untouched.
 
 - `errorNL` checks conservation of the label. A transfer to the wrong place can still balance.
 - `maxExcessNL` checks at each completed exposure whether any location claims more tagged material than it actually holds of that constituent. `worst` locates the largest positive excess, including round-off. If a well has plenty of untagged white it could conceal misplaced white. This is a necessary check, with that limitation.

@@ -50,7 +50,7 @@ async function main(args) {
       'sites ·',
       beginning(run.evidence),
     );
-    for (const { rule, brushes, places, looks, totals } of reports) {
+    for (const { rule, brushes, places, looks, totals, tools } of reports) {
       console.log(
         rule.name,
         '·',
@@ -71,6 +71,24 @@ async function main(args) {
         totals.resisted,
         'resisted',
       );
+      if (tools) {
+        for (const t of tools.instruments) {
+          console.log(' ', t.name, '·', t.samples, 'readings ·', t.uses, 'uses · weight', t.weight);
+        }
+        if (tools.probes) {
+          console.log(
+            ' ',
+            tools.probes,
+            'cards ·',
+            tools.cardNL,
+            'nL removed ·',
+            tools.samplerSeconds,
+            'sampler seconds',
+          );
+        }
+        if (tools.grants) console.log(' ', tools.grants, 'starts relayed');
+      }
+      if (totals.debt) console.log(' ', totals.debt, 'seconds owed');
     }
     for (const p of pairs) {
       console.log(
