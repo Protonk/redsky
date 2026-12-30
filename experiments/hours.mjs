@@ -118,8 +118,9 @@ for (const [seconds, k] of choices) {
   let cut;
   const p = Object.create(Sitting.prototype);
   p.schedule = hoursRule(seconds, k);
-  assert.equal(p.schedule.rule.stroke, 'committed');
-  assert.equal(countPlaces(p.schedule.rule.places, 1536), k);
+  assert.equal(p.schedule.stroke, 'committed');
+  assert.equal(p.schedule.rate, seconds / 60);
+  assert.equal(countPlaces(p.schedule.places, 1536), k);
   p.frame = 0;
   p.workshop = { apply: (i) => seen.push(i), reunite: () => cut = seen.length };
   for (let j = 0; j < 960; j += 2) p.span(j, j + 1);

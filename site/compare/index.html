@@ -56,6 +56,7 @@
   </details>
   <details><summary>Try an instrument</summary>
     <p class="small">In the Firline example, change <code>miss</code> to <code>transfer</code>. Or change <code>distance</code> to <code>delivered</code>. A missed contact travels some distance and delivers nothing.</p>
+    <p class="small">Use <code>(offer none)</code> and <code>(forget never)</code> to take readings without changing the next mixture. Save the comparison to see each instrument’s remaining weights and colour sums.</p>
     <p class="small">A test card can lift paint from the canvas or a copy. The brush may see the result or work blind. Open the accounts to see what left the painting, and the exposure to see what was on the card.</p>
     <p class="small">A brush in debt can offer its starting place to an idle neighbour. The neighbour has to reach it and pay for the stroke with its own time and paint.</p>
   </details>
@@ -69,7 +70,7 @@
   (ask (less free-oil)))</pre>
     <p class="small">Choose firline, monkeys-birthday, the-ledge, pulse or rose. The optional number counts exposures from the opening. Each real passage is a crop of recorded brush impressions painted on a fresh, smaller support. A pulse is a single site under changing light. Rose is a row of 37 sites. In the borrowed start example compare exposures 2 and 17. Watch the height at site 3.</p>
     <p class="small">Each painter prepares its own studio. Add <code>(from proposed)</code> to start them all with copies of the studio prepared by proposed, down to the loads on the brushes. You can change the room at that moment. The ground and starting territories must stay the same.</p>
-    <p class="small">The rate gives studio seconds per second of morning. Places are fractions of the available brushes, rounded up. Room temperature is in °C and ground thickness in µm. A failed ask returns its evidence. A failed requirement also rejects the comparison.</p>
+    <p class="small">The rate gives studio seconds per second of morning. At <code>(rate 1/2)</code> a committed hand takes one look at the start of each pair of exposures. Places are fractions of the available brushes, rounded up. Room temperature is in °C and ground thickness in µm. A failed ask returns its evidence. A failed requirement also rejects the comparison.</p>
     <p class="small"><code>(same budget)</code> compares total allowances. <code>(within budget)</code> checks whether each studio booked at most its new allowance in every exposure. Try the second exposure on The Ledge Below.</p>
   </details>
 </section>

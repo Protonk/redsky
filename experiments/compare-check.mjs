@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { depart } from '../site/compare/bench.js';
 import { compare, studioDigest, verify } from '../site/compare/compare.js';
 import './handover.mjs';
 import { examples } from '../site/compare/examples.js';
@@ -66,6 +67,22 @@ assert.deepEqual(reversed.evidence.reports, reports.toReversed());
 assert.deepEqual(reversed.evidence.pairs[0].first.rgb.values, pair.first.rgb.values.toReversed());
 assert.equal((await run(firline)).evidence.pairs.length, 2);
 assert.ok((await run(birthday)).evidence.pairs[0].first.height);
+
+// The short clock looks only at the start of each pair. Odd cuts
+// include the whole look, exactly as in the long workshop sitting.
+const clocks = examples['The Ledge Below · three clocks'];
+const short = await run(clocks.replace('the-ledge)', 'the-ledge 4)'));
+assert.ok(short.passed);
+assert.deepEqual(short.evidence.reports.map((r) => r.looks), [2, 4, 8]);
+const half = short.evidence.reports[0];
+for (const i of [1, 3]) {
+  assert.equal(half.intervals[i].available, 0);
+  assert.equal(half.intervals[i].worked, 0);
+}
+const odd = await run(clocks.replace('the-ledge)', 'the-ledge 3)'));
+assert.ok(!odd.passed);
+assert.equal(odd.evidence.reports[0].looks, 2);
+assert.deepEqual(half.film, odd.evidence.reports[0].film);
 
 const clone = '(painter twin proposed) (compare proposed twin (on firline 3) (require (same rgb)))';
 const matched = await run(clone);
@@ -162,6 +179,8 @@ for (
     '(painter y proposed (rate 2) (rate 1)) ' + pulse,
     '(painter y proposed (__proto__ 1)) ' + pulse,
     '(painter y proposed (rate 1.2)) ' + pulse,
+    '(painter y proposed (rate 1/2 1)) ' + pulse,
+    '(painter y plain (rate 1/2)) ' + pulse,
     '(painter y proposed (places 1/0)) ' + pulse,
     '(painter y proposed (site the-ledge)) ' + pulse,
     '(eval js) ' + pulse,
@@ -169,6 +188,27 @@ for (
     pulse + '(',
   ]
 ) await assert.rejects(run(bad));
+
+// A wet canvas alone cannot tell us what the admitted brush will do next.
+{
+  const text = '(painter slow proposed (rate 1) (places 1/8)) (compare plain slow (on rose 2))';
+  const { group, source } = compile(text);
+  const input = await passage(source);
+  const n = 4 * input.w * input.h;
+  const at = (i) => input.bytes.subarray(n * i, n * (i + 1));
+  const [, arm] = depart(group, null, input.w, input.h, [0, 1, 2, 3, 4].map(at));
+  arm.advance(at(4), at(5));
+  arm.advance(at(5), at(6));
+  const result = await run(text);
+  const report = result.evidence.reports[1];
+  assert.equal(report.closing, await studioDigest(arm.closing));
+  const wet = await studioDigest(arm.studio);
+  arm.closing.events[0].target = 0;
+  assert.equal(await studioDigest(arm.studio), wet);
+  const change = structuredClone(result);
+  change.evidence.reports[1].closing = await studioDigest(arm.closing);
+  assert.throws(() => verify(change, result), /closing studio/);
+}
 
 const cmd = fileURLToPath(new URL('compare.mjs', import.meta.url));
 function cli(code, args, input) {

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { speed } from '../site/attention.js';
 import { depart } from '../site/compare/bench.js';
 import { compare } from '../site/compare/compare.js';
-import { compile } from '../site/compare/program.js';
+import { compile, compilePainter } from '../site/compare/program.js';
 import { rose } from '../site/compare/rose.js';
 
 const text = `(painter owing plain (balance debt) (span 37) (departure together))
@@ -35,6 +35,22 @@ function strip(again) {
   const at = (i) => bytes.subarray(i * w * 4, (i + 1) * w * 4);
   const arms = depart(group, from, w, h, [0, 1, 2, 3, 4].map(at));
   return { arms, look: (frame) => arms.forEach((a) => a.advance(at(frame + 3), at(frame + 4))) };
+}
+{
+  // Soundings can re-equip a hand after a long stroke. A subsequent
+  // quiet exposure under the new rule can pay only its own duration.
+  for (const balance of ['load', 'save']) {
+    const { arms, look } = strip(17);
+    look(1);
+    const studio = arms[0].studio;
+    const [sender] = studio.surface.heads;
+    near(sender.credit / speed, 1 / 15 - .137);
+    studio.equip(compilePainter(`(painter next plain (balance ${balance}))`));
+    const { w, bytes } = rose();
+    studio.apply(bytes.slice(0, 4 * w), .95 / 15);
+    near(sender.credit / speed, 1.95 / 15 - .137);
+    near(sender.spent, .137);
+  }
 }
 {
   // Return four seconds later, after the wait has expired.

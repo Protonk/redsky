@@ -162,7 +162,7 @@ export class Workshop {
       a.loadWell = brush.loadWell;
       a.returnWell = brush.returnWell;
       a.tint = brush.tint;
-      a.part = brush.part;
+      a.part = brush.part ?? 0;
       a.travel = Math.hypot(i % w - h.end % w, Math.floor(i / w) - Math.floor(h.end / w));
       a.angle = m.aim[p + 3];
       const touch = m.touch(i, false);

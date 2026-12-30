@@ -121,7 +121,7 @@ export async function compare(text, read, observe) {
       height: await digest(height),
       direction: await digest(direction),
     };
-    reports.push({ ...arm.account(), film: hashes, closing: await studioDigest(arm.studio) });
+    reports.push({ ...arm.account(), film: hashes, closing: await studioDigest(arm.closing) });
   }
   for (const [i, pair] of pairs.entries()) {
     pair.answers = checks.map((q) => answer(q, reports[0], reports[i + 1], pair.first));
@@ -196,6 +196,23 @@ export function conditions(rule, { from }) {
   return room + ' °C · ' + rule.reach + ' · ' + rule.ground + ' µm ground';
 }
 
+// Shorten displayed fractions only when the two readings remain
+// distinguishable. The receipt keeps the original numbers.
+function readings([a, b], field) {
+  const unit = {
+    budget: ' s',
+    debt: ' s',
+    'sampler-seconds': ' s',
+    'card-nl': ' nL',
+    'free-oil': ' nL',
+    height: ' µm',
+    'mean-height': ' µm',
+  }[field] ?? '';
+  const round = (x) => typeof x === 'number' ? Number(x.toFixed(4)) : x;
+  const x = round(a), y = round(b);
+  return (a !== b && x === y ? [a, b] : [x, y]).join(' → ') + unit;
+}
+
 export function verdicts({ text, evidence }) {
   const { checks } = compile(text);
   return evidence.pairs.flatMap((pair) =>
@@ -207,9 +224,9 @@ export function verdicts({ text, evidence }) {
           (witness.available / second).toFixed(3) + ' s newly available'
         : witness
         ? ' at exposure ' + witness.frame + ' (' + witness.x + ', ' + witness.y + ') ' +
-          witness.values.join(' → ')
+          readings(witness.values, field)
         : values
-        ? ' · ' + values.join(' → ')
+        ? ' · ' + readings(values, field)
         : '';
       return pair.reference + ' → ' + pair.alternative + ' · ' + relation + ' ' + field + ' · ' + verdict +
         detail;

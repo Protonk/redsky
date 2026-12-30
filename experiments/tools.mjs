@@ -67,6 +67,14 @@ const withoutTools = (studio) => {
   return studioDigest(s);
 };
 assert.equal(await withoutTools(plain.studio), await withoutTools(watching.studio));
+const held = watching.account().tools.instruments[0].held;
+assert.ok(held.length);
+const register = held[0], p = 4 * register.brush;
+const memory = watching.studio.tools.slots[0].memory;
+assert.deepEqual([...register.sum, register.weight], [...memory.subarray(p, p + 4)]);
+const original = memory[p];
+register.sum[0]++;
+assert.equal(memory[p], original);
 const copy = fork(watching.studio);
 assert.equal(copy.tools.aim, copy.mind.aim);
 assert.equal(copy.tools.face, copy.easel.face);

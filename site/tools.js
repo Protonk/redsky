@@ -24,6 +24,22 @@ function offset(def, id) {
   return def.scope === 'room' ? 0 : 4 * id;
 }
 
+// Copy the nonempty registers for a reader. Sums keep the actual values
+// used by the hand, including any rounding in the chosen measure.
+function report({ def, memory, samples, uses, weight }) {
+  const held = [];
+  for (let p = 0; p < memory.length; p += 4) {
+    if (memory[p + 3]) {
+      held.push({
+        brush: def.scope === 'room' ? null : p / 4,
+        sum: Array.from(memory.subarray(p, p + 3)),
+        weight: memory[p + 3],
+      });
+    }
+  }
+  return { name: def.name, samples, uses, weight, held };
+}
+
 // Mutable parts of the instrument belong to one studio and fork with it.
 // No tool receives the world or a callback into the comparison reader.
 export class Instruments {
@@ -133,12 +149,7 @@ export class Instruments {
   }
   account() {
     const { frame, samples, uses, grants, lastGrant, cards, probes, cardNL, samplerSeconds } = this;
-    const instruments = this.slots.map(({ def, samples, uses, weight }) => ({
-      name: def.name,
-      samples,
-      uses,
-      weight,
-    }));
+    const instruments = this.slots.map(report);
     return {
       frame,
       samples,

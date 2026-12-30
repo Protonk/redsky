@@ -167,6 +167,12 @@ export class Attention {
     const debt = rule?.balance === 'debt';
     let budget = first ? Infinity : head.credit + dt * speed;
     head.credit = 0;
+    // A continuation may change the rule for buying the *next* stroke.
+    // Work already booked must still be paid before the brush is free.
+    if (!debt && budget < 0) {
+      head.credit = budget;
+      return -1;
+    }
     // In the ordinary hand only a pending start carries time forward.
     // With debt, any positive balance buys a whole stroke. Round-off
     // smaller than a billionth of a millimetre never starts one.

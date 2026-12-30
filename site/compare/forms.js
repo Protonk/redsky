@@ -133,7 +133,12 @@ export function painter(form, library, instruments = new Map()) {
   if (library.size && !library.has(base)) throw Error('Unknown parent for ' + name + ' — ' + base);
   const result = { ...motionDefaults, tools: Object.freeze([]), ...library.get(base), name };
   const parts = fields(changes, [...Object.keys(rules), 'tools']);
-  for (const [k, choices] of Object.entries(rules)) result[k] = value(parts, k, choices, result[k]);
+  for (const [k, choices] of Object.entries(rules)) {
+    if (k === 'rate' && parts.get(k)?.[0] === '1/2') {
+      value(parts, k, ['1/2']);
+      result.rate = .5;
+    } else result[k] = value(parts, k, choices, result[k]);
+  }
   if (parts.has('tools')) {
     const ids = parts.get('tools');
     if (ids.length > 4 || new Set(ids).size !== ids.length) {

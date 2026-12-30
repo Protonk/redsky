@@ -43,6 +43,13 @@ export const examples = {
   (on monkeys-birthday)
   (ask (more transfers))
   (ask (more resisted)))`,
+  'The Ledge Below · three clocks': `(painter short proposed (rate 1/2) (places all))
+(painter middle proposed (rate 1) (places 1/2))
+(painter long proposed (rate 2) (places 1/4))
+(compare short middle long
+  (from plain) (on the-ledge)
+  (require (same budget))
+  (ask (more transfers)))`,
   'Firline · a missed colour': `(instrument echo
   (at contact) (when miss)
   (remember aim (weighted-by distance))

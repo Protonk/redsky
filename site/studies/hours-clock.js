@@ -1,10 +1,11 @@
 // Input consists entirely of the public brush's impressions. A span covers
 // two consecutive source intervals [t,t+1), [t+1,t+2), in fifteenths.
 import { contactGrid, instrument } from '../instrument.js';
-import { openStudio } from '../compare/bench.js';
+import { exposeWorkshop, openStudio } from '../compare/bench.js';
 import { compilePainter, places as countPlaces } from '../compare/program.js';
 import { second, Workshop } from './workshop.js';
 
+const reunion = compilePainter('(painter reunion proposed (rate 1) (places all))');
 const shares = ['1/4', '1/2', 'all'];
 export const times = [30, 60, 120], places = shares.map((share) => countPlaces(share, 1536));
 export const choices = times.flatMap((t) => places.map((k) => [t, k])).concat([[600, 1536]]);
@@ -14,15 +15,14 @@ export const [width, height] = contactGrid(640, 420);
 // painter still takes one whole look at 15 studio Hz per impression supplied.
 export function hoursRule(seconds, capacity) {
   if (!choices.some(([t, k]) => seconds === t && capacity === k)) throw RangeError('Unknown workshop');
-  const share = shares[places.indexOf(capacity)], rate = Math.max(1, seconds / 60);
-  const rule = compilePainter(`(painter hours plain (stroke committed) (rate ${rate}) (places ${share}))`);
-  return { rule, alternate: seconds === 30 };
+  const share = shares[places.indexOf(capacity)], rate = seconds === 30 ? '1/2' : seconds / 60;
+  return compilePainter(`(painter hours plain (stroke committed) (rate ${rate}) (places ${share}))`);
 }
 export class Sitting {
   constructor(opening, seconds, capacity) {
     if (instrument.meterMode !== 'instant') throw Error('Expected an instant meter');
     this.schedule = hoursRule(seconds, capacity);
-    const { rule } = this.schedule;
+    const rule = this.schedule;
     const studio = openStudio(rule, width, height, opening);
     const count = countPlaces(rule.places, studio.surface.heads.length);
     if (count !== capacity) throw Error('Workshop size differs from the recorded study');
@@ -33,10 +33,9 @@ export class Sitting {
     const w = this.workshop;
     if (this.frame >= 960) throw RangeError('End of morning');
     if (this.frame === 900) w.reunite();
-    const { rule, alternate } = this.schedule;
-    const repeat = this.frame < 900 ? rule.rate : 1;
-    const pair = this.frame < 900 && alternate ? [a] : [a, b];
-    for (const light of pair) for (let j = 0; j < repeat; j++) w.apply(light);
+    const rule = this.frame < 900 ? this.schedule : reunion;
+    exposeWorkshop(w, rule, this.frame, a);
+    exposeWorkshop(w, rule, this.frame + 1, b);
     this.frame += 2;
   }
   read() {

@@ -10,6 +10,14 @@ import { places } from './program.js';
 const dt = interval / second;
 const sum = (xs) => xs.reduce((s, x) => s + x, 0);
 
+// A committed hand looks at the start of each interval it occupies.
+// At half rate the first look has already happened at the first cut.
+const looksAt = (rule, frame) => Math.ceil(rule.rate * frame);
+export function exposeWorkshop(shop, rule, frame, sample) {
+  const end = looksAt(rule, frame + 1);
+  for (let j = looksAt(rule, frame); j < end; j++) shop.apply(sample);
+}
+
 export function openStudio(rule, w, h, opening) {
   if (instrument.mode !== 'B' || instrument.hand !== 'following' || opening.length !== 5) {
     throw Error('Expected five impressions for the continuing, following hand');
@@ -62,7 +70,7 @@ function start(rule, studio) {
     f.observe = observe;
     try {
       if (shop) {
-        for (let j = 0; j < rule.rate; j++) shop.apply(start.slice());
+        exposeWorkshop(shop, rule, frame, start.slice());
       } else studio.apply(end.slice(), dt);
     } finally {
       delete f.observe;
@@ -92,7 +100,7 @@ function start(rule, studio) {
   }
 
   function reading() {
-    const looks = frame * rule.rate, available = capacity * looks * interval;
+    const looks = looksAt(rule, frame), available = capacity * looks * interval;
     const contacts = f.contacts - base.contacts, failed = brush.failed - base.failed;
     let time;
     if (shop) {
@@ -137,7 +145,7 @@ function start(rule, studio) {
       ...(stats.tools ? { tools: stats.tools } : {}),
       brushes: f.heads.length,
       places: capacity,
-      looks: frame * rule.rate,
+      looks: looksAt(rule, frame),
       time,
       intervals: intervals.map((cut) => ({ ...cut })),
       rows: stats.rows,
@@ -159,5 +167,7 @@ function start(rule, studio) {
       },
     };
   }
-  return { studio, advance, account };
+  // A committed stroke can outlive the last exposure. Keep its queue,
+  // recipe and deadline in the closing record, including references to the film.
+  return { studio, advance, account, closing: shop ?? studio };
 }

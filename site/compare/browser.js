@@ -104,6 +104,9 @@ function table({ reports, second }, frame) {
   row('Without transfer', (r) => r.totals.misses);
   row('Of those, resisted', (r) => r.totals.resisted);
   tools((r) => r.totals);
+  if (reports.some((r) => r.tools?.instruments.length)) {
+    row('Memories still held', (r) => r.tools?.instruments.reduce((n, t) => n + t.held.length, 0) ?? 0);
+  }
   if (reports.some((r) => r.rule.balance === 'debt')) row('Still owed · s', (r) => r.totals.debt.toFixed(4));
   if (reports.some((r) => r.totals.probes)) {
     row('Sampler · s', (r) => r.totals['sampler-seconds'].toFixed(3));
@@ -225,6 +228,7 @@ async function start(file) {
       editor.value = prior.text;
       pick.value = Object.values(examples).includes(editor.value) ? editor.value : '';
     }
+    editor.rows = Math.min(26, Math.max(5, editor.value.split('\n').length));
     const run = await compare(editor.value, async (src) => {
       const r = await fetch(src);
       if (!r.ok) throw Error('Could not read ' + src.pathname);
