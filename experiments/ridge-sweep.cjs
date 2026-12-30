@@ -66,6 +66,66 @@ async function measure() {
     test.dispose();
   }
 }
+// At matching instants lend the fixed-weather world one field at a
+// time from the obstructed world, then render without advancing either.
+// Only the optical calculation sees the substitution. These readings
+// include metering. They are not additive components of the difference.
+async function wind() {
+  const { RidgeVisit, variation, dates } = await import('./ridge-lab.js');
+  const canvas = document.createElement('canvas');
+  const w = canvas.width = 640, h = canvas.height = 420;
+  const visit = new RidgeVisit(canvas, [variation('ridge'), variation('air')]);
+  const [fixed, coupled] = visit.rooms, gl = visit.gpu.gl;
+  function read(keys) {
+    const world = Object.create(fixed.world);
+    for (const key of keys) world[key] = coupled.world[key];
+    visit.render({ ...fixed, world });
+    fixed.painter.reference(fixed.light);
+    const rgb = new Uint8Array(w * h * 4);
+    gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, rgb);
+    return rgb;
+  }
+  function rms(a, b, size) {
+    let square = 0;
+    for (let y = 0; y < h; y += size) {
+      for (let x = 0; x < w; x += size) {
+        for (let channel = 0; channel < 3; channel++) {
+          let sum = 0;
+          for (let z = y; z < y + size; z++) {
+            for (let i = x; i < x + size; i++) {
+              const k = (z * w + i) * 4 + channel;
+              sum += b[k] - a[k];
+            }
+          }
+          square += (sum / (size * size)) ** 2;
+        }
+      }
+    }
+    return Math.sqrt(square * size * size / (w * h * 3));
+  }
+  try {
+    const values = [];
+    for (const t of dates) {
+      while (fixed.world.ticks < t * 30) for (const world of visit.worlds) world.exposure();
+      const base = read([]), fields = ['forest', 'local', 'pool'];
+      for (const keys of [...fields.map((key) => [key]), fields]) {
+        const image = read(keys);
+        values.push({ t, keys, pixel: rms(base, image, 1), patch: rms(base, image, 20) });
+      }
+      visit.render(coupled);
+      coupled.painter.reference(coupled.light);
+      const direct = new Uint8Array(base.length);
+      gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, direct);
+      if (rms(base, direct, 1) !== values.at(-1).pixel || rms(direct, read(fields), 1) !== 0) {
+        throw Error('The three substitutions missed a path from the wind');
+      }
+    }
+    if (gl.getError()) throw Error('WebGL error');
+    return values;
+  } finally {
+    visit.dispose();
+  }
+}
 async function sweep() {
   const b = await webkit.launch();
   try {
@@ -75,6 +135,10 @@ async function sweep() {
       (r) => r.fulfill({ path: path.join(__dirname, '../site', new URL(r.request().url()).pathname) }),
     );
     await p.goto('https://redsky.test/studies/index.html');
+    if (process.argv.includes('--wind')) {
+      console.log(JSON.stringify(await p.evaluate(wind), null, 2));
+      return;
+    }
     const rows = await p.evaluate(measure);
     for (const r of rows) {
       if (!r.height || r.which === 'cut' && r.reach === 360 || r.which === 'return' && r.loss === .8) {
