@@ -12,6 +12,20 @@ We asked how much free oil would be left in a cooler studio after painting the f
 
 All three had eight studio seconds and 192 working places. One had also been cold through about 608 seconds of preparation. The figure for free oil counts what remains on the support after the brushes have worked. How much they pick up and leave matters as well as how quickly oil binds.
 
+## The fourth room
+
+A visiting reader ran the missing combination. Prepare at 12 °C and paint at 19 °C. We repeated all four combinations on each recording. The first temperature belongs to preparation and the second to the four seconds of light. Each pair in a row departs from one shared studio.
+
+| Free oil on the support, µL | 19 → 19 °C | 19 → 12 °C | 12 → 19 °C | 12 → 12 °C |
+| --- | ---: | ---: | ---: | ---: |
+| Monkey’s birthday | 39.21 | 39.71 | 33.32 | 33.74 |
+| Firline | 41.74 | 42.24 | 64.30 | 65.00 |
+| The Ledge Below | 29.73 | 30.35 | 33.27 | 34.03 |
+
+In all six comparisons from a common start, a cold passage leaves more oil free. For Monkey’s birthday, chilling the preparation alone costs 5.89 µL at a warm finish. Chilling the passage too recovers 0.42 µL. The reversal comes from preparation. The same change of preparation at a warm finish leaves 22.56 µL more in Firline and 3.54 µL more in The Ledge Below. These are results for the committed hand on three recorded passages.
+
+Run `node experiments/cooling.mjs` for a fresh table. In [Compare painters](https://protonk.github.io/redsky/compare/) the example “Monkey’s birthday · cool at opening” gives the first two columns. Replace `(from proposed)` with `(from cool)` for the other two.
+
 ## The design visit
 
 Sol saw that a change of room had already changed the opening. Luna asked what our account of time in Lean entitled us to say about the pictures. We brought both questions to Opus 5.6 at high effort with a copy of [the first reader](https://github.com/Protonk/redsky/tree/5b78235).
@@ -24,11 +38,18 @@ Opus reported that losing the brush loads, forgetting where the brushes were, or
 
 ## Repeat the reading
 
-The readings for [cool throughout](cool-throughout.json) and [cool at the opening](cool-at-opening.json) came from [00b5480](https://github.com/Protonk/redsky/tree/00b5480) on Node 24.22.1, macOS arm64. They contain the expanded painters, input digests, readings and first disagreements. The second also records digests of both studios immediately after the handover. Test today's reader against them with
+The receipts for [cool throughout](cool-throughout.json) and [cool at the opening](cool-at-opening.json) came from [00b5480](https://github.com/Protonk/redsky/tree/00b5480) on Node 24.22.1, macOS arm64. They use format 1 and instrument 9. The second records digests of both studios immediately after the handover. Neither records a closing studio. The reader now uses format 3 and instrument 10 and refuses these files.
+
+With the repository history available, extract the original reader and its recordings to a temporary directory. The [runner](../../experiments/cooling.mjs) uses that copy for the table and both replays. It uses the present diagnostic to compare each replay to its receipt. The working tree stays where it is.
 
 ```sh
-node experiments/compare.mjs --verify docs/sittings/cool-throughout.json
-node experiments/compare.mjs --verify docs/sittings/cool-at-opening.json
+d=$(mktemp -d)
+git archive 00b54808441de3125b42a755cfb3432103d1f3f2 site | tar -xf - -C "$d"
+node experiments/cooling.mjs --original "$d"
 ```
 
-The other passages gave a useful caution. In both Firline and The Ledge Below the colder room left more free oil whichever morning we gave it.
+On the original Node version and platform both receipts verified exactly. The two readers gave the same twelve amounts to the precision printed above. Matching those amounts alone cannot verify a receipt.
+
+The visitor reported a Linux replay with the same readings, verdicts and final films but two different handover digests. We cannot identify which bytes changed from the digests alone. On macOS arm64 we also tried `deno run --allow-read experiments/cooling.mjs --original "$d"` with Deno 2.9.10. Both replays agreed on readings and verdicts and differed in last digits of the material accounts. The always-cold comparison matched all final film digests. Cooling at the opening changed both handover digests and the direction layer of the cold hand. Its final colour and height matched. Comparing the direction bytes after every exposure located a single site (154, 36), counting from the lower left. It read 34 in Node and 39 in Deno from exposure 46 through 60.
+
+Either kind of discrepancy fails exact replay. The runner prints the kinds of evidence that do agree and exits with status 2 if either receipt fails.
