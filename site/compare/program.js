@@ -5,10 +5,10 @@ export const proposal = '(painter proposed present (stroke committed) (rate 2) (
 const library = new Map([[present.name, present]]);
 painter(forms(proposal)[0], library);
 
-const scalar = ['budget', 'contacts', 'transfers', 'free-oil', 'mean-height'];
+const scalar = ['budget', 'contacts', 'transfers', 'misses', 'resisted', 'free-oil', 'mean-height'];
 
-// The first painter is the reference. A comparison has one input, never
-// a separate recording, preparation or observation date for each arm.
+// The first painter is the reference. Every arm receives the same
+// recording and observation dates. Only "from" shares the prepared state.
 export function compile(text) {
   const list = forms(text), last = list.pop();
   if (last?.[0] !== 'compare') throw Error('End with (compare present proposed (on …))');
@@ -44,10 +44,9 @@ export function compile(text) {
         throw Error('Expected (ask (same rgb)) or another comparison, received ' + op);
       }
       const [relation, field] = body;
-      if (
-        !['same', 'more', 'less'].includes(relation) ||
-        !(scalar.includes(field) || (relation === 'same' && ['rgb', 'height', 'direction'].includes(field)))
-      ) {
+      const final = ['same', 'more', 'less'].includes(relation) && scalar.includes(field);
+      const surface = relation === 'same' && ['rgb', 'height', 'direction'].includes(field);
+      if (!final && !surface && !(relation === 'within' && field === 'budget')) {
         throw Error('Unsupported comparison — ' + body.join(' '));
       }
       checks.push({ op, relation, field });

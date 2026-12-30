@@ -34,7 +34,7 @@ async function main(args) {
   if (prior) {
     const original = file ? await compare(prior.text, readFile) : run;
     verify(prior, original);
-    if (JSON.stringify(prior.evidence) !== JSON.stringify(run.evidence)) {
+    if (file && JSON.stringify(original.evidence) !== JSON.stringify(run.evidence)) {
       throw Error('The comparison, input or readings have changed');
     }
   }
@@ -63,9 +63,13 @@ async function main(args) {
         places + '/' + brushes,
         'places ·',
         totals.budget,
-        'brush seconds ·',
+        'brush seconds available ·',
         totals.transfers,
-        'transfers',
+        'transfers ·',
+        totals.misses,
+        'misses including',
+        totals.resisted,
+        'resisted',
       );
     }
     for (const p of pairs) {

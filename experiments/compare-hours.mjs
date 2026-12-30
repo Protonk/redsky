@@ -37,4 +37,31 @@ example :
   decide`);
   }
 }
+// Keep the binary fractions in the gallery's actual reading. Every
+// binary64 value here is at least one tick, so multiplying by 2^52
+// shifts the exponent without rounding any of its significand.
+const { evidence } = await compare(
+  '(compare present proposed (on the-ledge 2) (require (same budget)) (ask (within budget)))',
+  readFile,
+);
+const [same, within] = evidence.pairs[0].answers;
+assert.ok(same.met && !within.met);
+const cut = evidence.reports[0].intervals[1];
+assert.deepEqual(within.witness, { painter: 'present', ...cut });
+assert.equal(cut.available, 384 * evidence.interval);
+assert.equal(cut.brought, evidence.reports[0].intervals[0].carried);
+const scale = 2 ** 52;
+function units(x) {
+  assert.ok(Number.isFinite(x) && x >= 1);
+  return BigInt(x * scale);
+}
+const { available, worked, idle, brought, carried } = cut;
+cases.push(`
+example : ${units(carried)} < ${units(brought)} := by
+  exact draws_credit (work := ${units(worked)}) (idle := ${units(idle)})
+    (fresh := ${units(available)}) (tolerance := ${scale}) (by decide) (by decide)
+
+example (xs : List Span) (h : total Span.places xs = ${available}) :
+    total occupied xs * ${scale} < ${units(worked)} :=
+  outside_capacity (by decide) xs h`);
 console.log('open RedSky.Hours\n' + cases.join('\n'));

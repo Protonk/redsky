@@ -107,6 +107,39 @@ const control = await run('(compare present proposed (from present) (on pulse))'
 assert.equal(control.evidence.handover.studios[0], control.evidence.handover.studios[1]);
 const memory = new Float32Array([1, -Infinity]);
 assert.notEqual(await studioDigest([memory, memory]), await studioDigest([memory, memory.slice()]));
+
+// A matched budget can hide a burst paid for at an earlier cut.
+const flash = examples['The Ledge Below · second exposure'];
+const two = await run(flash);
+const [gallery, workshop] = two.evidence.reports;
+const [same, within] = two.evidence.pairs[0].answers;
+assert.ok(two.passed && same.met && !within.met);
+const cut = gallery.intervals[1];
+assert.deepEqual(within.witness, { painter: 'present', ...cut });
+assert.equal(cut.brought, gallery.intervals[0].carried);
+assert.ok(cut.worked > cut.available && cut.worked <= cut.available + cut.brought);
+assert.ok(cut.transfers > workshop.intervals[1].transfers);
+assert.ok(gallery.totals.transfers < workshop.totals.transfers);
+assert.ok(workshop.intervals.every((c) => !c.brought && !c.carried && c.worked + c.idle === c.available));
+assert.deepEqual(two.evidence.reports.map((r) => r.intervals), reports.map((r) => r.intervals.slice(0, 2)));
+const bounded = flash.replace('ask', 'require');
+assert.equal((await run(bounded)).passed, false);
+assert.ok((await run(bounded.replace('the-ledge 2', 'the-ledge 1'))).passed);
+assert.equal((await run(bounded.replace('present proposed', 'proposed present'))).passed, false);
+const warming = await run(examples['Monkey’s birthday · warm at opening']);
+const [heated, kept] = warming.evidence.reports;
+assert.deepEqual(kept, recipe.evidence.reports[1]);
+assert.ok(heated.totals.resisted > heated.totals.transfers);
+assert.ok(heated.totals.resisted > 2 * shared.evidence.reports[0].totals.resisted);
+for (const r of [...reports, heated, kept]) {
+  for (const key of ['transfers', 'contacts', 'resisted']) {
+    assert.equal(r.intervals.reduce((total, c) => total + c[key], 0), r.totals[key]);
+  }
+  assert.ok(r.intervals.every((c) => c.resisted <= c.contacts - c.transfers));
+}
+const missing = structuredClone(two);
+missing.evidence.reports[0].intervals.pop();
+assert.throws(() => verify(missing, two), /Replay differs/);
 for (
   const bad of [
     '(compare present (on pulse))',
@@ -120,6 +153,7 @@ for (
     '(painter wood present (ground 0)) (compare present wood (from present) (on pulse))',
     '(painter sq proposed (reach square)) (compare present proposed (from sq) (on pulse))',
     '(compare present proposed (on pulse) (ask (more rgb)))',
+    '(compare present proposed (on pulse) (ask (within contacts)))',
     '(compare present proposed (on pulse) (require (same rgb) ignored))',
     '(painter proposed present) ' + pulse,
     '(painter x unknown) ' + pulse,
@@ -146,6 +180,16 @@ function cli(code, args, input) {
 const saved = cli(0, ['--json', pulse]);
 assert.deepEqual(JSON.parse(saved), tiny);
 const verifyArgs = ['--verify', '-'];
+const legacy = structuredClone(tiny);
+legacy.evidence.format = 1;
+for (const r of legacy.evidence.reports) {
+  delete r.intervals;
+  delete r.totals.misses;
+  delete r.totals.resisted;
+}
+cli(0, verifyArgs, JSON.stringify(legacy, null, 2));
+legacy.evidence.reports[0].totals.contacts++;
+cli(2, verifyArgs, JSON.stringify(legacy, null, 2));
 cli(2, verifyArgs, 'null');
 cli(0, verifyArgs, saved);
 cli(1, [...verifyArgs, strict.text], saved);

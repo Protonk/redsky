@@ -47,19 +47,48 @@ function start(rule, studio) {
     flight: f.air,
     contact: f.distance,
   };
-  let frame = 0;
+  let frame = 0, resisted = 0;
+  const intervals = [];
+  let previous = reading();
 
-  function advance(start, end) {
-    if (shop) {
-      for (let j = 0; j < rule.rate; j++) shop.apply(start.slice());
-    } else studio.apply(end.slice(), dt);
-    frame++;
+  // With a positive load and no possible lift at this pressure, zero
+  // delivery implies that the wet film already meets the brush's target.
+  function observe(i, give, take, pressure) {
+    if (!give && !take && f.loaded > 0 && f.free[i] > 0 && !f.movable(i, pressure)) resisted++;
   }
 
-  function account() {
+  function advance(start, end) {
+    f.observe = observe;
+    try {
+      if (shop) {
+        for (let j = 0; j < rule.rate; j++) shop.apply(start.slice());
+      } else studio.apply(end.slice(), dt);
+    } finally {
+      delete f.observe;
+    }
+    frame++;
+    const next = reading(), a = previous.time, b = next.time;
+    const available = b.available - a.available, idle = b.idle - a.idle;
+    const worked = (b.service - a.service) + (b.flight - a.flight) + (b.contact - a.contact);
+    const gap = available + a.credit - worked - idle - b.credit;
+    if (!(Math.abs(gap) < 1 && idle > -1)) throw Error('Unbalanced exposure ' + frame);
+    intervals.push({
+      frame,
+      available,
+      worked,
+      brought: a.credit,
+      carried: b.credit,
+      idle,
+      contacts: next.contacts - previous.contacts,
+      transfers: next.transfers - previous.transfers,
+      resisted: next.resisted - previous.resisted,
+    });
+    previous = next;
+  }
+
+  function reading() {
     const looks = frame * rule.rate, available = capacity * looks * interval;
     const contacts = f.contacts - base.contacts, failed = brush.failed - base.failed;
-    const stats = studio.account();
     let time;
     if (shop) {
       const l = shop.ledger();
@@ -86,6 +115,12 @@ function start(rule, studio) {
     if (!(Math.abs(time.service + time.contact + time.flight + time.credit + time.idle - available) < 1)) {
       throw Error('Unbalanced time account');
     }
+    return { time, contacts, transfers: contacts - failed, resisted };
+  }
+
+  function account() {
+    const { time, contacts, transfers, resisted } = previous;
+    const stats = studio.account();
     for (const row of stats.rows) {
       const spare = row.initial + row.added - row.stock - row.mobile - row.set - row.cup - row.brush;
       if (!(Math.abs(spare) < 1e-6)) throw Error('Unbalanced ' + row.name);
@@ -94,13 +129,16 @@ function start(rule, studio) {
       rule,
       brushes: f.heads.length,
       places: capacity,
-      looks,
+      looks: frame * rule.rate,
       time,
+      intervals,
       rows: stats.rows,
       totals: {
-        budget: available / second,
+        budget: time.available / second,
         contacts,
-        transfers: contacts - failed,
+        transfers,
+        misses: contacts - transfers,
+        resisted,
         'free-oil': sum(f.free) * 50,
         'mean-height': sum(f.height) * 50 / f.n,
       },

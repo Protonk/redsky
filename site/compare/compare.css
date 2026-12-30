@@ -18,7 +18,7 @@ input[type=range]{width:min(35vw,310px)}
 #findings{font-size:14px;line-height:1.7;overflow-wrap:anywhere;margin-top:.65em}
 #findings strong{color:var(--umber)}
 details{max-width:52em}
-#table{overflow:auto}
+#table,#exposure-table{overflow:auto}
 #save,#share{font-size:14px}
 input[type=file]{min-width:0}
 section>label{font:24px Georgia,serif}

@@ -10,6 +10,20 @@ const put = (f, i, m, v) => {
   f.contact(i, 128, .08, v);
   f.lift();
 };
+// Fresh paint above the target can still resist a light touch.
+const spot = new Oil(1, 1, 'B');
+const brush = new Brushes(spot);
+put(spot, 0, white, 1);
+spot.dip(black, .1);
+const load = spot.loaded;
+assert.ok(load > 0);
+const target = .5 * spot.mobile[0] / spot.tooth[0];
+assert.ok(spot.free[0] >= .35 * spot.mobile[0] && spot.mobile[0] > 0);
+assert.equal(brush.press(0, 128, .05, target, 1), false);
+assert.equal(spot.loaded, load);
+assert.equal(brush.press(0, 128, 1, target, 1), true);
+assert.ok(spot.loaded > load);
+
 // The pale ground is paid, fully set and the same at every site.
 // An empty or undersupplied C starts with less. A primes every fresh canvas.
 const primed = new Oil(4, 2, 'B', undefined, 19, 7);

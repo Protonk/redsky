@@ -5,6 +5,7 @@ on:
     paths:
       - 'site/**'
       - 'deno.json'
+      - 'docs/compare.lisp'
       - '.editorconfig'
       - 'formal/Face.lean'
       - 'experiments/**'

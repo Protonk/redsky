@@ -9,7 +9,7 @@ if [ "$(git rev-parse HEAD)" != "$expected" ] || [ -n "$(git status --porcelain)
   exit 1
 fi
 
-# Prove the four actual reader claims in the same module as the general result.
+# Check actual reader claims in the same module as the general results.
 # Finish generating them before starting Lean, so a reader error fails the check.
 reader="$here/../experiments/compare-hours.mjs"
 if command -v deno >/dev/null; then

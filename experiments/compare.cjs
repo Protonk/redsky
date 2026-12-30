@@ -54,6 +54,15 @@ async function run() {
     assert.equal(await page.locator('figure:visible').count(), 1);
     await page.fill('#frame', '0');
     assert.equal(await page.textContent('output'), '0 / 60');
+    await page.selectOption('#examples', { label: 'The Ledge Below · second exposure' });
+    const flash = await done('flash');
+    assert.deepEqual(flash.evidence.pairs[0].answers.map((a) => a.met), [true, false]);
+    await page.click('#exposure-label');
+    assert.match(await page.innerText('#exposure-table'), /Credit in/);
+    assert.match(await page.innerText('#exposure-table'), /30\.300/);
+    await page.fill('#frame', '1');
+    assert.doesNotMatch(await page.innerText('#exposure-table'), /30\.300/);
+    await page.click('#exposure-label');
     await page.selectOption('#examples', { index: 3 });
     assert.equal((await done('pulse')).evidence.input.frames, 2);
     await page.selectOption('#examples', { label: 'Monkey’s birthday · cool at opening' });

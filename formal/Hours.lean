@@ -64,6 +64,25 @@ theorem no_banking (xs ys : List Span) :
   rw [← balance, append idle]
   omega
 
+/-- The exposure hand books a stroke when it can pay for it. In a
+    balanced interval, spending beyond the fresh allowance consumes
+    credit. All quantities, including the strict error bound, use the
+    same unit. This does not assume a feasible list of workshop spans. -/
+theorem draws_credit {work idle brought carried fresh tolerance : Nat}
+    (funded : work + idle + carried < fresh + brought + tolerance)
+    (burst : fresh + tolerance ≤ work) : carried < brought := by
+  omega
+
+/-- Even a fractional reading above capacity rules out a schedule of
+    that capacity. A tick contains `scale` units of the reading. -/
+theorem outside_capacity {work budget scale : Nat} (burst : budget * scale < work)
+    (xs : List Span) (h : total Span.places xs = budget) :
+    total occupied xs * scale < work := by
+  have fits : total occupied xs ≤ budget := by
+    rw [← h, ← balance]
+    exact Nat.le_add_right _ _
+  exact Nat.lt_of_le_of_lt (Nat.mul_le_mul_right scale fits) burst
+
 theorem diagonal :
     30 * 1536 = (46080 : Nat) ∧ 60 * 768 = (46080 : Nat) ∧ 120 * 384 = (46080 : Nat) := by
   decide

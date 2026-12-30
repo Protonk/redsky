@@ -71,6 +71,19 @@ function differences(a, b, w, frame, first) {
 // the last cut only. All inequalities say how the alternative compares
 // with the first painter. The evidence is independent of ask/require.
 function answer({ relation, field }, a, b, first) {
+  // A common allowance says nothing about when the hand books its work.
+  // Test the whole studio at each exposure, with the ledger's one-tick resolution.
+  if (relation === 'within') {
+    for (let i = 0; i < a.intervals.length; i++) {
+      for (const report of [a, b]) {
+        const cut = report.intervals[i];
+        if (cut.worked - cut.available >= 1) {
+          return { relation, field, met: false, witness: { painter: report.rule.name, ...cut } };
+        }
+      }
+    }
+    return { relation, field, met: true, witness: null };
+  }
   if (field === 'rgb' || field === 'height' || field === 'direction') {
     return { relation, field, met: !first[field], witness: first[field] ?? null };
   }
@@ -114,7 +127,7 @@ export async function compare(text, read, observe) {
     pair.answers = checks.map((q) => answer(q, reports[0], reports[i + 1], pair.first));
   }
   const evidence = {
-    format: 1,
+    format: 2,
     instrument: instrument.version,
     second,
     interval,
@@ -140,6 +153,22 @@ export function readReceipt(raw) {
 export function verify(prior, run) {
   if (JSON.stringify(prior) === JSON.stringify(run)) return;
   const before = prior.evidence, after = run.evidence;
+  // Version 1 recorded totals. Compare every field it could have recorded
+  // and refuse a purported v1 claim about the new interval or contact readings.
+  if (before?.format === 1 && after.format === 2) {
+    const old = compile(run.text).checks.every(({ relation, field }) =>
+      relation !== 'within' && field !== 'misses' && field !== 'resisted'
+    );
+    if (!old) throw Error('This question requires a version 2 record');
+    const copy = structuredClone(run);
+    copy.evidence.format = 1;
+    for (const r of copy.evidence.reports) {
+      delete r.intervals;
+      delete r.totals.misses;
+      delete r.totals.resisted;
+    }
+    return verify(prior, copy);
+  }
   function checkRule(saved, current) {
     if (!saved || !current) throw Error('Replay differs in the choice of painters');
     for (const key of Object.keys(current)) {
@@ -182,7 +211,11 @@ export function verdicts({ text, evidence }) {
   return evidence.pairs.flatMap((pair) =>
     pair.answers.map(({ relation, field, met, values, witness }, i) => {
       const verdict = met ? 'met' : checks[i].op === 'ask' ? 'unmet' : 'refused';
-      const detail = witness
+      const detail = witness?.painter
+        ? ' · ' + witness.painter + ' at exposure ' + witness.frame + ' booked ' +
+          (witness.worked / second).toFixed(3) + ' s against ' +
+          (witness.available / second).toFixed(3) + ' s newly available'
+        : witness
         ? ' at exposure ' + witness.frame + ' (' + witness.x + ', ' + witness.y + ') ' +
           witness.values.join(' → ')
         : values

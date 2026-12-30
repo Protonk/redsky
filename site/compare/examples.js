@@ -25,4 +25,14 @@ export const examples = {
   (ask (same free-oil)))`,
   'Monkey’s birthday · cool throughout': cool,
   'Monkey’s birthday · cool at opening': cool.replace('(on ', '(from proposed)\n  (on '),
+  'The Ledge Below · second exposure': `(compare present proposed
+  (on the-ledge 2)
+  (require (same budget))
+  (ask (within budget)))`,
+  'Monkey’s birthday · warm at opening': `(painter cool proposed (room 12))
+(compare proposed cool
+  (from cool)
+  (on monkeys-birthday)
+  (ask (more transfers))
+  (ask (more resisted)))`,
 };

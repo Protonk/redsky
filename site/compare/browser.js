@@ -48,13 +48,30 @@ function show(ctx, cut, w, h, oil) {
   ctx.putImageData(image, 0, 0);
 }
 
-function table({ reports, second }) {
+function table({ reports, second }, frame) {
   const t = document.createElement('table');
   function row(name, get, tag = 'td') {
     const tr = t.insertRow();
     tr.append(node('th', name), ...reports.map((r) => node(tag, get(r))));
   }
   row('Painter', (r) => r.rule.name, 'th');
+  if (frame) {
+    const cut = (r) => r.intervals[frame - 1];
+    for (
+      const [label, key] of [
+        ['New allowance', 'available'],
+        ['Credit in', 'brought'],
+        ['Work booked', 'worked'],
+        ['Idle', 'idle'],
+        ['Credit out', 'carried'],
+      ]
+    ) row(label + ' · s', (r) => (cut(r)[key] / second).toFixed(3));
+    row('Contacts', (r) => cut(r).contacts);
+    row('With transfer', (r) => cut(r).transfers);
+    row('Without transfer', (r) => cut(r).contacts - cut(r).transfers);
+    row('Of those, resisted', (r) => cut(r).resisted);
+    return t;
+  }
   row('Brushes', (r) => r.brushes);
   row('Working places', (r) => r.places);
   row('Looks', (r) => r.looks);
@@ -63,9 +80,11 @@ function table({ reports, second }) {
   }
   row('Contacts', (r) => r.totals.contacts);
   row('With transfer', (r) => r.totals.transfers);
+  row('Without transfer', (r) => r.totals.misses);
+  row('Of those, resisted', (r) => r.totals.resisted);
   row('Free oil · nL', (r) => r.totals['free-oil'].toFixed(2));
   row('Mean film · µm', (r) => r.totals['mean-height'].toFixed(3));
-  el('table').replaceChildren(t);
+  return t;
 }
 
 function present(run, cuts) {
@@ -109,6 +128,8 @@ function present(run, cuts) {
   frame.oninput = () => {
     const k = Number(frame.value);
     output.textContent = k + ' / ' + frames;
+    el('exposure-label').textContent = k ? 'During exposure ' + k : 'At the opening';
+    el('exposure-table').replaceChildren(k ? table(run.evidence, k) : 'Measured work begins here.');
     contexts.forEach((ctx, i) => show(ctx, cuts[k][i], w, h, oil));
   };
   frame.oninput();
@@ -116,7 +137,7 @@ function present(run, cuts) {
   el('caption').textContent = beginning(run.evidence) + ' · ' + input.source + ' · ' + w + ' × ' + h +
     ' sites · ' +
     (oil ? 'Oil under raking light' : 'Diffuse colour') +
-    '. Switch names to compare in place. The readings cover the full run.';
+    '. Switch names to compare in place. The answers cover the full run.';
   const lines = verdicts(run);
   if (!lines.length) {
     for (const p of pairs) {
@@ -126,7 +147,7 @@ function present(run, cuts) {
     }
   }
   el('findings').replaceChildren(...lines.map((s) => node('div', s)));
-  table(run.evidence);
+  el('table').replaceChildren(table(run.evidence));
   if (url) URL.revokeObjectURL(url);
   url = URL.createObjectURL(new Blob([JSON.stringify(run, null, 2)], { type: 'application/json' }));
   el('save').href = url;
