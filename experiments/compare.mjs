@@ -1,7 +1,7 @@
 // Node 24 or deno task compare. The library reads only named local recordings.
 import { readFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
-import { compare, readReceipt, verdicts, verify } from '../site/compare/compare.js';
+import { beginning, compare, conditions, readReceipt, verdicts, verify } from '../site/compare/compare.js';
 import { examples } from '../site/compare/examples.js';
 import { presentSource } from '../site/instrument.js';
 import { proposal } from '../site/compare/program.js';
@@ -41,12 +41,22 @@ async function main(args) {
   if (json) console.log(JSON.stringify(run, null, 2));
   else {
     const { input, reports, pairs } = run.evidence;
-    console.log(input.source, '·', input.frames, 'exposures ·', input.w + ' × ' + input.h, 'sites');
+    console.log(
+      input.source,
+      '·',
+      input.frames,
+      'exposures ·',
+      input.w + ' × ' + input.h,
+      'sites ·',
+      beginning(run.evidence),
+    );
     for (const { rule, brushes, places, looks, totals } of reports) {
       console.log(
         rule.name,
         '·',
         rule.stroke,
+        '·',
+        conditions(rule, run.evidence),
         '·',
         looks,
         'looks ·',

@@ -1,3 +1,9 @@
+const cool = `(painter cool proposed (room 12))
+(compare proposed cool
+  (on monkeys-birthday)
+  (ask (same rgb))
+  (ask (more free-oil)))`;
+
 export const examples = {
   'The Ledge Below': `(compare present proposed
   (on the-ledge)
@@ -17,4 +23,6 @@ export const examples = {
   (ask (same budget))
   (require (same rgb))
   (ask (same free-oil)))`,
+  'Monkey’s birthday · cool throughout': cool,
+  'Monkey’s birthday · cool at opening': cool.replace('(on ', '(from proposed)\n  (on '),
 };

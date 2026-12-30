@@ -8,11 +8,13 @@ export const demand = [whiteDemand, .92, .42, .61, .96, .58, .78, .64];
 
 // The working surface. A layer is a local mobile mixture over an ordered diffuse backing.
 // Temperature is a condition of the studio, in degrees Celsius.
+const thermalFactor = (temperature) => 2 ** ((20 - temperature) / 12);
+
 export class Oil extends Film {
   constructor(w, h, mode, budget, temperature = 19, prime = 0) {
     super(w, h, mode, budget, prime);
     this.temperature = temperature;
-    this.thermal = 2 ** ((20 - temperature) / 12);
+    this.thermal = thermalFactor(temperature);
     this.height = new Float32Array(this.n);
     this.rate = new Float64Array(this.n);
     this.lastSet = new Float64Array(this.n).fill(-Infinity);
@@ -30,14 +32,24 @@ export class Oil extends Film {
     super.clear();
     if (this.height) this.resetRelief();
   }
-  // Recompute chemistry only on changed mixtures. height is in 50 μm coats,
-  // including set material. Never use the clipped historical alpha to infer relief.
+  setTemperature(temperature) {
+    if (temperature === this.temperature) return;
+    this.temperature = temperature;
+    this.thermal = thermalFactor(temperature);
+    for (let i = 0; i < this.n; i++) {
+      if (this.mobile[i]) this.updateRate(i);
+    }
+  }
+  // Height counts 50 μm coats including set material. The historical alpha clips.
   read(i) {
     super.read(i);
     if (!this.height) return;
     const h = this.mobile[i];
     this.height[i] = h + this.dry[i];
-    if (!h) return;
+    if (h) this.updateRate(i);
+  }
+  updateRate(i) {
+    const h = this.mobile[i];
     let weight = 0;
     const k = i * stride;
     for (let j = 0; j < oil; j++) weight += this.mass[k + j] * drying[j];

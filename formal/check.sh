@@ -9,6 +9,16 @@ if [ "$(git rev-parse HEAD)" != "$expected" ] || [ -n "$(git status --porcelain)
   exit 1
 fi
 
+# Prove the four actual reader claims in the same module as the general result.
+# Finish generating them before starting Lean, so a reader error fails the check.
+reader="$here/../experiments/compare-hours.mjs"
+if command -v deno >/dev/null; then
+  readings=$(deno run --allow-read "$reader")
+else
+  readings=$(node "$reader")
+fi
+{ cat "$here/Hours.lean"; printf '\n%s\n' "$readings"; } | lean -DwarningAsError=true --stdin
+echo "Checked the painter comparisons against Hours.lean"
 lake build Water APulso.BrocotLattice APulso.VisibleWork APulso.WindWork
 lake env lean -DwarningAsError=true --run examples/EmitWater.lean
 cmp site/motion.js "$here/../site/vendor/motion.js"

@@ -75,4 +75,6 @@ The [check script](check.sh) compiles the local dependencies into a temporary se
 
 [WorkWindow.lean](WorkWindow.lean) asks [how recently a row did positive work](../docs/work-window.md). The result concerns a hypothetical finite endpoint of the unforced periodic flow. The link to the basin is the choice of what to measure over time.
 
+The [painter comparison check](../experiments/compare-hours.mjs) runs a one-brush pulse and a 384-brush passage at two and three looks per exposure. It emits Lean examples from the reported places, ticks and comparison verdicts. The check uses `same_budget` to decide equality by divisibility. This tests four uses of the interpreter. The general result is about the arithmetic of capacity.
+
 [Check the statements and compare the generated JavaScript](../docs/studio.md#lean) with an A pulso checkout.

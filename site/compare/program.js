@@ -15,10 +15,10 @@ export function compile(text) {
   const names = new Map(library);
   for (const form of list) painter(form, names);
   const group = [], checks = [];
-  let source, through;
+  let source, through, from;
   for (const part of last.slice(1)) {
     if (typeof part === 'string') {
-      if (source || checks.length) throw Error('Name the painters before the readings');
+      if (source || from || checks.length) throw Error('Name the painters before the readings');
       if (!names.has(part)) throw Error('Unknown painter ' + part);
       const arm = names.get(part);
       if (group.includes(arm)) throw Error('Repeated painter ' + part);
@@ -26,7 +26,12 @@ export function compile(text) {
       continue;
     }
     const [op, body] = part;
-    if (op === 'on') {
+    if (op === 'from') {
+      if (from || part.length !== 2 || !names.has(body)) {
+        throw Error('Use one (from painter) naming a known painter');
+      }
+      from = names.get(body);
+    } else if (op === 'on') {
       if (source || typeof body !== 'string' || !/^[a-z][a-z0-9-]*$/.test(body) || part.length > 3) {
         throw Error('Use one (on passage) or (on passage exposures)');
       }
@@ -50,7 +55,16 @@ export function compile(text) {
   }
   if (group.length < 2 || group.length > 4) throw Error('Compare two to four distinct painters');
   if (!source) throw Error('Choose a passage with (on …)');
-  return { group, source, through, checks };
+  if (from) {
+    for (const rule of group) {
+      for (const field of ['ground', 'reach']) {
+        if (rule[field] !== from[field]) {
+          throw Error(rule.name + ' cannot change ' + field + ' after preparation by ' + from.name);
+        }
+      }
+    }
+  }
+  return { group, source, through, checks, from };
 }
 
 export function places(rule, count) {

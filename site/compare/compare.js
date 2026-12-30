@@ -1,11 +1,36 @@
 import { instrument } from '../instrument.js';
 import { interval, second } from '../studies/workshop.js';
-import { prepare } from './bench.js';
+import { depart } from './bench.js';
 import { digest, passage } from './light.js';
 import { compile } from './program.js';
 
 function film(studio) {
   return { color: studio.color.slice(), direction: studio.direction.slice(), height: studio.height.slice() };
+}
+
+// Include hidden history and shared references within the studio. Number
+// objects on first encounter and append each backing buffer exactly once.
+export async function studioDigest(studio) {
+  const seen = new Map(), buffers = [];
+  function visit(x) {
+    if (x === null || typeof x !== 'object') {
+      if (typeof x === 'number' && !Number.isFinite(x)) return ['number', String(x)];
+      if (Object.is(x, -0)) return ['number', '-0'];
+      if (typeof x === 'function' || x === undefined) throw Error('Unrecorded studio state');
+      return x;
+    }
+    if (seen.has(x)) return ['ref', seen.get(x)];
+    seen.set(x, seen.size);
+    const type = x.constructor.name;
+    if (x instanceof ArrayBuffer) {
+      buffers.push(x);
+      return [type, x.byteLength];
+    }
+    if (ArrayBuffer.isView(x)) return [type, x.byteOffset, x.length, visit(x.buffer)];
+    return [type, Object.keys(x).map((key) => [key, visit(x[key])])];
+  }
+  const layout = JSON.stringify(visit(studio));
+  return digest(await new Blob([layout, '\n', ...buffers]).arrayBuffer());
 }
 
 function differences(a, b, w, frame, first) {
@@ -55,13 +80,18 @@ function answer({ relation, field }, a, b, first) {
 }
 
 export async function compare(text, read, observe) {
-  const { group, source, through, checks } = compile(text);
+  const { group, source, through, checks, from } = compile(text);
   const { w, h, bytes, count } = await passage(source, read);
   const frames = through ?? count - 5;
   if (frames > count - 5) throw Error(source + ' has only ' + (count - 5) + ' exposures');
   const size = 4 * w * h, at = (i) => bytes.subarray(i * size, (i + 1) * size);
   const opening = [0, 1, 2, 3, 4].map(at);
-  const arms = group.map((p) => prepare(p, w, h, opening));
+  const arms = depart(group, from, w, h, opening);
+  const handover = from && {
+    frame: 0,
+    preparations: opening.length,
+    studios: await Promise.all(arms.map((a) => studioDigest(a.studio))),
+  };
   const pairs = group.slice(1).map((p) => ({ reference: group[0].name, alternative: p.name, first: {} }));
   for (let t = 0; t <= frames; t++) {
     if (t) { for (const arm of arms) arm.advance(at(t + 3), at(t + 4)); }
@@ -89,6 +119,7 @@ export async function compare(text, read, observe) {
     second,
     interval,
     input: { source, w, h, frames, sha256: await digest(bytes.subarray(0, (5 + frames) * size)) },
+    ...(from && { from, handover }),
     reports,
     pairs,
   };
@@ -108,6 +139,25 @@ export function readReceipt(raw) {
 
 export function verify(prior, run) {
   if (JSON.stringify(prior) === JSON.stringify(run)) return;
+  const before = prior.evidence, after = run.evidence;
+  function checkRule(saved, current) {
+    if (!saved || !current) throw Error('Replay differs in the choice of painters');
+    for (const key of Object.keys(current)) {
+      if (saved[key] !== current[key]) {
+        throw Error(
+          'Replay differs in ' + current.name + ' · ' + key + ' ' + saved[key] + ' → ' + current[key],
+        );
+      }
+    }
+  }
+  if (after.from || before?.from) checkRule(before?.from, after.from);
+  after.reports.forEach((r, i) => checkRule(before?.reports?.[i]?.rule, r.rule));
+  if (JSON.stringify(before.input) !== JSON.stringify(after.input)) {
+    throw Error('Replay differs in the input');
+  }
+  if (JSON.stringify(before.handover) !== JSON.stringify(after.handover)) {
+    throw Error('Replay differs in the studio at the handover');
+  }
   for (const [i, report] of run.evidence.reports.entries()) {
     for (const field of Object.keys(report.film)) {
       if (prior.evidence?.reports?.[i]?.film?.[field] !== report.film[field]) {
@@ -116,6 +166,15 @@ export function verify(prior, run) {
     }
   }
   throw Error('Replay differs in the program, input, accounts or verdicts');
+}
+
+export function beginning({ from }) {
+  return from ? 'Prepared by ' + from.name : 'Prepared separately';
+}
+
+export function conditions(rule, { from }) {
+  const room = from && from.room !== rule.room ? from.room + ' → ' + rule.room : rule.room;
+  return room + ' °C · ' + rule.reach + ' · ' + rule.ground + ' µm ground';
 }
 
 export function verdicts({ text, evidence }) {

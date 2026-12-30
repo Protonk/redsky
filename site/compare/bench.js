@@ -1,6 +1,7 @@
 // No seat, renderer or study presets here. An interval runs from the last
 // available observation to the next one. The two hands sample opposite ends.
 import { instrument } from '../instrument.js';
+import { fork } from '../fork.js';
 import { speed } from '../attention.js';
 import { Studio } from '../studio.js';
 import { interval, second, Workshop } from '../studies/workshop.js';
@@ -9,7 +10,7 @@ import { places } from './program.js';
 const dt = interval / second;
 const sum = (xs) => xs.reduce((s, x) => s + x, 0);
 
-export function prepare(rule, w, h, opening) {
+function openStudio(rule, w, h, opening) {
   if (instrument.mode !== 'B' || instrument.hand !== 'following' || opening.length !== 5) {
     throw Error('Expected five impressions for the continuing, following hand');
   }
@@ -24,7 +25,19 @@ export function prepare(rule, w, h, opening) {
     rule.ground,
   );
   opening.forEach((light, stage) => studio.apply(light.slice(), dt, stage));
+  return studio;
+}
+
+export function depart(group, from, w, h, opening) {
+  const shared = from && openStudio(from, w, h, opening);
+  return group.map((p) => start(p, shared ? fork(shared) : openStudio(p, w, h, opening)));
+}
+
+// Only at the opening can we change rooms and start a new scheduler.
+// Memory, cursor positions, loads and drying history belong to the studio.
+function start(rule, studio) {
   const { surface: f, brush } = studio;
+  f.setTemperature(rule.room);
   const capacity = places(rule.places, f.heads.length);
   const shop = rule.stroke === 'committed' ? new Workshop(studio, capacity) : null;
   const base = {

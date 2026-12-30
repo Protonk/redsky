@@ -52,6 +52,16 @@ assert.ok(f.rate[0] > f.rate[2] && f.rate[2] > f.rate[3]);
 const cool = new Oil(1, 1, 'B', undefined, 10);
 put(cool, 0, white, 1);
 assert.ok(cool.rate[0] < f.rate[2]);
+// Cool an existing coat without touching it. Only the second interval is cold.
+const moved = new Oil(1, 1, 'B', undefined, 20);
+put(moved, 0, white, 1);
+moved.rest(1);
+const opening = moved.free[0];
+moved.setTemperature(10);
+assert.equal(moved.free[0], opening);
+assert.equal(moved.rate[0], cool.rate[0]);
+moved.rest(1);
+assert.equal(moved.free[0], opening * Math.exp(-cool.rate[0]));
 f.rest(350);
 assert.ok(f.dry[0] && f.mobile[3]);
 f.rest(1500);

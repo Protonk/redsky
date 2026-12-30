@@ -39,6 +39,25 @@ So even at the same speed, changing hands changes **when the brush sees the ligh
 (compare proposed cool (on monkeys-birthday) (ask (more free-oil)))
 ```
 
+## When did the room cool?
+
+The example above keeps one room cool through about 608 seconds of preparation. Try adding just one line.
+
+```lisp
+(painter cool proposed (room 12))
+(compare proposed cool
+  (from proposed)
+  (on monkeys-birthday)
+  (ask (same rgb))
+  (ask (more free-oil)))
+```
+
+Now `proposed` prepares a single studio at 19 °C. Each painter takes a separate copy of it after the fifth preparatory impression. The brushes keep their positions, loads and wells. The hand remembers what it has seen and where it has worked. The oil keeps its history. Only now does the second room cool to 12 °C, changing how quickly the wet paint binds, including paint that the brush may never revisit.
+
+The name in `from` can be any previously defined painter. It supplies the conditions for preparation. The measured clocks and working places start at the handover. The ground and starting territories must agree with that painter. Remove `from` to let each painter prepare independently.
+
+On this passage the answer to `more free-oil` reverses. Choose **cool throughout** and **cool at opening** in the editor to see what happened to the colour.
+
 ## Read a comparison
 
 End with one `compare` naming two to four painters and one passage. Each gets its own film, brushes and paint box. Five preparatory impressions precede the opening. A change to ground, reach or room can already show up there.
@@ -61,7 +80,7 @@ deno task compare --verify /tmp/once.json
 
 The reader also takes quoted program text or `-` for standard input. Exit 0 accepts the comparison, 1 rejects a requirement and 2 indicates invalid input or a failed replay. After the saved file, `--verify` accepts a second program to change an `ask` into a `require` on identical evidence.
 
-Like [Ordinary’s Parley](https://github.com/Protonk/ordinary/tree/main/parley), the language reads forms as data. It accepts no host code. Here verification means exact replay with the same interpreter. The record includes expanded rules, the digest of the input used, time and material accounts, differences and separate final film digests. Keep the runtime and revision with an important reading. On one Ledge replay Node 24 and Deno 2 agreed on final colour and height but disagreed on the direction of one site at (133, 24).
+Like [Ordinary’s Parley](https://github.com/Protonk/ordinary/tree/main/parley), the language reads forms as data. It accepts no host code. Here verification means exact replay with the same interpreter. The record includes expanded rules, the digest of the input used, time and material accounts, differences and separate final film digests. With `from`, it also records the preparing painter, the cut and a digest of each entire studio just after the intervention. Keep the runtime and revision with an important reading. On one Ledge replay Node 24 and Deno 2 agreed on final colour and height but disagreed on the direction of one site at (133, 24).
 
 ## Where the comparison begins
 
@@ -72,3 +91,5 @@ Like [Ordinary’s Parley](https://github.com/Protonk/ordinary/tree/main/parley)
 The [time account](../site/compare/bench.js) starts at the opening. Available time covers service, flight, contact, idle time and any credit reserved to start a stroke. Queueing happens outside the working places. A tick is a third of a microsecond. The exposure hand retains fractional ticks. The balance must close within one tick. Inventory rows include preparation and must balance within a millionth of a 50 nL unit for each pigment and oil.
 
 The [executable checks](../experiments/compare-check.mjs) compare the reader with a gallery film and a Study IX workshop at every exposure on the Ledge passage. They also reverse the comparison, copy a painter, change its ground, test rounding and reject altered readings. The language leaves the oil calculation, attention, optics and new kinds of stroke to the underlying implementations.
+
+The [handover check](../experiments/handover.mjs) follows an uninterrupted control studio beside the copies, then deliberately lets two painters share one memory. The [Lean check](../experiments/compare-hours.mjs) makes examples out of the reader’s own reports and checks the allowance and verdict on each side of the rounding boundary.

@@ -56,6 +56,12 @@ async function run() {
     assert.equal(await page.textContent('output'), '0 / 60');
     await page.selectOption('#examples', { index: 3 });
     assert.equal((await done('pulse')).evidence.input.frames, 2);
+    await page.selectOption('#examples', { label: 'Monkey’s birthday · cool at opening' });
+    const shared = await done('shared');
+    assert.equal(shared.evidence.from.name, 'proposed');
+    assert.ok(shared.evidence.pairs[0].answers[1].met);
+    assert.match(await page.textContent('#pictures'), /19 → 12 °C/);
+    assert.match(await page.textContent('#caption'), /Prepared by proposed/);
     await page.selectOption('#examples', { index: 1 });
     assert.equal((await done('three')).evidence.reports.length, 3);
     assert.equal(await page.inputValue('#frame'), '60');
@@ -77,6 +83,8 @@ async function run() {
       });
       await page.waitForSelector('#run:enabled');
     };
+    await replay(shared);
+    assert.match(await page.textContent('#status'), /Verified/);
     await replay(custom);
     assert.match(await page.textContent('#status'), /Verified/);
     custom.evidence.reports[0].film.direction = 'changed';

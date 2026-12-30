@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { compare } from '../site/compare/compare.js';
+import { compare, studioDigest, verify } from '../site/compare/compare.js';
+import './handover.mjs';
 import { examples } from '../site/compare/examples.js';
 import { passage } from '../site/compare/light.js';
 import { compile, places } from '../site/compare/program.js';
@@ -12,7 +13,7 @@ import { makeFilm } from '../site/studio.js';
 import { interval, second, Workshop } from '../site/studies/workshop.js';
 
 const run = (text, observe) => compare(text, readFile, observe);
-const [ledge, firline, birthday, pulse] = Object.values(examples);
+const [ledge, firline, birthday, pulse, throughout, opening] = Object.values(examples);
 const [present, proposed] = compile(ledge).group;
 const settings = settingsFrom();
 assert.equal(interval / second, paintStep);
@@ -81,6 +82,31 @@ assert.deepEqual(tiny.evidence.pairs[0].answers.map((a) => a.met), [false, true,
 const strict = await run(pulse.replace('ask', 'require'));
 assert.ok(tiny.passed && !strict.passed);
 assert.deepEqual(tiny.evidence, strict.evidence);
+assert.ok((await run(await readFile(new URL('../docs/compare.lisp', import.meta.url), 'utf8'))).passed);
+
+// The two questions differ only in whether the room was cold during preparation.
+const recipe = await run(throughout), shared = await run(opening);
+assert.equal(throughout, opening.replace('  (from proposed)\n', ''));
+assert.deepEqual(shared.evidence.from, proposed);
+assert.equal(recipe.evidence.handover, undefined);
+assert.deepEqual(shared.evidence.reports[0], recipe.evidence.reports[0]);
+assert.equal(recipe.evidence.pairs[0].first.rgb.frame, 0);
+assert.ok(shared.evidence.pairs[0].first.rgb.frame > 0);
+assert.equal(recipe.evidence.pairs[0].answers[1].met, false);
+assert.equal(shared.evidence.pairs[0].answers[1].met, true);
+assert.ok((await run(opening.replace('(ask (more', '(require (more'))).passed);
+assert.deepEqual(shared.evidence.handover.studios.map((s) => s.length), [64, 64]);
+const different = structuredClone(shared);
+different.evidence.handover.studios[0] = 'changed';
+assert.throws(() => verify(different, shared), /handover/);
+different.evidence.input.sha256 = 'changed';
+assert.throws(() => verify(different, shared), /input/);
+different.evidence.from.room = 17;
+assert.throws(() => verify(different, shared), /room 17 → 19/);
+const control = await run('(compare present proposed (from present) (on pulse))');
+assert.equal(control.evidence.handover.studios[0], control.evidence.handover.studios[1]);
+const memory = new Float32Array([1, -Infinity]);
+assert.notEqual(await studioDigest([memory, memory]), await studioDigest([memory, memory.slice()]));
 for (
   const bad of [
     '(compare present (on pulse))',
@@ -88,6 +114,11 @@ for (
     '(compare present proposed (on pulse 3))',
     '(compare present proposed (on wrong))',
     '(compare present proposed (on pulse) (on pulse))',
+    '(compare present proposed (on pulse) (from unknown))',
+    '(compare present proposed (on pulse) (from present proposed))',
+    '(compare present proposed (on pulse) (from present) (from proposed))',
+    '(painter wood present (ground 0)) (compare present wood (from present) (on pulse))',
+    '(painter sq proposed (reach square)) (compare present proposed (from sq) (on pulse))',
     '(compare present proposed (on pulse) (ask (more rgb)))',
     '(compare present proposed (on pulse) (require (same rgb) ignored))',
     '(painter proposed present) ' + pulse,
@@ -114,12 +145,12 @@ function cli(code, args, input) {
 }
 const saved = cli(0, ['--json', pulse]);
 assert.deepEqual(JSON.parse(saved), tiny);
-const verify = ['--verify', '-'];
-cli(2, verify, 'null');
-cli(0, verify, saved);
-cli(1, [...verify, strict.text], saved);
-cli(2, [...verify, pulse.replace('same budget', 'more budget')], saved);
-cli(2, verify, saved.replace('"passed": true', '"passed": false'));
-cli(2, verify, saved.replace('"contacts": 1', '"contacts": 99'));
+const verifyArgs = ['--verify', '-'];
+cli(2, verifyArgs, 'null');
+cli(0, verifyArgs, saved);
+cli(1, [...verifyArgs, strict.text], saved);
+cli(2, [...verifyArgs, pulse.replace('same budget', 'more budget')], saved);
+cli(2, verifyArgs, saved.replace('"passed": true', '"passed": false'));
+cli(2, verifyArgs, saved.replace('"contacts": 1', '"contacts": 99'));
 cli(2, ['(compare unknown present (on pulse))']);
 console.log('Gallery, workshop, three recordings, isolation, clock limits, policy and replay passed.');

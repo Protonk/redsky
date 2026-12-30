@@ -1,4 +1,4 @@
-import { compare, readReceipt, verdicts, verify } from './compare.js';
+import { beginning, compare, conditions, readReceipt, verdicts, verify } from './compare.js';
 import { examples } from './examples.js';
 import { proposal } from './program.js';
 import { presentSource } from '../instrument.js';
@@ -96,6 +96,7 @@ function present(run, cuts) {
       node('b', r.rule.name),
       ' · ' + r.rule.stroke + ' · ' + r.rule.rate + '× · ' + r.places +
         (r.places === 1 ? ' place' : ' places'),
+      node('div', conditions(r.rule, run.evidence)),
     );
     figure.append(canvas, caption);
     pictures.append(figure);
@@ -112,7 +113,8 @@ function present(run, cuts) {
   };
   frame.oninput();
   select(matchMedia('(max-width:700px)').matches ? 0 : -1);
-  el('caption').textContent = input.source + ' · ' + w + ' × ' + h + ' sites · ' +
+  el('caption').textContent = beginning(run.evidence) + ' · ' + input.source + ' · ' + w + ' × ' + h +
+    ' sites · ' +
     (oil ? 'Oil under raking light' : 'Diffuse colour') +
     '. Switch names to compare in place. The readings cover the full run.';
   const lines = verdicts(run);

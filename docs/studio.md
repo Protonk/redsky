@@ -223,7 +223,7 @@ SEAT=firline PARAM='resolution=480&sea=1&hand=looking' STILLS=/tmp/morning TIMES
 
 ## Lean
 
-From the Red Sky root, with Git and elan installed, give the check its own clean checkout. For an existing checkout at the [pinned commit](../formal/a-pulso.rev), only the last command is needed.
+From the Red Sky root, with Git, elan and either Deno 2 or Node 24 installed, give the check its own clean checkout. For an existing checkout at the [pinned commit](../formal/a-pulso.rev), only the last command is needed.
 
 ```sh
 git clone --no-checkout https://github.com/Protonk/a-pulso.git ../redsky-pulso
