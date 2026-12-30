@@ -8,6 +8,31 @@ import { compile, compilePainter } from '../site/compare/program.js';
 import { passage, strips } from '../site/compare/light.js';
 import { fork } from '../site/fork.js';
 import { present } from '../site/instrument.js';
+import { Studio } from '../site/studio.js';
+
+// A delivery below the resolution still moves real mass. The hand gets
+// zero weight from that channel, even on a simultaneous positive pickup.
+{
+  const studio = new Studio(1, 1, 'B', undefined, 19, 'overlap', 'following', 5);
+  const { surface: f, brush: { box } } = studio;
+  studio.equip(compilePainter(`(instrument deposit (at contact)
+    (remember aim (weighted-by delivered)))
+    (instrument back (at contact) (when pickup) (remember face))
+    (painter test plain (tools deposit back))`));
+  const t = studio.tools, [out, back] = t.slots;
+  box.draw(box.wells[31], 1);
+  const residue = 2 ** -56;
+  assert.equal(f.contact(0, 180, 0, residue, 1, t), false);
+  assert.ok(f.mobile[0] > 0);
+  assert.equal(f.contact(0, 180, 0, 1e-10, 1, t), false);
+  assert.equal(out.weight, 0);
+  assert.equal(f.contact(0, 180, 0, .1, 1, t), true);
+  assert.equal(out.weight, 5);
+  assert.equal(f.contact(0, 180, 1, residue, 1, t), true);
+  assert.equal(back.samples, 1);
+  assert.equal(out.weight, 5);
+  assert.equal(out.samples, 1);
+}
 
 const hands = `(instrument record (at contact) (when miss)
   (remember aim (weighted-by distance)) (offer none) (forget never))
@@ -16,6 +41,16 @@ const hands = `(instrument record (at contact) (when miss)
 (painter watching plain (tools record))
 (painter entire plain (tools all))`;
 for (const site of Object.keys(strips)) {
+  const ghost = await compare(
+    `(instrument trace (at contact) (when miss)
+    (remember aim (weighted-by delivered)) (offer mean-colour (at next-mix)))
+    (painter observer plain (tools trace))
+    (compare plain observer (from plain) (on ${site})
+      (require (same rgb)) (require (same direction)) (require (same height))
+      (require (same samples)) (require (same uses)))`,
+    readFile,
+  );
+  assert.ok(ghost.passed);
   const run = await compare(
     `${hands}
     (compare plain watching present entire (from plain) (on ${site}) (require (same budget)))`,

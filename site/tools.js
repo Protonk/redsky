@@ -15,9 +15,9 @@ function listens(when, moved, give, take) {
     case 'transfer':
       return moved;
     case 'delivery':
-      return give > 1e-10;
+      return give > 0;
     case 'pickup':
-      return take > 1e-10;
+      return take > 0;
   }
 }
 function offset(def, id) {
@@ -125,7 +125,7 @@ export class Instruments {
     for (const slot of this.slots) {
       const { memory, def } = slot;
       const p = offset(def, this.current);
-      if ((def.forget === 'on-transfer' && moved) || (def.forget === 'on-delivery' && give > 1e-10)) {
+      if ((def.forget === 'on-transfer' && moved) || (def.forget === 'on-delivery' && give > 0)) {
         memory.fill(0, p, p + 4);
       }
       if (def.at !== 'contact' || !listens(def.when, moved, give, take)) continue;

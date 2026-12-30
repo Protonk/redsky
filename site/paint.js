@@ -10,6 +10,8 @@ export const whiteDemand = .44;
 const names = [...Object.keys(pigments), 'linseed oil'];
 const blank = () => new Float64Array(stride);
 const decayTime = 140;
+// The hand can distinguish transfers above this fraction of a coat.
+const resolution = 1e-10;
 // A bank of small brushes with local starting territories. Strokes may
 // cross a territory edge. Travel is in mm, service time in seconds.
 const span = 8;
@@ -242,9 +244,13 @@ export class Film {
     ) throw RangeError('Invalid contact');
     const old = this.mobile[i], give = Math.min(this.loaded, amount);
     const take = Math.max(0, Math.min(this.movable(i, pressure), capacity - this.loaded + give));
-    const transferred = give > 1e-10 || take > 1e-10;
+    const delivered = give > resolution ? give : 0;
+    const picked = take > resolution ? take : 0;
+    const transferred = delivered > 0 || picked > 0;
     if (this.observe) this.observe(i, give, take, pressure, transferred);
-    tools?.contact(i, transferred, give, take, travel);
+    // A sub-resolution residue must not become the entire vote in a
+    // normalized memory. The material calculation below keeps both amounts.
+    tools?.contact(i, transferred, delivered, picked, travel);
     this.contacts++;
     this.distance += travel;
     if (!(give || take)) return false;
