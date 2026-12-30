@@ -41,7 +41,7 @@ export const profiles = {
   },
   'the-ledge': {
     id: 'the-ledge',
-    name: 'the ledge',
+    name: 'the ledge below',
     landscape: 'bluff',
     poster: 'the-ledge.jpg',
     focus: 61,
@@ -58,38 +58,18 @@ export const profiles = {
     liquid: 1,
     view: { eye: 2.14, field: 1.03, minWidth: .70, horizon: .769, portraitShift: -.32, portraitLift: -.15 },
   },
-  flor: {
-    id: 'flor',
-    name: 'Flor',
-    landscape: 'desert',
-    poster: 'flor.jpg',
-    focus: 52,
-    description: 'A flower in the stones above a crescent of sand at Pan de Azúcar',
-    seed: 173,
-    elevation: 28,
-    latitude: -26,
-    bearing: -2.23,
-    wind: 4.6,
-    humidity: -.045,
-    temperature: 17,
-    fetch: 22000,
-    seaLevel: 0,
-    liquid: .009,
-    view: {
-      eye: 100,
-      field: .957,
-      minWidth: .722,
-      horizon: .933,
-      portraitShift: -.085,
-      portraitLift: -.06,
-      groundShare: .35,
-    },
-  },
 };
 
+function keyOf(name) {
+  return name.toLowerCase().trim().replace(/['’]/g, '').replace(/[ _]+/g, '-');
+}
+
 export function getProfile(name = '') {
-  const key = (name || '').toLowerCase().trim().replace(/['’]/g, '').replace(/[ _]+/g, '-');
+  const key = keyOf(name || '');
   if (!key) return profiles.firline;
-  if (!Object.hasOwn(profiles, key)) throw RangeError('Unknown painting ' + name);
-  return profiles[key];
+  if (Object.hasOwn(profiles, key)) return profiles[key];
+  // Titles can change while the URL and saved profile id stay put.
+  const match = Object.values(profiles).find((p) => keyOf(p.name) === key);
+  if (match) return match;
+  throw RangeError('Unknown painting ' + name);
 }

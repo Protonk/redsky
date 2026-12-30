@@ -316,6 +316,6 @@ async function begin() {
 }
 
 begin().catch((e) => {
-  get('status').textContent = 'Unable to open this section of The Ledge.';
+  get('status').textContent = 'Unable to open this section of The Ledge Below.';
   console.error(e);
 });

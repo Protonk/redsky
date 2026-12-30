@@ -24,21 +24,6 @@ async function setup(profile) {
     }
     return a;
   }
-  const windows = profile === 'flor' && [175, 225, 275].map((x) => sites(x, 35, 25, 10));
-  function island(bytes) {
-    const [left, centre, right] = windows.map((indices) => {
-      const n = indices.length;
-      let r = 0, g = 0, b = 0;
-      for (const i of indices) {
-        r += bytes[4 * i];
-        g += bytes[4 * i + 1];
-        b += bytes[4 * i + 2];
-      }
-      return .27 * (r / n) + .62 * (g / n) + .11 * (b / n);
-    });
-    const outer = (left + right) / 2;
-    return { outer, centre, contrast: outer - centre };
-  }
   const pool = profile === 'firline' && sites(146, 351, 261, 40), moved = [];
   function coast(k) {
     p.film = films[k];
@@ -50,17 +35,9 @@ async function setup(profile) {
     const touched = pool.reduce((n, i) => n + moved[k][i], 0);
     return { blueMinusRed: blue / 370, touched, sites: pool.length };
   }
-  let sample, frame = 0;
+  let frame = 0;
   const rows = [];
   function read() {
-    if (windows) {
-      rows.push({
-        frame,
-        brush: island(sample),
-        open: island(films[0].color),
-        sealed: island(films[1].color),
-      });
-    }
     if (pool && frame % 15 === 0) {
       rows.push({ frame, open: coast(0), sealed: coast(1) });
       p.film = films[0];
@@ -70,7 +47,7 @@ async function setup(profile) {
     advance(n) {
       for (let j = 0; j < n; j++) {
         const dt = world.exposure(), light = optics.render(world);
-        sample = p.sample(light, p.expose(light, dt));
+        const sample = p.sample(light, p.expose(light, dt));
         for (const s of films) s.apply(sample, dt);
         if (films.length === 2) {
           frame++;
@@ -152,8 +129,9 @@ async function main() {
   const [out, ...profiles] = process.argv.slice(2);
   const steps = Number(process.env.STEPS ?? 2700);
   if (!out) throw Error('Supply OUT [profile ...]');
-  if (!profiles.length) profiles.push('firline', 'flor');
-  assert.ok(profiles.every((id) => ['firline', 'flor', 'the-ledge', 'monkeys-birthday'].includes(id)));
+  if (!profiles.length) profiles.push('firline');
+  const { profiles: catalogue } = await import('../site/profiles.js');
+  assert.ok(profiles.every((id) => Object.hasOwn(catalogue, id)));
   assert.ok(Number.isInteger(steps) && steps >= 0 && steps <= 2700, 'STEPS must be 0 to 2700');
   fs.mkdirSync(out, { recursive: true });
   const browser = await webkit.launch();

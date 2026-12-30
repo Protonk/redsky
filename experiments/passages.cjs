@@ -1,5 +1,5 @@
 // Fixed passages picked from docs/stills/return before sampling motion,
-// plus shore after seeing the stem at the bend, and gap and foot after visits.
+// plus the foot of the rock after the visits.
 // LIVE=1 DURATION=30 node experiments/passages.cjs
 // The position of each 50 × 30 px window is its top left in a 640 × 420 view.
 // A name is a landmark for the reader. The code includes everything in the box.
@@ -15,16 +15,6 @@ const windows = {
     pool: [325, 232],
     scrub: [412, 319],
     fold: [159, 277],
-  },
-  flor: {
-    peak: [212, 23],
-    sea: [480, 91],
-    bend: [382, 158], // includes a foreground stem
-    shore: [257, 104], // farther up the beach, clear of the stem
-    bell: [335, 189],
-    gap: [200, 150],
-    stem: [280, 147],
-    scree: [112, 341],
   },
   firline: {
     sky: [353, 103],

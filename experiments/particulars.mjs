@@ -23,7 +23,6 @@ export function particulars(p, note) {
   fields(p, [...metadata, ...Object.values(choices).flat()]);
   const v = p.view;
   const frame = ['eye', 'field', 'minWidth', 'horizon', 'portraitShift', 'portraitLift'];
-  if (Object.hasOwn(v, 'groundShare')) frame.push('groundShare');
   fields(v, frame);
   for (const key of ['id', 'name', 'poster', 'description', 'landscape']) words(p[key]);
   for (
@@ -37,7 +36,6 @@ export function particulars(p, note) {
   }
   assert.ok(p.focus >= 0 && p.focus <= 100 && Number.isSafeInteger(p.seed));
   assert.ok(v.eye > p.seaLevel && v.field > 0 && v.minWidth > 0 && v.horizon >= 0 && v.horizon <= 1);
-  if (Object.hasOwn(v, 'groundShare')) assert.ok(v.groundShare >= 0 && v.groundShare <= 1);
   assert.ok(
     p.liquid >= 0 && p.fetch > 0 && p.wind >= 0 && Math.abs(p.latitude) + Math.abs(p.elevation) <= 90,
   );
@@ -48,12 +46,11 @@ export function particulars(p, note) {
   for (const line of note.model) words(line);
   fields(note.why, Object.keys(choices));
   for (const reason of Object.values(note.why)) words(reason);
-  const extra = v.groundShare === undefined ? '' : ` Ground takes ${v.groundShare} of the extra height.`;
   const rows = [
     [
       'seat',
       'Seat',
-      `${p.landscape} model. Eye ${v.eye} m above datum. At unit depth the nominal frame height is ${v.field} and the minimum width is ${v.minWidth}. The horizon is ${v.horizon} of the way up. Portrait shifts the centre by (${v.portraitShift}, ${v.portraitLift}) times the shortfall from a square, in frame fractions.${extra}`,
+      `${p.landscape} model. Eye ${v.eye} m above datum. At unit depth the nominal frame height is ${v.field} and the minimum width is ${v.minWidth}. The horizon is ${v.horizon} of the way up. Portrait shifts the centre by (${v.portraitShift}, ${v.portraitLift}) times the shortfall from a square, in frame fractions.`,
     ],
     [
       'sun',

@@ -280,7 +280,7 @@ async function run() {
       );
       // A stale module can show the right title while rendering the wrong world.
       for (
-        const [id, elevation] of [['monkeys-birthday', 35], ['firline', -3], ['the-ledge', 23], ['flor', 28]]
+        const [id, elevation] of [['monkeys-birthday', 35], ['firline', -3], ['the-ledge', 23]]
       ) {
         await page.goto('https://redsky.test/paintings/');
         await page.locator('nav a[href="./' + id + '/"]').click();

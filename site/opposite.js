@@ -11,11 +11,6 @@ import { paintOptions } from './instrument.js';
 export function opposite(world, env, aspect) {
   const { pool } = world;
   const { eye } = env;
-  if (!pool) {
-    // A dry seat moves to the side by half its clearance above ground.
-    const clearance = eye - world.datum;
-    return { station: [.5 * clearance, 0], facing: 1, eye, center: env.center, size: env.size };
-  }
   let x = 0, z = 0;
   for (const i of pool.wet) {
     x += (i % nx + .5) * ds - 2.56;

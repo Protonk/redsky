@@ -6,6 +6,7 @@ import { settingsFrom } from '../site/settings.js';
 import { nx, poolStep } from '../site/pool.js';
 import { stride } from '../site/paint.js';
 import { slowMean, surfaceMean } from '../site/vendor/motion.js';
+import { face } from '../site/soundings/water.js';
 import { open } from '../site/soundings/index.js';
 
 function near(a, b, tolerance = 1e-12) {
@@ -177,11 +178,11 @@ pair(10, 17, 'x', 7, { rates: { pool: 1.375 }, exchange: true });
 // Renewal of a coupled eddy consumes a private random stream. Compare
 // against the original *after* the branch has spent those random numbers.
 {
-  const world = new World({ profile: 'flor', weatherModel: 'coupled', rates: { weather: 32 } });
+  const world = new World({ weatherModel: 'coupled', rates: { weather: 32 } });
   world.prepare();
   world.exposure();
   const s = open(world);
-  assert.throws(() => s.watch.face(10, 17, 'z'), /no pool/);
+  assert.throws(() => face(undefined, 10, 17, 'z'), /no pool/);
   const read = (w) => w.weather.wind(0, 3, .5);
   const wind = s.watch.sample(read);
   s.advanceSync(.4);

@@ -66,7 +66,8 @@ async function visit(browser, profile, width, remember) {
     assert.equal(await p.textContent('#time'), '0.00 s');
   }
   await p.waitForSelector('#moving');
-  if (profile !== 'flor') await p.selectOption('#painting', profile);
+  assert.equal(await p.inputValue('#painting'), 'firline');
+  if (profile !== 'firline') await p.selectOption('#painting', profile);
   await p.waitForFunction(() => parseFloat(document.querySelector('#time').textContent) > .2);
   await p.click('#play');
   await snap('first');
@@ -162,7 +163,7 @@ async function visit(browser, profile, width, remember) {
   const browser = await engine.launch(engine === webkit ? {} : { args: [angle] });
   try {
     const ids = process.argv.slice(2);
-    if (!ids.length) ids.push('flor', 'firline', 'the-ledge', 'monkeys-birthday');
+    if (!ids.length) ids.push(...Object.keys((await import('../site/profiles.js')).profiles));
     for (const [i, id] of ids.entries()) await visit(browser, id, i % 2 ? 375 : 1180, true);
     if (process.env.PRIVATE) await visit(browser, ids[0], 320, false);
   } finally {

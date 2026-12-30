@@ -64,7 +64,7 @@ async function run() {
     });
     await page.goto('https://redsky.test/the-ledge/?dev&paused&resolution=1120');
     await page.waitForFunction(() => globalThis.redsky !== undefined || !!document.querySelector('body>img'));
-    assert.equal(await page.locator('body>img').count(), 0, 'The Ledge fell back to its poster');
+    assert.equal(await page.locator('body>img').count(), 0, 'The Ledge Below fell back to its poster');
     const measured = await page.evaluate(sky);
     assert.ok(measured.samples.every((x) => x > 0 && Number.isFinite(x)));
     // The controlled exposures in VI and VII retain their recorded

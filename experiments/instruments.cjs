@@ -1,5 +1,5 @@
-// Same optical programs over one neutral shore. Four recorded light
-// histories, each replayed on all four public instruments, within one engine.
+// Same optical programs over one neutral shore. Three recorded light
+// histories, each replayed on all three public instruments, within one engine.
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { webkit, chromium } = require('playwright');
@@ -34,7 +34,7 @@ async function inspect(cases) {
     return result;
   }
   // Check both the domain and the integrated area of the moving geometry.
-  // A comparison between four identical shader programs misses a shared
+  // A comparison between three identical shader programs misses a shared
   // projection that silently leaves whole crowns out of the calculation.
   function coverage({ world, gpu, optics }) {
     const { geometry, groundVertices } = world.forest;
@@ -512,7 +512,9 @@ async function run() {
     const { cases } = await import('./cut.mjs');
     const result = await page.evaluate(inspect, cases());
     console.log('Worst stream error at 150 cuts', result.error);
-    assert.equal(result.results.length, 4);
+    const { profiles } = await import('../site/profiles.js');
+    assert.deepEqual(result.results.map((row) => row.source), Object.keys(profiles));
+    for (const row of result.results) assert.equal(row.receivers, result.results.length);
     console.table(result.results);
     console.log(
       'Instrument',

@@ -105,7 +105,6 @@ export class Optics {
     // Allocate the added vertical field on a narrow screen between
     // ground and sky. Other views keep their original horizon.
     const level = horizon + portraitLift * portrait;
-    const extra = Math.max(0, 1 - field / size[1]);
     const light = gpu.texture(256, 128, transmittanceTable(haze));
     // A study starting in deep twilight can have radiances below one
     // half-float increment. Preserve the filtering used by the brush.
@@ -145,7 +144,7 @@ export class Optics {
         : gpu.texture(1, 1, null, 'RGBA16F', 1),
       columns: light,
       eye,
-      center: [.5 + portraitShift * portrait, mix(level, world.view.groundShare ?? level, extra)],
+      center: [.5 + portraitShift * portrait, level],
       overhead: gpu.target(640, 512, 'R16F', true),
       shadowMap: gpu.target(768, 768, 'R16F', true),
       poolShift: world.pool?.shift ?? [0, 0],

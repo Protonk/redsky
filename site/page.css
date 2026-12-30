@@ -57,7 +57,7 @@ footer { margin-top: 3rem; border-top: 1px solid #c9ced3; padding: 1.35rem 0 3.5
 .collection {
   width: min(88rem, 100% - 2 * var(--gutter));
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2.3rem clamp(1rem, 2.5vw, 2rem);
   margin: auto;
   padding-bottom: 3rem;
@@ -80,20 +80,9 @@ footer { margin-top: 3rem; border-top: 1px solid #c9ced3; padding: 1.35rem 0 3.5
 .catalogue figcaption { color: #474d53 }
 .catalogue section + section { margin-top: 3em }
 
-/* A second row shares the space below the title on a wide screen.
-   Allow scrolling on short screens instead of shrinking the pictures away. */
 @media (min-width: 46.01rem) {
-  main:has(.collection > :nth-child(3)) header {
-    padding-block: 1.25rem;
-  }
-  main:has(.collection > :nth-child(3)) h1 { font-size: 2.5rem }
-  .collection:has(> :nth-child(3)) {
-    max-width: max(42rem, 160svh - 24rem);
-    row-gap: 1.25rem;
-    padding-bottom: 1.25rem;
-    font-size: 1.2rem;
-  }
-  .collection:has(> :nth-child(3)) a { font-size: inherit }
+  .collection { margin-top: clamp(1rem, 6vh, 4rem) }
+  .collection .plate { aspect-ratio: 1; max-height: max(16rem, 100svh - 25rem) }
 }
 @media (max-width: 46rem) {
   .collection { grid-template-columns: minmax(0, 1fr) }

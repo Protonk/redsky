@@ -2,7 +2,7 @@
 // after changing profiles. The default build checks them before publishing.
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
-import { accessSync, cpSync, globSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { accessSync, cpSync, globSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { profiles } from '../site/profiles.js';
 import { particulars } from './particulars.mjs';
@@ -101,7 +101,7 @@ ${
   }
         </dl>
       </details>
-      <p>All <a href="../">four paintings</a> share the calculations for moving air and water, light, the brush and the oil film.</p>
+      <p>All <a href="../">three paintings</a> share the calculations for moving air and water, light, the brush and the oil film.</p>
     </section>
   </article>
 </main>
@@ -129,13 +129,27 @@ assert.ok(
 
 // Internal links work on a plain static server and at the Pages prefix.
 // A removed page must not keep passing because it survives in an old dist/.
+const stills = ['flor/index.html', 'paintings/flor/index.html'];
+for (const file of stills) {
+  const html = readFileSync('site/' + file, 'utf8');
+  assert.doesNotMatch(html, /<script|<canvas|data-painting|data-profile|stylesheet/i);
+  assert.match(html, /<img src="(?:\.\.\/)+flor\.jpg"/);
+  assert.match(html, /retired/i);
+}
+
 function checkLinks(file, source) {
   const base = new URL(file, 'https://redsky.test/redsky/');
   for (const [, reference] of source.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const url = new URL(reference, base);
-    if (url.origin !== base.origin) continue;
+    if (url.origin !== base.origin && !url.href.startsWith('https://protonk.github.io/redsky/')) continue;
     assert.ok(url.pathname.startsWith('/redsky/'), file + ' escapes the repository prefix');
-    const name = url.pathname.slice('/redsky/'.length) + (url.pathname.endsWith('/') ? 'index.html' : '');
+    const target = decodeURIComponent(url.pathname.slice('/redsky/'.length));
+    const name = target + (target.endsWith('/') || !target ? 'index.html' : '');
+    assert.ok(
+      !stills.includes(name) && !stills.includes(name + '/index.html') &&
+        (name !== 'flor.jpg' || stills.includes(file)),
+      file + ' links to ' + name,
+    );
     const dest = 'site/' + name;
     accessSync(dest);
     if (url.hash && name.endsWith('.html')) {
@@ -167,6 +181,8 @@ for (const file of globSync('**/*.html', { cwd: 'site' })) {
   const map = '<script type="importmap">' + JSON.stringify({ imports }) + '</script>';
   pages.push({ file, html: src.replace(tag, map + '\n' + tag) });
 }
+// A second build must also drop modules removed since the first.
+rmSync('dist', { recursive: true, force: true });
 cpSync('site', 'dist', { recursive: true });
 for (const { file, html } of pages) {
   writeFileSync('dist/' + file, html);

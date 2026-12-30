@@ -14,7 +14,6 @@ function setup({ fork, attendLater, rules, watch, atLimit, revisionTarget }) {
     throw Error('Unexpected preparation');
   }
   const kits = [], original = p.film;
-  const y = (bytes, i) => .27 * bytes[4 * i] + .62 * bytes[4 * i + 1] + .11 * bytes[4 * i + 2];
   // Half-open rectangles in the 640 × 420 picture from top left.
   function sites(x, y, width, height) {
     const a = [];
@@ -24,14 +23,9 @@ function setup({ fork, attendLater, rules, watch, atLimit, revisionTarget }) {
     }
     return a;
   }
-  const windows = [175, 225, 275].map((x) => sites(x, 35, 25, 10));
   const locations = watch ? sites(...watch) : [];
   if (watch && (!locations.length || locations.length > 1024)) throw Error('Watch 1 to 1024 sites');
   const rgb = (bytes, i) => [...bytes.slice(4 * i, 4 * i + 3)];
-  function contrast(bytes) {
-    const [a, b, c] = windows.map((indices) => indices.reduce((v, i) => v + y(bytes, i), 0) / indices.length);
-    return (a + c) / 2 - b;
-  }
   let sample, frame = 0;
   function observe(s, name) {
     const f = s.surface;
@@ -117,7 +111,7 @@ function setup({ fork, attendLater, rules, watch, atLimit, revisionTarget }) {
     },
     read() {
       const a = kits[0].s.color, b = kits[1].s.color;
-      const row = { frame, lightContrast: contrast(sample), films: {} };
+      const row = { frame, films: {} };
       for (const [k, { s, name, movement, patch }] of kits.entries()) {
         const u = s.color;
         const balanceNL = Math.max(...s.account().rows.map((r) => 50 * Math.abs(r.error)));
@@ -125,7 +119,6 @@ function setup({ fork, attendLater, rules, watch, atLimit, revisionTarget }) {
         row.films[name] = {
           ...movement,
           atLimit: atLimit(s.surface),
-          contrast: contrast(u),
           balanceNL,
           change: compare(u, original.color, k % 2 ? b : a, original.color),
           pair,
@@ -214,7 +207,7 @@ async function visit(browser, out, id, steps) {
 }
 async function main() {
   const [out, ...ids] = process.argv.slice(2);
-  const names = ['flor', 'firline', 'the-ledge', 'monkeys-birthday'];
+  const names = Object.keys((await import('../site/profiles.js')).profiles);
   const steps = Number(process.env.STEPS ?? 60);
   assert.ok(out && ids.every((id) => names.includes(id)) && [60, 900].includes(steps));
   fs.mkdirSync(out, { recursive: true });

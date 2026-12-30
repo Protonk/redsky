@@ -95,15 +95,17 @@ async function prepare(browser, id) {
 }
 
 (async () => {
+  const { profiles } = await import('../site/profiles.js');
+  const ids = Object.keys(profiles);
   if (shelfOnly) {
-    for (const id of ['the-ledge', 'flor']) {
+    for (const id of ids) {
       shelf(path.join(out, id + '.json'), path.join(out, id + '-readings'));
     }
     return;
   }
   const browser = await webkit.launch();
   try {
-    await Promise.all(['the-ledge', 'flor'].map((id) => prepare(browser, id)));
+    await Promise.all(ids.map((id) => prepare(browser, id)));
   } finally {
     await browser.close();
   }

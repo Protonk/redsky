@@ -93,6 +93,14 @@ async function visit(b, width, height, js = true) {
     ) {
       await follow('#' + id + ' figure a', 'studies/' + file + '.html');
       await check(file);
+      if (file === 'sitting' || file === 'thread') {
+        const selector = file === 'sitting' ? '#painting option' : '#scene optgroup option';
+        assert.deepEqual(await p.locator(selector).evaluateAll((options) => options.map((o) => o.value)), [
+          'firline',
+          'monkeys-birthday',
+          'the-ledge',
+        ]);
+      }
       assert.ok(await p.locator('input,select').count());
       await follow('header a[href*="#"]', 'studies/#' + id);
     }
@@ -107,9 +115,9 @@ async function visit(b, width, height, js = true) {
   await follow('#paintings a', 'paintings/');
   assert.deepEqual(
     await p.locator('.collection .plate').evaluateAll((plates) => plates.map((x) => x.dataset.painting)),
-    ['firline', 'monkeys-birthday', 'the-ledge', 'flor'],
+    ['firline', 'monkeys-birthday', 'the-ledge'],
   );
-  await watch(width >= 1024 ? 4 : 2);
+  await watch(width >= 1024 ? 3 : 2);
   if (width >= 1024) assert.equal(await p.evaluate(() => document.documentElement.scrollHeight), height);
   await check('paintings');
   for (
@@ -117,7 +125,6 @@ async function visit(b, width, height, js = true) {
       ['firline', 'before.jpg'],
       ['monkeys-birthday', 'monkeys-birthday.jpg'],
       ['the-ledge', 'the-ledge.jpg'],
-      ['flor', 'flor.jpg'],
     ]
   ) {
     await follow('.collection a[href="./' + id + '/"]', 'paintings/' + id + '/');

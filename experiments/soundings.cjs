@@ -182,7 +182,7 @@ async function check(browser, id, variant = false) {
     for (
       const id of process.argv.length > 2
         ? process.argv.slice(2)
-        : ['firline', 'monkeys-birthday', 'the-ledge', 'flor']
+        : Object.keys((await import('../site/profiles.js')).profiles)
     ) {
       await check(browser, id);
     }

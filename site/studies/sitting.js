@@ -286,7 +286,6 @@ async function open() {
     // Never replace work that this version cannot read.
     storage = false;
   }
-  choice.value = 'flor';
   await start(record);
 }
 open().catch(fail);

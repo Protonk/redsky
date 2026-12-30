@@ -15,10 +15,9 @@ export function edge(a, b, x) {
 }
 
 // Regular samples in near metres, then quadratic spacing. The half width
-// grows with depth and/or the excess over linear spacing. Both charts
-// have the same forward and inverse maps, including their Jacobian.
+// grows with depth and/or the excess over linear spacing. The slopes
+// account for the changing width of the grid.
 export const shelf = Object.freeze([0, .025, 320, 36 / 192 ** 2, 8, 0, 40 / 36]);
-export const coastRange = Object.freeze([90, .625, 0, 2470 / 512 ** 2, 144, 1.6, 0]);
 
 export function section(chart, j) {
   const [start, step, knee, accel, base, growth, flare] = chart;
@@ -26,8 +25,7 @@ export function section(chart, j) {
   const depth = step * j + extra;
   return [start + depth, base + growth * depth + flare * extra];
 }
-// Model the basin by its signed boundary, or explicitly give an empty
-// domain. Publish the surveyed depth interval before allocating any grid.
+// Publish the surveyed depth interval before allocating any grid.
 export function mapped(chart, sample, material, datum) {
   return {
     datum,

@@ -50,7 +50,7 @@ async function setup(hold) {
 }
 
 async function main() {
-  const [out, id = 'flor', hold = 'trees'] = process.argv.slice(2);
+  const [out, id = 'firline', hold = 'trees'] = process.argv.slice(2);
   const past = Number(process.env.PAST || 60), future = Number(process.env.FUTURE || 600);
   if (!out || !['trees', 'sea', 'weather'].includes(hold)) {
     throw Error('Specify new OUT [profile] [trees|sea|weather]');

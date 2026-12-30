@@ -1,4 +1,4 @@
-// Common seat for visits, passages and the paired Flor observation.
+// Common seat for visits, passages and paired readings.
 // Build dist using node experiments/pages.mjs before recording.
 const assert = require('node:assert/strict');
 const path = require('node:path');

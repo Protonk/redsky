@@ -50,9 +50,9 @@ jobs:
       - if: matrix.suite == 'paintings'
         run: node experiments/seam.cjs
       - if: matrix.suite == 'sitting'
-        run: node experiments/sitting-return.cjs flor
+        run: node experiments/sitting-return.cjs firline
       - if: matrix.suite == 'direction'
-        run: node experiments/thread.cjs --four
+        run: node experiments/thread.cjs --all
 
   build:
     runs-on: ubuntu-latest
@@ -79,7 +79,6 @@ jobs:
       - run: node experiments/immersion.mjs
       - run: node experiments/lip.mjs
       - run: node experiments/ledge.mjs
-      - run: node experiments/flor.mjs
       - run: node experiments/film.mjs
       - run: node experiments/historical.mjs
       - run: node experiments/oil.mjs

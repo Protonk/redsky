@@ -1,4 +1,4 @@
-// Put the same offshore conditions over four different shorelines. Compare
+// Put the same offshore conditions over three different shorelines. Compare
 // the shared fields before applying local fog or tracing a ray through them.
 import assert from 'node:assert/strict';
 import { contactGrid, exposureAt, paintOptions } from '../site/instrument.js';
@@ -42,7 +42,7 @@ for (const weatherModel of ['historical', 'coupled']) {
 }
 
 const views = Object.values(profiles);
-assert.equal(views.length, 4);
+assert.equal(views.length, 3);
 assert.deepEqual(contactGrid(1440, 900), contactGrid(960, 600));
 assert.deepEqual(contactGrid(360, 640), contactGrid(810, 1440));
 assert.ok(Math.abs(16 * exposureAt(.016, 'partial') / exposureAt(.001, 'partial') - 2) < 1e-12);
@@ -67,7 +67,7 @@ for (const query of ['', 'studio']) {
   const initial = first.weather.volume().slice();
   const waves = first.sea.modes.slice();
   for (const [i, world] of worlds.entries()) {
-    assert.equal(Boolean(world.pool), views[i].id !== 'flor');
+    assert.ok(world.pool, views[i].id);
   }
 
   // Cross a coarse weather step as well as the wave and pool steps.
@@ -96,6 +96,6 @@ for (const query of ['', 'studio']) {
   assert.notDeepEqual(first.sea.modes, waves);
   console.log(
     query || 'public',
-    'matched air, wind and waves across four seats. Three closed pools balanced.',
+    'matched air, wind and waves across three seats. Three closed pools balanced.',
   );
 }

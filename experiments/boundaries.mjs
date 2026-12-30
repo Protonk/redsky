@@ -12,7 +12,7 @@ const library = {
   policy: ['instrument'],
   transport: ['refraction', 'light-field', 'immersion'],
   material: ['survey'],
-  models: ['firs', 'shore', 'island', 'ledge', 'flor', 'rosette'],
+  models: ['firs', 'shore', 'island', 'ledge'],
   motion: [
     'air-grid',
     'circulation',
@@ -81,7 +81,7 @@ for (const [path, group] of modules) {
   if (group !== 'models') {
     assert.doesNotMatch(
       source,
-      /\b(?:firline|monkeys-birthday|the-ledge|flor|landscape)\b|\.profile\b/i,
+      /\b(?:firline|monkeys-birthday|the-ledge|landscape)\b|\.profile\b/i,
       path,
     );
     assert.doesNotMatch(
@@ -102,14 +102,16 @@ assert.throws(
   /Forbidden dependency/,
 );
 
-const { profiles } = await import('../site/profiles.js');
+const { profiles, getProfile } = await import('../site/profiles.js');
 const { settingsFrom } = await import('../site/settings.js');
 const { Wash } = await import('../site/wash.js');
 const { World } = await import('../site/world.js');
 const { paintOptions, instrument } = await import('../site/instrument.js');
-const { coastRange, shelf, survey } = await import('../site/survey.js');
+const { shelf, survey } = await import('../site/survey.js');
 const views = Object.values(profiles);
-assert.deepEqual(views.map((x) => x.id), ['firline', 'monkeys-birthday', 'the-ledge', 'flor']);
+assert.deepEqual(views.map((x) => x.id), ['firline', 'monkeys-birthday', 'the-ledge']);
+assert.deepEqual(views.map((x) => x.name), ['firline', "monkey's birthday", 'the ledge below']);
+assert.deepEqual(views.map((x) => x.landscape), ['coast', 'island', 'bluff']);
 const base = views[0];
 function contract(p, settings) {
   assert.deepEqual(paintOptions(settings), paintOptions(settingsFrom()));
@@ -122,6 +124,7 @@ function contract(p, settings) {
 }
 for (const [i, p] of views.entries()) {
   particulars(p, notes[p.id]);
+  assert.equal(getProfile(notes[p.id].title), p);
   const settings = settingsFrom(p);
   contract(p, settings);
   const other = views[(i + 1) % views.length];
@@ -164,9 +167,9 @@ const flat = { height: () => -.7, range: [0, 25] };
 assert.ok(Wash.on(flat, 0));
 assert.equal(Wash.on({ ...flat, range: [90, 2880] }, 0), undefined);
 assert.equal(Wash.on({ ...flat, range: [0, 12] }, 0), undefined);
-// A plane has the same physical slope across the knee and in both
-// charts. Include the top and bottom rows and the outward flaring sides.
-for (const chart of [shelf, coastRange]) {
+// A plane has the same physical slope across the knee and across a synthetic grid
+// with linear widening and no knee. Include the top and bottom rows and the outward flaring sides.
+for (const chart of [shelf, [1, .1, 0, .0002, 4, .5, 0]]) {
   const patch = [.25, .25, .25, 0];
   const { relief, matter } = survey(chart, (x, z) => [.14 * x - .17 * z, patch], () => patch);
   for (let j = 0; j <= 512; j++) {

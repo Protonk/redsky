@@ -6,7 +6,8 @@ import { settingsFrom } from '../site/settings.js';
 import { getProfile } from '../site/profiles.js';
 import { nx, nz } from '../site/pool.js';
 
-const profile = getProfile('The Ledge');
+const profile = getProfile('The Ledge Below');
+assert.equal(profile, getProfile('the-ledge'));
 const opts = settingsFrom(profile);
 assert.equal(opts.prime, settingsFrom(getProfile('firline')).prime);
 assert.equal(settingsFrom(profile, new URLSearchParams('prime=0')).prime, 0);
@@ -99,4 +100,6 @@ if (process.argv.includes('--hour')) {
     console.log({ weatherModel, leastSpread, mostSpread, min });
   }
 }
-console.log('The Ledge passed. Closed pool, moving wash, independent clocks and a persistent marine layer.');
+console.log(
+  'The Ledge Below passed. Closed pool, moving wash, independent clocks and a persistent marine layer.',
+);

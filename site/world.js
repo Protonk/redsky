@@ -3,7 +3,6 @@ import { firs } from './firs.js';
 import { getProfile } from './profiles.js';
 import { beach, grove } from './island.js';
 import { bluff, headland } from './ledge.js';
-import { desert, flowering } from './flor.js';
 import { Wash } from './wash.js';
 import { Forest } from './forest.js';
 import { Pool } from './pool.js';
@@ -16,7 +15,6 @@ export { paintStep, proportional, tick } from './simulation.js';
 const landscapes = {
   coast: { shore: coast, plant: firs },
   bluff: { shore: bluff, plant: headland },
-  desert: { shore: desert, plant: flowering },
   island: { shore: beach, plant: grove },
 };
 // The weather experiments and the visitor load the same stand, including
@@ -50,8 +48,8 @@ export class World extends Simulation {
     } = options;
     const { view, latitude, bearing, wind, humidity, temperature, seaLevel } = profile;
     const shore = landscapes[profile.landscape].shore(seed, view.eye);
-    const pool = shore.edge === null ? undefined : new Pool(shore);
-    if (pool && options.pollen) pool.pollen = new Pollen(pool);
+    const pool = new Pool(shore);
+    if (options.pollen) pool.pollen = new Pollen(pool);
     const wash = Wash.on(shore, seaLevel);
     const { datum } = shore;
     super({

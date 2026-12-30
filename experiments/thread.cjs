@@ -1,12 +1,12 @@
-// --plate makes the catalogue image from source. --four also compares
-// Bundle against the actual public entry point on all four seats.
+// --plate makes the catalogue image from source. --all also compares
+// Bundle against the actual public entry point on all three seats.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium, webkit } = require('playwright');
 const { ENGINE, LIVE, STILLS } = process.env;
 const engine = ENGINE === 'chromium' ? chromium : webkit;
-const plate = process.argv.includes('--plate'), four = process.argv.includes('--four');
+const plate = process.argv.includes('--plate'), all = process.argv.includes('--all');
 const root = LIVE ? 'https://protonk.github.io/redsky/' : 'https://redsky.test/redsky/';
 
 // Three 11 × 3 windows along the dark diagonal in the drained view.
@@ -261,8 +261,9 @@ async function visit(browser) {
     await click('step');
     assert.equal(await at('#image').getAttribute('data-frame'), '1');
   }
-  if (four) {
-    for (const id of ['firline', 'monkeys-birthday', 'the-ledge', 'flor']) {
+  if (all) {
+    const { profiles } = await import('../site/profiles.js');
+    for (const id of Object.keys(profiles)) {
       await select('scene', id);
       await click('step');
       await record(id);
