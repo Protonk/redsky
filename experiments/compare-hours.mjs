@@ -7,8 +7,8 @@ const cases = [];
 for (const [site, n] of [['pulse', 1], ['the-ledge', 384]]) {
   const { evidence } = await compare(
     `
-    (painter twice present (stroke committed) (rate 2) (places 1/2))
-    (painter thrice present (stroke committed) (rate 3) (places 1/3))
+    (painter twice plain (stroke committed) (rate 2) (places 1/2))
+    (painter thrice plain (stroke committed) (rate 3) (places 1/3))
     (compare present twice thrice (on ${site} 1) (ask (same budget)))
   `,
     readFile,
