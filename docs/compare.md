@@ -2,7 +2,9 @@
 
 [Open the editor](https://protonk.github.io/redsky/compare/) · [Example file](compare.lisp) · [The division of the hours](hours.md)
 
-Give the proposed painter the same clock and working places as the gallery. What changes when a brush can finish a stroke across the next change of light?
+[A missed colour](#a-brush-that-remembers-missing) · [A borrowed start](#who-pays-for-the-next-touch) · [Test cards](#a-reading-that-takes-paint-away) · [Checks](#where-the-comparison-begins)
+
+Give a committed brush the same clock and working places as the gallery. How often does each hand move paint?
 
 ```lisp
 (painter once proposed (rate 1) (places all))
@@ -15,7 +17,7 @@ Give the proposed painter the same clock and working places as the gallery. What
 
 Press **Compare**. Slide back to the opening. Switch names to put the films in the same place. The answers cover the whole run. Open **During exposure** for the work between the preceding picture and the one in view. Shorten the run with `(on the-ledge 15)` to ask about the first second alone.
 
-The first name is the reference. Here we ask whether each of the other two moves paint more often than `once`. On my first run all three had 1,536 brush seconds. I counted 15,396 contacts with transfer for `once`, 16,349 for `present` and 21,023 for `proposed`. Both alternatives passed that question. A brush can touch the same site many times.
+The first name is the reference. Here we ask whether each of the other two moves paint more often than `once`. On Node 24 with instrument 10 all three had 1,536 brush seconds. I counted 15,396 contacts with transfer for `once`, 16,718 for `present` and 21,023 for `proposed`. Both alternatives passed that question. A brush can touch the same site many times.
 
 ## Which motions do we keep?
 
@@ -29,12 +31,12 @@ That's where we'd like to break the machine. Keep the part of the account we car
 
 ## Describe a painter
 
-The two names already in scope come from the [gallery declaration](../site/instrument.js) and [proposal](../site/compare/program.js). The editor displays their source. Run `deno task compare --painters` to read it locally. Give a new painter a short lowercase name, a parent and just the rules that change. A new painter can in turn be a parent.
+`plain` is the previous gallery hand. `present` equips it with a memory called `unfinished`. `proposed` is the committed hand from Study IX with twice the time and half the places. Their names come from the [gallery declaration](../site/instrument.js) and [proposal](../site/compare/program.js). The editor displays their source. Run `deno task compare --painters` to read it locally. Give a new painter a short lowercase name, a parent and just the rules that change. A new painter can in turn be a parent.
 
 | Rule | Choices | Meaning |
 | --- | --- | --- |
 | `stroke` | `exposure`, `committed` | How a stroke meets the clock |
-| `rate` | 1 through 10 | Studio seconds per morning second |
+| `rate` | `1/2` or integers 1 through 10 | Studio seconds per morning second |
 | `places` | `all`, `1/2`, `1/3`, `1/4`, `1/6`, `1/8` | Fraction of brushes allowed to work at once, rounded up |
 | `reach` | `overlap`, `square` | Exchange nearby starting sites or keep the initial squares |
 | `room` | 0 through 40 | Oil temperature in °C |
@@ -42,12 +44,85 @@ The two names already in scope come from the [gallery declaration](../site/instr
 
 The [exposure hand](../site/studio.js) sees each new impression at the end of its interval. A stroke can be shortened to fit. This hand needs rate 1 and all places. The [committed hand](../site/studies/workshop.js) takes its looks with the impression available at the start of the interval. A brush keeps its place from service through the last contact. At rate 2 the oil ages twice as far and the hand sees the held light twice.
 
-So even at the same speed, changing hands changes **when the brush sees the light** as well as how it works. To keep the hand fixed and test one rule, try
+At half rate, a committed hand looks once at the start of each pair. At an odd cut it has already spent the look for that pair. **The Ledge Below · three clocks** gives three workshops 768 brush seconds apiece across 60 exposures. Try 59 exposures and check the allowances again. [Study IX](hours.md) uses the same clock on a larger canvas.
+
+Changing hands can change **when the brush sees the light**, how the brush moves and what it remembers. To keep the hand fixed and test one rule, try
 
 ```lisp
 (painter cool proposed (room 12))
 (compare proposed cool (on monkeys-birthday) (ask (more free-oil)))
 ```
+
+## A brush that remembers missing
+
+Try replacing the text in the editor with this.
+
+```lisp
+(instrument diary
+  (at contact) (when miss)
+  (remember aim (weighted-by distance) (scope brush))
+  (offer none) (forget never))
+(painter witness plain (tools diary))
+(compare plain witness present
+  (from plain) (on firline)
+  (require (same budget))
+  (ask (same rgb))
+  (ask (more uses)))
+```
+
+Each time a brush touches the canvas without transferring paint, `witness` remembers the colour it was trying to put there. Its motion and oil must agree with `plain`. Change `(offer none)` to `(offer mean-colour (at next-mix) (share 1/4))` and `never` to `on-load`. This gives the brush the rule used in all [three paintings](common.md#what-a-miss-leaves). The reading now has a consequence. It can change a choice of wells, whether to keep the existing charge, even the time at which a stroke becomes affordable.
+
+The [declaration](../site/instrument.js) is what the gallery runs. Preparation uses five common impressions. The instruments begin empty at the opening. Each keeps three weighted sums and a weight per brush or per room. With observation $c$ and increment $w$ it adds $wc$ to each corresponding sum and $w$ to the weight. When weight is positive a share $s$ changes the requested colour $a$ to $a+s(\mathrm{sum}/\mathrm{weight}-a)$. These are colour counts on the hand’s side of the meter. Actual paint still has to come from the [box](../site/box.js).
+
+| Clause | Choices and timing |
+| --- | --- |
+| `at contact` | Use the face and light from the latest look and the transfer receipt of the current press. |
+| `when` | `always` by default, or `miss`, `transfer`, `delivery`, `pickup`. One press can deliver and pick up. |
+| `remember` | `aim` is the intended colour at the touched site. `face` is the easel’s observation before work this look. `light` is the following hand’s integrated light. |
+| `weighted-by` | `count` by default, `distance` in mm of contact, `delivered` in nL, `elapsed` in seconds of this exposure, or `flow` in metres. Zero weight adds no reading. |
+| `scope` | `brush` by default. In `room` the next brush can use another’s reading. |
+| `offer` | Omit it or use `none` to observe. `mean-colour` requires `(at next-mix)`. Shares are 1 by default, 1/2, 1/4, 1/8 or 1/16. |
+| `forget` | `on-load` by default, `on-look`, `on-delivery`, `on-transfer` or `never`. A delivery or transfer clears before the current reading enters. |
+
+A brush can price a mixture several times and walk away. Only accepting a service counts a use and clears an `on-load` memory. Choosing to keep the current charge counts. Resuming a service that has already been paid for costs no second reading.
+
+Declare a tool before use. A painter inherits its parent’s tools. `(tools first second)` replaces them, with the second taking the result of the first as its aim. Use up to four distinct names, including at most one test card. `(tools none)` removes them all. The committed workshop has its own schedule. Start it from `plain` or `proposed`. The reader rejects an attempt to take exposure tools into it.
+
+The elapsed and flow increments are common to every eligible contact in a look. A busy look can contribute many times. A factor common to all readings cancels from their mean. To study an effect of varying flow, let the brush accumulate across looks. [Soundings](soundings.md) can supply the magnitude of net surface travel across one chosen pool face during the look. This is an explicit additional input on a parked copy. The gallery only receives its ordinary optical history. The comparison reader refuses to invent flow on a recorded strip.
+
+## Who pays for the next touch?
+
+A brush may have time, wet paint and a place to go. How tightly are these three coupled? The [exposure hand](../site/motion.js) offers the following choices. The first in each list gives the usual motion.
+
+| Rule | Choices |
+| --- | --- |
+| `balance` | `save` carries spare travel for an unfinished start. `debt` lets positive time buy an entire stroke, leaving any deficit on that brush. `load` can spend an otherwise short interval preparing a charge and lets unused time lapse. |
+| `departure` | `alone` lets one brush plan and work before the next begins. With `together` every brush gets a chance to pay for service and flight before any claims a stroke. An overtaken brush keeps its load and new position. |
+| `relay` | `none` or `target`. Offer a blocked starting site to an idle loaded neighbour. The recipient has to reach and finish the path with its own time. The sender retains any debt. |
+| `wait` | `receipt` delays the next attempt after a press. `transfer` and `visible` condition the delay on moving material or changing diffuse RGB respectively. `none` lifts the delay. Every choice preserves the contact history. |
+| `span` | Maximum path length in sites from 1 through 64, normally 6. |
+
+Try **Rose · a borrowed start**. Five brushes share a [row of 37 sites](../site/compare/rose.js). Compare sites 3 through 6 at exposures 2 and 17. On the earlier visit one brush still owes time for cyan. Its neighbour can spend 36 ms reaching and covering the four sites with the charge it already has. The amount of paint changes by about 21.62 nL across them. Their diffuse RGB stays exactly the same.
+
+At 17 the three hands make **4, 0 and 4 contacts**. What would waiting for a *visible* change have preserved? Switch to 6× to see small departures from the opening. That only changes the display. The [test](../experiments/relay.mjs) also makes the rose wait four seconds to return. All three make four contacts then. This demonstration uses a deliberately long reach and manufactured light.
+
+## A reading that takes paint away
+
+```lisp
+(instrument swab
+  (at card (site 0) (pressure 500) (where live) (view sighted))
+  (remember reading)
+  (offer mean-colour (at next-mix)))
+(painter touched plain (tools swab))
+(compare plain touched (from plain) (on pulse)
+  (ask (more card-nl)) (ask (same rgb)))
+```
+
+**One site · four test cards** crosses two decisions. Does the [clean sampler](../site/card.js) touch the live painting or a disposable copy (`fork`)? Does the hand get the resulting colour (`sighted`) or work `blind`? The observer can always read the card. A live lift can also change what a blind hand sees on the canvas.
+
+Site numbers run from zero at the bottom left, across each row. Pressure runs from 0 to 1000 in thousandths. After the oil rests, before the hand observes its first measured exposure, the sampler touches the chosen site and empties onto a fresh card primed with 5 µm of set white. Add `(every 3)` inside `at card` to repeat at exposures 1, 4, 7 and so on. A card contributes one reading to the room when sighted, including the colour of a blank card if it lifted nothing.
+
+The sampler spends 16 ms of **separate instrument time** per reading for two contacts and two flights of 1 mm each. Both contacts use the oil at the cut. We neglect drying during this procedure and the cost of making the disposable copy. With `pulse` and pressure 500, each live test removes about 0.61 nL. The inventory of a copy stays outside the parent ledger. The [card checks](../experiments/card.mjs) also cover the wet interval during which a previously indistinguishable mixture can be lifted.
 
 ## When did the room cool?
 
@@ -75,6 +150,7 @@ End with one `compare` naming two to four painters and one passage. Each gets it
 * `ask` reports the answer either way. An unmet `require` also rejects the run. Both retain the evidence.
 * `same rgb`, `same height` and `same direction` check every site at every common exposure, including the opening. The first difference gives the exposure, zero-based coordinates from the lower left and both readings. These compare diffuse RGB bytes, film thickness (reported in µm) and stroke direction bytes separately, before display lighting.
 * `same`, `more` and `less` can compare **final** totals for `budget` (available brush seconds), `contacts`, `transfers` (contacts with pickup or deposit), `misses` (contacts without a transfer), `resisted` (a subset of misses), `free-oil` (nL on the support) and `mean-height` (µm). Comparisons use unrounded values.
+* The same comparisons work for `samples` (positive-weight readings), `uses` (accepted offers), `grants` (relayed starts), `debt` (seconds still owed, summed over debtors), `probes`, `card-nl` (live removals) and `sampler-seconds`. The sampler has its own account. Equal brush budgets alone say nothing about its cost.
 * `within budget` checks **every exposure** for both members of a pair. It fails at the first exposure where either studio books at least one tick more work than its fresh allowance. The test sums work across the studio. It cannot rule out an individual brush spending earlier credit.
 
 A contact counts as a transfer if either pickup or deposit exceeds 10⁻¹⁰ of a 50 nL unit. A resisted contact has exactly zero pickup and deposit. The brush is loaded, the wet layer already meets the target, and the pressure is too low to lift it. [The adversarial sitting](sittings/credit.md) gives runnable examples of both the credit and the wet paint.
@@ -103,7 +179,9 @@ Like [Ordinary’s Parley](https://github.com/Protonk/ordinary/tree/main/parley)
 
 The [time account](../site/compare/bench.js) starts at the opening. For every exposure, **new allowance + credit in = service + flight + contact + idle + credit out**. Queueing happens outside the working places. A tick is a third of a microsecond. The exposure hand retains fractional ticks. The balance must close within one tick. Inventory rows include preparation and must balance within a millionth of a 50 nL unit for each pigment and oil.
 
-Version 2 records include the intervals and resisted contacts. The reader can replay version 1 against its original fields. It will decline a version 1 claim about the new measurements.
+Format 3 records include the expanded instruments, their activity per exposure, remaining memories, card readings and a digest of the closing state including pending workshop jobs. In `tools.instruments[].held`, each entry includes a brush number (or `null` for the room), three colour sums and the unspent weight. Divide by that weight for the remembered colour. A saved receipt requires the same format and instrument. Use its original revision for an earlier record.
+
+The [memory checks](../experiments/tools.mjs) compare passive, ordinary and active hands on all three passages. They also try to change a second studio through a shared memory. [Lean](../formal/README.md#on-the-brush) checks sampled colour offers, signed balances and the difference between sending a target and lending time. Run `sh formal/check.sh /path/to/a-pulso --painters` at the pinned revision. The proofs cover arithmetic under explicit assumptions. The parser, scheduling decisions, optical history and browser floating point still need independent examination.
 
 The [executable checks](../experiments/compare-check.mjs) compare the reader with a gallery film and a Study IX workshop at every exposure on the Ledge passage. They also reverse the comparison, copy a painter, change its ground, test rounding and reject altered readings. The language leaves the oil calculation, attention, optics and new kinds of stroke to the underlying implementations.
 

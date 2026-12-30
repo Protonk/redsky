@@ -2,7 +2,7 @@
 
 [See the paintings together](https://protonk.github.io/redsky/paintings/) · [Repeat a sitting](studio.md) · [Light from the beach](return.md)
 
-The [current comparison](cut.md#all-three-at-the-same-age) puts all three mornings under the same coastal air and light calculation. [Sit twice](cut.md#sit-twice) to see two views of the same instant.
+[What a miss leaves](#what-a-miss-leaves) compares the current hand with its predecessor. The [preceding comparison](cut.md#all-three-at-the-same-age) puts all three mornings under the same coastal air and light calculation. [Sit twice](cut.md#sit-twice) to see two views of the same instant.
 
 These stills record the first shared instrument. The [next sitting](return.md) follows light from the beach into the grove and compares all three again. [Three details at thirty seconds](bundle.md) compares two hands.
 
@@ -21,6 +21,28 @@ The earlier oil comes from the audit. The other two columns are views from [the 
 * **The Ledge Below.** The groove and the breaking water read more distinctly. There is less yellow among the plants. The birds remain quite distinct in the incoming image and begin to merge with the edge in oil.
 
 Several calculations changed on the way from the first column to the last. Those pairs cannot identify a single cause. On the next pass we can change one common quantity, hold the initial conditions fixed and make this comparison again.
+
+## What a miss leaves
+
+The [same program](../site/instrument.js) now gives each brush a little memory of colours it tried to apply without moving paint. It measures the path in contact with the canvas, even over a coat that resists it. At the next service that memory gets a quarter share in the colour the brush seeks. Paying for the service clears the memory. The actual charge can be quite different. We left the meter, weather, material law and available time alone.
+
+These are four-second [recorded passages](compare.md#where-the-comparison-begins) in Node 24. Each link runs the comparison. `plain` matched the [previous revision](https://github.com/Protonk/redsky/tree/cf01e06) at every cut in RGB, height and direction, with identical time and material totals. Both hands had 1,536 brush seconds per passage.
+
+| Passage | Transfers with plain | Transfers with present | Misses remembered | Uses at service |
+|---|---:|---:|---:|---:|
+| [Firline](https://protonk.github.io/redsky/compare/#%28compare%20plain%20present%20%28from%20plain%29%20%28on%20firline%29%20%28require%20%28same%20budget%29%29%20%28ask%20%28same%20rgb%29%29%29) | 10,099 | 10,251 | 4,861 | 4,395 |
+| [Monkey’s birthday](https://protonk.github.io/redsky/compare/#%28compare%20plain%20present%20%28from%20plain%29%20%28on%20monkeys-birthday%29%20%28require%20%28same%20budget%29%29%20%28ask%20%28same%20rgb%29%29%29) | 14,904 | 14,967 | 3,444 | 2,930 |
+| [The Ledge Below](https://protonk.github.io/redsky/compare/#%28compare%20plain%20present%20%28from%20plain%29%20%28on%20the-ledge%29%20%28require%20%28same%20budget%29%29%20%28ask%20%28same%20rgb%29%29%29) | 16,349 | 16,718 | 5,299 | 4,652 |
+
+Several misses can supply one mixture. A brush can also finish with an unspent memory. In each passage the first difference in diffuse colour came on exposure two.
+
+We also watched the full frames under the same light in Playwright WebKit at 864 × 576. From one prepared studio we gave the plain, quarter-share and full-share hands identical impressions. At twelve seconds the quarter changed small openings and edges. I could still follow the same major shapes.
+
+* **Firline** loses a pin of warm light between the lower trunks. A little more light comes through farther along the point.
+* **Monkey’s birthday** has a smaller opening by the nearer fork and a clearer patch of blue in the farther one.
+* **The Ledge Below** loses a clean white notch where the cliff meets the water. The underside of the small offshore rock breaks into more distinct ochre marks. I could still follow the stone through the pool.
+
+These are observations at one instant. With a full share I found myself tracking detached flecks beyond the point, over the reef and above the line of birds. I chose a quarter for all three. Try **Firline · a missed colour** in the editor and change the passage to compare all three strengths.
 
 ## What a shared response protects
 
@@ -54,7 +76,7 @@ One shadow map follows the clearance of the eye over nearby ground. Another cove
 
 ### Oil
 
-[Instrument 9](../site/instrument.js) gives every public host B, the following hand with [Bundle bearings](thread.md#two-hands), overlapping brush territories, 171 wells, the oil film at 19 °C and 5 µm of set flake white with binder. A site occupies 1 mm². There are 384 along the long side, equivalent to 2.5 pixels per site at 960 pixels. The display can have more pixels without buying more paint. Rotation starts a new canvas at the current time.
+[Instrument 10](../site/instrument.js) gives every public host B, the following hand with [Bundle bearings](thread.md#two-hands), overlapping brush territories, 171 wells, the oil film at 19 °C and 5 µm of set flake white with binder. A site occupies 1 mm². There are 384 along the long side, equivalent to 2.5 pixels per site at 960 pixels. The display can have more pixels without buying more paint. Rotation starts a new canvas at the current time.
 
 Only the linear image, its dimensions, paint interval and preparation stage cross the easel. A second reading of the same linear image can turn a stroke. That angle governs the path through the oil. A site that receives paint keeps the angle of the depositing stroke for display. [Compare the three paintings in light, Point and Bundle](thread.md#a-minute-at-each-seat). The meter measures the geometric mean luminance M with a small floor and uses exposure `0.20 × (M / 0.001)^0.25 / M`. Four stops of input difference retain one stop before tone mapping. Adaptation is instant. The [preparation](../site/studio.js) includes rests of 344, 182 and 78 paint seconds. The oil’s drying, pickup, return and burial proceed through the same code everywhere. Old bookmarks are rejected. Historical brushes and clocks are explicit study choices. The original Clearing crop retains its [earlier source](https://github.com/Protonk/redsky/tree/19e4767) for pixel verification.
 
@@ -66,6 +88,10 @@ The [Pages workflow](../.github/workflows/pages.yml) requires the numerical and 
 deno task style
 node experiments/boundaries.mjs
 node experiments/shared.mjs
+node experiments/compare-check.mjs
+node experiments/tools.mjs
+node experiments/card.mjs
+node experiments/relay.mjs
 node experiments/inshore.mjs --long
 node experiments/pages.mjs
 node experiments/veil.cjs
