@@ -17,9 +17,16 @@ for (const profile of Object.keys(profiles)) {
   const held = fork(w);
   held.rates.weather = 0;
   const before = w.pool?.inspect().volume;
+  // The fifth mode in Study II is an intervention. Even with a moving
+  // shore, wind stress and pressure only excite the two gallery modes.
+  const twoModes = () => {
+    for (const q of [w.pool.qx, w.pool.qz]) assert.ok(q.every((v) => v === 0), profile);
+  };
+  if (w.pool) twoModes();
   for (let i = 0; i < 18; i++) {
     held.exposure();
     w.exposure();
+    if (w.pool) twoModes();
   }
   assert.deepEqual(held.local.record(), original);
   assert.deepEqual(held.local.volume(), air);

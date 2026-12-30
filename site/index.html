@@ -63,20 +63,23 @@
     <section id="lean">
       <h2>4. Lean</h2>
       <p>Part of the motion of the tide pool comes from a solution of the Navier–Stokes equations studied in <a href="https://protonk.github.io/a-pulso/"><i>A pulso</i></a>.</p>
-      <p>Two columns of water can agree in their layer averages and kinetic energy and still deliver different amounts of water to a neighbouring cell.</p>
-      <p>Here is a special case in Lean. Hold the other flows fixed and measure the rise in units that give the current a weight of one.</p>
+      <p>In <a href="./studies/column.html">Study II</a> two columns agree in their layer averages and kinetic energy. Let them flow for a moment and they deliver different amounts of water to a neighbouring cell.</p>
+      <p>The pools in the three paintings use the first and third modes of motion. The study trades some of the third mode for a fifth, which decays faster. In the paintings the fifth mode starts at zero and stays there.</p>
+      <p>Here is the comparison in Lean. Hold the other flows fixed and measure the rise in units that give the current a weight of one.</p>
       <pre><code>example (a b t : ℝ)
     (hb : b ≠ 0) (ht : 0 &lt; t) :
-    let rise := fun u =>
-      let v :=
-        PeriodicIVP.flow.value u t
-      (Column.measure v).1
-    rise (adjusted a b (reflect b)) ≠
-      rise (Column.profile a b) := by
-  simpa using
-    (hidden a b 1 1 0 t hb
-      one_pos one_pos ht).2.2</code></pre>
-      <p>The <a href="https://github.com/Protonk/redsky/blob/main/formal/Face.lean">proof</a> concerns one mixing step. Whether the difference survives refraction and leaves a mark in paint is a question for the <a href="./studies/#water">water study</a>.</p>
+    let u := adjusted a b (reflect b)
+    let v := Column.profile a b
+    let rise := fun w =>
+      let z := PeriodicIVP.flow.value w t
+      (Column.measure z).1
+    Column.measure u = Column.measure v ∧
+    square u = square v ∧
+    rise u ≠ rise v := by
+  simpa [Column.moments] using
+    hidden a b 1 1 0 t hb
+      one_pos one_pos ht</code></pre>
+      <p>The <a href="https://github.com/Protonk/redsky/blob/main/formal/Face.lean">proof</a> concerns one mixing step. Whether the difference survives refraction and leaves a mark in paint is a further question.</p>
     </section>
   </article>
 </main>
