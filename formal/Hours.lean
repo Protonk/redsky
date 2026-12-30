@@ -68,4 +68,22 @@ theorem diagonal :
     30 * 1536 = (46080 : Nat) ∧ 60 * 768 = (46080 : Nat) ∧ 120 * 384 = (46080 : Nat) := by
   decide
 
+/-- Give the painter r looks in the time of one, with one place per
+group of r brushes. A partial group still gets a whole place. -/
+def allowance (n r : Nat) := r * ((n + (r - 1)) / r)
+
+theorem allowance_bounds (n r : Nat) (hr : 0 < r) :
+    n ≤ allowance n r ∧ allowance n r < n + r := by
+  unfold allowance
+  have := Nat.div_add_mod (n + (r - 1)) r
+  have := Nat.mod_lt (n + (r - 1)) hr
+  omega
+
+theorem same_budget (n r : Nat) (hr : 0 < r) : allowance n r = n ↔ r ∣ n := by
+  constructor
+  · exact fun h => ⟨_, h.symm⟩
+  · rintro ⟨m, rfl⟩
+    unfold allowance
+    rw [Nat.mul_add_div hr, Nat.div_eq_of_lt (show r - 1 < r by omega), Nat.add_zero]
+
 end RedSky.Hours

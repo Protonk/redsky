@@ -6,6 +6,8 @@
 
 [Soundings](soundings.md) lets you watch a private continuation, omit a wind impulse or follow a measure of wet paint. Escape returns you to the original morning.
 
+[Compare painters](https://protonk.github.io/redsky/compare/) gives several hands one recording. [Describe a new painter](compare.md) by changing a rule, then ask what it did with its time and oil.
+
 Add `?pair` to a painting for [two seats](cut.md#sit-twice) in one world. Use `?pair&raw` for both incoming images. The diagnostic pair has its own `?pair&dev&paused` mode. Each `redsky.advance()` there takes one exposure on both films. Use the single view for soundings and the [air readings](cut.md).
 
 ## Profiles

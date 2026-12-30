@@ -1,0 +1,74 @@
+# Compare painters
+
+[Open the editor](https://protonk.github.io/redsky/compare/) · [Example file](compare.lisp) · [The division of the hours](hours.md)
+
+Give the proposed painter the same clock and working places as the gallery. What changes when a brush can finish a stroke across the next change of light?
+
+```lisp
+(painter once proposed (rate 1) (places all))
+(compare once present proposed
+  (on the-ledge)
+  (require (same budget))
+  (ask (same rgb))
+  (ask (more transfers)))
+```
+
+Press **Compare**. Slide back to the opening. Switch names to put the films in the same place. The readings cover the whole run. Shorten it with `(on the-ledge 15)` to ask about the first second alone.
+
+The first name is the reference. Here we ask whether each of the other two moves paint more often than `once`. On my first run all three had 1,536 brush seconds. I counted 15,396 contacts with transfer for `once`, 16,349 for `present` and 21,023 for `proposed`. Both alternatives passed that question. A brush can touch the same site many times.
+
+## Describe a painter
+
+The two names already in scope come from the [gallery declaration](../site/instrument.js) and [proposal](../site/compare/program.js). The editor displays their source. Run `deno task compare --painters` to read it locally. Give a new painter a short lowercase name, a parent and just the rules that change. A new painter can in turn be a parent.
+
+| Rule | Choices | Meaning |
+| --- | --- | --- |
+| `stroke` | `exposure`, `committed` | How a stroke meets the clock |
+| `rate` | 1 through 10 | Studio seconds per morning second |
+| `places` | `all`, `1/2`, `1/3`, `1/4`, `1/6`, `1/8` | Fraction of brushes allowed to work at once, rounded up |
+| `reach` | `overlap`, `square` | Exchange nearby starting sites or keep the initial squares |
+| `room` | 0 through 40 | Oil temperature in °C |
+| `ground` | 0 through 50 | Set white in µm |
+
+The [exposure hand](../site/studio.js) sees each new impression at the end of its interval. A stroke can be shortened to fit. This hand needs rate 1 and all places. The [committed hand](../site/studies/workshop.js) takes its looks with the impression available at the start of the interval. A brush keeps its place from service through the last contact. At rate 2 the oil ages twice as far and the hand sees the held light twice.
+
+So even at the same speed, changing hands changes **when the brush sees the light** as well as how it works. To keep the hand fixed and test one rule, try
+
+```lisp
+(painter cool proposed (room 12))
+(compare proposed cool (on monkeys-birthday) (ask (more free-oil)))
+```
+
+## Read a comparison
+
+End with one `compare` naming two to four painters and one passage. Each gets its own film, brushes and paint box. Five preparatory impressions precede the opening. A change to ground, reach or room can already show up there.
+
+* `ask` reports the answer either way. An unmet `require` also rejects the run. Both retain the evidence.
+* `same rgb`, `same height` and `same direction` check every site at every common exposure, including the opening. The first difference gives the exposure, zero-based coordinates from the lower left and both readings. These compare diffuse RGB bytes, film thickness (reported in µm) and stroke direction bytes separately, before display lighting.
+* `same`, `more` and `less` can compare **final** totals for `budget` (available brush seconds), `contacts`, `transfers` (contacts with pickup or deposit), `free-oil` (nL on the support) and `mean-height` (µm). Comparisons use unrounded values.
+
+Try `(compare present proposed (on pulse) (ask (same budget)) (require (same rgb)) (ask (same free-oil)))`. The light at one site goes from green to black to green. The colours agree throughout while the oil differs. Half a working place rounds up to one. [Lean](../formal/Hours.lean) shows exactly when multiplying time by an integer and dividing places by it preserves the allowance.
+
+## Keep a reading
+
+A link carries the program and uses the current rules. **Accounts at the end** lets you save the program with its readings. **Check a saved comparison** reruns it locally. From the repository root, with Deno 2 or by substituting `node experiments/compare.mjs` on Node 24, run
+
+```sh
+deno task compare docs/compare.lisp
+deno task compare --json docs/compare.lisp > /tmp/once.json
+deno task compare --verify /tmp/once.json
+```
+
+The reader also takes quoted program text or `-` for standard input. Exit 0 accepts the comparison, 1 rejects a requirement and 2 indicates invalid input or a failed replay. After the saved file, `--verify` accepts a second program to change an `ask` into a `require` on identical evidence.
+
+Like [Ordinary’s Parley](https://github.com/Protonk/ordinary/tree/main/parley), the language reads forms as data. It accepts no host code. Here verification means exact replay with the same interpreter. The record includes expanded rules, the digest of the input used, time and material accounts, differences and separate final film digests. Keep the runtime and revision with an important reading. On one Ledge replay Node 24 and Deno 2 agreed on final colour and height but disagreed on the direction of one site at (133, 24).
+
+## Where the comparison begins
+
+`firline`, `monkeys-birthday` and `the-ledge` each supply four seconds at 15 Hz. These are 192 × 128 passages of [recorded brush impressions](hours.md#repeat), after metering and direction sampling. The painter receives RGB and an angle. It paints the passage afresh on a smaller support. Cropping changes the territories and which brushes can arrive from outside. The full painting remains a separate test.
+
+[Extraction](../experiments/passages.mjs) checks each full recording against its Study IX digest before taking the [windows](../site/compare/light.js). To remake them, run `node experiments/passages.mjs "$d/recording"` after the recording step. The reader checks the decoded bytes.
+
+The [time account](../site/compare/bench.js) starts at the opening. Available time covers service, flight, contact, idle time and any credit reserved to start a stroke. Queueing happens outside the working places. A tick is a third of a microsecond. The exposure hand retains fractional ticks. The balance must close within one tick. Inventory rows include preparation and must balance within a millionth of a 50 nL unit for each pigment and oil.
+
+The [executable checks](../experiments/compare-check.mjs) compare the reader with a gallery film and a Study IX workshop at every exposure on the Ledge passage. They also reverse the comparison, copy a painter, change its ground, test rounding and reject altered readings. The language leaves the oil calculation, attention, optics and new kinds of stroke to the underlying implementations.
