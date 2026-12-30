@@ -36,7 +36,7 @@ We also [exchanged parts of the two studios](../experiments/exchange.mjs) at the
 
 * The **canvas** carries its support, wet paint, set layers, free oil and local history.
 * The **kit** carries the paint on the brushes and in the box, including the state of the wells.
-* The **hand** brings its past observations, attention, position and travel credit.
+* The **hand** brings its past observations, attention, position and travel credit. With instrument 10 it also brings each brush’s memory of missed strokes.
 
 For each change we compared the four pairs agreeing on the other two choices. These RMS values pool the squared differences over those four pairs. Interactions can enter several columns. The last column is the separate drying experiment with two copies of the ordinary history.
 

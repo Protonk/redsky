@@ -90,12 +90,14 @@ jobs:
       - run: node experiments/afterimage.mjs
       - run: node experiments/absence.mjs
       - run: node experiments/shelf.mjs
-      - run: node experiments/yield-window.mjs
+      - run: node experiments/card.mjs
       - run: node experiments/contact.mjs
       - run: node experiments/exchange.mjs
       - run: node experiments/attention.mjs
       - run: node experiments/hours.mjs
       - run: node experiments/compare-check.mjs
+      - run: node experiments/tools.mjs
+      - run: node experiments/relay.mjs
       - run: node experiments/column.mjs
       - run: node experiments/work.mjs
       - run: node experiments/direction.mjs

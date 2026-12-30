@@ -1,19 +1,39 @@
-import { forms, natural, painter } from './forms.js';
-import { present } from '../instrument.js';
+import { declarations, forms, natural } from './forms.js';
+import { presentSource } from '../instrument.js';
+export const proposal = '(painter proposed plain (stroke committed) (rate 2) (places 1/2))';
+const library = declarations(forms(presentSource + '\n' + proposal));
+function read(list) {
+  return declarations(list, new Map(library.painters), new Map(library.instruments)).painters;
+}
+export function compilePainter(text) {
+  const list = forms(text), last = list.at(-1);
+  if (last?.[0] !== 'painter') throw Error('End with a painter declaration');
+  return read(list).get(last[1]);
+}
 
-export const proposal = '(painter proposed present (stroke committed) (rate 2) (places 1/2))';
-const library = new Map([[present.name, present]]);
-painter(forms(proposal)[0], library);
-
-const scalar = ['budget', 'contacts', 'transfers', 'misses', 'resisted', 'free-oil', 'mean-height'];
+const scalar = [
+  'budget',
+  'contacts',
+  'transfers',
+  'misses',
+  'resisted',
+  'free-oil',
+  'mean-height',
+  'samples',
+  'uses',
+  'probes',
+  'grants',
+  'card-nl',
+  'sampler-seconds',
+  'debt',
+];
 
 // The first painter is the reference. Every arm receives the same
 // recording and observation dates. Only "from" shares the prepared state.
 export function compile(text) {
   const list = forms(text), last = list.pop();
   if (last?.[0] !== 'compare') throw Error('End with (compare present proposed (on …))');
-  const names = new Map(library);
-  for (const form of list) painter(form, names);
+  const names = read(list);
   const group = [], checks = [];
   let source, through, from;
   for (const part of last.slice(1)) {
@@ -62,6 +82,9 @@ export function compile(text) {
         }
       }
     }
+  }
+  for (const p of group) {
+    if (p.tools.some((t) => t.weight === 'flow')) throw Error('Flow needs a Sounding with a pool face');
   }
   return { group, source, through, checks, from };
 }

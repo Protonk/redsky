@@ -4,7 +4,7 @@ import { instrument } from '../site/instrument.js';
 import { oil, stride } from '../site/paint.js';
 import { paintStep } from '../site/simulation.js';
 import { fork } from '../site/soundings/state.js';
-import { Studio } from '../site/studio.js';
+import { makeFilm, Studio } from '../site/studio.js';
 
 // Two brushes, a primed ground and moving bands of colour. The first five
 // impressions are preparatory. Both heads have travel credit at departure.
@@ -16,7 +16,7 @@ const light = (t) =>
   );
 function prepare(mode) {
   const { studioTemperature, reach, hand, prime } = instrument;
-  const s = new Studio(w, h, mode, undefined, studioTemperature, reach, hand, prime);
+  const s = makeFilm(w, h, mode, undefined, hand, studioTemperature, reach, prime);
   for (let t = 0; t < 16; t++) s.apply(light(t), paintStep, t < 5 ? t : -1);
   return s;
 }

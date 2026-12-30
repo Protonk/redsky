@@ -71,8 +71,8 @@ export class Following extends Attention {
       }
     }
   }
-  work(head, brush, easel, now, dt, first, preparing) {
-    if (!preparing) this.prefer(head);
-    super.work(head, brush, easel, now, dt, first, preparing);
+  work(head, brush, easel, now, dt, first, preparing, rule) {
+    if (!preparing && rule?.departure !== 'together') this.prefer(head);
+    return super.work(head, brush, easel, now, dt, first, preparing, rule);
   }
 }

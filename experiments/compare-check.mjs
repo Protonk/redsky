@@ -181,15 +181,13 @@ const saved = cli(0, ['--json', pulse]);
 assert.deepEqual(JSON.parse(saved), tiny);
 const verifyArgs = ['--verify', '-'];
 const legacy = structuredClone(tiny);
-legacy.evidence.format = 1;
-for (const r of legacy.evidence.reports) {
-  delete r.intervals;
-  delete r.totals.misses;
-  delete r.totals.resisted;
+for (const format of [1, 2]) {
+  legacy.evidence.format = format;
+  cli(2, verifyArgs, JSON.stringify(legacy, null, 2));
 }
-cli(0, verifyArgs, JSON.stringify(legacy, null, 2));
-legacy.evidence.reports[0].totals.contacts++;
-cli(2, verifyArgs, JSON.stringify(legacy, null, 2));
+const other = structuredClone(tiny);
+other.evidence.reports[0].closing = 'x';
+assert.throws(() => verify(other, tiny), /closing studio/);
 cli(2, verifyArgs, 'null');
 cli(0, verifyArgs, saved);
 cli(1, [...verifyArgs, strict.text], saved);

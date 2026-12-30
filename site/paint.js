@@ -71,6 +71,7 @@ export class Film {
     this.time = 0;
   }
   clear() {
+    delete this.card;
     for (
       const a of [
         this.mass,
@@ -234,7 +235,7 @@ export class Film {
     const yieldPoint = .08 + .58 * (1 - oiliness);
     return h * clamp((pressure - yieldPoint) / (1 - yieldPoint)) * (.18 + .82 * oiliness);
   }
-  contact(i, angle, pressure, amount, travel = 1) {
+  contact(i, angle, pressure, amount, travel = 1, tools) {
     if (
       !Number.isInteger(i) || i < 0 || i >= this.n || !Number.isFinite(amount) || amount < 0 ||
       !Number.isFinite(pressure) || pressure < 0 || pressure > 1 || !(travel > 0 && Number.isFinite(travel))
@@ -243,6 +244,7 @@ export class Film {
     const take = Math.max(0, Math.min(this.movable(i, pressure), capacity - this.loaded + give));
     const transferred = give > 1e-10 || take > 1e-10;
     if (this.observe) this.observe(i, give, take, pressure, transferred);
+    tools?.contact(i, transferred, give, take, travel);
     this.contacts++;
     this.distance += travel;
     if (!(give || take)) return false;
@@ -291,7 +293,8 @@ export class Film {
         added = this.supplied[j],
         cup = this.cup[j],
         stock = this.stock[j],
-        brush = this.load[j];
+        brush = this.load[j],
+        card = this.card?.[j] ?? 0;
       return {
         name,
         initial,
@@ -302,7 +305,8 @@ export class Film {
         brush,
         cup,
         stock,
-        error: initial + added - deposited - cup - stock - brush,
+        ...(this.card ? { card } : {}),
+        error: initial + added - deposited - cup - stock - brush - card,
       };
     });
     return {

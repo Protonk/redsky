@@ -66,7 +66,7 @@ export class Attention {
   }
   // The timed study reserves a whole path. The public hand can truncate
   // the very same path at the end of an exposure.
-  trace(i, budget) {
+  trace(i, budget, reserve = true) {
     const { aim, path, visited, score, w, h } = this;
     const p = i * 4, angle = aim[p + 3], x0 = i % w, y0 = Math.floor(i / w);
     const theta = Math.PI * (angle / 255 - .5), dx = Math.cos(theta), dy = Math.sin(theta);
@@ -81,8 +81,11 @@ export class Attention {
       if (cost > budget) break;
       budget -= cost;
       distance += cost;
-      path[length++] = j;
-      visited[j] = 1;
+      if (reserve) {
+        path[length] = j;
+        visited[j] = 1;
+      }
+      length++;
       last = j;
     }
     return { length, distance, last };
@@ -110,46 +113,95 @@ export class Attention {
     this.waitUntil[j] = now +
       (moved ? .55 + 5 / (1 + weight / 40) : .5 + this.strength[j] ** 2) * hesitation;
   }
-  work(head, brush, easel, now, dt, first, preparing) {
-    const { aim, path, visited, score, w } = this;
+  travel(head, i) {
+    const { w } = this;
+    return Math.hypot(i % w - head.end % w, Math.floor(i / w) - Math.floor(head.end / w));
+  }
+  service(head, brush, i) {
+    if (head.ready) return 0;
+    const p = 4 * i;
+    return brush.plan(head, this.aim[p], this.aim[p + 1], this.aim[p + 2]);
+  }
+  // An early load enters these very hairs. Even when the destination
+  // changes, the next contact resumes the paid service exactly once.
+  charge(head, brush, service, target, length) {
+    brush.begin(head, target * length * 1.1 + .15);
+    brush.mixTime += service;
+  }
+  stroke(head, brush, easel, now, i, options) {
+    const { air, service, limit = Infinity, first, preparing, wait, reuse } = options;
+    const { aim, path, score, w } = this;
+    const angle = aim[4 * i + 3];
+    const { length, distance, last } = this.trace(i, limit);
+    const { pressure, target } = this.touch(i, first);
+    if (head.ready) {
+      brush.resume(head);
+      head.ready = false;
+    } else if (reuse) brush.lift(head);
+    else this.charge(head, brush, service, target, length);
+    let prev = i;
+    for (let l = 0; l < length; l++) {
+      const j = path[l], q = j * 4;
+      const cost = l && j % w !== prev % w && Math.floor(j / w) !== Math.floor(prev / w) ? Math.SQRT2 : 1;
+      const moved = brush.press(j, angle, pressure, target, cost);
+      this.receipt(j, now, moved, easel, aim, q, score[j]);
+      // Only the delay changes. Keep the last attempt and the true
+      // transfer receipt even if the new coat has the same diffuse RGB.
+      if (
+        wait === 'none' || (wait === 'transfer' && !moved) ||
+        (wait === 'visible' && !gap(brush.f.color, q, easel.face, q))
+      ) this.waitUntil[j] = now;
+      prev = j;
+    }
+    brush.end(head);
+    brush.flight(air);
+    head.end = last;
+    const cost = (air + service * speed + distance) / speed;
+    if (preparing) head.preparation += cost;
+    else head.spent += cost;
+    return distance;
+  }
+  work(head, brush, easel, now, dt, first, preparing, rule) {
+    const { visited, score } = this;
     const { sites } = head;
+    const debt = rule?.balance === 'debt';
     let budget = first ? Infinity : head.credit + dt * speed;
     head.credit = 0;
-    // Each territory scans in its own deterministic order. Only a pending
-    // stroke gets to carry unused travel time to the next exposure.
+    // In the ordinary hand only a pending start carries time forward.
+    // With debt, any positive balance buys a whole stroke. Round-off
+    // smaller than a billionth of a millimetre never starts one.
     for (let z = 0; z < sites.length; z++) {
       const i = sites[head.cursor];
       head.cursor = (head.cursor + 1) % sites.length;
       if (visited[i] || !score[i]) continue;
-      const p = i * 4, angle = aim[p + 3], x0 = i % w, y0 = Math.floor(i / w);
-      const air = Math.hypot(x0 - head.end % w, y0 - Math.floor(head.end / w));
-      const service = brush.plan(head, aim[p], aim[p + 1], aim[p + 2]);
+      const air = this.travel(head, i);
+      const blocked = debt && budget <= 1e-9;
+      const service = blocked ? 0 : this.service(head, brush, i);
       const overhead = air + service * speed;
-      if (budget < overhead + 1) {
+      if (blocked || (!debt && budget < overhead + 1)) {
         head.cursor = (head.cursor + sites.length - 1) % sites.length;
-        head.credit = budget;
-        break;
+        if (rule?.balance === 'load') {
+          if (!head.ready && service * speed <= budget) {
+            this.charge(head, brush, service, this.touch(i, first).target, 1);
+            brush.end(head);
+            head.spent += service;
+            head.ready = true;
+          }
+        } else head.credit = debt ? Math.min(0, budget) : budget;
+        return i;
       }
       budget -= overhead;
-      const { length, distance, last } = this.trace(i, budget);
-      budget -= distance;
-      const { pressure, target } = this.touch(i, first);
-      brush.begin(head, target * length * 1.1 + .15);
-      brush.mixTime += service;
-      let prev = i;
-      for (let l = 0; l < length; l++) {
-        const j = path[l], q = j * 4;
-        const cost = l && j % w !== prev % w && Math.floor(j / w) !== Math.floor(prev / w) ? Math.SQRT2 : 1;
-        const moved = brush.press(j, angle, pressure, target, cost);
-        this.receipt(j, now, moved, easel, aim, q, score[j]);
-        prev = j;
-      }
-      brush.end(head);
-      brush.flight(air);
-      head.end = last;
-      const cost = (overhead + distance) / speed;
-      if (preparing) head.preparation += cost;
-      else head.spent += cost;
+      budget -= this.stroke(head, brush, easel, now, i, {
+        air,
+        service,
+        limit: debt ? Infinity : budget,
+        first,
+        preparing,
+        wait: rule?.wait,
+      });
     }
+    // A lull repays debt even if no site was wanted.
+    if (debt) head.credit = Math.min(0, budget);
+    return -1;
   }
 }

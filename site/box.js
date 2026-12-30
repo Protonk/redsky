@@ -3,6 +3,8 @@ import { reflectance } from './palette.js';
 import { capacity, oil, stride } from './paint.js';
 import { request } from './relief.js';
 
+export const liftSeconds = .008;
+
 // Fixed piles cut with white before looking. Complementary pairs give several greys.
 const piles = [
   [0, 1],
@@ -144,6 +146,7 @@ export class Brushes {
     this.trial = new Float64Array(stride);
     this.blends = 0;
     for (const head of f.heads) {
+      delete head.ready;
       head.mass = new Float64Array(stride);
       head.free = head.volume = 0;
       head.well = this.box.wells[0];
@@ -151,13 +154,14 @@ export class Brushes {
   }
   // Inspect the charge optically. Decide on service before spending travel time.
   plan(head, r, g, b) {
+    if (this.tools) [r, g, b] = this.tools.plan(head, r, g, b);
     this.loadWell = null;
     this.tint = null;
     this.returnWell = null;
     if (head.volume > 1e-9) {
       swatch(head.mass, 0, this.rgb);
       const d = distance(this.rgb, r, g, b);
-      if (head.volume > .31 && d < 310) return .008;
+      if (head.volume > .31 && d < 310) return liftSeconds;
       if (d > 1200) this.returnWell = this.box.nearest(...this.rgb) || head.well;
     }
     this.loadWell = this.box.nearest(r, g, b);
@@ -201,12 +205,22 @@ export class Brushes {
     }
   }
   resume(head) {
+    if (this.tools) this.tools.current = head.number;
     const f = this.f;
     f.load = head.mass;
     f.loaded = head.volume;
     f.loadFree = head.free;
   }
+  // A relay can start with the charge on the brush. Pay a lift without
+  // planning a mixture or consuming a reading meant for the next mix.
+  lift(head) {
+    this.resume(head);
+    this.f.strokes++;
+    this.continued++;
+    this.mixTime += liftSeconds;
+  }
   begin(head, volume) {
+    this.tools?.load(head);
     const f = this.f;
     this.resume(head);
     f.strokes++;
@@ -231,7 +245,7 @@ export class Brushes {
     // Yield and capacity are physical responses local to this contact.
     const lift = f.movable(i, pressure);
     const give = Math.max(0, request(f, i, target, this.relief) + lift);
-    const moved = f.contact(i, angle, pressure, give, cost);
+    const moved = f.contact(i, angle, pressure, give, cost, this.tools);
     if (!moved) this.failed++;
     return moved;
   }

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { closeSync, fstatSync, openSync, readFileSync, readSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { Studio } from '../site/studio.js';
+import { makeFilm } from '../site/studio.js';
 import { contactGrid, instrument } from '../site/instrument.js';
 import { fork } from '../site/soundings/state.js';
 import { paintStep } from '../site/simulation.js';
@@ -43,7 +43,7 @@ export function tape(directory) {
     }
   }
   function prepare() {
-    const a = new Studio(...grid, s.mode, s.budget, s.studioTemperature, s.reach, s.hand, s.prime);
+    const a = makeFilm(...grid, s.mode, s.budget, s.hand, s.studioTemperature, s.reach, s.prime);
     play('prep', (v, f) => a.apply(v, paintStep, f - 1));
     const b = fork(a);
     play('ordinary', (v) => a.apply(v, paintStep));

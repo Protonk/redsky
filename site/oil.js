@@ -59,8 +59,8 @@ export class Oil extends Film {
       (.5 + .5 * Math.sqrt(h)) * (.64 + binder / h);
     this.rate[i] = 1 / Math.max(1, time);
   }
-  contact(i, angle, pressure, amount, travel = 1) {
-    const changed = super.contact(i, angle, pressure, amount, travel);
+  contact(i, angle, pressure, amount, travel = 1, tools) {
+    const changed = super.contact(i, angle, pressure, amount, travel, tools);
     if (changed) this.lastMove[i] = this.time;
     return changed;
   }

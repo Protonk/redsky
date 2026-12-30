@@ -121,13 +121,13 @@ export async function compare(text, read, observe) {
       height: await digest(height),
       direction: await digest(direction),
     };
-    reports.push({ ...arm.account(), film: hashes });
+    reports.push({ ...arm.account(), film: hashes, closing: await studioDigest(arm.studio) });
   }
   for (const [i, pair] of pairs.entries()) {
     pair.answers = checks.map((q) => answer(q, reports[0], reports[i + 1], pair.first));
   }
   const evidence = {
-    format: 2,
+    format: 3,
     instrument: instrument.version,
     second,
     interval,
@@ -153,26 +153,13 @@ export function readReceipt(raw) {
 export function verify(prior, run) {
   if (JSON.stringify(prior) === JSON.stringify(run)) return;
   const before = prior.evidence, after = run.evidence;
-  // Version 1 recorded totals. Compare every field it could have recorded
-  // and refuse a purported v1 claim about the new interval or contact readings.
-  if (before?.format === 1 && after.format === 2) {
-    const old = compile(run.text).checks.every(({ relation, field }) =>
-      relation !== 'within' && field !== 'misses' && field !== 'resisted'
-    );
-    if (!old) throw Error('This question requires a version 2 record');
-    const copy = structuredClone(run);
-    copy.evidence.format = 1;
-    for (const r of copy.evidence.reports) {
-      delete r.intervals;
-      delete r.totals.misses;
-      delete r.totals.resisted;
-    }
-    return verify(prior, copy);
+  if (before?.format !== after.format || before.instrument !== after.instrument) {
+    throw Error('Different receipt or instrument version. Replay at the revision that made this record.');
   }
   function checkRule(saved, current) {
     if (!saved || !current) throw Error('Replay differs in the choice of painters');
     for (const key of Object.keys(current)) {
-      if (saved[key] !== current[key]) {
+      if (JSON.stringify(saved[key]) !== JSON.stringify(current[key])) {
         throw Error(
           'Replay differs in ' + current.name + ' · ' + key + ' ' + saved[key] + ' → ' + current[key],
         );
@@ -192,6 +179,9 @@ export function verify(prior, run) {
       if (prior.evidence?.reports?.[i]?.film?.[field] !== report.film[field]) {
         throw Error('Replay differs in ' + report.rule.name + ' · ' + field);
       }
+    }
+    if (before.reports[i].closing !== report.closing) {
+      throw Error('Replay differs in the closing studio of ' + report.rule.name);
     }
   }
   throw Error('Replay differs in the program, input, accounts or verdicts');

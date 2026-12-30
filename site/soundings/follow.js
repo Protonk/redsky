@@ -31,7 +31,7 @@ function places(where, w, asOf) {
 // constituent. In particular, a dip uses the well *after* any refill.
 // No new constituent, binder demand, colour or decision enters the film.
 function tag(source, i, j, initial, w, journal) {
-  const at = { mobile: new Map(), set: new Map(), brush: new Map(), well: new Map() };
+  const at = { mobile: new Map(), set: new Map(), brush: new Map(), well: new Map(), card: new Map() };
   if (initial) at[source].set(i, initial);
   function set(map, key, n) {
     if (n) map.set(key, n);
@@ -57,17 +57,17 @@ function tag(source, i, j, initial, w, journal) {
       set(at[from], a, u * (1 - f) + back);
       set(at[to], b, v * (1 - g) + out);
     }
-    const site = to === 'mobile' || to === 'set' ? { x: b % w, y: Math.floor(b / w) } : {};
+    const site = kind === 'card' ? a : to === 'mobile' || to === 'set' ? b : null;
     journal.add({
       kind,
       ...date(),
-      stroke: kind === 'set' ? null : film.strokes,
+      stroke: kind === 'set' || kind === 'card' ? null : film.strokes,
       oilSeconds: film.time,
       from,
       fromId: a,
       to,
       toId: b,
-      ...site,
+      ...(site === null ? {} : { x: site % w, y: Math.floor(site / w) }),
       outNL: out,
       backNL: back,
     });
@@ -77,7 +77,7 @@ function tag(source, i, j, initial, w, journal) {
   let asOf, maxExcessNL = 0, worst = null;
   function check(film, date) {
     asOf = date;
-    const fields = { mobile: film.mass, set: film.setMass, well: film.tray };
+    const fields = { mobile: film.mass, set: film.setMass, well: film.tray, card: film.card };
     for (const [place, map] of Object.entries(at)) {
       for (const [id, nL] of map) {
         const actualNL = place === 'brush' ? amount(film.heads[id].mass, 0, j) : amount(fields[place], id, j);
@@ -148,6 +148,7 @@ export function followers(state, listen, date, ready) {
       heads = new Map(f.heads.map((head, id) => [head.mass, id]));
       f.transfers = {
         contact: (cell, out, back) => transfer('contact', 'brush', brush(), 'mobile', cell, out, back),
+        card: (cell, share) => transfer('card', 'mobile', cell, 'card', 0, share),
         set: (cell) => transfer('set', 'mobile', cell, 'set', cell, 1),
         draw: (id, share) => transfer('draw', 'well', id, 'brush', brush(), share),
         wipe: (id, share) => transfer('wipe', 'brush', brush(), 'well', id, share),

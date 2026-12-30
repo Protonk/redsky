@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { instrument } from '../site/instrument.js';
 import { oil, stride } from '../site/paint.js';
-import { Studio } from '../site/studio.js';
+import { makeFilm } from '../site/studio.js';
 
 const site = 20, next = site + 1;
 const unit = 50; // nL in a unit coat on 1 mm²
@@ -50,7 +50,7 @@ function begin(s, id, nL) {
 
 function prepare(mode, when) {
   const { studioTemperature, reach, hand, prime } = instrument;
-  const s = new Studio(8, 8, mode, undefined, studioTemperature, reach, hand, prime);
+  const s = makeFilm(8, 8, mode, undefined, hand, studioTemperature, reach, prime);
   const f = s.surface;
   function red(nL, pressure) {
     const h = begin(s, 11, nL); // vermilion

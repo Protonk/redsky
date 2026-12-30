@@ -1,3 +1,6 @@
+import { present } from './instrument.js';
+import { move } from './motion.js';
+import { Instruments } from './tools.js';
 import { Easel, Oil } from './oil.js';
 import { Brushes } from './box.js';
 import { Attention, overlap } from './attention.js';
@@ -7,7 +10,11 @@ import { Film } from './paint.js';
 export const usesOil = (hand) => hand === 'looking' || hand === 'following';
 
 export function makeFilm(w, h, mode, budget, hand = 'historical', temperature, reach, prime = 0) {
-  if (usesOil(hand)) return new Studio(w, h, mode, budget, temperature, reach, hand, prime);
+  if (usesOil(hand)) {
+    const studio = new Studio(w, h, mode, budget, temperature, reach, hand, prime);
+    if (hand === 'following') studio.equip(present);
+    return studio;
+  }
   const f = new Film(w, h, mode, budget, prime);
   f.hand.requireTransfer = hand === 'transfer';
   return f;
@@ -28,12 +35,21 @@ export class Studio {
     this.easel = new Easel(w, h);
     this.reset();
   }
+  equip(rule) {
+    if (rule.stroke !== 'exposure' || this.hand !== 'following') {
+      throw Error('Need a following exposure hand');
+    }
+    const tools = rule.tools.length || rule.relay === 'target' ? new Instruments(this, rule) : null;
+    this.rule = rule;
+    this.tools = tools;
+  }
   reset() {
     this.brush = new Brushes(this.surface);
     const Policy = this.hand === 'following' ? Following : Attention;
     this.mind = new Policy(this.w, this.h);
     this.prehistory = 0;
     this.frames = 0;
+    if (this.rule) this.equip(this.rule);
   }
   get color() {
     return this.surface.color;
@@ -58,12 +74,22 @@ export class Studio {
     const rest = preparing && !first ? (rests[stage] || 0) : 0;
     const work = rest ? 1.2 : dt;
     f.rest(rest + work);
+    if (!preparing) this.tools?.look(this, work);
     this.easel.observe(f);
     this.mind.see(samples, this.easel, f.time, rest + work, first, preparing);
-    for (const head of f.heads) {
-      this.mind.work(head, this.brush, this.easel, f.time, work, first, preparing);
-      if (preparing) head.credit = 0;
-    }
+    if (preparing) {
+      for (const head of f.heads) {
+        this.mind.work(head, this.brush, this.easel, f.time, work, first, true);
+        head.credit = 0;
+      }
+    } else if (this.tools) {
+      this.brush.tools = this.tools;
+      try {
+        move(this, work, this.rule);
+      } finally {
+        delete this.brush.tools;
+      }
+    } else move(this, work, this.rule);
     if (preparing) this.prehistory = f.time;
     this.frames++;
     return this.color;
@@ -72,6 +98,7 @@ export class Studio {
     const a = this.brush.ledger();
     return {
       ...a,
+      ...(this.tools ? { tools: this.tools.account() } : {}),
       hand: this.hand,
       reach: this.reach,
       prehistory: this.prehistory,

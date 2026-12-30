@@ -10,7 +10,7 @@ import { places } from './program.js';
 const dt = interval / second;
 const sum = (xs) => xs.reduce((s, x) => s + x, 0);
 
-function openStudio(rule, w, h, opening) {
+export function openStudio(rule, w, h, opening) {
   if (instrument.mode !== 'B' || instrument.hand !== 'following' || opening.length !== 5) {
     throw Error('Expected five impressions for the continuing, following hand');
   }
@@ -58,6 +58,7 @@ function start(rule, studio) {
   }
 
   function advance(start, end) {
+    if (!frame && !shop) studio.equip(rule);
     f.observe = observe;
     try {
       if (shop) {
@@ -82,6 +83,10 @@ function start(rule, studio) {
       contacts: next.contacts - previous.contacts,
       transfers: next.transfers - previous.transfers,
       resisted: next.resisted - previous.resisted,
+      samples: next.samples - previous.samples,
+      uses: next.uses - previous.uses,
+      grants: next.grants - previous.grants,
+      probes: next.probes - previous.probes,
     });
     previous = next;
   }
@@ -115,26 +120,36 @@ function start(rule, studio) {
     if (!(Math.abs(time.service + time.contact + time.flight + time.credit + time.idle - available) < 1)) {
       throw Error('Unbalanced time account');
     }
-    return { time, contacts, transfers: contacts - failed, resisted };
+    const { samples = 0, uses = 0, grants = 0, probes = 0 } = studio.tools ?? {};
+    return { time, contacts, transfers: contacts - failed, resisted, samples, uses, grants, probes };
   }
 
   function account() {
     const { time, contacts, transfers, resisted } = previous;
     const stats = studio.account();
     for (const row of stats.rows) {
-      const spare = row.initial + row.added - row.stock - row.mobile - row.set - row.cup - row.brush;
+      const spare = row.initial + row.added - row.stock - row.mobile - row.set - row.cup - row.brush -
+        (row.card ?? 0);
       if (!(Math.abs(spare) < 1e-6)) throw Error('Unbalanced ' + row.name);
     }
     return {
       rule,
+      ...(stats.tools ? { tools: stats.tools } : {}),
       brushes: f.heads.length,
       places: capacity,
       looks: frame * rule.rate,
       time,
-      intervals,
+      intervals: intervals.map((cut) => ({ ...cut })),
       rows: stats.rows,
       totals: {
         budget: time.available / second,
+        debt: f.heads.reduce((sum, h) => sum + Math.max(0, -h.credit) / speed, 0),
+        samples: stats.tools?.samples ?? 0,
+        uses: stats.tools?.uses ?? 0,
+        grants: stats.tools?.grants ?? 0,
+        probes: stats.tools?.probes ?? 0,
+        'card-nl': stats.tools?.cardNL ?? 0,
+        'sampler-seconds': stats.tools?.samplerSeconds ?? 0,
         contacts,
         transfers,
         misses: contacts - transfers,

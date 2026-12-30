@@ -3,7 +3,7 @@
 // books of the studio that made them, so use audit() after the intervention.
 import assert from 'node:assert/strict';
 import { capacity, oil, stride } from '../site/paint.js';
-import { Studio } from '../site/studio.js';
+import { makeFilm, Studio } from '../site/studio.js';
 import { fork } from '../site/soundings/state.js';
 
 const film = [
@@ -37,6 +37,7 @@ function compatible(a, b) {
     assert.ok(!s.surface.transfers && !s.surface.observe, 'Detach observers first');
   }
   for (const key of ['w', 'h', 'hand', 'reach', 'frames', 'prehistory']) assert.equal(a[key], b[key], key);
+  assert.deepEqual(a.rule, b.rule);
   const x = a.surface, y = b.surface;
   for (const key of ['time', 'prime', 'temperature', 'thermal']) assert.equal(x[key], y[key], key);
   assert.deepEqual(x.hand, y.hand);
@@ -66,6 +67,14 @@ function separate(...roots) {
 // The accounting unit is a 50 μm coat over 1 mm², or 50 nL.
 function inventory(studio) {
   const { surface: f, brush } = studio, { wells } = brush.box;
+  const { tools, mind, easel } = studio;
+  if (tools) {
+    assert.ok(
+      tools.aim === mind.aim && tools.light === mind.light && tools.face === easel.face,
+      'Detached reading',
+    );
+    tools.slots.forEach((slot, i) => assert.equal(slot.def, studio.rule.tools[i]));
+  }
   assert.ok(brush.f === f && brush.box.f === f, 'Detached canvas');
   assert.ok(
     f.load === brush.station && f.loaded === 0 && f.loadFree === 0 && f.load.every((v) => v === 0),
@@ -162,9 +171,10 @@ export function exchange(a, b, parts = []) {
     f.heads.forEach((head, i) => swap(head, g.heads[i], charge));
   }
   if (parts.includes('mind')) {
-    // The last look belongs to the hand. The first new exposure observes
-    // the received surface before deciding pressure, travel or transfer.
+    // The last look and memories of missed strokes belong to the hand.
+    // Keep each instrument connected to its own light and its own rule.
     swap(left, right, ['mind', 'easel']);
+    if (left.tools) swap(left, right, ['tools', 'rule']);
     f.heads.forEach((head, i) => swap(head, g.heads[i], travel));
   }
   separate([a, b], left, right);
@@ -186,7 +196,7 @@ function selfTest() {
       (_, i) => 35 + (Math.floor(i / 16) * 13 + frame * (i % 4 + 1) * 17) % 185,
     );
   function prepare(start) {
-    const studio = new Studio(w, h, 'B', undefined, 19, 'overlap', 'following', 5);
+    const studio = makeFilm(w, h, 'B', undefined, 'following', 19, 'overlap', 5);
     for (let i = 0; i < 24; i++) studio.apply(light(start + i), 1 / 15, i < 5 ? i : -1);
     return studio;
   }
@@ -201,6 +211,7 @@ function selfTest() {
     assert.deepEqual(s.brush.box.wells, box.brush.box.wells);
     assert.deepEqual(s.mind, hand.mind);
     assert.deepEqual(s.easel, hand.easel);
+    assert.deepEqual(s.tools, hand.tools);
     s.surface.heads.forEach((head, i) => {
       for (const key of charge) assert.deepEqual(head[key], box.surface.heads[i][key], key);
       for (const key of travel) assert.equal(head[key], hand.surface.heads[i][key], key);
@@ -251,6 +262,9 @@ function selfTest() {
   const broken = exchange(a, b, ['kit']);
   broken.left.surface.tray[0] += .1;
   assert.throws(broken.audit, /storesNL/);
+  const detached = exchange(a, b, ['mind']);
+  detached.left.tools.aim = detached.left.tools.aim.slice();
+  assert.throws(detached.audit, /Detached reading/);
   assert.throws(() => exchange(a, b, ['kit', 'kit']), /distinct/);
   const future = fork(a);
   future.apply(light(33), 1 / 15);

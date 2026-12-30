@@ -64,6 +64,8 @@ At The Ledge Below the open return brought out rusty bands across the bluff at s
 
 The save contains the studio including its pigment, loaded brushes and attention, the painting, the count of world exposures and the device time. The wall clock measures the interval to **Return**. The browser reconstructs the independent world from the original seed and that count while the saved film is visible. A long sitting can take time to recover. No canvas is uploaded. The shelf checks the painting, instrument and storage versions. If a saved canvas cannot be read, the study leaves it untouched and runs in memory. Use the same browser and device. A changed graphics stack can affect display or the next light sample.
 
+Instrument 10 also stores each brush’s memory of missed strokes. On return we check the stored policy against the [gallery declaration](../site/instrument.js) and reconnect each memory to its own brush and observations. Saves from instruments 7, 8 and 9 keep the plain hand that made them. They acquire no invented history of misses.
+
 The study uses a fixed 640 × 420 view and the common 384 × 252 support, even on a phone. The world takes two steps per impression. The sea runs at 0.35 and the other clocks at 1. Slow devices can take longer to show a second. No strokes are skipped to catch up.
 
 ## Repeat the measurements
@@ -74,7 +76,7 @@ Use the [browser setup](studio.md#headless-checks-and-stills) from the repositor
 node experiments/pages.mjs
 node experiments/absence.mjs
 node experiments/shelf.mjs
-node experiments/yield-window.mjs
+node experiments/card.mjs
 d=$(mktemp -d)
 STEPS=60 node experiments/return-visit.cjs "$d" firline
 REFERENCE="$d" PRIVATE=1 node experiments/sitting-return.cjs firline
@@ -83,3 +85,5 @@ REFERENCE="$d" PRIVATE=1 node experiments/sitting-return.cjs firline
 [The headless visit](../experiments/return-visit.cjs) runs the public instrument, saving PNGs and readings. Suffixes count exposures after the return. The catalogue plate comes from `$d/firline/past900.png`. Omit `STEPS` to follow the return for three minutes. [The browser check](../experiments/sitting-return.cjs) exercises closing the tab, reopening, switching at a fixed date, rewinding and waiting zero seconds. With the reference directory it also compares the public visit with the study at departure and in both films and light four seconds later. The default browser check runs all three seats. `LIVE=1` uses GitHub Pages. `PRIVATE=1` adds a trial with storage disabled.
 
 [Binding and Return](../formal/README.md#between-sittings) prove a subdivision property and the exact time window for a pressure test on a pair of fixed mixtures. The proofs stop at a single contact. Where the hand will touch next and what a visitor will see there remain experimental questions.
+
+The [test card](../experiments/card.mjs) repeats the pressure test and then separates the cost of disturbing paint from the effect of seeing what came away. On the one-site `pulse` passage at pressure 0.5 the sampler lifts 0.61 nL. A live test changes the relief on the first look, even blind. Sampling a copy leaves the relief alone. In both rooms, giving the colour of the card to the hand changes the painted RGB on the second look. The separate sampler spends 16 ms in each case.
