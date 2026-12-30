@@ -4,6 +4,12 @@
 
 These notes keep the paintings, observations and conditions of each visit together. The instruments continue to change.
 
+## The unseen ridge
+
+[Study X](https://protonk.github.io/redsky/studies/ridge.html) · [What reached the seat](ridge.md) · [Recorded measurements](../site/studies/records/ridge/readings.json)
+
+At The Ledge Below we put a ridge behind the observer. We let it intercept the sun, replace part of the sky and turn the wind. A small plant gives away the mountain.
+
 ## The division of the hours
 
 [Study IX](https://protonk.github.io/redsky/studies/hours.html) · [What the minute bought](hours.md) · [The inventory of time](../formal/Hours.lean)
