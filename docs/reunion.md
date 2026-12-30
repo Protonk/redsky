@@ -52,6 +52,39 @@ The [readings](stills/reunion/ledge-results.json) include ten dates, the whole f
 
 Every transfer between studios has a signed receipt for each of the eight pigments and the oil. Purchases stay with the studio that made them. The largest discrepancy across the material checks at the saved dates was below 0.000001 nL. We also check an exchange of identical copies, the reverse combination of every hand, kit and canvas, and the absence of shared mutable storage between continuations.
 
+## Two packets
+
+Reading the instrument 7 records later, a visitor asked how well we could supply the eighth picture given the other seven. A question about [a shuffle](https://adampunk.com/documents/it-hath-no-bottom-coda.pdf#page=4) gives us another way to see the error.
+
+Write A for the ordinary first minute and B for the minute with the sea held still. Put the letters in the order canvas, kit, hand. Sort the eight studios by the number of Bs.
+
+| Packet | Studios |
+| --- | --- |
+| Even | AAA · ABB · BAB · BBA |
+| Odd | BBB · BAA · ABA · AAB |
+
+Draw one studio uniformly from a packet. You can inspect the origins of any two parts. Whatever pair you choose, each of the four possible answers occurs exactly once in each packet.
+
+Now put the letters away and look at the opening pictures alone. Each packet contains two copies of the ordinary canvas and two copies of the held canvas. The word *alone* matters. If you knew where the kit and hand came from, recognising the canvas would give you the third letter.
+
+Give all eight studios one more look at the sea. **The mean pictures of the two packets already differ.**
+
+The table gives the mean of the even packet minus the mean of the odd packet, projected along the opening difference as above. Each column uses its own opening difference as the unit.
+
+| Seconds together | Foot of the rock | Whole film |
+| ---: | ---: | ---: |
+| 0 | 0 | 0 |
+| 1/15 | −0.000938 | +0.000088 |
+| 1 | −0.012536 | −0.002213 |
+| 60 | +0.015175 | +0.002973 |
+| 600 | +0.002202 | +0.001974 |
+
+How can we know this without the eight films? Take the signed projections in the [saved report](stills/reunion/ledge-results.json). From the ordinary AAA minus BBB reading subtract the three mean changes for canvas, kit and hand. Each change is the average of four A minus B comparisons. Expanding the subtraction gives weight +¼ to each even studio and −¼ to each odd one. The [reporting code](../experiments/reunion-report.mjs) also gives RMS distances, which lose the signs.
+
+Any sum of readings that each use at most two origins gives equal packet means. To predict AAA on those terms, fill its place so the two totals agree. The error in that prediction is four times the packet difference. At sixty seconds, relative to BBB at the foot of the rock, the prediction was **−0.044082** and the reading **+0.016616**. Over the whole film both signs were positive.
+
+The visitor picked that minute after seeing all ten dates. This is arithmetic on recorded RGB bytes. Rounding and a succession of ordinary contacts could both contribute. We cannot tell from these sums whether someone looking at the paintings could detect the difference. [Repeat the arithmetic](../MIXING-PLAN.md#check-the-historical-arithmetic) for every saved date.
+
 ## One number under the paint
 
 Setting and drying both worked during the minute away. To isolate a single cause, [at the bench](../experiments/afterimage.mjs) we laid down 16 nL of vermilion paint at second 1 or second 166, then another 5 nL at second 181 in both cases. At 182 we could check the entire pair of studios for equality. They agreed down to the unrounded reflectance and the last time of transfer. One number differed. A single square millimetre of the older deposit held 2.58 nL of free oil, the younger 5.63.

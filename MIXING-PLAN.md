@@ -51,14 +51,45 @@ For this scalar reading the least possible worst error of a pairwise fit is $|S_
 
 The visitor saw all ten dates before choosing the minute. This is an exploratory reconstruction from instrument 7. We have four published stills and an aggregate report. We cannot draw the missing film from these numbers. A sequence of quite ordinary two-party contacts can produce this endpoint. Rounding alone deserves a control.
 
+## Deal the same eight pictures again
+
+Let the reader try the prediction before we show them the cards. Borrow a question from [*It hath no bottom*, pp. 4–5](https://adampunk.com/documents/it-hath-no-bottom-coda.pdf). How much of a deal can we keep exactly the same and still spoil the trick?
+
+| Packet | Canvas, kit, hand |
+| --- | --- |
+| Even number of Bs | AAA · ABB · BAB · BBA |
+| Odd number of Bs | BBB · BAA · ABA · AAB |
+
+Draw a studio uniformly from either packet. Ask where the canvas and the kit came from. In each packet AA, AB, BA and BB occur once each. Pick any other two parts and it works again. Yet if the canvas and kit both came from A, one packet always supplies the hand from A and the other always supplies the hand from B.
+
+Put the letters face down. Each packet opens with two copies of each canvas. Give every studio the same light for one fifteenth of a second. [The saved readings](docs/reunion.md#two-packets) already separate the packet means. All we did to the eighth-studio error was divide it by four.
+
+$$
+\overline Y_{\mathrm{even}}-\overline Y_{\mathrm{odd}}=R_n/4.
+$$
+
+Count the Bs as $m$. The sign $xyz=e^{i\pi m}$ changes each time one origin changes. Sum over a missing origin and the two terms cancel. The average of the eight signed pictures, $R_n/8$, is the Walsh coefficient for parity. Let the circle enter the paper here, once the reader has a use for the sign.
+
+Unequal means distinguish two distributions. Equal means can hide different distributions. When we have the films, also check whether the two packets can still be paired picture for picture. Keep that question separate from whether a visitor could tell us which packet supplied a single picture.
+
 ## The next sitting · Change one impression
 
 1. **Check the reader.** Give it synthetic films containing only single and pair effects, then add a known $xyz$ term. Test all eight omissions, reversing the labels and changing the window. Compute the missing vector directly from the seven before opening the eighth. Hold out AAA at the test date. The opening axis can be made from ABB and BAA at the join. Use signed floating point predictions throughout, including values outside the paint gamut.
 2. **Rebuild the exchange with the present hand.** Use the [recorder](experiments/reunion-record.cjs), [tape](experiments/reunion-tape.mjs) and [exchange](experiments/exchange.mjs). Start with five preparatory looks and two 900-look pasts. Keep every clock, the meter and the gallery's [painter declaration](site/instrument.js) common except for holding sea and wash in B. Instrument 10 puts memory of unsuccessful contacts with the hand. Keep the historical result alongside this new run.
 3. **Make two copies of each of the eight studios at the join.** Give the first set the ordinary world's next impression. Give the second set the next impression from B with its sea clock released. From the second look onward both sets receive the very same ordinary tape. Archive both candidate first impressions and their difference. If the alternatives coincide, record a null intervention.
-4. **Ask what the first look bought.** Compare $R_n$ in the two sets. The difference is the part of the change from that one disputed look that requires all three origins in this description. Also show how much each individual picture changed. At later dates the second set has had to cross back to the ordinary sea. A separate continuation entirely from B can test sensitivity to that crossing.
+4. **Deal the first look too.** Append A or B for the source of that impression. Sort the sixteen continuations by the parity of all four letters. Each packet now contains every complete studio once, four copies of each first look and the same future. Every choice of three letters has the same distribution in both packets. Only the assignment of light to studios differs.
 
-First run through one common exposure. Inspect the first change in delivery and pickup separately, signed net material, free oil, [linear reflectance](site/paint.js), continuous colour just before rounding, and stored RGB. Save work, position, pressure and unsuccessful contacts. A recorded miss can include a sub-resolution transfer. Keep the physical quantities. Compare at common exposure boundaries even when the hands choose different numbers of strokes.
+In the even packet AAA sees A first. In the odd packet it sees B. ABB does the same. For BAA the assignment reverses. If $R_n^A$ and $R_n^B$ are the original eight-studio sums with the first look fixed, the new difference of packet means is
+
+$$
+\overline Y_{\mathrm{even}}-\overline Y_{\mathrm{odd}}=(R_n^A-R_n^B)/8.
+$$
+
+**At the join the packets contain identical sets of complete working studios.** Can the way we distribute one impression leave a trace in the paint? Compute the difference both ways, directly from the packets and by subtracting the two eight-studio sums. Keep the change in each individual picture even if the means coincide. At later dates the studios given B first have had to cross back to the ordinary sea. A separate continuation entirely from B can test sensitivity to that crossing.
+
+As a control, draw the first look afresh, independently of the studio. Evaluate both draws with equal weight for every studio in each packet. The two distributions must now coincide exactly. We can do this with the same sixteen records. Also feed the A impression to both copies in a separate replay to catch unintended differences in execution.
+
+Stop the first run after one exposure in each studio. Inspect the first change in delivery and pickup separately, signed net material, free oil, [linear reflectance](site/paint.js), continuous colour just before rounding, and stored RGB. Save work, position, pressure and unsuccessful contacts. A recorded miss can include a sub-resolution transfer. Keep the physical quantities. Compare at common exposure boundaries even when the hands choose different numbers of strokes.
 
 Then exploit the identity $R_n=\sum_{j=1}^{n}(R_j-R_{j-1})$. Record the increments before summing. A painted seam might keep being made and unmade while its final contribution is small. If the signal first appears at byte conversion, say so. If it precedes conversion, replay that interval with the same proposed actions where feasible to separate the decisions of the hand from the response of the material.
 
@@ -76,7 +107,7 @@ Use the same sea intervention on all three first. Save every corner at exposures
 
 Report all dates, all windows, their complements and the whole surface. Give the RMS of $R_n$, its signed component along $d$, the remainder perpendicular to $d$ and the scale of $d$ itself. Where $d=0$ the projection is undefined. Keep the vector. The other seats and dates check our choice of a favourite passage. Repeated readings within a morning are dependent.
 
-**The first deliverable** is a figure that lets us withhold any one studio, predict it, uncover it and inspect the error in place. At each corner the error has the same norm. What lies under it changes. Show the seven inputs and the arithmetic before offering any magnification. An impossible colour in the prediction must be marked when displaying it. Keep the original eight paintings available to the eye.
+**The first deliverable** is a figure that lets us withhold any one studio, predict it, uncover it and inspect the error in place. At each corner the error has the same norm. What lies under it changes. Show the seven inputs and the arithmetic before offering any magnification. Mark impossible colours when displaying the prediction. Regroup those same eight paintings into packets. Only then introduce the second possible first look. The painter receives no labels in any of these deals.
 
 ## What the figure entitles us to ask
 
@@ -106,13 +137,19 @@ For this question take the mixing time to be the infimum of times $t$ for which 
 - **Water.** In [Study II](site/studies/column.js) the extra mode contributes a factor proportional to $e^{-9\tau}-e^{-25\tau}$ in the mean. It peaks at $\log(25/9)/16$ in dimensionless time. Derive the two crossings for a positive threshold below the peak and ask whether a permitted reading falls between them. Keep the [isolated face theorem](formal/Face.lean) separate from the evolving basin. The gallery never injects the fifth mode. Revisit the upstream mixing results in a separate pin review.
 - **Light.** In [Sluggish light](docs/sluggish.md) change the angular aperture and ask when half the recorded return from each path has arrived. Keep the entrance plane, losses and observation horizon explicit. Use the section's artificial travel clock only here. In [The unseen ridge](docs/ridge.md) the useful scale of a measurement changes which part of the same weather is easiest to detect.
 
-Prove the cube identity, its sharp scalar bound and the waiting argument in small Lean modules independent of the renderer. Check the integer sums in JavaScript against the archive. Keep the [comparison language](docs/compare.md) as the place to vary allowed actions, readings and costs. Compare memory weighted by travel, delivery and pickup on a fixed contact history first. Then let each memory influence the next load and record where the histories part. Compare the gallery hand with its declared parent `plain` on the same impressions. Both can move paint. Only one lets the distance travelled on a miss influence a later mixture.
+Prove the cancellation once for a finite set of binary choices. Flipping any omitted choice pairs the two packets without changing a reading that ignores that choice. Use it for two, three and four choices. Prove the sharp scalar bound and the waiting argument in small Lean modules independent of the renderer. Check the integer sums in JavaScript against the archive.
+
+Keep the [comparison language](docs/compare.md) as the place to vary allowed actions, readings and costs. Compare memory weighted by travel, delivery and pickup on a fixed contact history first. Then let each memory influence the next load and record where the histories part. Compare the gallery hand with its declared parent `plain` on the same impressions. Both can move paint. Only one lets the distance travelled on a miss influence a later mixture.
 
 Read [Danckwerts on incomplete mixing](https://www.sciencedirect.com/science/article/pii/0009250958800408) and [Zwietering on continuous flow](https://www.sciencedirect.com/science/article/pii/0009250959800683) alongside the oil experiments. Ask what a distribution of residence times leaves undecided about encounters. A distribution of oil ages would require additional bookkeeping here.
 
 ## The last figure · One wind
 
-Return to Firline. Preserve a continuous history of branch poses and one of cloud motion. With extra time recorded at both ends, pair them at zero and at several predetermined positive and negative offsets. Recompute shadows, reflections and light for each pairing. Check a zero-offset reconstruction against uninterrupted light. Include a joint time shift and individual motion controls. Measure the natural lag before attributing any significance to synchrony.
+Return to Firline with just two letters. Record two mornings A and B with the same seat, sun and materials and different wind histories. Take the branches from the first letter and the cloudy atmosphere from the second. Deal AA and BB together, AB and BA together. Each branch history and each atmosphere appears once on each side. In one packet the trees have felt the wind we see moving the clouds. In the other they meet that weather for the first time when we make the picture.
+
+Specify which history supplies the rest of the world and keep that rule fixed. Recompute shadows, reflections and light for each pairing. Check AA and BB against their uninterrupted mornings. A difference here might come from a single shadow. To ask about timing, record spare time at both ends and repeat at predetermined positive and negative offsets. Include a joint time shift and individual motion controls. Measure the natural lag before attributing any significance to synchrony.
+
+Here I would bring in Weyl. For an irrational turn $\alpha$, the points $z_j=e^{2\pi i j\alpha}$ fill the circle uniformly in the limit. Yet $z_{j+k}\overline{z_j}=e^{2\pi i k\alpha}$ on every single trial. Give me two readings at a known interval and I can recover the turn over that interval from any starting place. What could play the part of that second reading in a painting?
 
 First ask whether a relation can be recovered from the light at all. Track it through the intended colour, the [last attempt and the oil](docs/bundle.md). Vary one allowance at a time. Give unbriefed visitors the paintings alone. Keep the [short diaries](docs/sittings/looks.md) separate from any later question about which motions belong together. A reader with earlier frames in context can compare them again. Keep model reports and human testimony distinct.
 
@@ -120,7 +157,7 @@ I want the last figure to leave room for a disappointing answer. The same wind m
 
 ## Check the historical arithmetic
 
-Run from the repository root with Node. The archived projections use dot products of differences of bytes. Each edge mean has four times the opening denominator. Check integer recovery before rounding. This reads the saved report alone.
+Run from the repository root with Node. The archived projections use dot products of differences of bytes. Each edge mean has four times the opening denominator. Check integer recovery before rounding. The last column gives the visitor's extra check with just the kits exchanged, ABA minus BAB. This reads the saved report alone.
 
 ```sh
 node <<'JS'
@@ -128,6 +165,7 @@ const assert = require('node:assert/strict');
 const r = require('./docs/stills/reunion/ledge-results.json');
 assert.equal(r.info.mark.version, 7);
 assert.deepEqual(r.window, [451, 167, 50, 30]);
+assert.deepEqual(r.history.map(f => f.frame), [0, 1, 15, 60, 150, 450, 900, 1800, 4500, 9000]);
 const integer = (x) => {
   const i = Math.round(x);
   assert.ok(Number.isSafeInteger(i) && Math.abs(x - i) < 1e-6);
@@ -138,11 +176,13 @@ function read(frame, key, sites) {
   const f = frame[key], d = integer(n * f.ordinary.projection);
   const [c, k, h] = ['film', 'kit', 'mind'].map(id => integer(4 * n * f[id].projection));
   const s = 4 * d - c - k - h;
-  return { n, d, s, observed: d / n, inferred: (d - s) / n, swapKit: ((c + h) / 2 - d) / n };
+  return { n, d, s, observed: d / n, inferred: (d - s) / n, packet: s / (4 * n), swapKit: ((c + h) / 2 - d) / n };
 }
+console.log('seconds, AAA, inferred AAA, local packet gap, whole packet gap, local dot, whole dot, outside dot, kits exchanged');
 for (const frame of r.history) {
   const a = read(frame, 'local', 540), b = read(frame, 'all', 384 * 252);
-  console.log(frame.frame / 15, a.observed, a.inferred, a.swapKit, a.s, b.s, b.s - a.s);
+  console.log(frame.frame / 15, a.observed, a.inferred, a.packet, b.packet, a.s, b.s, b.s - a.s, a.swapKit);
+  if (frame.frame === 1) assert.deepEqual([a.s, b.s], [-3686, 1722]);
   if (frame.frame === 900) {
     assert.deepEqual([a.n, a.d, a.s, b.n, b.s], [982614, 16327, 59643, 4904003, 58315]);
     console.log(Math.abs(a.s) / (8 * a.n), Math.abs(a.s) / Math.sqrt(3 * 540 * a.n));
