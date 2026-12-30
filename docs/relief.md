@@ -4,7 +4,7 @@
 
 A dried stroke still occupies space. When the brush comes back it can measure the mobile paint, the distance above the primer or a rise from one deposit to the next. Which difference will another stroke leave behind?
 
-The following comparisons use the three landscapes’ receipts from [instrument 7](https://github.com/Protonk/redsky/blob/13713a47876b8eeec84f505fe189aba436d3afec/docs/relief.md). The totals below are sums of those rows. The live study runs the current instrument. Under **What happened in the studio?** choose a pair and **Rewind and try** to put the hands back at the same moment.
+The historical comparisons below use the receipts for the three landscapes from [instrument 7](https://github.com/Protonk/redsky/blob/13713a47876b8eeec84f505fe189aba436d3afec/docs/relief.md). The totals below are sums of those rows. The live study runs the current instrument. Under **What happened in the studio?** choose a pair and **Rewind and try** to put the hands back at the same moment.
 
 ## Four ways to ask
 
@@ -52,7 +52,21 @@ The neighbour brush delivered **more** paint than the half-change control on the
 
 </details>
 
+## The same choice on today’s canvases
+
+We repeated the short return with [instrument 9](https://github.com/Protonk/redsky/tree/556fcee) in WebKit. After a minute of painting and eight hours away, how much does the brush deliver on its first pass? After four seconds, how closely does the change in colour follow the change the ordinary brush would have made?
+
+| Open canvas | Neighbours, µL | Half, µL | Neighbours, projection | Half, projection |
+|---|---:|---:|---:|---:|
+| Firline | 12.10 | 8.26 | 0.665 | 0.737 |
+| Monkey’s birthday | 15.88 | 13.60 | 0.685 | 0.726 |
+| The Ledge Below | 16.21 | 11.70 | 0.687 | 0.749 |
+
+The same result held at all three seats. Feeling the height of neighbouring deposits put more paint on the canvas. Simply halving the request preserved more of the ordinary brush’s change in colour. The projection counts only the component along that change, across all sites and colour channels. It cannot tell us which marks a visitor could find again.
+
 ## Blue in the cove
+
+These observations belong to the earlier sitting with instrument 7.
 
 [Return to Firline](https://protonk.github.io/redsky/studies/sitting.html?visit=firline&pair=ground). In II the brush found some of the blue Sol had waited for below the wooded point. A minute in, the wet painting had given up a net 139.75 µL. The dry one had gained 5.72 µL.
 
@@ -97,7 +111,7 @@ The hand chooses a place to work from a colour discrepancy, the relief and its o
 
 ## Repeating the experiment
 
-Use the [browser setup](studio.md#headless-checks-and-stills). We used WebKit on Apple Silicon with instrument 7 at 640 × 420 and the ordinary 384 × 252 support. The five preparatory impressions and first 900 exposures use the ordinary hand. We then compare four pairs for up to another 900 exposures at 15 per second.
+Use the [browser setup](studio.md#headless-checks-and-stills). Both runs used WebKit on Apple Silicon at 640 × 420 and the ordinary 384 × 252 support. The five preparatory impressions and first 900 exposures use the ordinary hand. We then compare four pairs for up to another 900 exposures at 15 per second.
 
 ```sh
 node experiments/pages.mjs
@@ -105,7 +119,7 @@ node experiments/contact.mjs
 d=$(mktemp -d)
 STEPS=900 node experiments/relief.cjs "$d/views"
 RELIEF="$d/views" node experiments/sitting-return.cjs
-WATCH=214,289,37,10 node experiments/relief.cjs "$d/cove" firline
+STEPS=60 node experiments/relief.cjs "$d/short"
 STEPS=900 WATCH=214,289,37,10 node experiments/relief.cjs "$d/cove" firline
 ```
 

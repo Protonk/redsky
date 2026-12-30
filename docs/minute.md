@@ -6,7 +6,7 @@ An observer can notice something between our instruments. In [six visits](https:
 
 Keep the initial report before offering a measurement. Record what the visitor actually opened. In [the recorder](../experiments/visits.cjs), the pictures, the key and a 10 × 6 grid of optional readings are separate. Only the pictures need to enter the room. An image point measures a direction and the deposit near it measures a place in the paint. Neither tells us what a visitor followed between pictures.
 
-The following [earlier measurements](https://github.com/Protonk/redsky/blob/13713a47876b8eeec84f505fe189aba436d3afec/docs/minute.md) use instrument 7. The view has since changed.
+The [original measurements](https://github.com/Protonk/redsky/blob/13713a47876b8eeec84f505fe189aba436d3afec/docs/minute.md) use instrument 7. The view has since changed.
 
 ## The foot of the rock
 
@@ -23,6 +23,8 @@ We ran [a second sounding](../experiments/notch.cjs) at the foot. We asked which
 | Rays reaching rock first | 57 | 47 | 67 | 95 | 98 | 69 | 112 |
 | Same count with the sea held still | 59 | 59 | 59 | 59 | 59 | 59 | 59 |
 | Sum of the foam weights in the moving sea | 51.2 | 56.6 | 44.2 | 21.0 | 20.1 | 41.2 | 9.4 |
+
+We repeated the grid measurement with [instrument 9](https://github.com/Protonk/redsky/tree/556fcee) in WebKit. All fourteen counts agreed exactly and the foam weights agreed to the precision shown. At the shoulder the light matched a separate recording made with the same instrument on all seven dates. Repeating the calculation leaves open what a visitor today would say.
 
 The rock really does occupy more of this little field at ten and sixty seconds than at forty. The moving surface covers and uncovers it. The summed optical weight of foam falls as more rock shows. It says nothing directly about the volume of foam. A visitor who thought the white was climbing the rock had reason to hesitate. A brightening shoulder and a wider exposed foot can occur together.
 
@@ -53,13 +55,13 @@ node experiments/pages.mjs
 d=$(mktemp -d)
 node experiments/visits.cjs "$d/views"
 node experiments/visits.cjs "$d/views" --readings
-node experiments/notch.cjs
+MASTER="$d/views/the-ledge.json" node experiments/notch.cjs
 DURATION=60 node experiments/passages.cjs
 HOLD=sea SEAT=the-ledge DURATION=60 node experiments/passages.cjs
 ```
 
 `LIVE=1` selects the deployed site. `DETAIL=1` gives per-ray data in the notch script. In its report, `#` marks solid, `~` marks a sea sample with foam weight above one half, and `.` marks the remaining sea samples.
 
-The measurements here used instrument 7 at 640 × 420, Apple Silicon, Playwright 1.62.1 WebKit. After preparation the sea advances 21 seconds in a minute of sitting. Other clocks advance sixty. Each 50 × 30 pixel rectangle includes 540 centres of the 384 × 252 contact grid. We read those sites five times a second while applying all fifteen exposures. The windows stay fixed even when the subject moves out. We chose the foot of the rock after the visits.
+Both runs used a 640 × 420 buffer on Apple Silicon with Playwright 1.62.1 WebKit. The passage comparisons use instrument 7. After preparation the sea advances 21 seconds in a minute of sitting. Other clocks advance sixty. Each 50 × 30 pixel rectangle includes 540 centres of the 384 × 252 contact grid. We read those sites five times a second while applying all fifteen exposures. The windows stay fixed even when the subject moves out. We chose the foot of the rock after the visits.
 
 The report splits each run in half. The one-second comparisons include every sample pair a second apart within that half. The other fields give changes at different intervals, change left after removing each channel's mean shift, the fraction of site and channel pairs with changes of at least three counts in both directions, and alignment of oil changes with brush changes a second before, at the same time and a second after. These are overlapping observations of one morning. No observer supplied geometry, depth, masks or advice to either brush.
