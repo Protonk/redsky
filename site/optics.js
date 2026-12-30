@@ -6,7 +6,7 @@ import { clearSky, clouds } from './gl/light.js';
 import { groundFragment, landFragment, landVertex, lift, shadowFragment } from './gl/land.js';
 import { columns, footprints } from './gl/canopy.js';
 import { water } from './gl/water.js';
-import { fogSky, meanSky } from './gl/marine.js';
+import { column, fogSky, meanSky } from './gl/marine.js';
 import { coastGrid } from './inshore.js';
 import { dz, levels, side } from './marine.js';
 import { height as washHeight, width as washWidth } from './wash.js';
@@ -70,7 +70,7 @@ function forest(gpu, { geometry, groundVertices }) {
   };
 }
 export class Optics {
-  constructor(gpu, world, w, h, { haze = 1, opacity = 3.3 } = {}) {
+  constructor(gpu, world, w, h, { haze = 1, opacity = 3.3, lowerAir } = {}) {
     this.gpu = gpu;
     this.haze = haze;
     this.opacity = opacity;
@@ -86,15 +86,17 @@ export class Optics {
     };
     this.clear = gpu.program(this.shader(clearSky));
     this.cloud = gpu.program(this.shader(clouds));
-    this.land = gpu.program(this.shader(landFragment), this.shader(landVertex));
-    this.ground = gpu.program(groundFragment, landVertex);
-    this.view = gpu.program(this.shader(water));
+    this.lowerAir = lowerAir;
+    const path = this.path = (source) => lowerAir ? source.replace(column, lowerAir.source) : source;
+    this.land = gpu.program(path(this.shader(landFragment)), this.shader(landVertex));
+    this.ground = gpu.program(path(groundFragment), landVertex);
+    this.view = gpu.program(path(this.shader(water)));
 
     this.cast = gpu.program(
       shadowFragment,
       this.shader(landVertex).replace('#version 300 es', '#version 300 es\n#define CAST'),
     );
-    this.fogSky = gpu.program(fogSky);
+    this.fogSky = gpu.program(path(fogSky));
     this.lift = gpu.program(lift);
     this.meanSky = gpu.program(meanSky);
     const rng = random(world.seed + 43);
@@ -210,6 +212,7 @@ export class Optics {
     env.hasFog = !!world.fog || world.local.cloudy;
     if (world.fog) uploadFog(gpu, env.fogField, world.fog.volume(), dz);
     if (env.hasFog) uploadFog(gpu, env.nearFog, world.local.volume(), coastGrid.dy);
+    this.lowerAir?.prepare(env);
     if (world.wash) gpu.upload(env.wash, world.wash.volume());
     this.uploadPool(world.pool);
     gpu.upload(env.plantArea, this.columns(this.joints));
@@ -304,7 +307,7 @@ export class Optics {
       const program = (source) =>
         gpu.program(this.shader(source).replace('#version 300 es', '#version 300 es\n#define READ_RAY'));
       this.meters = {
-        water: program(water),
+        water: program(this.path(water)),
         clouds: program(clouds),
         ray: gpu.target(11, 1, 'RGBA32F'),
         path: gpu.target(52, 3, 'RGBA32F'),

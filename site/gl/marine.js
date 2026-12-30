@@ -20,7 +20,7 @@ void main(){
 const { n, h, dx: widthM, dy: heightM } = coastGrid;
 // Both textures hold extinction, depth to space, and whole column depth.
 // Blend the columns horizontally. No volume is counted twice.
-export const transport = streams + `
+export const air = streams + `
 uniform sampler3D fogField, nearFog;
 uniform sampler2D upper, domeMean, solarPath, upward;
 uniform vec4 returnFrame;
@@ -50,12 +50,26 @@ vec3 outgoing(vec3 p,vec3 offshore){
   float weight=(1.-smoothstep(.4,.5,edge))/(1.+max(0.,p.y-returnFrame.w)/returnFrame.z);
   return mix(offshore,texture(upward,st).rgb,weight);
 }
+`;
+
+// Replace these two readings together in a transport study. The
+// sightlines, ground return and the hand are independent of the choice.
+export const column = `
+float beamPass(vec3 p){
+  float depth=hasFog?mist(p).y:0.;
+  return exp(-depth/solarCosine());
+}
+void atPoint(vec3 p,vec3 m,vec3 sky,vec3 floorIn,vec3 incident,
+             out vec3 down,out vec3 up,out vec3 beam){
+  crossing(m.z,m.y,solarCosine(),sky,floorIn,incident,down,up,beam);
+}`;
+export const transport = air + column + `
 vec3 overcast(vec3 p){
   vec3 high=texture(domeMean,vec2(.5)).rgb;
   if(!hasFog)return high;
   vec3 m=mist(p);
   vec3 down,up,beam;
-  crossing(m.z,m.y,solarCosine(),high,outgoing(p,.07*high),topBeam(),down,up,beam);
+  atPoint(p,m,high,outgoing(p,.07*high),topBeam(),down,up,beam);
   return down;
 }
 // Along a sightline use the same local streams and phase law. The
@@ -75,7 +89,7 @@ vec4 airPath(vec3 origin,vec3 ray,float distanceM){
       vec3 m=mist(p);
       if(m.x>0.){
         vec3 down,up,beam;
-        crossing(m.z,m.y,solarCosine(),high,outgoing(p,.07*high),solarIn,down,up,beam);
+        atPoint(p,m,high,outgoing(p,.07*high),solarIn,down,up,beam);
         vec3 source=omega*(mix(up,down,fraction)+beam*forward);
         float t=exp(-m.x*(next-last));
         added+=through*(1.-t)*source;
@@ -150,8 +164,7 @@ float coveredSky(vec3 p){
 // All direct light crosses the same off-camera cloud column, then
 // the local marine column and the nearest solid occluders.
 float sunFraction(vec3 p){
-  float depth=hasFog?mist(p).y:0.;
-  return texture(solarPath,vec2(.5)).a*exp(-depth/solarCosine())*(1.-castAt(p));
+  return texture(solarPath,vec2(.5)).a*beamPass(p)*(1.-castAt(p));
 }
 vec3 sunlight(vec3 p){
   return direct(p.y*.001,sun.y)*sunFraction(p);
