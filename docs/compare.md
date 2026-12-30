@@ -17,6 +17,16 @@ Press **Compare**. Slide back to the opening. Switch names to put the films in t
 
 The first name is the reference. Here we ask whether each of the other two moves paint more often than `once`. On my first run all three had 1,536 brush seconds. I counted 15,396 contacts with transfer for `once`, 16,349 for `present` and 21,023 for `proposed`. Both alternatives passed that question. A brush can touch the same site many times.
 
+## Which motions do we keep?
+
+We have no interest in kinematic skeuomorphism. We do want to find out what a machine could paint if we held it to motions it could physically make. A brush on its way across the canvas might miss the light it set out to catch. We'd like to see what it brings us when it arrives.
+
+We can also give two painters the very same wet canvas, down to the oil in the brushes. We can hold the morning still while the paint sets. A passage can stay quite still in colour while the material changes what will happen there an hour later. How would we hang that picture on a wall and keep both kinds of time?
+
+Imagine building a Riemann–Stieltjes integrator. One shaft follows the intensity of the light. Another turns as the brush travels in contact with the canvas. The machine accumulates light weighted by each little advance of the second shaft. The light can change while the brush stands still and the sum won't budge. Now let the brush spend a whole interval of saved travel in an instant, just as the light changes. Which light goes with that travel?
+
+That's where we'd like to break the machine. Keep the part of the account we care about, say every millimetre paid for once. Replace the shaft that would jam with the smallest thing that can carry the obligation across the pause. Give both painters the same morning and see what each loses.
+
 ## Describe a painter
 
 The two names already in scope come from the [gallery declaration](../site/instrument.js) and [proposal](../site/compare/program.js). The editor displays their source. Run `deno task compare --painters` to read it locally. Give a new painter a short lowercase name, a parent and just the rules that change. A new painter can in turn be a parent.
