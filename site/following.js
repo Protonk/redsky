@@ -56,22 +56,23 @@ export class Following extends Attention {
 
   // Prefer a nearby beginning. The usual travel, service, pressure,
   // contact and inventory rules all still apply to the actual stroke.
-  work(head, brush, easel, now, dt, first, preparing) {
-    if (!preparing) {
-      const { priority, visited, w } = this;
-      const x = head.end % w, y = Math.floor(head.end / w);
-      let best = 0;
-      for (let j = 0; j < head.sites.length; j++) {
-        const i = head.sites[j];
-        if (!priority[i] || visited[i]) continue;
-        const distance = Math.abs(x - i % w) + Math.abs(y - Math.floor(i / w));
-        const weight = priority[i] / (1 + .08 * distance);
-        if (weight > best) {
-          best = weight;
-          head.cursor = j;
-        }
+  prefer(head) {
+    const { priority, visited, w } = this;
+    const x = head.end % w, y = Math.floor(head.end / w);
+    let best = 0;
+    for (let j = 0; j < head.sites.length; j++) {
+      const i = head.sites[j];
+      if (!priority[i] || visited[i]) continue;
+      const distance = Math.abs(x - i % w) + Math.abs(y - Math.floor(i / w));
+      const weight = priority[i] / (1 + .08 * distance);
+      if (weight > best) {
+        best = weight;
+        head.cursor = j;
       }
     }
+  }
+  work(head, brush, easel, now, dt, first, preparing) {
+    if (!preparing) this.prefer(head);
     super.work(head, brush, easel, now, dt, first, preparing);
   }
 }

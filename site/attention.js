@@ -24,7 +24,7 @@ export function overlap({ w, h, n, heads }) {
 // A decision reads a view of the present canvas, an optical history, an
 // estimate of the relief, and the receipt from the previous application.
 // Nothing here can look up the pigment or set state of any site.
-const speed = 250;
+export const speed = 250;
 const gap = (a, i, b, j) =>
   Math.abs(a[i] - b[j]) + Math.abs(a[i + 1] - b[j + 1]) + Math.abs(a[i + 2] - b[j + 2]);
 export class Attention {
@@ -64,8 +64,54 @@ export class Attention {
     }
     this.visited.fill(0);
   }
-  work(head, brush, easel, now, dt, first, preparing) {
+  // The timed study reserves a whole path. The public hand can truncate
+  // the very same path at the end of an exposure.
+  trace(i, budget) {
     const { aim, path, visited, score, w, h } = this;
+    const p = i * 4, angle = aim[p + 3], x0 = i % w, y0 = Math.floor(i / w);
+    const theta = Math.PI * (angle / 255 - .5), dx = Math.cos(theta), dy = Math.sin(theta);
+    const scale = Math.max(Math.abs(dx), Math.abs(dy));
+    let last = i, length = 0, distance = 0;
+    for (let l = 0; l < path.length; l++) {
+      const x = x0 + Math.round(l * dx / scale), y = y0 + Math.round(l * dy / scale);
+      if (x < 0 || x >= w || y < 0 || y >= h) break;
+      const j = x + y * w;
+      if (visited[j] || !score[j] || gap(aim, p, aim, j * 4) > 22) break;
+      const cost = l && j % w !== last % w && Math.floor(j / w) !== Math.floor(last / w) ? Math.SQRT2 : 1;
+      if (cost > budget) break;
+      budget -= cost;
+      distance += cost;
+      path[length++] = j;
+      visited[j] = 1;
+      last = j;
+    }
+    return { length, distance, last };
+  }
+  touch(i, first) {
+    const { score } = this;
+    // A fresh lay-in, thin revisions over a set coat, pressure if a previous
+    // attempt failed. The local surface decides how much can be exchanged.
+    const effort = clamp((score[i] - 13) / 170);
+    const pressure = first ? .58 : clamp(.22 + .64 * effort + .12 * this.strength[i], .2, .94);
+    const target = first ? .78 : revisionTarget(effort);
+    return { pressure, target };
+  }
+  receipt(j, now, moved, easel, aim, q, weight) {
+    const { intent, lastFace } = this;
+    // Three distinct records. Looking, trying and moving paint can disagree.
+    this.lastTried[j] = now;
+    if (moved) this.lastMoved[j] = now;
+    this.strength[j] = moved ? 0 : Math.min(6, this.strength[j] + 1);
+    for (let c = q; c < q + 3; c++) {
+      intent[j * 4 + c - q] = aim[c];
+      lastFace[j * 4 + c - q] = easel.face[j * 4 + c - q];
+    }
+    const hesitation = 1 + Math.abs(easel.rake[j]) * 12;
+    this.waitUntil[j] = now +
+      (moved ? .55 + 5 / (1 + weight / 40) : .5 + this.strength[j] ** 2) * hesitation;
+  }
+  work(head, brush, easel, now, dt, first, preparing) {
+    const { aim, path, visited, score, w } = this;
     const { sites } = head;
     let budget = first ? Infinity : head.credit + dt * speed;
     head.credit = 0;
@@ -84,28 +130,10 @@ export class Attention {
         head.credit = budget;
         break;
       }
-      const theta = Math.PI * (angle / 255 - .5), dx = Math.cos(theta), dy = Math.sin(theta);
-      const scale = Math.max(Math.abs(dx), Math.abs(dy));
       budget -= overhead;
-      let last = i, length = 0, distance = 0;
-      for (let l = 0; l < path.length; l++) {
-        const x = x0 + Math.round(l * dx / scale), y = y0 + Math.round(l * dy / scale);
-        if (x < 0 || x >= w || y < 0 || y >= h) break;
-        const j = x + y * w;
-        if (visited[j] || !score[j] || gap(aim, p, aim, j * 4) > 22) break;
-        const cost = l && j % w !== last % w && Math.floor(j / w) !== Math.floor(last / w) ? Math.SQRT2 : 1;
-        if (cost > budget) break;
-        budget -= cost;
-        distance += cost;
-        path[length++] = j;
-        visited[j] = 1;
-        last = j;
-      }
-      // A fresh lay-in, thin revisions over a set coat, pressure if a previous
-      // attempt failed. The local surface decides how much can be exchanged.
-      const effort = clamp((score[i] - 13) / 170);
-      const pressure = first ? .58 : clamp(.22 + .64 * effort + .12 * this.strength[i], .2, .94);
-      const target = first ? .78 : revisionTarget(effort);
+      const { length, distance, last } = this.trace(i, budget);
+      budget -= distance;
+      const { pressure, target } = this.touch(i, first);
       brush.begin(head, target * length * 1.1 + .15);
       brush.mixTime += service;
       let prev = i;
@@ -113,17 +141,7 @@ export class Attention {
         const j = path[l], q = j * 4;
         const cost = l && j % w !== prev % w && Math.floor(j / w) !== Math.floor(prev / w) ? Math.SQRT2 : 1;
         const moved = brush.press(j, angle, pressure, target, cost);
-        // Three distinct records. Looking, trying and moving paint can disagree.
-        this.lastTried[j] = now;
-        if (moved) this.lastMoved[j] = now;
-        this.strength[j] = moved ? 0 : Math.min(6, this.strength[j] + 1);
-        for (let c = q; c < q + 3; c++) {
-          this.intent[c] = aim[c];
-          this.lastFace[c] = easel.face[c];
-        }
-        const hesitation = 1 + Math.abs(easel.rake[j]) * 12;
-        this.waitUntil[j] = now +
-          (moved ? .55 + 5 / (1 + score[j] / 40) : .5 + this.strength[j] ** 2) * hesitation;
+        this.receipt(j, now, moved, easel, aim, q, score[j]);
         prev = j;
       }
       brush.end(head);

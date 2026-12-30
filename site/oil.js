@@ -55,14 +55,15 @@ export class Oil extends Film {
   rest(dt) {
     if (!Number.isFinite(dt) || dt < 0) throw RangeError('Invalid film interval');
     this.time += dt;
-    for (let i = 0; i < this.n; i++) {
-      if (!this.mobile[i]) continue;
-      this.free[i] *= Math.exp(-dt * this.rate[i]);
-      if (this.free[i] > .05 * this.mass[stride * i + oil]) continue;
-      if (!this.dry[i]) this.drySpots++;
-      this.setFilm(i);
-      this.lastSet[i] = this.time;
-    }
+    for (let i = 0; i < this.n; i++) if (this.mobile[i]) this.bindSite(i, dt);
+  }
+  // The caller has advanced the clock to the end of this interval.
+  bindSite(i, dt) {
+    this.free[i] *= Math.exp(-dt * this.rate[i]);
+    if (this.free[i] > .05 * this.mass[stride * i + oil]) return;
+    if (!this.dry[i]) this.drySpots++;
+    this.setFilm(i);
+    this.lastSet[i] = this.time;
   }
   inspect(i) {
     if (!Number.isInteger(i) || i < 0 || i >= this.n) throw RangeError('Site outside canvas');

@@ -89,6 +89,7 @@ jobs:
       - run: node experiments/contact.mjs
       - run: node experiments/exchange.mjs
       - run: node experiments/attention.mjs
+      - run: node experiments/hours.mjs
       - run: node experiments/column.mjs
       - run: node experiments/work.mjs
       - run: node experiments/direction.mjs

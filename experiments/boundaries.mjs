@@ -53,6 +53,8 @@ const library = {
     'relief',
     'studio',
     'studies/pair',
+    'studies/workshop',
+    'studies/hours-clock',
   ],
 };
 const allowed = { models: ['material'], optics: ['motion', 'transport'], film: ['policy'] };

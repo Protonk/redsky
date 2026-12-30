@@ -200,11 +200,15 @@ export class Brushes {
       }
     }
   }
-  begin(head, volume) {
+  resume(head) {
     const f = this.f;
     f.load = head.mass;
     f.loaded = head.volume;
     f.loadFree = head.free;
+  }
+  begin(head, volume) {
+    const f = this.f;
+    this.resume(head);
     f.strokes++;
     if (this.returnWell) {
       this.box.wipe(this.returnWell, .965);
