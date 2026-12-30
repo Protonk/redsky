@@ -1,0 +1,429 @@
+{
+  "text": "(painter cool proposed (room 12))\n(compare proposed cool\n  (from proposed)\n  (on monkeys-birthday)\n  (ask (same rgb))\n  (ask (more free-oil)))",
+  "evidence": {
+    "format": 1,
+    "instrument": 9,
+    "second": 3000000,
+    "interval": 200000,
+    "input": {
+      "source": "monkeys-birthday",
+      "w": 192,
+      "h": 128,
+      "frames": 60,
+      "sha256": "6278fe47c28135dde4a48001e6efb1c8efee02c9664ed42b837515a16cfa1664"
+    },
+    "from": {
+      "name": "proposed",
+      "stroke": "committed",
+      "rate": 2,
+      "places": "1/2",
+      "reach": "overlap",
+      "room": 19,
+      "ground": 5
+    },
+    "handover": {
+      "frame": 0,
+      "preparations": 5,
+      "studios": [
+        "c491993c9823663517265ab2f7d8dc9d7b4ee074fe230a5732c62717e55c4ae8",
+        "e9eaf9dfba1cd5b00b724929cb57e7cfb1fdd80e9fe5f3cf1fc318de9d196dcd"
+      ]
+    },
+    "reports": [
+      {
+        "rule": {
+          "name": "proposed",
+          "stroke": "committed",
+          "rate": 2,
+          "places": "1/2",
+          "reach": "overlap",
+          "room": 19,
+          "ground": 5
+        },
+        "brushes": 384,
+        "places": 192,
+        "looks": 120,
+        "time": {
+          "available": 4608000000,
+          "service": 2954810932,
+          "flight": 1322964471,
+          "contact": 330224597,
+          "idle": 0,
+          "waiting": 2268677817,
+          "proposed": 21236,
+          "faded": 67,
+          "overtaken": 62,
+          "started": 21004,
+          "finished": 20812,
+          "contacts": 26725,
+          "failed": 6393,
+          "queued": 103,
+          "active": 192,
+          "elapsed": 24000000,
+          "places": 192,
+          "credit": 0
+        },
+        "rows": [
+          {
+            "name": "flake white",
+            "initial": 0,
+            "added": 8482.62644250129,
+            "deposited": 7590.582655033632,
+            "mobile": 533.5350811759439,
+            "set": 7057.047573857689,
+            "brush": 33.24575607721494,
+            "cup": 858.7980313900997,
+            "stock": 0,
+            "error": 3.4349767474850523e-10
+          },
+          {
+            "name": "ivory black",
+            "initial": 0,
+            "added": 1966.7756664958904,
+            "deposited": 1847.29478592831,
+            "mobile": 1206.3916441057036,
+            "set": 640.9031418226064,
+            "brush": 12.84109502272698,
+            "cup": 106.63978554486958,
+            "stock": 0,
+            "error": -1.609201660812687e-11
+          },
+          {
+            "name": "vermilion",
+            "initial": 0,
+            "added": 535.3167791603274,
+            "deposited": 431.65086565533016,
+            "mobile": 74.18233058130413,
+            "set": 357.468535074026,
+            "brush": 3.1341845559471935,
+            "cup": 100.53172894905542,
+            "stock": 0,
+            "error": -5.350386800273554e-12
+          },
+          {
+            "name": "yellow ochre",
+            "initial": 0,
+            "added": 3210.437891627646,
+            "deposited": 2938.5302740672455,
+            "mobile": 619.1270810691443,
+            "set": 2319.403192998101,
+            "brush": 28.072879689237595,
+            "cup": 243.83473787117555,
+            "stock": 0,
+            "error": -1.2676082405960187e-11
+          },
+          {
+            "name": "rose madder",
+            "initial": 0,
+            "added": 167.9737033544559,
+            "deposited": 126.46745530380971,
+            "mobile": 21.484988418210605,
+            "set": 104.98246688559911,
+            "brush": 0.8503495123022496,
+            "cup": 40.65589853834559,
+            "stock": 0,
+            "error": -1.6605605779318466e-12
+          },
+          {
+            "name": "cobalt blue",
+            "initial": 0,
+            "added": 578.6537259587312,
+            "deposited": 413.4401069244938,
+            "mobile": 61.90653900745604,
+            "set": 351.5335679170378,
+            "brush": 2.834928024817889,
+            "cup": 162.3786910094238,
+            "stock": 0,
+            "error": -4.268141395868952e-12
+          },
+          {
+            "name": "Prussian blue",
+            "initial": 0,
+            "added": 408.0676928916322,
+            "deposited": 348.7729898672448,
+            "mobile": 69.94788725982784,
+            "set": 278.82510260741697,
+            "brush": 3.2152973772619218,
+            "cup": 56.079405647123416,
+            "stock": 0,
+            "error": 2.050803971087589e-12
+          },
+          {
+            "name": "viridian",
+            "initial": 0,
+            "added": 1035.6848611348978,
+            "deposited": 957.848277207758,
+            "mobile": 231.98493945609826,
+            "set": 725.8633377516597,
+            "brush": 5.356613453195046,
+            "cup": 72.47997047394419,
+            "stock": 0,
+            "error": 5.88862292261183e-13
+          },
+          {
+            "name": "linseed oil",
+            "initial": 0,
+            "added": 9202.994436875166,
+            "deposited": 8259.434250641634,
+            "mobile": 2013.0209414113542,
+            "set": 6246.41330923028,
+            "brush": 53.27951256932981,
+            "cup": 890.280673663285,
+            "stock": 0,
+            "error": 9.167280268229661e-10
+          }
+        ],
+        "totals": {
+          "budget": 1536,
+          "contacts": 26725,
+          "transfers": 20332,
+          "free-oil": 39213.886340264995,
+          "mean-height": 46.618696414861915
+        },
+        "film": {
+          "rgba": "496d7d14f62deb5465d6ddcb33286e52b6d7eca18d1a1fddc4cc931c387f4b4b",
+          "height": "c141e094274ac11bf97867bb4f3a0d5e8a7db1ba1110f5f3a46119069cbf102e",
+          "direction": "cdec400b9c5b02248559b28bace7a80f4d7a538f702cd5902beb5ead5abe55e1"
+        }
+      },
+      {
+        "rule": {
+          "name": "cool",
+          "stroke": "committed",
+          "rate": 2,
+          "places": "1/2",
+          "reach": "overlap",
+          "room": 12,
+          "ground": 5
+        },
+        "brushes": 384,
+        "places": 192,
+        "looks": 120,
+        "time": {
+          "available": 4608000000,
+          "service": 2956676483,
+          "flight": 1321463946,
+          "contact": 329859571,
+          "idle": 0,
+          "waiting": 2270054321,
+          "proposed": 21236,
+          "faded": 84,
+          "overtaken": 67,
+          "started": 20982,
+          "finished": 20790,
+          "contacts": 26674,
+          "failed": 6252,
+          "queued": 103,
+          "active": 192,
+          "elapsed": 24000000,
+          "places": 192,
+          "credit": 0
+        },
+        "rows": [
+          {
+            "name": "flake white",
+            "initial": 0,
+            "added": 8492.010539086972,
+            "deposited": 7587.942456624803,
+            "mobile": 535.7118703591367,
+            "set": 7052.230586265666,
+            "brush": 33.723954456293896,
+            "cup": 870.3441280055371,
+            "stock": 0,
+            "error": 3.3854519188025733e-10
+          },
+          {
+            "name": "ivory black",
+            "initial": 0,
+            "added": 1963.7965843898978,
+            "deposited": 1845.2185339141706,
+            "mobile": 1208.8637633692124,
+            "set": 636.3547705449581,
+            "brush": 14.090932580882185,
+            "cup": 104.48711789485762,
+            "stock": 0,
+            "error": -1.2608580846062978e-11
+          },
+          {
+            "name": "vermilion",
+            "initial": 0,
+            "added": 535.9705745218554,
+            "deposited": 431.8823210716197,
+            "mobile": 74.47872146485983,
+            "set": 357.4035996067599,
+            "brush": 3.4015192932689873,
+            "cup": 100.6867341569734,
+            "stock": 0,
+            "error": -6.690648035601043e-12
+          },
+          {
+            "name": "yellow ochre",
+            "initial": 0,
+            "added": 3213.179120179493,
+            "deposited": 2935.3955875427037,
+            "mobile": 616.3530258863186,
+            "set": 2319.042561656385,
+            "brush": 27.371859563929437,
+            "cup": 250.41167307286565,
+            "stock": 0,
+            "error": -5.631051180898794e-12
+          },
+          {
+            "name": "rose madder",
+            "initial": 0,
+            "added": 168.24147353126884,
+            "deposited": 126.76308174088265,
+            "mobile": 21.805269356251664,
+            "set": 104.95781238463098,
+            "brush": 0.9633251579764303,
+            "cup": 40.51506663241105,
+            "stock": 0,
+            "error": -1.2957412920400202e-12
+          },
+          {
+            "name": "cobalt blue",
+            "initial": 0,
+            "added": 580.8285046614704,
+            "deposited": 413.8072206782435,
+            "mobile": 62.531622523192276,
+            "set": 351.2755981550512,
+            "brush": 3.2126971206911183,
+            "cup": 163.80858686253785,
+            "stock": 0,
+            "error": -2.0041746040533326e-12
+          },
+          {
+            "name": "Prussian blue",
+            "initial": 0,
+            "added": 406.9809207622296,
+            "deposited": 348.07264239556343,
+            "mobile": 69.70001353027017,
+            "set": 278.3726288652933,
+            "brush": 2.69450630502625,
+            "cup": 56.21377206163809,
+            "stock": 0,
+            "error": 1.7994494783124537e-12
+          },
+          {
+            "name": "viridian",
+            "initial": 0,
+            "added": 1036.180498739614,
+            "deposited": 957.6083035553393,
+            "mobile": 237.21542240891117,
+            "set": 720.3928811464281,
+            "brush": 6.32291871668329,
+            "cup": 72.24927646759245,
+            "stock": 0,
+            "error": -1.0089706847793423e-12
+          },
+          {
+            "name": "linseed oil",
+            "initial": 0,
+            "added": 9207.317384127235,
+            "deposited": 8254.344337174916,
+            "mobile": 2018.5095746043487,
+            "set": 6235.834762570567,
+            "brush": 54.86420975060681,
+            "cup": 898.1088372007903,
+            "stock": 0,
+            "error": 9.212399731950427e-10
+          }
+        ],
+        "totals": {
+          "budget": 1536,
+          "contacts": 26674,
+          "transfers": 20422,
+          "free-oil": 39711.53247694021,
+          "mean-height": 46.59227393916202
+        },
+        "film": {
+          "rgba": "9d9ee50b3492c817b0eed1ad15b7e88d35772bd4dfb52513dfd8878f8d28a2a6",
+          "height": "519264fb3ae264b6157f9054a24b94f0820088a3aa666b059463bdc20ec89eed",
+          "direction": "3c25428a0ee7f4f789f28f2d64bf72228d97dec0bb6d417461dca6542b23139b"
+        }
+      }
+    ],
+    "pairs": [
+      {
+        "reference": "proposed",
+        "alternative": "cool",
+        "first": {
+          "height": {
+            "frame": 1,
+            "x": 174,
+            "y": 56,
+            "values": [
+              49.990519881248474,
+              49.989673495292664
+            ]
+          },
+          "rgb": {
+            "frame": 3,
+            "x": 151,
+            "y": 107,
+            "values": [
+              [
+                154,
+                162,
+                151
+              ],
+              [
+                154,
+                162,
+                150
+              ]
+            ]
+          },
+          "direction": {
+            "frame": 5,
+            "x": 76,
+            "y": 88,
+            "values": [
+              197,
+              198
+            ]
+          }
+        },
+        "final": {
+          "rgb": 6563,
+          "height": 7437,
+          "direction": 4497
+        },
+        "answers": [
+          {
+            "relation": "same",
+            "field": "rgb",
+            "met": false,
+            "witness": {
+              "frame": 3,
+              "x": 151,
+              "y": 107,
+              "values": [
+                [
+                  154,
+                  162,
+                  151
+                ],
+                [
+                  154,
+                  162,
+                  150
+                ]
+              ]
+            }
+          },
+          {
+            "relation": "more",
+            "field": "free-oil",
+            "met": true,
+            "values": [
+              39213.886340264995,
+              39711.53247694021
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "passed": true
+}

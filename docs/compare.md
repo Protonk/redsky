@@ -56,7 +56,7 @@ Now `proposed` prepares a single studio at 19 °C. Each painter takes a separate
 
 The name in `from` can be any previously defined painter. It supplies the conditions for preparation. The measured clocks and working places start at the handover. The ground and starting territories must agree with that painter. Remove `from` to let each painter prepare independently.
 
-On this passage the answer to `more free-oil` reverses. Choose **cool throughout** and **cool at opening** in the editor to see what happened to the colour.
+On this passage the answer to `more free-oil` reverses. Choose **cool throughout** and **cool at opening** in the editor to see what happened to the colour. [The design visit](sittings/cooling.md) records both readings and the uninterrupted control.
 
 ## Read a comparison
 
