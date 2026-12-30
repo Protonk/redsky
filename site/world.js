@@ -65,7 +65,7 @@ export class World extends Simulation {
       datum,
       air: { weatherModel: options.weatherModel, wind, humidity, temperature, ...forcing },
       liquid,
-      surface: shoreline(shore, seaLevel, pool),
+      surface: { ...shoreline(shore, seaLevel, pool), solid: options.solid },
       forest: vegetation(profile, seed, shore),
       pool,
       wash,

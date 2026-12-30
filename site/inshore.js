@@ -48,6 +48,26 @@ for (let i = 0; i < V; i++) {
   front[i] = i % N < N - n ? i + n : i + n - N;
   back[i] = i % N < n ? i - n + N : i - n;
 }
+// A closed face has a zero pressure difference. The same neighbours
+// enter the pressure solve and the gradient on the staggered faces.
+function neighbours(solid) {
+  const link = (i, j) => solid?.[i] || solid?.[j] ? i : j;
+  const horizontal = (list) => solid ? list.map((j, i) => link(i, j)) : list;
+  const down = new Int32Array(V), up = new Int32Array(V);
+  for (let i = 0; i < V; i++) {
+    down[i] = i < N ? i : link(i, i - N);
+    up[i] = i >= V - N ? i : link(i, i + N);
+  }
+  return {
+    east: horizontal(right),
+    west: horizontal(left),
+    north: horizontal(front),
+    south: horizontal(back),
+    down,
+    up,
+  };
+}
+const free = neighbours();
 // An explicit initial parcel distribution in a periodic horizontal box.
 function perturb(seed) {
   const r = random(seed);
@@ -63,6 +83,11 @@ export class Inshore {
     this.air = air;
     this.fog = fog;
     this.surface = surface;
+    const solid = surface.solid;
+    if (solid && (solid.length !== V || !solid.every((v) => v === 0 || v === 1))) {
+      throw RangeError('Invalid coastal obstacle');
+    }
+    this.links = solid ? neighbours(solid) : free;
     const temperature = air.forcing.temperature;
     const a = perturb(seed + 18), b = perturb(seed + 24);
     this.u = field();
@@ -88,6 +113,7 @@ export class Inshore {
     this.drift = new Float64Array(N * 2);
     this.previous = new Float64Array(N * 2);
     for (let i = 0; i < V; i++) {
+      if (solid?.[i]) continue;
       const x = i % n, z = Math.floor(i / n) % n, y = (Math.floor(i / N) + .5) * dy;
       const [u, w] = air.wind(position(x), position(z), y);
       this.u[i] = u;
@@ -170,6 +196,14 @@ export class Inshore {
   }
   project(iterations) {
     const { u, v, w, pressure, div } = this;
+    const { east, west, north, south, down, up } = this.links;
+    if (this.surface.solid) {
+      for (let i = 0; i < V; i++) {
+        if (east[i] === i) u[i] = 0;
+        if (north[i] === i) w[i] = 0;
+        if (up[i] === i) v[i] = 0;
+      }
+    }
     // Pressure impulse divided by density. Horizontal wrap, rigid lids.
     const ax = 1 / (dx * dx), ay = 1 / (dy * dy), den = 4 * ax + 2 * ay;
     for (let i = 0; i < V; i++) {
@@ -178,17 +212,17 @@ export class Inshore {
     let p = pressure, q = this.buf[0];
     for (let j = 0; j < iterations; j++) {
       for (let i = 0; i < V; i++) {
-        const neighbours = ax * (p[right[i]] + p[left[i]] + p[front[i]] + p[back[i]]) +
-          ay * (p[i < N ? i : i - N] + p[i >= V - N ? i : i + N]);
+        const neighbours = ax * (p[east[i]] + p[west[i]] + p[north[i]] + p[south[i]]) +
+          ay * (p[down[i]] + p[up[i]]);
         q[i] = .20 * p[i] + .8 * (neighbours - div[i]) / den;
       }
       [p, q] = [q, p];
     }
     if (p !== pressure) pressure.set(p);
     for (let i = 0; i < V; i++) {
-      u[i] -= (p[right[i]] - p[i]) / dx;
-      w[i] -= (p[front[i]] - p[i]) / dx;
-      if (i < V - N) v[i] -= (p[i + N] - p[i]) / dy;
+      u[i] -= (p[east[i]] - p[i]) / dx;
+      w[i] -= (p[north[i]] - p[i]) / dx;
+      if (i < V - N) v[i] -= (p[up[i]] - p[i]) / dy;
       else v[i] = 0;
     }
   }
@@ -203,6 +237,7 @@ export class Inshore {
   }
   step(dt) {
     const { u, v, w, r, t, c, buf } = this;
+    const { solid } = this.surface;
     const { temperature } = this.air.forcing;
     // First-order momentum transport on the three staggered face grids.
     for (let i = 0; i < V; i++) {
@@ -223,9 +258,13 @@ export class Inshore {
     const target = new Float64Array(h * 2);
     for (let m = 0; m < h; m++) target.set(this.air.wind(0, 0, (m + .5) * dy), 2 * m);
     for (let m = 0; m < h; m++) {
-      let buoyancy = 0;
-      for (let i = m * N; i < (m + 1) * N; i++) buoyancy += t[i] / 286 - .001 * c[i];
-      buoyancy /= N;
+      let buoyancy = 0, count = 0;
+      for (let i = m * N; i < (m + 1) * N; i++) {
+        if (solid?.[i]) continue;
+        buoyancy += t[i] / 286 - .001 * c[i];
+        count++;
+      }
+      buoyancy /= Math.max(1, count);
       for (let i = m * N; i < (m + 1) * N; i++) {
         const d = i < V - N ? i + N : i;
         const lift = (t[i] + t[d]) * .5 / 286 - .0005 * (c[i] + c[d]) - buoyancy;
@@ -256,6 +295,7 @@ export class Inshore {
     c.set(buf[2]);
     const above = new Float64Array(N);
     for (let i = V - 1; i >= 0; i--) {
+      if (solid?.[i]) continue;
       const m = Math.floor(i / N), a = i % N, y = (m + .5) * dy;
       const wind = Math.hypot(u[i], w[i]);
       // Long-wave loss, capped at 46 W/m² per column, strongest
