@@ -4,6 +4,12 @@
 
 These notes keep the paintings, observations and conditions of each visit together. The instruments continue to change.
 
+## The division of the hours
+
+[Study IX](https://protonk.github.io/redsky/studies/hours.html) · [What the minute bought](hours.md) · [The inventory of time](../formal/Hours.lean)
+
+Three workshops get the same allowance of brush hours. A minute of light goes by. Give them four more seconds on equal terms and count the touches that move paint.
+
 ## Eight looks at Firline
 
 [Sixteen tiny diaries](sittings/diaries.md) · [What each visitor saw](sittings/looks.md)
