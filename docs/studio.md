@@ -10,11 +10,11 @@ Add `?pair` to a painting for [two seats](cut.md#sit-twice) in one world. Use `?
 
 ## Profiles
 
-[See the collection](https://protonk.github.io/redsky/paintings/) or open [Firline](https://protonk.github.io/redsky/firline/), [Monkey’s birthday](https://protonk.github.io/redsky/monkeys-birthday/), [The Ledge](https://protonk.github.io/redsky/the-ledge/) or [Flor](https://protonk.github.io/redsky/flor/). The [front page](https://protonk.github.io/redsky/) and collection use the public settings. Append experimental parameters to the individual painting’s URL. Its path determines the profile.
+[See the collection](https://protonk.github.io/redsky/paintings/) or open [Firline](https://protonk.github.io/redsky/firline/), [Monkey’s birthday](https://protonk.github.io/redsky/monkeys-birthday/) or [The Ledge Below](https://protonk.github.io/redsky/the-ledge/). The [front page](https://protonk.github.io/redsky/) and collection use the public settings. Append experimental parameters to the individual painting’s URL. Its path determines the profile.
 
-[profiles.js](../site/profiles.js) holds the starting values. Query parameters can override them. The developer console, raw view and recording tools work in all four profiles. For example, [pause over the reef](https://protonk.github.io/redsky/monkeys-birthday/?dev&paused) or [inspect the incoming light](https://protonk.github.io/redsky/monkeys-birthday/?raw). A bookmark includes the profile. The painter sees the same interface for every view.
+[profiles.js](../site/profiles.js) holds the starting values. Query parameters can override them. The developer console, raw view and recording tools work in all three profiles. For example, [pause over the reef](https://protonk.github.io/redsky/monkeys-birthday/?dev&paused) or [inspect the incoming light](https://protonk.github.io/redsky/monkeys-birthday/?raw). A bookmark includes the profile. The painter sees the same interface for every view.
 
-The defaults and numerical checks below describe firline. See [the island study](model.md#island-study) for the reef, [The Ledge](ledge.md) for the marine layer, [Flor](flor.md) for the high seat and [the four views](views.md) for the profile and canvas interfaces.
+The defaults and numerical checks below describe firline. See [the island study](model.md#island-study) for the reef, [The Ledge Below](ledge.md) for the marine layer and [the three views](views.md) for the profile and canvas interfaces.
 
 ## Studies
 
@@ -28,7 +28,7 @@ The defaults and numerical checks below describe firline. See [the island study]
 
 The [third sitting](README.md#third-sitting) predates the common instrument. To try its earlier hand and clock with today’s light, use [Firline](https://protonk.github.io/redsky/firline/?studio&hand=looking&sea=1) or [the island](https://protonk.github.io/redsky/monkeys-birthday/?studio&hand=looking&sea=1). Exact comparisons require the source from the original sitting.
 
-All public views use the [same instrument](common.md). B keeps its oil film. The following hand works in overlapping territories on a ground of 5 µm of set white. `prime=0` exposes the original support. Flor has no pool. Its `stats().water` is null and the exchange and pollen switches have no effect there. The `studio` flag changes the air and the meter speed.
+All public views use the [same instrument](common.md). B keeps its oil film. The following hand works in overlapping territories on a ground of 5 µm of set white. `prime=0` exposes the original support. The `studio` flag changes the air and the meter speed.
 
 | Parameter | Ordinary | With `studio` | Other choice |
 |---|---|---|---|
@@ -51,7 +51,7 @@ redsky.stats().pollen
 
 Deposits are indexed in brush sites from the **lower left**. The older `inspect` uses normalized coordinates from the **upper left**. Deposit volumes are nanolitres, height is micrometres, action times are seconds on the oil clock including preparation. Each ledger unit is 50 nL. The studio hands’ `serviceSeconds` sums service across heads, which can work concurrently. Pollen accounts use square metres. The raw view uses the same exposure key without advancing it.
 
-Bookmarks and optical recordings carry the instrument version, currently 9. The [coastal air and returning light](cut.md) change the world behind a saved departure. All four paintings retain [Bundle](thread.md) from instrument 8. The historical and transfer hands keep Point. A saved version 7 departure in A second sitting retains its full studio and resumes with Point. Bookmark replay requires the same version, initial settings and final dimensions. A separate optical tape can supply older light to a new painter of matching dimensions. That comparison has a different purpose. For an old result use a checkout of its source. Selecting `hand=historical` alone leaves the new light and metering intact.
+Bookmarks and optical recordings carry the instrument version, currently 9. The [coastal air and returning light](cut.md) change the world behind a saved departure. All three paintings retain [Bundle](thread.md) from instrument 8. The historical and transfer hands keep Point. A saved version 7 departure in A second sitting retains its full studio and resumes with Point. Bookmark replay requires the same version, initial settings and final dimensions. A separate optical tape can supply older light to a new painter of matching dimensions. That comparison has a different purpose. For an old result use a checkout of its source. Selecting `hand=historical` alone leaves the new light and metering intact.
 
 ## Time and light
 
@@ -170,7 +170,7 @@ Following [Idiomatic.js](https://github.com/rwaldron/idiomatic.js), use two spac
 
 ## Headless checks and stills
 
-[Common instrument checks](common.md#checks) cover the fields, the recorded histories and twelve optical buffers. The [earlier meter comparison](instruments.md#repeat-the-comparison) uses the archived checkout.
+[Common instrument checks](common.md#checks) cover the fields, the recorded histories and fifteen optical buffers.
 
 Run from the repository root with Node 24. Deno also runs the first two files. The browser test needs Playwright only for the developer. It intercepts requests at a private origin and serves this checkout in memory.
 
@@ -196,7 +196,7 @@ The one-hour run tests the solvers with the inlet enabled, independently of disp
 
 The [entrance walk](../experiments/entrance.cjs) checks the desktop with Reduce Motion, a phone and a browser without scripting. The local run hangs duplicate paintings in a temporary second row to check the layout. `LIVE=1` walks the published pages as they are.
 
-The [catalogue](https://protonk.github.io/redsky/studies/) contains no running experiments. To renew its stills, package the site, then use `node experiments/studies.cjs --plates` in WebKit. The image provenance check uses local Git at 19e4767. It reconstructs the complete island at 120 seconds and checks every pixel of the selected area against the archived painting. The two rectangles come from the island observation window and the resting pool crop. The marks on the page stay separate from the optical and paint calculations. Rebuild the package after changing the plates.
+The [catalogue](https://protonk.github.io/redsky/studies/) contains no running experiments. To renew its stills, package the site, then use `node experiments/studies.cjs --plates` in WebKit. The image provenance check uses local Git at 19e4767. It reconstructs the complete island at 120 seconds and checks every pixel of the selected area against the archived painting. The two rectangles come from the island observation window and the resting pool crop. The marks on the page stay separate from the optical and paint calculations. Study V uses the [departure at Firline](second-sitting.md#repeat-the-measurements). Rebuild the package after changing the plates.
 
 ### Repeating the new trials
 
@@ -206,7 +206,7 @@ The short Node checks are listed in the [Pages workflow](../.github/workflows/pa
 node experiments/pages.mjs
 node experiments/entrance.cjs
 node experiments/studies.cjs
-node experiments/thread.cjs --four
+node experiments/thread.cjs --all
 STILLS=/tmp/redsky-crossing node experiments/crossing.cjs
 node experiments/atmosphere.mjs --long
 node experiments/work.mjs --long

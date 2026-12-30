@@ -1,10 +1,10 @@
 # Sluggish light
 
-[Study VI](https://protonk.github.io/redsky/studies/sluggish.html) · [The Ledge](https://protonk.github.io/redsky/the-ledge/) · [Studies](studies.md)
+[Study VI](https://protonk.github.io/redsky/studies/sluggish.html) · [The Ledge Below](https://protonk.github.io/redsky/the-ledge/) · [Studies](studies.md)
 
 I wanted to know whether we could read the shape of a stone in the time it takes the light to come back.
 
-Take one vertical section through the pool at The Ledge. Hold the morning still. Admit fifty seconds of the same fog light along the upper edge, then close it to incoming light. Slow travel to 1.25 mm per second in air. At that speed it takes a little under three minutes to reach the water straight down.
+Take one vertical section through the pool at The Ledge Below. Hold the morning still. Admit fifty seconds of the same fog light along the upper edge, then close it to incoming light. Slow travel to 1.25 mm per second in air. At that speed it takes a little under three minutes to reach the water straight down.
 
 ![A section through the pool five minutes after opening. A nearly submerged ridge separates two hollows.](../site/studies/plates/sluggish.png)
 
@@ -76,7 +76,7 @@ For each band, **input = in flight + kept by stone + removed in water + escaped 
 | 128 × 32 | 64 | 5.481 | 1.015 |
 | 256 × 64 | 32 | 5.518 | 0.936 |
 
-Spatial refinement changes the stair faces, the travel step and the numerical spreading together. The late return is more sensitive than the first. There is no claim of convergence from this table. All four paintings still use their common optics and paint. The section supplies no colours or masks to them.
+Spatial refinement changes the stair faces, the travel step and the numerical spreading together. The late return is more sensitive than the first. There is no claim of convergence from this table. All three paintings still use their common optics and paint. The section supplies no colours or masks to them.
 
 From the repository root with Node 24, run
 

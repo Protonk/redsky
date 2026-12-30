@@ -1,6 +1,6 @@
 # Light from the beach
 
-[Monkey’s birthday](https://protonk.github.io/redsky/monkeys-birthday/) · [The four paintings](https://protonk.github.io/redsky/paintings/) · [The first comparison](common.md)
+[Monkey’s birthday](https://protonk.github.io/redsky/monkeys-birthday/) · [The three paintings](https://protonk.github.io/redsky/paintings/) · [The first comparison](common.md)
 
 Look for the opening between the high forks. In the earlier painting the tree above it is almost black. In the second I can follow the underside of one crown some distance into the next.
 
@@ -34,24 +34,22 @@ Run `node experiments/return.cjs` with the [browser dependencies](studio.md#head
 ## What changed
 
 * **The island.** The [model](../site/island.js) gives dry land and low hollows the same shell sand, with linear reflectance [.87, .835, .755] before variation. High coral stays dark. The extra descent of 80 cm over 7.1–10.8 m begins beyond the closed basin. All 2,560 initial cell depths agree with the earlier pool, including 563 wet cells. The added depth belongs to the open sea. Each broad leaf has pitch, roll and a fold. Fresh and mature growth can occur at any height. The old material darkened the leaves once in choosing a colour and again in multiplying it. There is now one range of reflectance.
-* **Shared shadows.** A second solar projection covers the stand beyond the fine near map. The [moving triangles](../site/gl/canopy.js) contribute one-sided area per square metre of ground to a 160 × 160 grid in four height intervals. Each centroid shares its area among four columns. Blending into half precision lost nearly 12% of the area at Firline. We sum in float32 and round once. In the four opening views the integral agrees with a separate triangle sum to within 0.1%.
-* **Shared light.** Six sky directions and twelve downward directions sample the gaps. Each segment loses light as `exp(−0.5 × integrated area density)`, assuming random orientations. We weight both faces of a thin leaf by their projected area. A [384 × 384 view from above](../site/gl/land.js) stores height and outgoing radiance from the illuminated ground. It includes Firline’s bank and Flor’s near scree. Moving foliage screens the path to the ground and the path back. The direct and mirror views use the same return. Bed colour and [water attenuation](../site/gl/marine.js) are shared with the view across the shallows.
-* **Limits.** We take one diffuse bounce. A downward ray gets one height correction and a midpoint test for obstruction. Unsurveyed ground contributes zero, including beyond Flor’s near rim. Thin shoots can screen themselves within a cell. The diffuse estimate uses mean sea level, a vertical exit and no glints, foam, caustics or separate pool surface. The visitor still sees the moving water. The area grid, ray counts and finite charts limit what the estimate can resolve.
+* **Shared shadows.** A second solar projection covers the stand beyond the fine near map. The [moving triangles](../site/gl/canopy.js) contribute one-sided area per square metre of ground to a 160 × 160 grid in four height intervals. Each centroid shares its area among four columns. Blending into half precision lost nearly 12% of the area at Firline. We sum in float32 and round once. In the three opening views the integral agrees with a separate triangle sum to within 0.1%.
+* **Shared light.** Six sky directions and twelve downward directions sample the gaps. Each segment loses light as `exp(−0.5 × integrated area density)`, assuming random orientations. We weight both faces of a thin leaf by their projected area. A [384 × 384 view from above](../site/gl/land.js) stores height and outgoing radiance from the illuminated ground. It includes Firline’s bank. Moving foliage screens the path to the ground and the path back. The direct and mirror views use the same return. Bed colour and [water attenuation](../site/gl/marine.js) are shared with the view across the shallows.
+* **Limits.** We take one diffuse bounce. A downward ray gets one height correction and a midpoint test for obstruction. Unsurveyed ground contributes zero. Thin shoots can screen themselves within a cell. The diffuse estimate uses mean sea level, a vertical exit and no glints, foam, caustics or separate pool surface. The visitor still sees the moving water. The area grid, ray counts and finite charts limit what the estimate can resolve.
 
 ## What it cost elsewhere
 
-These are the four views at 0.4 s in WebKit with the same preparation as above. The old and new light columns use the common display curve. The painter receives the linear image. Its meter, colours, paint and application rules are unchanged.
+These are the three views at 0.4 s in WebKit with the same preparation as above. The old and new light columns use the common display curve. The painter receives the linear image. Its meter, colours, paint and application rules are unchanged.
 
 | Seat | Earlier light | Earlier oil | New light | New oil |
 |---|---|---|---|---|
 | [Firline](https://protonk.github.io/redsky/paintings/firline/) | ![Earlier light](stills/common/firline-raw.jpg) | ![Earlier oil](stills/common/firline-oil.jpg) | ![New light](stills/return/firline-raw.jpg) | ![New oil](stills/return/firline-oil.jpg) |
 | [Monkey’s birthday](https://protonk.github.io/redsky/paintings/monkeys-birthday/) | ![Earlier light](stills/common/monkeys-birthday-raw.jpg) | ![Earlier oil](stills/common/monkeys-birthday-oil.jpg) | ![New light](stills/return/monkeys-birthday-raw.jpg) | ![New oil](stills/return/monkeys-birthday-oil.jpg) |
-| [The Ledge](https://protonk.github.io/redsky/paintings/the-ledge/) | ![Earlier light](stills/common/the-ledge-raw.jpg) | ![Earlier oil](stills/common/the-ledge-oil.jpg) | ![New light](stills/return/the-ledge-raw.jpg) | ![New oil](stills/return/the-ledge-oil.jpg) |
-| [Flor](https://protonk.github.io/redsky/paintings/flor/) | ![Earlier light](stills/common/flor-raw.jpg) | ![Earlier oil](stills/common/flor-oil.jpg) | ![New light](stills/return/flor-raw.jpg) | ![New oil](stills/return/flor-oil.jpg) |
+| [The Ledge Below](https://protonk.github.io/redsky/paintings/the-ledge/) | ![Earlier light](stills/common/the-ledge-raw.jpg) | ![Earlier oil](stills/common/the-ledge-oil.jpg) | ![New light](stills/return/the-ledge-raw.jpg) | ![New oil](stills/return/the-ledge-oil.jpg) |
 
 * **Firline.** The point lifts a little. The growth at its foot sinks into the bank. The dark silhouette holds and I still miss the violet.
 * **Monkey’s birthday.** The high opening is easier to find. Some of the beach’s peach warmth goes. The stronger turquoise beyond the rock comes and goes with the light. It is quieter in the continuing paint.
-* **The Ledge.** More of the little yellow flowers go into the shadow of the scrub. The seam beside them stands out more clearly. The fog and water above the ledge change very little.
-* **Flor.** Slightly less blue in a petal and a broad leaf, little change in the distant peak. I find it hard to distinguish the two paintings at this size.
+* **The Ledge Below.** More of the little yellow flowers go into the shadow of the scrub. The seam beside them stands out more clearly. The fog and water above the ledge change very little.
 
 The [checks](common.md#checks) include a vertical blade moving between layers, a uniformly bright enclosure, a strip of shade seen from three positions, a blocked return and a bed at two depths. None depend on keeping a particular green in the picture.

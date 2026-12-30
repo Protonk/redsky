@@ -4,7 +4,7 @@ When the first visitor held the simulated atmosphere still, much of the original
 
 ## The large box
 
-All four paintings now use the [following hand and one moisture profile](common.md). Use `?studio` for the coupled wind and slow meter together. Use `?air=coupled` to change only the weather model, or `?meter=slow` to keep the public atmosphere. The separate `weather` clock scales atmospheric time, including the local reconstruction. With `weather=0` a moving branch can still sample different parts of the frozen field.
+All three paintings now use the [following hand and one moisture profile](common.md). Use `?studio` for the coupled wind and slow meter together. Use `?air=coupled` to change only the weather model, or `?meter=slow` to keep the public atmosphere. The separate `weather` clock scales atmospheric time, including the local reconstruction. With `weather=0` a moving branch can still sample different parts of the frozen field.
 
 Pass `weatherModel: 'coupled'` with the forcing to [Weather](../site/weather.js). The two instruments share a seed, a starting humidity distribution, prevailing winds veering with height, the [phase calculation](../site/air-grid.js), and a grid of 44 × 44 × 20 cubic cells, 450 m on a side. Every four seconds the solver advances three velocities in m/s, temperature departure in K, water vapour and liquid in g/kg. The displayed volume interpolates the latest pair of states. A coupled run starts 480 seconds into its weather history. The solver has already advanced to 484 s so it can interpolate forward.
 

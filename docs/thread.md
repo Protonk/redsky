@@ -18,11 +18,11 @@ The brush quickly gets the angle right. It can take a long time to lose a line.
 
 ## Two hands
 
-**Point** was the hand in the four paintings through instrument 7. It takes a brightness gradient near a single jittered position, turns it sideways and adds a small, nearly horizontal preference. **Bundle** starts from exactly the same colour requests. It can change the last byte of each impression, the proposed bearing. A stroke can follow a different path, run into a change of colour sooner, pick up a different mixture and leave a different burden for the next stroke.
+**Point** was the hand in the three paintings through instrument 7. It takes a brightness gradient near a single jittered position, turns it sideways and adds a small, nearly horizontal preference. **Bundle** starts from exactly the same colour requests. It can change the last byte of each impression, the proposed bearing. A stroke can follow a different path, run into a change of colour sooner, pick up a different mixture and leave a different burden for the next stroke.
 
-Both hands work on every exposure, even when you are looking at the light. You can change the subject to [Firline](https://protonk.github.io/redsky/studies/thread.html?scene=firline), [Monkey’s birthday](https://protonk.github.io/redsky/studies/thread.html?scene=monkeys-birthday), [The Ledge](https://protonk.github.io/redsky/studies/thread.html?scene=the-ledge) or [Flor](https://protonk.github.io/redsky/studies/thread.html?scene=flor). All four public canvases use **Bundle** from instrument 8 onward. The study keeps Point available on the same light history.
+Both hands work on every exposure, even when you are looking at the light. You can change the subject to [Firline](https://protonk.github.io/redsky/studies/thread.html?scene=firline), [Monkey’s birthday](https://protonk.github.io/redsky/studies/thread.html?scene=monkeys-birthday) or [The Ledge Below](https://protonk.github.io/redsky/studies/thread.html?scene=the-ledge). All three public canvases use **Bundle** from instrument 8 onward. The study keeps Point available on the same light history.
 
-At any of the four seats, pause and choose **Work on**. The last light stays on the easel. Press **Play** to resume the morning with the paint now on each canvas. [Four details and a travelling wave](bundle.md) follows the change to the public hand.
+At any of the three seats, pause and choose **Work on**. The last light stays on the easel. Press **Play** to resume the morning with the paint now on each canvas. [Three details and a travelling wave](bundle.md) follows the change to the public hand.
 
 ### How far can the bearing be trusted?
 
@@ -94,13 +94,11 @@ The same five opening exposures as the public painting, followed by 900 interval
 |---|---|---|---|
 | Firline | ![Firline, light](stills/thread/firline-60-light.jpg) | ![Firline, point](stills/thread/firline-60-point.jpg) | ![Firline, bundle](stills/thread/firline-60-bundle.jpg) |
 | Monkey’s birthday | ![Monkey’s birthday, light](stills/thread/monkeys-birthday-60-light.jpg) | ![Monkey’s birthday, point](stills/thread/monkeys-birthday-60-point.jpg) | ![Monkey’s birthday, bundle](stills/thread/monkeys-birthday-60-bundle.jpg) |
-| The Ledge | ![The Ledge, light](stills/thread/the-ledge-60-light.jpg) | ![The Ledge, point](stills/thread/the-ledge-60-point.jpg) | ![The Ledge, bundle](stills/thread/the-ledge-60-bundle.jpg) |
-| Flor | ![Flor, light](stills/thread/flor-60-light.jpg) | ![Flor, point](stills/thread/flor-60-point.jpg) | ![Flor, bundle](stills/thread/flor-60-bundle.jpg) |
+| The Ledge Below | ![The Ledge Below, light](stills/thread/the-ledge-60-light.jpg) | ![The Ledge Below, point](stills/thread/the-ledge-60-point.jpg) | ![The Ledge Below, bundle](stills/thread/the-ledge-60-bundle.jpg) |
 
 * At **Firline** I can follow the slant of the cloud at the right more easily with Bundle. The opening around the last little fir feels softer. I missed the fine lines on the open water in both.
 * At **Monkey’s birthday** the leaves that sweep down to the sand have a longer stroke. I lose some of the little lights separating the tips. The reef pool still holds the piece of blue sky.
-* At **The Ledge** the oblique strokes carry farther along the shale, especially from the lower left. Some of its broken, friable character goes. Very little of the fine grain in the pool makes it through either way.
-* At **Flor** the upper red arch is easier to follow. A little of the raggedness on the curve out to the left bud goes with it. I still have trouble finding the island in the paint.
+* At **The Ledge Below** the oblique strokes carry farther along the shale, especially from the lower left. Some of its broken, friable character goes. Very little of the fine grain in the pool makes it through either way.
 
 I counted changes of more than 45° between successive exposures at each fixed site, treating opposite directions as the same axis. The first pair counts proposals, the second counts changes in the film’s stored angles. Both are per 100,000 site intervals, including unchanged sites. The last column is the share of Bundle's large proposal changes that coincided with switching into or out of the original rule.
 
@@ -108,14 +106,13 @@ I counted changes of more than 45° between successive exposures at each fixed s
 |---|---:|---:|---:|---:|---:|
 | Firline | 3,676 | 2,707 | 50.7 | 33.7 | 35% |
 | Monkey’s birthday | 2,381 | 1,756 | 108.2 | 86.5 | 34% |
-| The Ledge | 1,365 | 611 | 55.0 | 37.5 | 42% |
-| Flor | 320 | 267 | 37.2 | 22.3 | 58% |
+| The Ledge Below | 1,365 | 611 | 55.0 | 37.5 | 42% |
 
-The hand turned less often by this measure in all four places. It could miss a genuine change just as readily as it could suppress a distraction. Switches and turns can also have a common cause in the changing light.
+The hand turned less often by this measure in all three places. It could miss a genuine change just as readily as it could suppress a distraction. Switches and turns can also have a common cause in the changing light.
 
-I brought back the 3 × 3 bundle that did so well on the centre of the dye. Its counts in oil were 41.4, 91.5, 42.9 and 25.0 in the same order. In all four paintings it landed between Point and the wider bundle. At The Ledge its proposal count was 1,013. About 73% of those turns coincided with a switch. A smaller field can pick up a tight bend and still be less steady over time.
+I brought back the 3 × 3 bundle that did so well on the centre of the dye. Its counts in oil were 41.4, 91.5 and 42.9 in the same order. In all three paintings it landed between Point and the wider bundle. At The Ledge Below its proposal count was 1,013. About 73% of those turns coincided with a switch. A smaller field can pick up a tight bend and still be less steady over time.
 
-An axis also hides a choice. The hand currently takes the representative with a nonnegative horizontal component. Crossing vertical can reverse the order in which the stroke would visit nearby sites. Counting changes above 135° **before** folding the axis gives 325 such proposals per 100,000 at The Ledge for Point, 169 for Bundle. The corresponding counts in oil were 10.7 and 7.9. A site can be visited by a stroke that started elsewhere. Neither reading tells us how far a particular brush travelled.
+An axis also hides a choice. The hand currently takes the representative with a nonnegative horizontal component. Crossing vertical can reverse the order in which the stroke would visit nearby sites. Counting changes above 135° **before** folding the axis gives 325 such proposals per 100,000 at The Ledge Below for Point, 169 for Bundle. The corresponding counts in oil were 10.7 and 7.9. A site can be visited by a stroke that started elsewhere. Neither reading tells us how far a particular brush travelled.
 
 In a short WebKit timing on Apple Silicon, the original impression took 2.6–2.7 ms. Adding the bundle cost another 8.1–8.8 ms. I alternated blocks of ten repeated readings of the opening light, taking the median paired difference over eleven blocks per seat. This includes a second GPU readback. It excludes world evolution, paint transfer and display. Phone throughput is still unknown.
 
@@ -126,10 +123,10 @@ node experiments/shear.mjs
 node experiments/bearing.mjs
 node experiments/boundaries.mjs
 node experiments/pages.mjs
-node experiments/thread.cjs --four --work
+node experiments/thread.cjs --all --work
 ```
 
-The [shear test](../experiments/shear.mjs) integrates velocity independently and checks the derivative against differences in travel. The [bearing tests](../experiments/bearing.mjs) include equal-brightness colours, crossings, flat fields and mirrored currents. The [browser run](../experiments/thread.cjs) needs Playwright. It checks identical RGB requests and the final light, tests the drained lip and reads both material accounts. With `--four` it compares Bundle against a separate public instance at the first step after preparation. It requires identical light buffers, brush requests, mobile constituent masses, stored directions and displayed pixels. With `--work` it gives the brushes one more minute at the bend. Use `ENGINE=chromium` to switch engines and `LIVE=1` for Pages.
+The [shear test](../experiments/shear.mjs) integrates velocity independently and checks the derivative against differences in travel. The [bearing tests](../experiments/bearing.mjs) include equal-brightness colours, crossings, flat fields and mirrored currents. The [browser run](../experiments/thread.cjs) needs Playwright. It checks identical RGB requests and the final light, tests the drained lip and reads both material accounts. With `--all` it compares Bundle against a separate public instance at the first step after preparation. It requires identical light buffers, brush requests, mobile constituent masses, stored directions and displayed pixels. With `--work` it gives the brushes one more minute at the bend. Use `ENGINE=chromium` to switch engines and `LIVE=1` for Pages.
 
 For a first visit, [one order](https://protonk.github.io/redsky/studies/thread.html?scene=the-ledge&pair=1) and [the other](https://protonk.github.io/redsky/studies/thread.html?scene=the-ledge&pair=2) leave the labels at A and B and hide the measurements. The host can lead with either hand. Order 1 starts with Point.
 

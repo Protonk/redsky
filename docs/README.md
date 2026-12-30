@@ -10,15 +10,15 @@ These notes keep the paintings, observations and conditions of each visit togeth
 
 We let one morning run, held it still, interrupted it, or let only part of the picture advance. Each visitor wrote a line before receiving the next look.
 
-## The four paintings
+## The three paintings
 
-[The air between](cut.md) follows the light from the ground back into the fog. [Compare all four in light and oil](cut.md#all-four-at-the-same-age) or [sit in two places](cut.md#sit-twice).
+[The air between](cut.md) follows the light from the ground back into the fog. [Compare all three in light and oil](cut.md#all-three-at-the-same-age) or [sit in two places](cut.md#sit-twice).
 
-[All four under one instrument](common.md) · [What belongs to a painting?](dependencies.md) · [The same morning painted four times](instruments.md) · [One meter on four different mornings](instruments.md#letting-all-four-keep-their-own-light)
+[One instrument, three mornings](common.md) · [Light from the beach](return.md) · [Working with the three views](views.md)
 
 ## A thread of blue
 
-[Study VIII](https://protonk.github.io/redsky/studies/thread.html) · [Where the straight line went](thread.md) · [Four details and a travelling wave](bundle.md) · [Travel and the direction of a material line](../formal/Bearing.lean)
+[Study VIII](https://protonk.github.io/redsky/studies/thread.html) · [Where the straight line went](thread.md) · [Three details and a travelling wave](bundle.md) · [Travel and the direction of a material line](../formal/Bearing.lean)
 
 Two brushes follow the same stripe of dye. Stop the water and leave them at work.
 
@@ -32,27 +32,21 @@ At a low seat the pool lets us see a patch of rock that the empty basin hides. W
 
 [Study VI](https://protonk.github.io/redsky/studies/sluggish.html) · [Twenty minutes at the waterline](sluggish.md) · [An interface in Lean](../formal/README.md#across-an-optical-interface)
 
-At The Ledge, admit fifty seconds of fog light and let it travel very slowly. Can we read the shape of the bed in the time it takes to come back?
+At The Ledge Below, admit fifty seconds of fog light and let it travel very slowly. Can we read the shape of the bed in the time it takes to come back?
 
 ## A second sitting
 
-[Study V](https://protonk.github.io/redsky/studies/sitting.html) · [Two visits](second-sitting.md) · [Between sittings in Lean](../formal/README.md#between-sittings)
+[Study V](https://protonk.github.io/redsky/studies/sitting.html) · [The return to Firline](second-sitting.md) · [Between sittings in Lean](../formal/README.md#between-sittings)
 
 Leave a painting in the browser and come back to it. Two canvases look exactly as you left them. What will the first brush pick up?
 
-[What the brush leaves](relief.md) follows one speck of gold through seven contacts and compares four ways to measure thickness on returning.
+[What the brush leaves](relief.md) compares four ways to measure thickness on returning.
 
 ## Soundings
 
-[A minute away](reunion.md) · [Six visits to two paintings](sittings/soundings.md) · [What held the gap open?](minute.md) · [One more step at a wet face](precision.md) · [The console](soundings.md)
+[A minute away](reunion.md) · [What the readings can miss](minute.md) · [One more step at a wet face](precision.md) · [The console](soundings.md)
 
-## Flor
-
-[Visit the hillside](https://protonk.github.io/redsky/flor/) · [Notes from the sitting](sittings/flor.md) · [The plant, the bay and the brush](flor.md)
-
-Where did the vermilion come from? We gave the painter one impression of the flower to work from for eighteen minutes. Then we changed where it wiped the brush.
-
-## The Ledge
+## The Ledge Below
 
 [Visit the bluff](https://protonk.github.io/redsky/the-ledge/) · [Notes from the sitting](sittings/ledge.md) · [The marine layer, the wash and the ground](ledge.md)
 
@@ -95,4 +89,4 @@ These archived first-sitting painters saw the same nineteen exposures through an
 
 ## Working in the studio
 
-[Controls, replay and browser measurements](studio.md) · [Soundings](soundings.md) · [Working with the four views](views.md) · [Checking Lean statements](studio.md#lean) · [Serving the site locally](../README.md#local-viewing)
+[Controls, replay and browser measurements](studio.md) · [Soundings](soundings.md) · [Working with the three views](views.md) · [Checking Lean statements](studio.md#lean) · [Serving the site locally](../README.md#local-viewing)

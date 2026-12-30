@@ -1,26 +1,24 @@
 # Which way does a wave go?
 
-[The four paintings](https://protonk.github.io/redsky/paintings/) · [Study VIII](https://protonk.github.io/redsky/studies/thread.html) · [The brush and the dye](thread.md) · [Full frames at one minute](thread.md#a-minute-at-each-seat)
+[The three paintings](https://protonk.github.io/redsky/paintings/) · [Study VIII](https://protonk.github.io/redsky/studies/thread.html) · [The brush and the dye](thread.md) · [Full frames at one minute](thread.md#a-minute-at-each-seat)
 
 A line can lie along a wave quite beautifully and stay there after the wave has left.
 
-## Four details at thirty seconds
+## Three details at thirty seconds
 
-The left column is the light as displayed. The two hands received the same history of light and asked for exactly the same colours. Through instrument 7, **Point** chose a direction from the brightness near a single bristle. In instrument 8, **Bundle** can turn the loaded brush if a patch of colour gives it a clear enough axis. It keeps Point’s bearing wherever the evidence is poor. The [test for agreement](thread.md#how-far-can-the-bearing-be-trusted) is the same at all four seats.
+The left column is the light as displayed. The two hands received the same history of light and asked for exactly the same colours. Through instrument 7, **Point** chose a direction from the brightness near a single bristle. In instrument 8, **Bundle** can turn the loaded brush if a patch of colour gives it a clear enough axis. It keeps Point’s bearing wherever the evidence is poor. The [test for agreement](thread.md#how-far-can-the-bearing-be-trusted) is the same at all three seats.
 
 | Open the study | Light | Point | Bundle |
 |---|---|---|---|
 | [Firline](https://protonk.github.io/redsky/studies/thread.html?scene=firline) | ![Firs backlit by the peach sky](stills/thread/firline-light.webp) | ![Small breaks of light under the canopy](stills/thread/firline-point.webp) | ![The last fir in a sweep of light](stills/thread/firline-bundle.webp) |
 | [Monkey’s birthday](https://protonk.github.io/redsky/studies/thread.html?scene=monkeys-birthday) | ![Fronds bending over white sand](stills/thread/monkeys-birthday-light.webp) | ![Broken green marks along the sand](stills/thread/monkeys-birthday-point.webp) | ![Longer green arcs at the edge of the grove](stills/thread/monkeys-birthday-bundle.webp) |
-| [The Ledge](https://protonk.github.io/redsky/studies/thread.html?scene=the-ledge) | ![A seam entering the pool](stills/thread/the-ledge-light.webp) | ![Ochre and broken dark ribs](stills/thread/the-ledge-point.webp) | ![Shale running up to a grey pool](stills/thread/the-ledge-bundle.webp) |
-| [Flor](https://protonk.github.io/redsky/studies/thread.html?scene=flor) | ![Red stem crossing the pale beach](stills/thread/flor-light.webp) | ![A ragged edge on the stem](stills/thread/flor-point.webp) | ![The arch from the left bud to the flower](stills/thread/flor-bundle.webp) |
+| [The Ledge Below](https://protonk.github.io/redsky/studies/thread.html?scene=the-ledge) | ![A seam entering the pool](stills/thread/the-ledge-light.webp) | ![Ochre and broken dark ribs](stills/thread/the-ledge-point.webp) | ![Shale running up to a grey pool](stills/thread/the-ledge-bundle.webp) |
 
 * In **Firline** I can follow a longer slant of light through the sky. A few of the peach pinholes under the smallest firs close or blur. The fine bands on the sea are hard to keep in either painting.
 * At **Monkey’s birthday** several fronds now reach the sand in one sweep. There is less air between the tips. The piece of blue in the reef pool survives.
-* At **The Ledge** the face of the bluff and the ribs below it run out to sea together. I miss the crumbling edge of the stone. The seam is easy to follow up to the water. I still lose it inside.
-* In **Flor** the upper red arch carries the eye all the way across the beach. The left bud loses a few sharp catches on the way up. The second bud still separates from the first. I can barely find the island with either hand.
+* At **The Ledge Below** the face of the bluff and the ribs below it run out to sea together. I miss the crumbling edge of the stone. The seam is easy to follow up to the water. I still lose it inside.
 
-Each detail is a lossless 344 × 144 window in a 960 × 630 WebKit frame. The upper left corners in order are (232, 236), (583, 340), (212, 348) and (323, 214). At the opening, 0.4 s and 30 s, I compared the full public frames on either side of [the change](https://github.com/Protonk/redsky/commit/0bc7f58) to the earlier study. Both the unpainted and painted PNGs matched their respective study views byte for byte in this run. The study still runs both hands. After **Pause**, try **Work on** to find out what an extra minute under the same light buys.
+Each detail is a lossless 344 × 144 window in a 960 × 630 WebKit frame. The upper left corners in order are (232, 236), (583, 340) and (212, 348). At the opening, 0.4 s and 30 s, I compared the full public frames on either side of [the change](https://github.com/Protonk/redsky/commit/0bc7f58) to the earlier study. Both the unpainted and painted PNGs matched their respective study views byte for byte in this run. The study still runs both hands. After **Pause**, try **Work on** to find out what an extra minute under the same light buys.
 
 ## Turn the light
 
@@ -31,10 +29,9 @@ Take the bent dye and the first exposure of each landscape after preparation. Ro
 | Bent dye | 9,623 | 49.06° | 0.35° | 49.06° | 0.35° | 12.35° |
 | Firline | 56,778 | 56.82° | 0.35° | 57.53° | 1.76° | 63.88° |
 | Monkey’s birthday | 51,107 | 42.00° | 0.35° | 44.12° | 1.06° | 49.06° |
-| The Ledge | 44,991 | 41.29° | 0.35° | 44.82° | 1.06° | 40.59° |
-| Flor | 65,019 | 58.24° | 0.35° | 59.65° | 1.06° | 34.94° |
+| The Ledge Below | 44,991 | 41.29° | 0.35° | 44.82° | 1.06° | 40.59° |
 
-There are 255 intervals in a half turn. A quarter turn falls halfway between codes, so 0.35° is as close as we can get. WebKit changed no acceptance decisions. Chromium changed 29, 12, 18 and 24 out of 96,768 landscape sites respectively. A flat field gave no votes in either engine. Both kept the original near-horizontal bearing (byte 132) and identical pigment masses.
+There are 255 intervals in a half turn. A quarter turn falls halfway between codes, so 0.35° is as close as we can get. WebKit changed no acceptance decisions. Chromium changed 29, 12 and 18 out of 96,768 landscape sites respectively. A flat field gave no votes in either engine. Both kept the original near-horizontal bearing (byte 132) and identical pigment masses.
 
 The large errors in the last column matter. We rotated the light alone. Jitter, territories, starting points and the order in which a loaded brush encounters neighbours still belong to the canvas. A stroke can cross a site on a bearing chosen elsewhere.
 
@@ -144,7 +141,7 @@ for (let i = 1; i <= 900; i++) {
 
 </details>
 
-How much of a travelling mark can a loaded brush afford to replace before another passage, such as the stem in Flor, begins to suffer?
+How much of a travelling mark can a loaded brush afford to replace before another passage, such as the fine break in the crown at Firline, begins to suffer?
 
 ### Repeat the rotation and crossing
 
@@ -153,7 +150,7 @@ With Playwright and WebKit available, run from the repository root.
 ```sh
 node experiments/pages.mjs
 node experiments/bearing.mjs
-node experiments/thread.cjs --four
+node experiments/thread.cjs --all
 STILLS=/tmp/redsky-crossing node experiments/crossing.cjs
 ```
 

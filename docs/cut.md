@@ -1,12 +1,12 @@
 # The air between
 
-[Four paintings](https://protonk.github.io/redsky/paintings/) · [Two seats at The Ledge](https://protonk.github.io/redsky/the-ledge/?pair) · [Their incoming light](https://protonk.github.io/redsky/the-ledge/?pair&raw)
+[Three paintings](https://protonk.github.io/redsky/paintings/) · [Two seats at The Ledge Below](https://protonk.github.io/redsky/the-ledge/?pair) · [Their incoming light](https://protonk.github.io/redsky/the-ledge/?pair&raw)
 
-At The Ledge, follow the two small points of rock in the surf. After a minute the foot of the left one is hard to find. The birds on the bluff stay quite distinct. In the foreground I can still trace part of a seam out under the water.
+At The Ledge Below, follow the two small points of rock in the surf. After a minute the foot of the left one is hard to find. The birds on the bluff stay quite distinct. In the foreground I can still trace part of a seam out under the water.
 
 | Opening | Ten seconds | Thirty seconds | One minute | 138 seconds |
 |---|---|---|---|---|
-| ![The Ledge in oil at 0 s](stills/cut/the-ledge-0-oil.jpg) | ![The Ledge in oil at 10 s](stills/cut/the-ledge-10-oil.jpg) | ![The Ledge in oil at 30 s](stills/cut/the-ledge-30-oil.jpg) | ![The Ledge in oil at 60 s](stills/cut/the-ledge-60-oil.jpg) | ![The Ledge in oil at 138 s](stills/cut/the-ledge-138-oil.jpg) |
+| ![The Ledge Below in oil at 0 s](stills/cut/the-ledge-0-oil.jpg) | ![The Ledge Below in oil at 10 s](stills/cut/the-ledge-10-oil.jpg) | ![The Ledge Below in oil at 30 s](stills/cut/the-ledge-30-oil.jpg) | ![The Ledge Below in oil at 60 s](stills/cut/the-ledge-60-oil.jpg) | ![The Ledge Below in oil at 138 s](stills/cut/the-ledge-138-oil.jpg) |
 | 0.170 | 0.411 | 1.433 | 1.478 | 1.399 |
 | 99.60% | 99.97% | 97.87% | 93.43% | 93.13% |
 
@@ -27,7 +27,7 @@ look(0)
 
 Cell 112 is the central bottom cell. Its two values are extinction per metre and optical depth above its centre, four metres up. The normalized image coordinate stays fixed. The submerged point seen there can move.
 
-## All four at the same age
+## All three at the same age
 
 [Before](https://github.com/Protonk/redsky/tree/f2f189e) and [after](https://github.com/Protonk/redsky/tree/a5cb21d), in WebKit at 640 × 420 after five preparatory exposures and 0.4 seconds. The light columns show the metered image of the linear radiance. The hand receives the floating point original. Its recipes, meter and contact history rules are unchanged.
 
@@ -35,15 +35,13 @@ Cell 112 is the central bottom cell. Its two values are extinction per metre and
 |---|---|---|---|---|
 | [Firline](https://protonk.github.io/redsky/firline/) | ![Firline raw before](stills/cut/before/firline-raw.jpg) | ![Firline raw after](stills/cut/after/firline-raw.jpg) | ![Firline oil before](stills/cut/before/firline-oil.jpg) | ![Firline oil after](stills/cut/after/firline-oil.jpg) |
 | [Monkey’s birthday](https://protonk.github.io/redsky/monkeys-birthday/) | ![Monkey’s birthday raw before](stills/cut/before/monkeys-birthday-raw.jpg) | ![Monkey’s birthday raw after](stills/cut/after/monkeys-birthday-raw.jpg) | ![Monkey’s birthday oil before](stills/cut/before/monkeys-birthday-oil.jpg) | ![Monkey’s birthday oil after](stills/cut/after/monkeys-birthday-oil.jpg) |
-| [The Ledge](https://protonk.github.io/redsky/the-ledge/) | ![The Ledge raw before](stills/cut/before/the-ledge-raw.jpg) | ![The Ledge raw after](stills/cut/after/the-ledge-raw.jpg) | ![The Ledge oil before](stills/cut/before/the-ledge-oil.jpg) | ![The Ledge oil after](stills/cut/after/the-ledge-oil.jpg) |
-| [Flor](https://protonk.github.io/redsky/flor/) | ![Flor raw before](stills/cut/before/flor-raw.jpg) | ![Flor raw after](stills/cut/after/flor-raw.jpg) | ![Flor oil before](stills/cut/before/flor-oil.jpg) | ![Flor oil after](stills/cut/after/flor-oil.jpg) |
+| [The Ledge Below](https://protonk.github.io/redsky/the-ledge/) | ![The Ledge Below raw before](stills/cut/before/the-ledge-raw.jpg) | ![The Ledge Below raw after](stills/cut/after/the-ledge-raw.jpg) | ![The Ledge Below oil before](stills/cut/before/the-ledge-oil.jpg) | ![The Ledge Below oil after](stills/cut/after/the-ledge-oil.jpg) |
 
 * **Firline** keeps the rose sky. The headland is warmer, the dark rocks separate a little more easily and the little bright crescent at lower right is smaller. I miss some of the cold blue near the left edge.
 * **Monkey’s birthday** has warmer sand and a broad pale reflection reaching across the blue in the reef. A few isolated sparks of light are harder to pick out. The grove has held its green.
-* **The Ledge** has gained rust in the bluff and gold in the seams of the pool. Some of the silver that joined cliff and sky has gone. I can locate the horizon more readily in the opening seconds, though the [horizon measurements](common.md#light) still show almost no direct transmission.
-* **Flor** has more turquoise by the beach. The near headland is easy to find. There is little left of the island peak in the oil. Look for it first in the light.
+* **The Ledge Below** has gained rust in the bluff and gold in the seams of the pool. Some of the silver that joined cliff and sky has gone. I can locate the horizon more readily in the opening seconds, though the [horizon measurements](common.md#light) still show almost no direct transmission.
 
-These are observations of a joint change. Several parts of the transport changed together. None of the four seats received a compensating edit.
+These are observations of a joint change. Several parts of the transport changed together. None of the three seats received a compensating edit.
 
 ## Sit twice
 
@@ -51,16 +49,15 @@ These are observations of a joint change. Several parts of the transport changed
 |---|---|---|---|
 | Firline | [Oil](https://protonk.github.io/redsky/firline/?pair) | [Light](https://protonk.github.io/redsky/firline/?pair&raw) | [Oil](stills/cut/firline-60-oil.jpg) |
 | Monkey’s birthday | [Oil](https://protonk.github.io/redsky/monkeys-birthday/?pair) | [Light](https://protonk.github.io/redsky/monkeys-birthday/?pair&raw) | [Oil](stills/cut/monkeys-birthday-60-oil.jpg) |
-| The Ledge | [Oil](https://protonk.github.io/redsky/the-ledge/?pair) | [Light](https://protonk.github.io/redsky/the-ledge/?pair&raw) | [Oil](stills/cut/the-ledge-60-oil.jpg) |
-| Flor | [Oil](https://protonk.github.io/redsky/flor/?pair) | [Light](https://protonk.github.io/redsky/flor/?pair&raw) | [Oil](stills/cut/flor-60-oil.jpg) |
+| The Ledge Below | [Oil](https://protonk.github.io/redsky/the-ledge/?pair) | [Light](https://protonk.github.io/redsky/the-ledge/?pair&raw) | [Oil](stills/cut/the-ledge-60-oil.jpg) |
 
-The [second observer](../site/opposite.js) looks back across the mean position of the wet cells at the same height as the first. The second window is oblique so it stays on the surveyed ground. Flor has no pool. There the seat shifts sideways by half the clearance above the ground. The two observers share one world, one clock, shadows and the light escaping the shore. Each has a meter and a persistent film. Turning the device resizes both canvases and starts their paint again in the continuing weather. The reverse view is an experiment. The geometry was built for the original seat.
+The [second observer](../site/opposite.js) looks back across the mean position of the wet cells at the same height as the first. The second window is oblique so it stays on the surveyed ground. The two observers share one world, one clock, shadows and the light escaping the shore. Each has a meter and a persistent film. Turning the device resizes both canvases and starts their paint again in the continuing weather. The reverse view is an experiment. The geometry was built for the original seat.
 
 ### A white strip at the rock
 
 The second seat at [Firline](https://protonk.github.io/redsky/firline/?pair) shows a pale bar by one stone. The [water pass](../site/gl/water.js) tries the displaced pool surface. If it misses the wet cells, it can still accept an open-sea crest inside the enclosed shore. That path can show foam. The basin exchanges no mass in this run.
 
-I recorded the horizontal coordinates accepted by the sea pass and tested them with the shore’s signed boundary. At 640 × 420 per seat in WebKit the opening had 125 such pixels in the original seat and 593 across the pool. Repeating the original view at [the preceding revision](https://github.com/Protonk/redsky/tree/f2f189e) also gave 125. Five seconds in, both views of Firline had zero. Monkey’s birthday had five in its original seat then. I found none at The Ledge at 0, 0.2, 5, 15, 30, 60 or 120 seconds. These samples leave other times open.
+I recorded the horizontal coordinates accepted by the sea pass and tested them with the shore’s signed boundary. At 640 × 420 per seat in WebKit the opening had 125 such pixels in the original seat and 593 across the pool. Repeating the original view at [the preceding revision](https://github.com/Protonk/redsky/tree/f2f189e) also gave 125. Five seconds in, both views of Firline had zero. Monkey’s birthday had five in its original seat then. I found none at The Ledge Below at 0, 0.2, 5, 15, 30, 60 or 120 seconds. These samples leave other times open.
 
 At the opening of [paused Firline](https://protonk.github.io/redsky/firline/?dev&paused) with a 640 × 420 canvas, try `redsky.inspect(.42890625, .875).water`. The open-sea hit is near (−0.442, −0.136, 3.519) m. Its foam fraction is 1. The shore’s edge function there is −0.848, well inside the pool perimeter. This older defect is still present for the comparison.
 
@@ -75,7 +72,7 @@ The [local volume](../site/inshore.js) is 210 × 210 × 160 m, with 15 × 15 × 
 * The horizontal lower boundary samples the fraction of open sea and wet basin. The thermal targets are −1.2 K over water and +0.38 K over dry ground. Open sea also exchanges vapour. The pool exchanges sensible heat with the air through a prescribed temperature, leaving its water account intact. There is no resolved terrain flow or prognostic rock temperature. Long-wave cooling at the top of the liquid is capped at 46 W/m² per column and calculated separately from visible light.
 * Each half-second update can subdivide for the Courant bound. Local spin-up lasts ten seconds under the initial outer state before the common four-second prehistory and five preparatory exposures. Interpolate the last two liquid and wind samples between updates. Add the near-ground wind departure to the existing gusts at the trees, basin and pollen. The [open sea](../site/simulation.js) retains its larger wind and its slower public clock.
 
-The local water residual is vapour plus liquid less the initial stock and the signed sea and parent exchanges. Over 600 weather seconds the largest absolute residual among the four was below 1.2 × 10⁻¹³ g/kg in the volume mean. Run `node experiments/inshore.mjs --long`. The [test](../experiments/inshore.mjs) isolates the weather clocks for this part. The closed pools keep their separate [A pulso](columns.md) calculation.
+The local water residual is vapour plus liquid less the initial stock and the signed sea and parent exchanges. Over 600 weather seconds the absolute residual at each seat stayed below 1.2 × 10⁻¹³ g/kg in the volume mean. Run `node experiments/inshore.mjs --long`. The [test](../experiments/inshore.mjs) isolates the weather clocks for this part. The closed pools keep their separate [A pulso](columns.md) calculation.
 
 ### Light
 
@@ -125,7 +122,7 @@ async function fromBelow() {
   const { shared } = await import('../gl/light.js');
   const { transport } = await import('../gl/marine.js');
   const w = fork(redsky.world);
-  if (w.ticks || !w.pool) throw Error('Start at the opening of The Ledge');
+  if (w.ticks || !w.pool) throw Error('Start at the opening of The Ledge Below');
   while (w.ticks < 58 * 30) w.exposure();
   const earlier = fork(w.pool);
   while (w.ticks < 60 * 30) w.exposure();

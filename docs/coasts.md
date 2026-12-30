@@ -40,8 +40,8 @@ In [Travel.lean](../formal/Travel.lean), `fading_discharge` identifies the integ
 | --- | ---: | ---: | ---: |
 | Firline | 12,841 | 13,039,200 | 2.64 mm |
 | Monkey’s birthday | 11,388 | 7,610,400 | 1.90 mm |
-| The Ledge | 5,937 | 5,745,600 | 1.02 mm |
+| The Ledge Below | 5,937 | 5,745,600 | 1.02 mm |
 
 Run both scripts with `--long`. Direction uses the default World and tracers uses its historical weather control. The latter also accepts `--coupled`. The separations measure sensitivity to sampling. They give no error estimate against real particles.
 
-Comparing instruments 5 and 7 in WebKit at 640 × 420, 0.4 s after preparation, the displayed light changed by one byte level at 30 pixels in Firline and 14 on the island. The continuing paintings made 8 and 50 more strokes respectively. Individual marks appeared and disappeared, without a discernible gain or loss of a whole passage. Both images of The Ledge and both of Flor were byte-identical at this observation. Flor has no pool. This short comparison says little about long canvas histories. Instrument 7 keeps the same light, meter and hand across the four views.
+Comparing instruments 5 and 7 in WebKit at 640 × 420, 0.4 s after preparation, the displayed light changed by one byte level at 30 pixels in Firline and 14 on the island. The continuing paintings made 8 and 50 more strokes respectively. Individual marks appeared and disappeared, without a discernible gain or loss of a whole passage. Both images of The Ledge Below were byte-identical at this observation. This short comparison says little about long canvas histories. Instrument 7 keeps the same light, meter and hand across the three views.

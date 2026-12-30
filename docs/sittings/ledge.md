@@ -1,4 +1,4 @@
-# The Ledge, 28 December 2026
+# The Ledge Below, 28 December 2026
 
 [Visit](https://protonk.github.io/redsky/the-ledge/) · [Construction and experiments](../ledge.md) · [Other sittings](../README.md)
 

@@ -1,8 +1,8 @@
-# The Ledge
+# The Ledge Below
 
 This describes the first sitting here. The [common calculation](common.md) now supplies the fog integral, lighting and painter.
 
-[Visit](https://protonk.github.io/redsky/the-ledge/) · [All four paintings](https://protonk.github.io/redsky/paintings/) · [Notes from the sitting](sittings/ledge.md) · [Sittings](README.md)
+[Visit](https://protonk.github.io/redsky/the-ledge/) · [All three paintings](https://protonk.github.io/redsky/paintings/) · [Notes from the sitting](sittings/ledge.md) · [Sittings](README.md)
 
 The seat looks out from 2.14 metres above the pool. I took the slope of the beds, the interruption of that slope by water, the line of birds and the yellow at the foot of the picture from [Stilfehler’s view south of Spooner’s Cove](https://commons.wikimedia.org/wiki/File:Montana_de_Oro_State_Park_-_Bluff_Trail_(16).jpg), 23 August 2022, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The proportions, morning light and relief are new. The browser has no photograph.
 
@@ -27,7 +27,7 @@ At water the [optical calculation](../site/gl/water.js) traces the air between t
 
 [The ordinary painting](https://protonk.github.io/redsky/the-ledge/) uses the studio’s [following hand](materials.md#following-light), overlapping territories, the historical upper weather and the instant meter. The painter gets the same incident light and time interval as everywhere else. The marks in the pale part of the picture have to come from the same box and the same flake white as the flowers, wet shale and sea. The [studio visit](https://protonk.github.io/redsky/the-ledge/?studio) changes air and metering. The other seats retain their own defaults.
 
-Before the first exposure the [ground](../site/paint.js) gets one fully set coat of flake white with 0.44 volumes of linseed oil per volume of pigment. `prime` requests a total thickness in µm, from 0 to 50. The Ledge asks for 7 across the whole canvas. [Try the original support](https://protonk.github.io/redsky/the-ledge/?prime=0). Firline and Monkey’s birthday default to 0. Flor starts with 4.35 µm. Painter A pays for a new coat on every fresh canvas. B pays once. C reserves the materials from its finite stock and thins the coat uniformly if either runs short. The account records the achieved thickness in `primerMicrons` and includes both ingredients in the set film.
+Before the first exposure the [ground](../site/paint.js) gets one fully set coat of flake white with 0.44 volumes of linseed oil per volume of pigment. `prime` requests a total thickness in µm, from 0 to 50. The first sitting here used 7 across the whole canvas. The shared instrument now uses 5. [Try the original support](https://protonk.github.io/redsky/the-ledge/?prime=0). Painter A pays for a new coat on every fresh canvas. B pays once. C reserves the materials from its finite stock and thins the coat uniformly if either runs short. The account records the achieved thickness in `primerMicrons` and includes both ingredients in the set film.
 
 ## Repeating the observations
 
