@@ -115,7 +115,22 @@ assert.ok((await run(opening.replace('(ask (more', '(require (more'))).passed);
 assert.deepEqual(shared.evidence.handover.studios.map((s) => s.length), [64, 64]);
 const different = structuredClone(shared);
 different.evidence.handover.studios[0] = 'changed';
-assert.throws(() => verify(different, shared), /handover/);
+assert.throws(
+  () => verify(different, shared),
+  /Readings and verdicts agree.*Material accounts agree.*Final film digests agree.*handover studio digests differ · proposed.*closing studio digests agree/,
+);
+const mixed = structuredClone(different);
+mixed.evidence.reports[1].rows[0].cup += 1e-9;
+mixed.evidence.reports[1].film.direction = 'changed';
+assert.throws(
+  () => verify(mixed, shared),
+  /Readings and verdicts agree.*Material accounts differ.*film digests differ · cool direction.*handover studio digests differ/,
+);
+mixed.evidence.handover.frame = 1;
+assert.throws(() => verify(mixed, shared), /Readings and verdicts differ/);
+const verdict = structuredClone(different);
+verdict.passed = !verdict.passed;
+assert.throws(() => verify(verdict, shared), /Readings and verdicts differ/);
 different.evidence.input.sha256 = 'changed';
 assert.throws(() => verify(different, shared), /input/);
 different.evidence.from.room = 17;
@@ -156,7 +171,7 @@ for (const r of [...reports, heated, kept]) {
 }
 const missing = structuredClone(two);
 missing.evidence.reports[0].intervals.pop();
-assert.throws(() => verify(missing, two), /Replay differs/);
+assert.throws(() => verify(missing, two), /Readings and verdicts differ/);
 for (
   const bad of [
     '(compare present (on pulse))',

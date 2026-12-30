@@ -4,6 +4,8 @@ import { depart } from './bench.js';
 import { digest, passage } from './light.js';
 import { compile } from './program.js';
 
+const version = { format: 3, instrument: instrument.version };
+
 function film(studio) {
   return { color: studio.color.slice(), direction: studio.direction.slice(), height: studio.height.slice() };
 }
@@ -127,8 +129,7 @@ export async function compare(text, read, observe) {
     pair.answers = checks.map((q) => answer(q, reports[0], reports[i + 1], pair.first));
   }
   const evidence = {
-    format: 3,
-    instrument: instrument.version,
+    ...version,
     second,
     interval,
     input: { source, w, h, frames, sha256: await digest(bytes.subarray(0, (5 + frames) * size)) },
@@ -140,6 +141,16 @@ export async function compare(text, read, observe) {
   return { text, evidence, passed };
 }
 
+function compatible(before, after) {
+  if (before?.format !== after.format || before.instrument !== after.instrument) {
+    const id = (v) => 'format ' + v?.format + ', instrument ' + v?.instrument;
+    throw Error(
+      'Different receipt or instrument version. Saved with ' + id(before) + '. Reader uses ' + id(after) +
+        '. Replay at the revision that made this record.',
+    );
+  }
+}
+
 // A receipt is a claim about one exact execution. Always check its text
 // against its own replay before trying a different ask/require policy.
 export function readReceipt(raw) {
@@ -147,15 +158,57 @@ export function readReceipt(raw) {
   if (typeof prior?.text !== 'string' || raw.trim() !== JSON.stringify(prior, null, 2)) {
     throw Error('Use a receipt saved by this reader');
   }
+  compatible(prior.evidence, version);
   return prior;
+}
+
+// Group discrepancies only after exact replay failed. Remove just the
+// named fields from a copy. An unexpected field, a missing exposure or
+// a changed verdict must still register in the remaining comparison.
+function explain(prior, run) {
+  function split(receipt) {
+    const rest = structuredClone(receipt);
+    const { handover, reports } = rest.evidence;
+    const studios = handover?.studios;
+    if (handover) delete handover.studios;
+    const films = [], rows = [], closing = [];
+    for (const r of reports) {
+      films.push(r.film);
+      rows.push(r.rows);
+      closing.push(r.closing);
+      delete r.film;
+      delete r.rows;
+      delete r.closing;
+    }
+    return { rest, rows, films, studios, closing };
+  }
+  const a = split(prior), b = split(run);
+  const same = (x, y) => JSON.stringify(x) === JSON.stringify(y);
+  const report = [];
+  function line(label, field, detail = []) {
+    if (same(a[field], b[field])) report.push(label + ' agree.');
+    else report.push(label + ' differ' + (detail.length ? ' · ' + detail.join(', ') : '') + '.');
+  }
+  line('Readings and verdicts', 'rest');
+  line('Material accounts', 'rows');
+  const names = run.evidence.reports.map((r) => r.rule.name);
+  const changed = (key) => names.filter((_, i) => a[key]?.[i] !== b[key]?.[i]);
+  const layers = b.films.flatMap((film, i) =>
+    Object.keys(film).filter((key) => a.films[i]?.[key] !== film[key]).map((key) => names[i] + ' ' + key)
+  );
+  line('Final film digests', 'films', layers);
+  if (a.studios || b.studios) line('The handover studio digests', 'studios', changed('studios'));
+  if (a.closing.some(Boolean) || b.closing.some(Boolean)) {
+    line('The closing studio digests', 'closing', changed('closing'));
+  }
+  if (report.every((line) => line.endsWith(' agree.'))) report.push('The record layout differs.');
+  return report.join(' ');
 }
 
 export function verify(prior, run) {
   if (JSON.stringify(prior) === JSON.stringify(run)) return;
   const before = prior.evidence, after = run.evidence;
-  if (before?.format !== after.format || before.instrument !== after.instrument) {
-    throw Error('Different receipt or instrument version. Replay at the revision that made this record.');
-  }
+  compatible(before, after);
   function checkRule(saved, current) {
     if (!saved || !current) throw Error('Replay differs in the choice of painters');
     for (const key of Object.keys(current)) {
@@ -167,24 +220,14 @@ export function verify(prior, run) {
     }
   }
   if (after.from || before?.from) checkRule(before?.from, after.from);
+  if (!Array.isArray(before.reports) || before.reports.length !== after.reports.length) {
+    throw Error('Replay differs in the choice of painters');
+  }
   after.reports.forEach((r, i) => checkRule(before?.reports?.[i]?.rule, r.rule));
   if (JSON.stringify(before.input) !== JSON.stringify(after.input)) {
     throw Error('Replay differs in the input');
   }
-  if (JSON.stringify(before.handover) !== JSON.stringify(after.handover)) {
-    throw Error('Replay differs in the studio at the handover');
-  }
-  for (const [i, report] of run.evidence.reports.entries()) {
-    for (const field of Object.keys(report.film)) {
-      if (prior.evidence?.reports?.[i]?.film?.[field] !== report.film[field]) {
-        throw Error('Replay differs in ' + report.rule.name + ' · ' + field);
-      }
-    }
-    if (before.reports[i].closing !== report.closing) {
-      throw Error('Replay differs in the closing studio of ' + report.rule.name);
-    }
-  }
-  throw Error('Replay differs in the program, input, accounts or verdicts');
+  throw Error('Replay differs. ' + explain(prior, run));
 }
 
 export function beginning({ from }) {

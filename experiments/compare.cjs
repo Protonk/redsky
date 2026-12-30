@@ -114,6 +114,17 @@ async function run() {
     };
     await replay(shared);
     assert.match(await page.textContent('#status'), /Verified/);
+    const otherRoom = structuredClone(shared);
+    otherRoom.evidence.handover.studios[0] = 'changed';
+    await replay(otherRoom);
+    assert.match(
+      await page.textContent('#status'),
+      /Readings and verdicts agree.*handover studio digests differ/,
+    );
+    assert.equal(await page.isVisible('#result'), false);
+    const old = JSON.parse(readFileSync(path.join(__dirname, '../docs/sittings/cool-at-opening.json')));
+    await replay(old);
+    assert.match(await page.textContent('#status'), /format 1, instrument 9.*revision/);
     await replay(custom);
     assert.match(await page.textContent('#status'), /Verified/);
     custom.evidence.reports[0].film.direction = 'changed';
