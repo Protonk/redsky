@@ -13,7 +13,7 @@ Give the proposed painter the same clock and working places as the gallery. What
   (ask (more transfers)))
 ```
 
-Press **Compare**. Slide back to the opening. Switch names to put the films in the same place. The readings cover the whole run. Shorten it with `(on the-ledge 15)` to ask about the first second alone.
+Press **Compare**. Slide back to the opening. Switch names to put the films in the same place. The answers cover the whole run. Open **During exposure** for the work between the preceding picture and the one in view. Shorten the run with `(on the-ledge 15)` to ask about the first second alone.
 
 The first name is the reference. Here we ask whether each of the other two moves paint more often than `once`. On my first run all three had 1,536 brush seconds. I counted 15,396 contacts with transfer for `once`, 16,349 for `present` and 21,023 for `proposed`. Both alternatives passed that question. A brush can touch the same site many times.
 
@@ -64,7 +64,10 @@ End with one `compare` naming two to four painters and one passage. Each gets it
 
 * `ask` reports the answer either way. An unmet `require` also rejects the run. Both retain the evidence.
 * `same rgb`, `same height` and `same direction` check every site at every common exposure, including the opening. The first difference gives the exposure, zero-based coordinates from the lower left and both readings. These compare diffuse RGB bytes, film thickness (reported in µm) and stroke direction bytes separately, before display lighting.
-* `same`, `more` and `less` can compare **final** totals for `budget` (available brush seconds), `contacts`, `transfers` (contacts with pickup or deposit), `free-oil` (nL on the support) and `mean-height` (µm). Comparisons use unrounded values.
+* `same`, `more` and `less` can compare **final** totals for `budget` (available brush seconds), `contacts`, `transfers` (contacts with pickup or deposit), `misses` (contacts without a transfer), `resisted` (a subset of misses), `free-oil` (nL on the support) and `mean-height` (µm). Comparisons use unrounded values.
+* `within budget` checks **every exposure** for both members of a pair. It fails at the first exposure where either studio books at least one tick more work than its fresh allowance. The test sums work across the studio. It cannot rule out an individual brush spending earlier credit.
+
+A contact counts as a transfer if either pickup or deposit exceeds 10⁻¹⁰ of a 50 nL unit. A resisted contact has exactly zero pickup and deposit. The brush is loaded, the wet layer already meets the target, and the pressure is too low to lift it. [The adversarial sitting](sittings/credit.md) gives runnable examples of both the credit and the wet paint.
 
 Try `(compare present proposed (on pulse) (ask (same budget)) (require (same rgb)) (ask (same free-oil)))`. The light at one site goes from green to black to green. The colours agree throughout while the oil differs. Half a working place rounds up to one. [Lean](../formal/Hours.lean) shows exactly when multiplying time by an integer and dividing places by it preserves the allowance.
 
@@ -88,7 +91,9 @@ Like [Ordinary’s Parley](https://github.com/Protonk/ordinary/tree/main/parley)
 
 [Extraction](../experiments/passages.mjs) checks each full recording against its Study IX digest before taking the [windows](../site/compare/light.js). To remake them, run `node experiments/passages.mjs "$d/recording"` after the recording step. The reader checks the decoded bytes.
 
-The [time account](../site/compare/bench.js) starts at the opening. Available time covers service, flight, contact, idle time and any credit reserved to start a stroke. Queueing happens outside the working places. A tick is a third of a microsecond. The exposure hand retains fractional ticks. The balance must close within one tick. Inventory rows include preparation and must balance within a millionth of a 50 nL unit for each pigment and oil.
+The [time account](../site/compare/bench.js) starts at the opening. For every exposure, **new allowance + credit in = service + flight + contact + idle + credit out**. Queueing happens outside the working places. A tick is a third of a microsecond. The exposure hand retains fractional ticks. The balance must close within one tick. Inventory rows include preparation and must balance within a millionth of a 50 nL unit for each pigment and oil.
+
+Version 2 records include the intervals and resisted contacts. The reader can replay version 1 against its original fields. It will decline a version 1 claim about the new measurements.
 
 The [executable checks](../experiments/compare-check.mjs) compare the reader with a gallery film and a Study IX workshop at every exposure on the Ledge passage. They also reverse the comparison, copy a painter, change its ground, test rounding and reject altered readings. The language leaves the oil calculation, attention, optics and new kinds of stroke to the underlying implementations.
 

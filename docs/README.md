@@ -10,7 +10,7 @@ These notes keep the paintings, observations and conditions of each visit togeth
 
 Three workshops get the same allowance of brush hours. A minute of light goes by. Give them four more seconds on equal terms and count the touches that move paint.
 
-[Compare painters](https://protonk.github.io/redsky/compare/) · [The language and the readings](compare.md)
+[Compare painters](https://protonk.github.io/redsky/compare/) · [The language and the readings](compare.md) · [When did the room cool?](sittings/cooling.md) · [A brush can save time](sittings/credit.md)
 
 ## Eight looks at Firline
 
