@@ -21,7 +21,7 @@ concurrency:
 jobs:
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     strategy:
       matrix:
         suite: [paintings, sitting, direction, observers]
@@ -41,6 +41,8 @@ jobs:
       - run: node experiments/pages.mjs
       - if: matrix.suite == 'observers'
         run: node experiments/opposite.cjs
+      - if: matrix.suite == 'observers'
+        run: node experiments/hours.cjs
       - if: matrix.suite == 'paintings'
         run: node experiments/soundings.cjs firline
       - if: matrix.suite == 'paintings'

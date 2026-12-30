@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The division of the hours · Red Sky</title>
+<meta name="description" content="One minute of light, three workshops. Compare time at the easel with the number of brushes that can work at once.">
+<link rel="icon" href="../favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180">
+<link rel="mask-icon" href="../pinned-tab.svg" color="#c93324">
+<link rel="stylesheet" href="./studio.css">
+<link rel="stylesheet" href="./hours.css">
+</head>
+<body>
+<header><a href="../">Red Sky</a> / <a href="./#hours">Studies</a></header>
+<main>
+<div class="tag">Study IX &ensp; / &ensp; Time</div>
+<h1>The division of the hours</h1>
+<p>One minute of light. Would you give the painter more time or more hands?</p>
+<noscript><img src="./records/hours/firline/60-768-60.webp" width="640" height="420" alt="The wooded point at daybreak."><p>Turn on JavaScript to compare the workshops.</p></noscript>
+<div id="study" hidden>
+<div id="conditions" class="rail">
+  <div class="group">
+    <select id="painting" aria-label="Painting">
+      <option value="firline">Firline</option>
+      <option value="monkeys-birthday">Monkey’s birthday</option>
+      <option value="the-ledge">The Ledge Below</option>
+    </select>
+    <select id="allocation" aria-label="Division of labour">
+      <option value="equal">Equal labour</option>
+      <optgroup label="Same duration">
+        <option value="t30">30 seconds each</option>
+        <option value="t60">60 seconds each</option>
+        <option value="t120">120 seconds each</option>
+      </optgroup>
+      <optgroup label="Same number of working places">
+        <option value="k384">384 places each</option>
+        <option value="k768">768 places each</option>
+        <option value="k1536">1,536 places each</option>
+        <option value="long">Ten minutes</option>
+      </optgroup>
+    </select>
+  </div>
+  <div id="dates" class="group" role="group" aria-label="Time in the morning">
+    <button data-t="0">Start</button><button data-t="10">10 s</button><button data-t="20">20 s</button><button data-t="40">40 s</button><button data-t="60">60 s</button><button data-t="64">+ 4 s</button>
+  </div>
+  <div id="transport" class="group" hidden>
+    <output id="clock"></output><button id="play">Pause</button><button id="step">Step</button>
+    <button id="stop">Back to stills</button>
+  </div>
+</div>
+<div id="pictures" aria-label="Comparison"></div>
+<div class="rail" id="tools">
+  <div id="views" class="group" role="group" aria-label="Display">
+    <button data-view="all">Together</button><button data-view="0">I</button><button data-view="1">II</button><button data-view="2">III</button><button data-view="3">Light</button><button data-view="4">Public</button>
+  </div>
+  <button id="run">Run the minute here</button>
+</div>
+<p id="status" role="status" class="small"></p>
+<div id="notes">
+<p id="reading"></p>
+<p class="small">Choose I, II or III to compare in place. Tap a detail to enlarge it across the workshops. <b>Light</b> shows the unpainted view. <b>Public</b> follows the hand in the gallery.</p>
+<details id="accounts">
+  <summary>The accounts</summary>
+  <p class="small" id="mode"></p>
+  <div id="tables"></div>
+  <div class="group"><label>Material <select id="material"><option value="all">All paint</option></select></label></div>
+  <div id="inventory"></div>
+  <a class="small" id="data">Download the recorded accounts</a>
+</details>
+<details>
+  <summary>How the hours are divided</summary>
+  <p>Each workshop inherits the same wet canvas, the same box of colours and 1,536 loaded brushes. A place lets one brush work. It stays occupied while the brush is mixing, travelling or touching the canvas. Unused time expires.</p>
+  <p>Every studio second brings fifteen looks. A shorter sitting misses some impressions. A longer sitting sees some again, while the oil binds, the brushes work and the hand remembers.</p>
+  <p>At <b>60 s</b> each studio has seen its share of the morning. In <b>+ 4 s</b> everyone gets four more studio seconds with all 1,536 places available. Strokes already under way continue.</p>
+  <p>The public hand budgets each exposure separately. These workshops time each operation through to completion. Even at a minute with all places open, the two can disagree.</p>
+  <p>The stills come from one recording per painting. <b>Run the minute here</b> makes fresh light and paint on this device, including the four extra seconds. It needs WebGL 2 and may take several minutes. The long sitting takes 9,000 looks before the return.</p>
+</details>
+<footer><a href="https://github.com/Protonk/redsky/blob/main/docs/hours.md">Field notes</a> &ensp;·&ensp; <a href="https://github.com/Protonk/redsky/blob/main/formal/Hours.lean">Time in Lean</a> &ensp;·&ensp; <a href="./#hours">Studies</a></footer>
+</div>
+</div>
+</main>
+<script type="module">import './hours.js'</script>
+</body>
+</html>
