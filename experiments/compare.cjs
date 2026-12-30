@@ -1,0 +1,98 @@
+// Same reader, installed under the Pages prefix, with both display paths.
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { mkdirSync, readFileSync } = require('node:fs');
+const { STILLS, LIVE, ENGINE = 'webkit' } = process.env;
+const root = LIVE ? 'https://protonk.github.io/redsky/' : 'https://redsky.test/redsky/';
+
+async function run() {
+  const browser = await require('playwright')[ENGINE].launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    page.setDefaultTimeout(90000);
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    if (!LIVE) {
+      await page.route('**/*', (r) => {
+        const u = new URL(r.request().url());
+        if (u.protocol === 'blob:') return r.continue();
+        if (!r.request().url().startsWith(root)) return r.abort();
+        const file = u.pathname.slice('/redsky/'.length);
+        return r.fulfill({
+          path: path.join(__dirname, '../dist', file, file.endsWith('/') ? 'index.html' : ''),
+        });
+      });
+    }
+    const done = async (name) => {
+      await page.waitForSelector('#run:enabled');
+      assert.deepEqual(errors, []);
+      assert.ok(await page.isVisible('#result'), await page.textContent('#status'));
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+      const images = await page.evaluate(() =>
+        Array.from(
+          document.querySelectorAll('canvas'),
+          (c) => c.getContext('2d').getImageData(0, 0, 1, 1).data[3],
+        )
+      );
+      assert.ok(images.length >= 2 && images.every((v) => v === 255));
+      if (STILLS) {
+        mkdirSync(STILLS, { recursive: true });
+        await page.screenshot({ path: path.join(STILLS, name + '.png'), fullPage: true });
+      }
+      await page.locator('#accounts').evaluate((d) => d.open = true);
+      const [download] = await Promise.all([page.waitForEvent('download'), page.click('#save')]);
+      if (STILLS) await download.saveAs(path.join(STILLS, name + '.json'));
+      return JSON.parse(readFileSync(await download.path(), 'utf8'));
+    };
+    await page.goto(root + 'compare/');
+    const first = await done('desk');
+    assert.equal(first.evidence.input.source, 'the-ledge');
+    assert.deepEqual(first.evidence.pairs[0].answers.map((q) => q.met), [true, false]);
+    assert.equal(await page.locator('figure:visible').count(), 2);
+    console.log(ENGINE, await page.textContent('#caption'));
+    await page.click('#views button:last-child');
+    assert.equal(await page.locator('figure:visible').count(), 1);
+    await page.fill('#frame', '0');
+    assert.equal(await page.textContent('output'), '0 / 60');
+    await page.selectOption('#examples', { index: 3 });
+    assert.equal((await done('pulse')).evidence.input.frames, 2);
+    await page.selectOption('#examples', { index: 1 });
+    assert.equal((await done('three')).evidence.reports.length, 3);
+    assert.equal(await page.inputValue('#frame'), '60');
+    await page.setViewportSize({ width: 390, height: 810 });
+    const text =
+      '(painter sibling proposed) (compare proposed sibling (on monkeys-birthday 6) (require (same rgb)))';
+    await page.fill('#study', text);
+    await page.click('#run');
+    const custom = await done('phone');
+    assert.ok(custom.passed);
+    assert.equal(await page.locator('figure:visible').count(), 1);
+    await page.reload();
+    assert.deepEqual((await done('reload')).evidence, custom.evidence);
+    const replay = async (data) => {
+      await page.setInputFiles('#replay', {
+        name: 'reading.json',
+        mimeType: 'application/json',
+        buffer: Buffer.from(JSON.stringify(data, null, 2)),
+      });
+      await page.waitForSelector('#run:enabled');
+    };
+    await replay(custom);
+    assert.match(await page.textContent('#status'), /Verified/);
+    custom.evidence.reports[0].film.direction = 'changed';
+    await replay(custom);
+    assert.match(await page.textContent('#status'), /direction/);
+    await page.fill('#study', '(compare present missing (on pulse))');
+    await page.click('#run');
+    assert.match(await page.textContent('#status'), /Unknown painter/);
+    assert.equal(await page.isVisible('#result'), false);
+    assert.deepEqual(errors, []);
+    console.log(ENGINE, root, 'passages, program, evidence, replay, invalid name and narrow view passed');
+  } finally {
+    await browser.close();
+  }
+}
+run().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

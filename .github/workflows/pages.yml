@@ -43,6 +43,8 @@ jobs:
         run: node experiments/opposite.cjs
       - if: matrix.suite == 'observers'
         run: node experiments/hours.cjs
+      - if: matrix.suite == 'observers'
+        run: node experiments/compare.cjs
       - if: matrix.suite == 'paintings'
         run: node experiments/soundings.cjs firline
       - if: matrix.suite == 'paintings'
@@ -92,6 +94,7 @@ jobs:
       - run: node experiments/exchange.mjs
       - run: node experiments/attention.mjs
       - run: node experiments/hours.mjs
+      - run: node experiments/compare-check.mjs
       - run: node experiments/column.mjs
       - run: node experiments/work.mjs
       - run: node experiments/direction.mjs

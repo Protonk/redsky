@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare painters · Red Sky</title>
+<link rel="icon" href="../favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180">
+<link rel="mask-icon" href="../pinned-tab.svg" color="#c93324">
+<link rel="stylesheet" href="../studies/studio.css">
+<link rel="stylesheet" href="compare.css">
+</head>
+<body>
+<header><a href="../">Red Sky</a> / <a href="../studies/hours.html">The division of the hours</a></header>
+<main>
+<div class="tag">In the studio</div>
+<h1>Compare painters</h1>
+<p>How much can we change the painting on the same allowance of time?</p>
+<div class="controls">
+  <label>Example <select id="examples"></select></label>
+  <span id="status" role="status"></span>
+</div>
+<div id="result" hidden>
+  <div id="pictures"></div>
+  <div id="transport" class="controls">
+    <div id="views" role="group" aria-label="Show painters"></div>
+    <label>Exposure <input id="frame" type="range" min="0" step="1"><output for="frame"></output></label>
+  </div>
+  <p id="caption" class="small"></p>
+  <div id="findings" aria-live="polite"></div>
+  <details id="accounts"><summary>Accounts at the end</summary><div id="table"></div>
+    <a id="save" download="comparison.json">Save the readings and the comparison</a>
+  </details>
+</div>
+<section>
+  <label for="study">Comparison</label>
+  <textarea rows="5" spellcheck="false" autocapitalize="off" autocomplete="off" id="study"></textarea>
+  <div class="controls"><button id="run" type="button">Compare</button><a id="share" hidden>Link to this comparison</a><span id="edited" role="status"></span></div>
+  <details><summary>Check a saved comparison</summary>
+    <p class="small">Replay the saved program on this device. Exact readings can differ across JavaScript engines. The file stays on this device.</p>
+    <label class="small">Readings <input type="file" id="replay" accept=".json"></label>
+  </details>
+  <details open><summary>The two painters</summary>
+    <pre id="rules"></pre>
+    <p class="small">The present hand takes one look at the end of an exposure. It can shorten a stroke to fit. The proposed hand takes two looks at the light held from the start. A stroke under way keeps its place through the next change of light.</p>
+  </details>
+  <details><summary>Write a comparison</summary>
+    <p class="small">Name a painter and its parent, then list only the changes. Compare up to four painters against the first one. Try these two at the same speed.</p>
+    <pre>(painter once proposed
+  (rate 1) (places all))
+(compare present once
+  (on firline 30)
+  (require (same budget))
+  (ask (less free-oil)))</pre>
+    <p class="small">Choose firline, monkeys-birthday, the-ledge or pulse. The optional number counts exposures from the opening. Each real passage is a crop of recorded brush impressions painted on a fresh, smaller support. A pulse is a single site under changing light.</p>
+    <p class="small">The rate gives studio seconds per second of morning. Places are fractions of the available brushes, rounded up. Room temperature is in °C and ground thickness in µm. A failed ask returns its evidence. A failed requirement also rejects the comparison.</p>
+  </details>
+</section>
+<footer><a href="https://github.com/Protonk/redsky/blob/main/docs/compare.md">Language and readings</a> · <a href="https://github.com/Protonk/redsky/tree/main/site/compare">Source</a></footer>
+</main>
+<script type="module">import './browser.js'</script>
+</body>
+</html>
