@@ -1,0 +1,7272 @@
+{
+ "sweep": [
+  {
+   "t": 0,
+   "which": "distance",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0006309056653265229,
+   "display": 2.392890791341242,
+   "skyLoss": 0.10898437500000001,
+   "depth": 12.7578125
+  },
+  {
+   "t": 0,
+   "which": "distance",
+   "height": 64,
+   "distance": 56,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00035764962284091673,
+   "display": 1.3626897530601887,
+   "skyLoss": 0.06171875,
+   "depth": 12.7578125
+  },
+  {
+   "t": 0,
+   "which": "distance",
+   "height": 64,
+   "distance": 70,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00020816154867230987,
+   "display": 0.8467198614710322,
+   "skyLoss": 0.035986328125,
+   "depth": 12.7578125
+  },
+  {
+   "t": 0,
+   "which": "distance",
+   "height": 64,
+   "distance": 84,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00011690107012805779,
+   "display": 0.6263408236582958,
+   "skyLoss": 0.0202392578125,
+   "depth": 12.7578125
+  },
+  {
+   "t": 0,
+   "which": "distance",
+   "height": 64,
+   "distance": 112,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.000041323537264416784,
+   "display": 0.3694815517228053,
+   "skyLoss": 0.0071472167968750005,
+   "depth": 12.7578125
+  },
+  {
+   "t": 0,
+   "which": "distance",
+   "height": 64,
+   "distance": 168,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.000009730436705731134,
+   "display": 0.1764888480671328,
+   "skyLoss": 0.001654052734375,
+   "depth": 12.7578125
+  },
+  {
+   "t": 0,
+   "which": "distance",
+   "height": 64,
+   "distance": 224,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0000021768732221015338,
+   "display": 0.07546975900193086,
+   "skyLoss": 0.0001746177673339844,
+   "depth": 12.7578125
+  },
+  {
+   "t": 0,
+   "which": "distance",
+   "height": 64,
+   "distance": 336,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 4.1841084684098216e-7,
+   "display": 0.02238285199638472,
+   "skyLoss": 0.000006723403930664063,
+   "depth": 12.7578125
+  },
+  {
+   "t": 0,
+   "which": "distance",
+   "height": 64,
+   "distance": 448,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 2.0724010771791782e-7,
+   "display": 0.006397078946489487,
+   "skyLoss": 0.0000016689300537109375,
+   "depth": 12.7578125
+  },
+  {
+   "t": 0,
+   "which": "height",
+   "height": 0,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0,
+   "display": 0,
+   "skyLoss": 0,
+   "depth": 12.7578125
+  },
+  {
+   "t": 0,
+   "which": "height",
+   "height": 8,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00002681445688690459,
+   "display": 0.30401578123198675,
+   "skyLoss": 0.0046783447265625,
+   "depth": 12.7578125
+  },
+  {
+   "t": 0,
+   "which": "height",
+   "height": 16,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00009783708740245178,
+   "display": 0.583819950093335,
+   "skyLoss": 0.01708984375,
+   "depth": 12.7578125
+  },
+  {
+   "t": 0,
+   "which": "height",
+   "height": 24,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00019365129268503762,
+   "display": 0.8318841565987418,
+   "skyLoss": 0.033740234375000004,
+   "depth": 12.7578125
+  },
+  {
+   "t": 0,
+   "which": "height",
+   "height": 32,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00029575041782355983,
+   "display": 1.1680795016702512,
+   "skyLoss": 0.051416015625000006,
+   "depth": 12.7578125
+  },
+  {
+   "t": 0,
+   "which": "height",
+   "height": 40,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00039327078946795697,
+   "display": 1.525739802339981,
+   "skyLoss": 0.06826171875,
+   "depth": 12.7578125
+  },
+  {
+   "t": 0,
+   "which": "height",
+   "height": 48,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00048175505475921447,
+   "display": 1.836948208371182,
+   "skyLoss": 0.08349609375,
+   "depth": 12.7578125
+  },
+  {
+   "t": 0,
+   "which": "height",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0006309056653265229,
+   "display": 2.392890791341242,
+   "skyLoss": 0.10898437500000001,
+   "depth": 12.7578125
+  },
+  {
+   "t": 0,
+   "which": "height",
+   "height": 80,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0007504809829115773,
+   "display": 2.8144151327909213,
+   "skyLoss": 0.12910156250000002,
+   "depth": 12.7578125
+  },
+  {
+   "t": 0,
+   "which": "height",
+   "height": 96,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0008495829680111889,
+   "display": 3.167615381068376,
+   "skyLoss": 0.1455078125,
+   "depth": 12.7578125
+  },
+  {
+   "t": 0,
+   "which": "cut",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 0,
+   "linear": 0.0001509506163785985,
+   "display": 0.7193204258187029,
+   "skyLoss": 0.10898437500000001,
+   "depth": 0.32666015625
+  },
+  {
+   "t": 0,
+   "which": "cut",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 98,
+   "linear": 0.0006200505599233352,
+   "display": 2.019319204485307,
+   "skyLoss": 0.10898437500000001,
+   "depth": 14.28125
+  },
+  {
+   "t": 0,
+   "which": "cut",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 240,
+   "linear": 0.000019439155138541673,
+   "display": 0.2033602880260346,
+   "skyLoss": 0.10898437500000001,
+   "depth": 15.5234375
+  },
+  {
+   "t": 0,
+   "which": "cut",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0,
+   "display": 0,
+   "skyLoss": 0.10898437500000001,
+   "depth": 12.7578125
+  },
+  {
+   "t": 0,
+   "which": "return",
+   "height": 64,
+   "distance": 42,
+   "loss": 0,
+   "reach": 360,
+   "linear": 0.0006308984451660619,
+   "display": 2.3928542555064314,
+   "skyLoss": 0,
+   "depth": 12.7578125
+  },
+  {
+   "t": 0,
+   "which": "return",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0,
+   "display": 0,
+   "skyLoss": 0.10898437500000001,
+   "depth": 12.7578125
+  },
+  {
+   "t": 0,
+   "which": "return",
+   "height": 64,
+   "distance": 42,
+   "loss": 1,
+   "reach": 360,
+   "linear": 0.00015757526883921887,
+   "display": 0.7758140246177887,
+   "skyLoss": 0.13623046875,
+   "depth": 12.7578125
+  },
+  {
+   "t": 6,
+   "which": "distance",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0006358301873909852,
+   "display": 2.426239506899776,
+   "skyLoss": 0.11064453125000001,
+   "depth": 14.03125
+  },
+  {
+   "t": 6,
+   "which": "distance",
+   "height": 64,
+   "distance": 56,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00034929782373342423,
+   "display": 1.3340116392188746,
+   "skyLoss": 0.060498046875,
+   "depth": 14.03125
+  },
+  {
+   "t": 6,
+   "which": "distance",
+   "height": 64,
+   "distance": 70,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00019200369466762586,
+   "display": 0.805684171451186,
+   "skyLoss": 0.0332275390625,
+   "depth": 14.03125
+  },
+  {
+   "t": 6,
+   "which": "distance",
+   "height": 64,
+   "distance": 84,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00010316502007350668,
+   "display": 0.5858174149432515,
+   "skyLoss": 0.01785888671875,
+   "depth": 14.03125
+  },
+  {
+   "t": 6,
+   "which": "distance",
+   "height": 64,
+   "distance": 112,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00003297966303872135,
+   "display": 0.3295074336180048,
+   "skyLoss": 0.005706787109375,
+   "depth": 14.03125
+  },
+  {
+   "t": 6,
+   "which": "distance",
+   "height": 64,
+   "distance": 168,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.000008183134263669123,
+   "display": 0.1582197274136735,
+   "skyLoss": 0.001375579833984375,
+   "depth": 14.03125
+  },
+  {
+   "t": 6,
+   "which": "distance",
+   "height": 64,
+   "distance": 224,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0000021963564489045785,
+   "display": 0.08075628384808442,
+   "skyLoss": 0.00018205642700195313,
+   "depth": 14.03125
+  },
+  {
+   "t": 6,
+   "which": "distance",
+   "height": 64,
+   "distance": 336,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 4.162962281352269e-7,
+   "display": 0.012549505144230961,
+   "skyLoss": 0.000006866455078125,
+   "depth": 14.03125
+  },
+  {
+   "t": 6,
+   "which": "distance",
+   "height": 64,
+   "distance": 448,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 2.1613273859562734e-7,
+   "display": 0.0065880784586841235,
+   "skyLoss": 0.00000171661376953125,
+   "depth": 14.03125
+  },
+  {
+   "t": 6,
+   "which": "height",
+   "height": 0,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0,
+   "display": 0,
+   "skyLoss": 0,
+   "depth": 14.03125
+  },
+  {
+   "t": 6,
+   "which": "height",
+   "height": 8,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00002713982886148308,
+   "display": 0.30586609400245307,
+   "skyLoss": 0.004779052734375001,
+   "depth": 14.03125
+  },
+  {
+   "t": 6,
+   "which": "height",
+   "height": 16,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00009855217447728238,
+   "display": 0.5873142225689295,
+   "skyLoss": 0.017358398437500002,
+   "depth": 14.03125
+  },
+  {
+   "t": 6,
+   "which": "height",
+   "height": 24,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00019429809823073111,
+   "display": 0.8371378925783232,
+   "skyLoss": 0.034130859375,
+   "depth": 14.03125
+  },
+  {
+   "t": 6,
+   "which": "height",
+   "height": 32,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00029627989225522835,
+   "display": 1.1798668626129236,
+   "skyLoss": 0.051904296875000006,
+   "depth": 14.03125
+  },
+  {
+   "t": 6,
+   "which": "height",
+   "height": 40,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.000394049242337934,
+   "display": 1.5381519620418957,
+   "skyLoss": 0.068896484375,
+   "depth": 14.03125
+  },
+  {
+   "t": 6,
+   "which": "height",
+   "height": 48,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0004834355892011298,
+   "display": 1.8552331069039225,
+   "skyLoss": 0.084423828125,
+   "depth": 14.03125
+  },
+  {
+   "t": 6,
+   "which": "height",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0006358301873909852,
+   "display": 2.426239506899776,
+   "skyLoss": 0.11064453125000001,
+   "depth": 14.03125
+  },
+  {
+   "t": 6,
+   "which": "height",
+   "height": 80,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0007595490929047659,
+   "display": 2.8695551010870313,
+   "skyLoss": 0.131640625,
+   "depth": 14.03125
+  },
+  {
+   "t": 6,
+   "which": "height",
+   "height": 96,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0008627693253973457,
+   "display": 3.2437953975781526,
+   "skyLoss": 0.14892578125,
+   "depth": 14.03125
+  },
+  {
+   "t": 6,
+   "which": "cut",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 0,
+   "linear": 0.00018529576299282976,
+   "display": 0.8244790021583327,
+   "skyLoss": 0.11064453125000001,
+   "depth": 0.58203125
+  },
+  {
+   "t": 6,
+   "which": "cut",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 98,
+   "linear": 0.0004452388703732635,
+   "display": 1.500818229214603,
+   "skyLoss": 0.11064453125000001,
+   "depth": 15.6171875
+  },
+  {
+   "t": 6,
+   "which": "cut",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 240,
+   "linear": 0.000037888098240377625,
+   "display": 0.25821089648481543,
+   "skyLoss": 0.11064453125000001,
+   "depth": 16.03125
+  },
+  {
+   "t": 6,
+   "which": "cut",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0,
+   "display": 0,
+   "skyLoss": 0.11064453125000001,
+   "depth": 14.03125
+  },
+  {
+   "t": 6,
+   "which": "return",
+   "height": 64,
+   "distance": 42,
+   "loss": 0,
+   "reach": 360,
+   "linear": 0.0006358287157012586,
+   "display": 2.426230306871985,
+   "skyLoss": 0,
+   "depth": 14.03125
+  },
+  {
+   "t": 6,
+   "which": "return",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0,
+   "display": 0,
+   "skyLoss": 0.11064453125000001,
+   "depth": 14.03125
+  },
+  {
+   "t": 6,
+   "which": "return",
+   "height": 64,
+   "distance": 42,
+   "loss": 1,
+   "reach": 360,
+   "linear": 0.00015873527166816782,
+   "display": 0.7831512579681801,
+   "skyLoss": 0.1383056640625,
+   "depth": 14.03125
+  },
+  {
+   "t": 20,
+   "which": "distance",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0004716975990267722,
+   "display": 2.1078792095148056,
+   "skyLoss": 0.098095703125,
+   "depth": 15.34375
+  },
+  {
+   "t": 20,
+   "which": "distance",
+   "height": 64,
+   "distance": 56,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00024671751064917174,
+   "display": 1.1015112949654706,
+   "skyLoss": 0.0509765625,
+   "depth": 15.34375
+  },
+  {
+   "t": 20,
+   "which": "distance",
+   "height": 64,
+   "distance": 70,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0001240173523655306,
+   "display": 0.6938380288781095,
+   "skyLoss": 0.02548828125,
+   "depth": 15.34375
+  },
+  {
+   "t": 20,
+   "which": "distance",
+   "height": 64,
+   "distance": 84,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00006038729848572595,
+   "display": 0.48201405540002107,
+   "skyLoss": 0.012384033203125,
+   "depth": 15.34375
+  },
+  {
+   "t": 20,
+   "which": "distance",
+   "height": 64,
+   "distance": 112,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.000015990507878915397,
+   "display": 0.24508056660409475,
+   "skyLoss": 0.0032287597656250003,
+   "depth": 15.34375
+  },
+  {
+   "t": 20,
+   "which": "distance",
+   "height": 64,
+   "distance": 168,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.000003815062741989105,
+   "display": 0.12364343254980595,
+   "skyLoss": 0.0006736755371093751,
+   "depth": 15.34375
+  },
+  {
+   "t": 20,
+   "which": "distance",
+   "height": 64,
+   "distance": 224,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0000016581706494503945,
+   "display": 0.08561605647881784,
+   "skyLoss": 0.00014133453369140627,
+   "depth": 15.34375
+  },
+  {
+   "t": 20,
+   "which": "distance",
+   "height": 64,
+   "distance": 336,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 2.953276192537769e-7,
+   "display": 0.021362331482055193,
+   "skyLoss": 0.000004625320434570313,
+   "depth": 15.34375
+  },
+  {
+   "t": 20,
+   "which": "distance",
+   "height": 64,
+   "distance": 448,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 9.911712738784745e-8,
+   "display": 0.003340765523905305,
+   "skyLoss": 4.291534423828125e-7,
+   "depth": 15.34375
+  },
+  {
+   "t": 20,
+   "which": "height",
+   "height": 0,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0,
+   "display": 0,
+   "skyLoss": 0,
+   "depth": 15.34375
+  },
+  {
+   "t": 20,
+   "which": "height",
+   "height": 8,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00002136906694957064,
+   "display": 0.29498957474180204,
+   "skyLoss": 0.004443359375,
+   "depth": 15.34375
+  },
+  {
+   "t": 20,
+   "which": "height",
+   "height": 16,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00007675881893357403,
+   "display": 0.5613811624233659,
+   "skyLoss": 0.0160400390625,
+   "depth": 15.34375
+  },
+  {
+   "t": 20,
+   "which": "height",
+   "height": 24,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0001502033284525261,
+   "display": 0.7885795070180869,
+   "skyLoss": 0.03134765625,
+   "depth": 15.34375
+  },
+  {
+   "t": 20,
+   "which": "height",
+   "height": 32,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00022759564812047637,
+   "display": 1.0542443035593323,
+   "skyLoss": 0.0474609375,
+   "depth": 15.34375
+  },
+  {
+   "t": 20,
+   "which": "height",
+   "height": 40,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0003004298547392398,
+   "display": 1.3764863899603337,
+   "skyLoss": 0.06259765625000001,
+   "depth": 15.34375
+  },
+  {
+   "t": 20,
+   "which": "height",
+   "height": 48,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00036561076734470616,
+   "display": 1.6597550139551338,
+   "skyLoss": 0.076123046875,
+   "depth": 15.34375
+  },
+  {
+   "t": 20,
+   "which": "height",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0004716975990267722,
+   "display": 2.1078792095148056,
+   "skyLoss": 0.098095703125,
+   "depth": 15.34375
+  },
+  {
+   "t": 20,
+   "which": "height",
+   "height": 80,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0005516905486938128,
+   "display": 2.4658196643435812,
+   "skyLoss": 0.11455078125000001,
+   "depth": 15.34375
+  },
+  {
+   "t": 20,
+   "which": "height",
+   "height": 96,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0006137200483793387,
+   "display": 2.730839636274459,
+   "skyLoss": 0.12714843750000002,
+   "depth": 15.34375
+  },
+  {
+   "t": 20,
+   "which": "cut",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 0,
+   "linear": 0.0005191055374243389,
+   "display": 1.9275779609745802,
+   "skyLoss": 0.098095703125,
+   "depth": 2.74609375
+  },
+  {
+   "t": 20,
+   "which": "cut",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 98,
+   "linear": 0.00037159662458016956,
+   "display": 1.1430176443596398,
+   "skyLoss": 0.098095703125,
+   "depth": 18.109375
+  },
+  {
+   "t": 20,
+   "which": "cut",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 240,
+   "linear": 0.00002063191697730363,
+   "display": 0.17986436688847093,
+   "skyLoss": 0.098095703125,
+   "depth": 16.140625
+  },
+  {
+   "t": 20,
+   "which": "cut",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0,
+   "display": 0,
+   "skyLoss": 0.098095703125,
+   "depth": 15.34375
+  },
+  {
+   "t": 20,
+   "which": "return",
+   "height": 64,
+   "distance": 42,
+   "loss": 0,
+   "reach": 360,
+   "linear": 0.0004716970999021566,
+   "display": 2.107872738131676,
+   "skyLoss": 0,
+   "depth": 15.34375
+  },
+  {
+   "t": 20,
+   "which": "return",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0,
+   "display": 0,
+   "skyLoss": 0.098095703125,
+   "depth": 15.34375
+  },
+  {
+   "t": 20,
+   "which": "return",
+   "height": 64,
+   "distance": 42,
+   "loss": 1,
+   "reach": 360,
+   "linear": 0.00011742940078767776,
+   "display": 0.7246073444089761,
+   "skyLoss": 0.12261962890625,
+   "depth": 15.34375
+  },
+  {
+   "t": 60,
+   "which": "distance",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00035153145914597664,
+   "display": 1.452344847326404,
+   "skyLoss": 0.073974609375,
+   "depth": 9.203125
+  },
+  {
+   "t": 60,
+   "which": "distance",
+   "height": 64,
+   "distance": 56,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00018931459767080694,
+   "display": 0.8431821281256359,
+   "skyLoss": 0.039941406250000006,
+   "depth": 9.203125
+  },
+  {
+   "t": 60,
+   "which": "distance",
+   "height": 64,
+   "distance": 70,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00010961018692111458,
+   "display": 0.6177897591478322,
+   "skyLoss": 0.023144531250000003,
+   "depth": 9.203125
+  },
+  {
+   "t": 60,
+   "which": "distance",
+   "height": 64,
+   "distance": 84,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00006627066968227555,
+   "display": 0.4741795336776253,
+   "skyLoss": 0.01400146484375,
+   "depth": 9.203125
+  },
+  {
+   "t": 60,
+   "which": "distance",
+   "height": 64,
+   "distance": 112,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.000027009921162896905,
+   "display": 0.2984167880081135,
+   "skyLoss": 0.005670166015625,
+   "depth": 9.203125
+  },
+  {
+   "t": 60,
+   "which": "distance",
+   "height": 64,
+   "distance": 168,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0000060834387416905765,
+   "display": 0.13213280206274436,
+   "skyLoss": 0.0010620117187500001,
+   "depth": 9.203125
+  },
+  {
+   "t": 60,
+   "which": "distance",
+   "height": 64,
+   "distance": 224,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0000023758328244808393,
+   "display": 0.08477181088448518,
+   "skyLoss": 0.00020179748535156252,
+   "depth": 9.203125
+  },
+  {
+   "t": 60,
+   "which": "distance",
+   "height": 64,
+   "distance": 336,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 4.1250310020537096e-7,
+   "display": 0.01336306209562122,
+   "skyLoss": 0.000006246566772460938,
+   "depth": 9.203125
+  },
+  {
+   "t": 60,
+   "which": "distance",
+   "height": 64,
+   "distance": 448,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 1.348394018342049e-7,
+   "display": 0.004312909745889714,
+   "skyLoss": 6.675720214843751e-7,
+   "depth": 9.203125
+  },
+  {
+   "t": 60,
+   "which": "height",
+   "height": 0,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0,
+   "display": 0,
+   "skyLoss": 0,
+   "depth": 9.203125
+  },
+  {
+   "t": 60,
+   "which": "height",
+   "height": 8,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00001630717299776094,
+   "display": 0.24311195490770834,
+   "skyLoss": 0.0035339355468750003,
+   "depth": 9.203125
+  },
+  {
+   "t": 60,
+   "which": "height",
+   "height": 16,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.000059072317045104355,
+   "display": 0.47650268782865907,
+   "skyLoss": 0.012890625000000001,
+   "depth": 9.203125
+  },
+  {
+   "t": 60,
+   "which": "height",
+   "height": 24,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00011646371668019898,
+   "display": 0.6638584828993754,
+   "skyLoss": 0.0251220703125,
+   "depth": 9.203125
+  },
+  {
+   "t": 60,
+   "which": "height",
+   "height": 32,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00017562857132746127,
+   "display": 0.8339677644506753,
+   "skyLoss": 0.037622070312500006,
+   "depth": 9.203125
+  },
+  {
+   "t": 60,
+   "which": "height",
+   "height": 40,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00022959891583142696,
+   "display": 1.0051202003061583,
+   "skyLoss": 0.0489013671875,
+   "depth": 9.203125
+  },
+  {
+   "t": 60,
+   "which": "height",
+   "height": 48,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0002765176002080427,
+   "display": 1.1602128037562764,
+   "skyLoss": 0.058642578125000004,
+   "depth": 9.203125
+  },
+  {
+   "t": 60,
+   "which": "height",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00035153145914597664,
+   "display": 1.452344847326404,
+   "skyLoss": 0.073974609375,
+   "depth": 9.203125
+  },
+  {
+   "t": 60,
+   "which": "height",
+   "height": 80,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0004115988148346172,
+   "display": 1.6764415734544251,
+   "skyLoss": 0.08525390625000001,
+   "depth": 9.203125
+  },
+  {
+   "t": 60,
+   "which": "height",
+   "height": 96,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0004720043750525253,
+   "display": 1.8680326900117088,
+   "skyLoss": 0.093896484375,
+   "depth": 9.203125
+  },
+  {
+   "t": 60,
+   "which": "cut",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 0,
+   "linear": 0.0005761083218936249,
+   "display": 1.107522976220874,
+   "skyLoss": 0.073974609375,
+   "depth": 3.802734375
+  },
+  {
+   "t": 60,
+   "which": "cut",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 98,
+   "linear": 0.00029844650328784153,
+   "display": 0.7333620800642685,
+   "skyLoss": 0.073974609375,
+   "depth": 5.421875
+  },
+  {
+   "t": 60,
+   "which": "cut",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 240,
+   "linear": 0.000010854854016000565,
+   "display": 0.16852387848328088,
+   "skyLoss": 0.073974609375,
+   "depth": 9.5234375
+  },
+  {
+   "t": 60,
+   "which": "cut",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0,
+   "display": 0,
+   "skyLoss": 0.073974609375,
+   "depth": 9.203125
+  },
+  {
+   "t": 60,
+   "which": "return",
+   "height": 64,
+   "distance": 42,
+   "loss": 0,
+   "reach": 360,
+   "linear": 0.00035105553697437406,
+   "display": 1.4509344621629412,
+   "skyLoss": 0,
+   "depth": 9.203125
+  },
+  {
+   "t": 60,
+   "which": "return",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0,
+   "display": 0,
+   "skyLoss": 0.073974609375,
+   "depth": 9.203125
+  },
+  {
+   "t": 60,
+   "which": "return",
+   "height": 64,
+   "distance": 42,
+   "loss": 1,
+   "reach": 360,
+   "linear": 0.0000874643888400444,
+   "display": 0.5910669327983245,
+   "skyLoss": 0.09246826171875,
+   "depth": 9.203125
+  },
+  {
+   "t": 138,
+   "which": "distance",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0004085861642226459,
+   "display": 1.4303033276640953,
+   "skyLoss": 0.0732421875,
+   "depth": 6.234375
+  },
+  {
+   "t": 138,
+   "which": "distance",
+   "height": 64,
+   "distance": 56,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00021052312980329157,
+   "display": 0.8155004123966141,
+   "skyLoss": 0.037622070312500006,
+   "depth": 6.234375
+  },
+  {
+   "t": 138,
+   "which": "distance",
+   "height": 64,
+   "distance": 70,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00011279572129615707,
+   "display": 0.5821810472914735,
+   "skyLoss": 0.0201171875,
+   "depth": 6.234375
+  },
+  {
+   "t": 138,
+   "which": "distance",
+   "height": 64,
+   "distance": 84,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00005895435750739308,
+   "display": 0.4144374893028894,
+   "skyLoss": 0.010699462890625,
+   "depth": 6.234375
+  },
+  {
+   "t": 138,
+   "which": "distance",
+   "height": 64,
+   "distance": 112,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00001703267098454256,
+   "display": 0.21767166186932183,
+   "skyLoss": 0.0030532836914062503,
+   "depth": 6.234375
+  },
+  {
+   "t": 138,
+   "which": "distance",
+   "height": 64,
+   "distance": 168,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.000003971264158527463,
+   "display": 0.12237825988329583,
+   "skyLoss": 0.0004985809326171876,
+   "depth": 6.234375
+  },
+  {
+   "t": 138,
+   "which": "distance",
+   "height": 64,
+   "distance": 224,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0000021204509619263107,
+   "display": 0.07331100850659449,
+   "skyLoss": 0.00015192031860351564,
+   "depth": 6.234375
+  },
+  {
+   "t": 138,
+   "which": "distance",
+   "height": 64,
+   "distance": 336,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 9.667386369509384e-7,
+   "display": 0.032236415866788104,
+   "skyLoss": 0.00003337860107421875,
+   "depth": 6.234375
+  },
+  {
+   "t": 138,
+   "which": "distance",
+   "height": 64,
+   "distance": 448,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 2.001280658618112e-7,
+   "display": 0.0057863756235784465,
+   "skyLoss": 0.0000014781951904296875,
+   "depth": 6.234375
+  },
+  {
+   "t": 138,
+   "which": "height",
+   "height": 0,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0,
+   "display": 0,
+   "skyLoss": 0,
+   "depth": 6.234375
+  },
+  {
+   "t": 138,
+   "which": "height",
+   "height": 8,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00001905438266518357,
+   "display": 0.2539421334533857,
+   "skyLoss": 0.0035888671875000003,
+   "depth": 6.234375
+  },
+  {
+   "t": 138,
+   "which": "height",
+   "height": 16,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00006723759409310825,
+   "display": 0.47396634608611427,
+   "skyLoss": 0.0126953125,
+   "depth": 6.234375
+  },
+  {
+   "t": 138,
+   "which": "height",
+   "height": 24,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.00013078880074560145,
+   "display": 0.6554402600724261,
+   "skyLoss": 0.0244140625,
+   "depth": 6.234375
+  },
+  {
+   "t": 138,
+   "which": "height",
+   "height": 32,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0001973492677440384,
+   "display": 0.8167433455255803,
+   "skyLoss": 0.0364990234375,
+   "depth": 6.234375
+  },
+  {
+   "t": 138,
+   "which": "height",
+   "height": 40,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0002610690815057316,
+   "display": 0.9896989280856923,
+   "skyLoss": 0.047705078125,
+   "depth": 6.234375
+  },
+  {
+   "t": 138,
+   "which": "height",
+   "height": 48,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0003171920230682473,
+   "display": 1.140596800586402,
+   "skyLoss": 0.057519531250000006,
+   "depth": 6.234375
+  },
+  {
+   "t": 138,
+   "which": "height",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0004085861642226459,
+   "display": 1.4303033276640953,
+   "skyLoss": 0.0732421875,
+   "depth": 6.234375
+  },
+  {
+   "t": 138,
+   "which": "height",
+   "height": 80,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0004869981013558839,
+   "display": 1.6721531718591842,
+   "skyLoss": 0.0849609375,
+   "depth": 6.234375
+  },
+  {
+   "t": 138,
+   "which": "height",
+   "height": 96,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0.0005775036977936363,
+   "display": 1.910026995882519,
+   "skyLoss": 0.0939453125,
+   "depth": 6.234375
+  },
+  {
+   "t": 138,
+   "which": "cut",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 0,
+   "linear": 0.0008587449808091341,
+   "display": 1.9523598104255986,
+   "skyLoss": 0.0732421875,
+   "depth": 3.515625
+  },
+  {
+   "t": 138,
+   "which": "cut",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 98,
+   "linear": 0.00042596912071928944,
+   "display": 1.120149928846687,
+   "skyLoss": 0.0732421875,
+   "depth": 6.05078125
+  },
+  {
+   "t": 138,
+   "which": "cut",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 240,
+   "linear": 0.000054738242988457036,
+   "display": 0.2854177528655035,
+   "skyLoss": 0.0732421875,
+   "depth": 6.234375
+  },
+  {
+   "t": 138,
+   "which": "cut",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0,
+   "display": 0,
+   "skyLoss": 0.0732421875,
+   "depth": 6.234375
+  },
+  {
+   "t": 138,
+   "which": "return",
+   "height": 64,
+   "distance": 42,
+   "loss": 0,
+   "reach": 360,
+   "linear": 0.0004039861650378548,
+   "display": 1.4109394912666784,
+   "skyLoss": 0,
+   "depth": 6.234375
+  },
+  {
+   "t": 138,
+   "which": "return",
+   "height": 64,
+   "distance": 42,
+   "loss": 0.8,
+   "reach": 360,
+   "linear": 0,
+   "display": 0,
+   "skyLoss": 0.0732421875,
+   "depth": 6.234375
+  },
+  {
+   "t": 138,
+   "which": "return",
+   "height": 64,
+   "distance": 42,
+   "loss": 1,
+   "reach": 360,
+   "linear": 0.0001006954208401212,
+   "display": 0.5826484074179442,
+   "skyLoss": 0.091552734375,
+   "depth": 6.234375
+  }
+ ],
+ "starts": [
+  {
+   "name": "open",
+   "distance": 42,
+   "counts": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "oil": 0,
+   "rgbOnly": 0,
+   "bearingOnly": 0
+  },
+  {
+   "name": "shade",
+   "distance": 42,
+   "counts": [
+    [
+     38,
+     47
+    ],
+    [
+     166,
+     57
+    ],
+    [
+     146,
+     73
+    ],
+    [
+     35,
+     69
+    ],
+    [
+     32,
+     50
+    ]
+   ],
+   "oil": 2.391605742130933,
+   "rgbOnly": 2.3916080754396063,
+   "bearingOnly": 0.01091089451179962
+  },
+  {
+   "name": "ridge",
+   "distance": 224,
+   "counts": [
+    [
+     1998,
+     2665
+    ],
+    [
+     2331,
+     2654
+    ],
+    [
+     2094,
+     2635
+    ],
+    [
+     2060,
+     2647
+    ],
+    [
+     2182,
+     2717
+    ]
+   ],
+   "oil": 2.4245614580556394,
+   "rgbOnly": 2.3434503776737086,
+   "bearingOnly": 2.226584786507789
+  },
+  {
+   "name": "ridge",
+   "distance": 448,
+   "counts": [
+    [
+     41,
+     48
+    ],
+    [
+     164,
+     59
+    ],
+    [
+     29,
+     56
+    ],
+    [
+     26,
+     56
+    ],
+    [
+     29,
+     40
+    ]
+   ],
+   "oil": 2.413133449611712,
+   "rgbOnly": 2.4131326787801837,
+   "bearingOnly": 0.010564428184106456
+  }
+ ],
+ "frames": {
+  "0": {
+   "notes": {
+    "column": {
+     "account": {
+      "mode": "B",
+      "primerMicrons": 5,
+      "time": 607.7333333333335,
+      "strokes": 96991,
+      "contacts": 193502,
+      "travelMm": 205977.28407164715,
+      "flightMm": 547336.0484449331,
+      "brushes": 1536,
+      "speedMmPerSecond": 250,
+      "liftAndDipSeconds": null,
+      "longestPreparation": 8.595272208906824,
+      "longestActiveTime": 0,
+      "picked": 47.344061453272374,
+      "reused": 7066.462053405823,
+      "rows": [
+       {
+        "name": "flake white",
+        "initial": 0,
+        "added": 33531.29738991303,
+        "deposited": 29615.85542074819,
+        "mobile": 1218.4559101550126,
+        "set": 28397.39951059318,
+        "brush": 124.84693015341922,
+        "cup": 3790.5950390154608,
+        "stock": 0,
+        "error": -4.040018097839493e-9
+       },
+       {
+        "name": "ivory black",
+        "initial": 0,
+        "added": 4296.614601433761,
+        "deposited": 4067.3055694636646,
+        "mobile": 1809.7927692326666,
+        "set": 2257.512800230998,
+        "brush": 23.57426540816042,
+        "cup": 205.73476656194228,
+        "stock": 0,
+        "error": -6.316724920907291e-12
+       },
+       {
+        "name": "vermilion",
+        "initial": 0,
+        "added": 3950.0834311444933,
+        "deposited": 3598.5319409783488,
+        "mobile": 390.9585431677408,
+        "set": 3207.573397810608,
+        "brush": 16.543686997949283,
+        "cup": 335.0078031681413,
+        "stock": 0,
+        "error": 5.38982192210824e-11
+       },
+       {
+        "name": "yellow ochre",
+        "initial": 0,
+        "added": 14489.35737305902,
+        "deposited": 13802.225655212418,
+        "mobile": 1477.4747097838153,
+        "set": 12324.750945428603,
+        "brush": 65.00426270225465,
+        "cup": 622.127455144348,
+        "stock": 0,
+        "error": -1.1226575225009583e-12
+       },
+       {
+        "name": "rose madder",
+        "initial": 0,
+        "added": 576.0075112537821,
+        "deposited": 359.9091516466327,
+        "mobile": 71.77118176091025,
+        "set": 288.13796988572244,
+        "brush": 2.9656555210992566,
+        "cup": 213.132704086047,
+        "stock": 0,
+        "error": 3.149036587046794e-12
+       },
+       {
+        "name": "cobalt blue",
+        "initial": 0,
+        "added": 1216.9292303553198,
+        "deposited": 530.3184016534289,
+        "mobile": 48.76650438166725,
+        "set": 481.5518972717616,
+        "brush": 2.636198452554768,
+        "cup": 683.9746302493483,
+        "stock": 0,
+        "error": -1.2110312752611208e-11
+       },
+       {
+        "name": "Prussian blue",
+        "initial": 0,
+        "added": 386.20513344601113,
+        "deposited": 167.68201142868048,
+        "mobile": 9.344451851749936,
+        "set": 158.33755957693054,
+        "brush": 0.6570563805270275,
+        "cup": 217.86606563681016,
+        "stock": 0,
+        "error": -6.540545882671722e-12
+       },
+       {
+        "name": "viridian",
+        "initial": 0,
+        "added": 250.58721790811302,
+        "deposited": 46.06642067621846,
+        "mobile": 9.64434106966994,
+        "set": 36.42207960654852,
+        "brush": 0.3848307417673721,
+        "cup": 204.13596649012928,
+        "stock": 0,
+        "error": -2.087330308597757e-12
+       },
+       {
+        "name": "linseed oil",
+        "initial": 0,
+        "added": 30924.601311486294,
+        "deposited": 27517.010510614753,
+        "mobile": 3377.238067021646,
+        "set": 24139.772443593105,
+        "brush": 128.35674228480562,
+        "cup": 3279.234058590118,
+        "stock": 0,
+        "error": -3.3820981570897857e-9
+       }
+      ],
+      "failed": 46087,
+      "wipes": 30084,
+      "dips": 84336,
+      "blends": 72291,
+      "continued": 12655,
+      "serviceSeconds": 4217.192000001865,
+      "tools": {
+       "frame": 0,
+       "samples": 0,
+       "uses": 0,
+       "grants": 0,
+       "lastGrant": null,
+       "probes": 0,
+       "cardNL": 0,
+       "samplerSeconds": 0
+      },
+      "hand": "following",
+      "reach": "overlap",
+      "prehistory": 607.7333333333335,
+      "temperature": 19,
+      "setSites": 96768,
+      "elapsed": 0
+     },
+     "air": {
+      "liquid": 0.051615940794838604,
+      "vapor": 9.147191351960931,
+      "supply": 0.0005398861962827593,
+      "sea": -0.00011307308129033536,
+      "parent": 0.0006529592775730947,
+      "sensible": -27.44994669255933,
+      "initial": 9.198267406559484,
+      "residual": 3.2176003398123876e-15,
+      "vertical": 0.0846792982574389,
+      "condensed": 0.0002803951663521374,
+      "evaporated": 0.0028050290944561978,
+      "divergence": 0.000001767431473832465,
+      "cfl": 0.25782529530206183,
+      "cooling": 378.6226791991366
+     },
+     "point": {
+      "fog": {
+       "added": [
+        0.0000708612278685905,
+        0.00005742569555877708,
+        0.00004561384048429318
+       ],
+       "through": 0.9959774613380432,
+       "metres": 6.497224807739258
+      },
+      "water": {
+       "normal": [
+        0.00007111544982763007,
+        1,
+        -0.00005904299905523658
+       ],
+       "reflectedDirection": [
+        0.05437184497714043,
+        0.329475075006485,
+        0.9425973892211914
+       ],
+       "mirrorHit": false,
+       "reflectedLandFraction": 0,
+       "reflection": [
+        0.01836523599922657,
+        0.016808371990919113,
+        0.01486634835600853
+       ],
+       "weight": 0.1430053412914276,
+       "transmittedOrScattered": [
+        0.0053347633220255375,
+        0.00287649966776371,
+        0.0010728549677878618
+       ],
+       "bedHit": [
+        0.3609876334667206,
+        -0.13912749290466309,
+        6.263901710510254
+       ],
+       "focus": 0.995931088924408,
+       "depth": 0.13912725448608398,
+       "surfacePoint": [
+        0.3529616892337799,
+        -2.384185791015625e-7,
+        6.1245198249816895
+       ],
+       "pathLength": 0.19709472358226776,
+       "fog": {
+        "added": [
+         0.0183582566678524,
+         0.01680118590593338,
+         0.014857995323836803
+        ],
+        "through": 0.000323716172715649
+       }
+      },
+      "skyUV": [
+       0.51796875,
+       0.22738095238095238
+      ],
+      "skyRay": {
+       "path": "reflected",
+       "screenUV": [
+        0.5367519112554747,
+        -0.10835879438709739
+       ],
+       "opticalDepth": 3.157816208899021
+      }
+     },
+     "exposure": 57.398630178886705,
+     "wind": [
+      1.1774328364014124,
+      -0.9536826847857864
+     ],
+     "column": 0.17039605230093002
+    },
+    "open": {
+     "account": {
+      "mode": "B",
+      "primerMicrons": 5,
+      "time": 607.7333333333335,
+      "strokes": 96306,
+      "contacts": 190608,
+      "travelMm": 202751.91322174305,
+      "flightMm": 543447.0921416802,
+      "brushes": 1536,
+      "speedMmPerSecond": 250,
+      "liftAndDipSeconds": null,
+      "longestPreparation": 8.531666734400824,
+      "longestActiveTime": 0,
+      "picked": 49.5824206181665,
+      "reused": 6807.710598818309,
+      "rows": [
+       {
+        "name": "flake white",
+        "initial": 0,
+        "added": 33421.09253029254,
+        "deposited": 29614.335697282128,
+        "mobile": 1176.971222528397,
+        "set": 28437.36447475373,
+        "brush": 121.11649808729992,
+        "cup": 3685.64033492783,
+        "stock": 0,
+        "error": -4.718387458524376e-9
+       },
+       {
+        "name": "ivory black",
+        "initial": 0,
+        "added": 4672.4979010862435,
+        "deposited": 4419.0837460478415,
+        "mobile": 2244.9476522300365,
+        "set": 2174.1360938178054,
+        "brush": 28.883210774697886,
+        "cup": 224.53094426360377,
+        "stock": 0,
+        "error": 1.0032863428932615e-10
+       },
+       {
+        "name": "vermilion",
+        "initial": 0,
+        "added": 3883.268005402077,
+        "deposited": 3546.635353704373,
+        "mobile": 374.9926791440888,
+        "set": 3171.642674560284,
+        "brush": 16.565037536163164,
+        "cup": 320.06761416149385,
+        "stock": 0,
+        "error": 4.7190695795507054e-11
+       },
+       {
+        "name": "yellow ochre",
+        "initial": 0,
+        "added": 13708.13212281072,
+        "deposited": 13045.439507374029,
+        "mobile": 1401.0789043742045,
+        "set": 11644.360602999825,
+        "brush": 60.75311341149563,
+        "cup": 601.9395020252276,
+        "stock": 0,
+        "error": -3.126388037344441e-11
+       },
+       {
+        "name": "rose madder",
+        "initial": 0,
+        "added": 518.4912814251549,
+        "deposited": 352.7598036430302,
+        "mobile": 74.13577453134349,
+        "set": 278.6240291116867,
+        "brush": 3.2532286973122377,
+        "cup": 162.47824908481843,
+        "stock": 0,
+        "error": -5.9965366006053955e-12
+       },
+       {
+        "name": "cobalt blue",
+        "initial": 0,
+        "added": 1237.9109682313754,
+        "deposited": 531.6336304491729,
+        "mobile": 44.677415266948515,
+        "set": 486.95621518222435,
+        "brush": 2.322367099170202,
+        "cup": 703.9549706830653,
+        "stock": 0,
+        "error": -3.3020253198401406e-11
+       },
+       {
+        "name": "Prussian blue",
+        "initial": 0,
+        "added": 353.38557062874236,
+        "deposited": 138.36666615808593,
+        "mobile": 7.349735148120657,
+        "set": 131.01693100996528,
+        "brush": 0.6086695213277928,
+        "cup": 214.41023494933796,
+        "stock": 0,
+        "error": -9.331646566579366e-12
+       },
+       {
+        "name": "viridian",
+        "initial": 0,
+        "added": 240.92935596263698,
+        "deposited": 34.558543945555925,
+        "mobile": 7.110825698546058,
+        "set": 27.44771824700987,
+        "brush": 0.3604957056177325,
+        "cup": 206.0103163114747,
+        "stock": 0,
+        "error": -1.1378453734778304e-11
+       },
+       {
+        "name": "linseed oil",
+        "initial": 0,
+        "added": 30642.487464160167,
+        "deposited": 27320.210086110874,
+        "mobile": 3702.741201140481,
+        "set": 23617.468884970393,
+        "brush": 129.05607996250447,
+        "cup": 3193.2212980916925,
+        "stock": 0,
+        "error": -4.903455419480451e-9
+       }
+      ],
+      "failed": 46942,
+      "wipes": 29032,
+      "dips": 83357,
+      "blends": 70008,
+      "continued": 12949,
+      "serviceSeconds": 4136.409000002356,
+      "tools": {
+       "frame": 0,
+       "samples": 0,
+       "uses": 0,
+       "grants": 0,
+       "lastGrant": null,
+       "probes": 0,
+       "cardNL": 0,
+       "samplerSeconds": 0
+      },
+      "hand": "following",
+      "reach": "overlap",
+      "prehistory": 607.7333333333335,
+      "temperature": 19,
+      "setSites": 96768,
+      "elapsed": 0
+     },
+     "air": {
+      "liquid": 0.051615940794838604,
+      "vapor": 9.147191351960931,
+      "supply": 0.0005398861962827593,
+      "sea": -0.00011307308129033536,
+      "parent": 0.0006529592775730947,
+      "sensible": -27.44994669255933,
+      "initial": 9.198267406559484,
+      "residual": 3.2176003398123876e-15,
+      "vertical": 0.0846792982574389,
+      "condensed": 0.0002803951663521374,
+      "evaporated": 0.0028050290944561978,
+      "divergence": 0.000001767431473832465,
+      "cfl": 0.25782529530206183,
+      "cooling": 378.6226791991366
+     },
+     "point": {
+      "fog": {
+       "added": [
+        0.00006578237662324682,
+        0.00005397489439928904,
+        0.000043745621951529756
+       ],
+       "through": 0.9959774613380432,
+       "metres": 6.497224807739258
+      },
+      "water": {
+       "normal": [
+        0.00007111544982763007,
+        1,
+        -0.00005904299905523658
+       ],
+       "reflectedDirection": [
+        0.05437184497714043,
+        0.329475075006485,
+        0.9425973892211914
+       ],
+       "mirrorHit": false,
+       "reflectedLandFraction": 0,
+       "reflection": [
+        0.0183163620531559,
+        0.0167685654014349,
+        0.01484062522649765
+       ],
+       "weight": 0.1430053412914276,
+       "transmittedOrScattered": [
+        0.004866634029895067,
+        0.0026502280961722136,
+        0.0010109860450029373
+       ],
+       "bedHit": [
+        0.3609876334667206,
+        -0.13912749290466309,
+        6.263901710510254
+       ],
+       "focus": 0.995931088924408,
+       "depth": 0.13912725448608398,
+       "surfacePoint": [
+        0.3529616892337799,
+        -2.384185791015625e-7,
+        6.1245198249816895
+       ],
+       "pathLength": 0.19709472358226776,
+       "fog": {
+        "added": [
+         0.01830938272178173,
+         0.016761379316449165,
+         0.014832272194325924
+        ],
+        "through": 0.000323716172715649
+       }
+      },
+      "skyUV": [
+       0.51796875,
+       0.22738095238095238
+      ],
+      "skyRay": {
+       "path": "reflected",
+       "screenUV": [
+        0.5367519112554747,
+        -0.10835879438709739
+       ],
+       "opticalDepth": 3.157816208899021
+      }
+     },
+     "exposure": 60.79389652461708,
+     "wind": [
+      1.1774328364014124,
+      -0.9536826847857864
+     ],
+     "column": 0.17039605230093002
+    },
+    "shade": {
+     "account": {
+      "mode": "B",
+      "primerMicrons": 5,
+      "time": 607.7333333333335,
+      "strokes": 96295,
+      "contacts": 190444,
+      "travelMm": 202551.0482146912,
+      "flightMm": 543458.7150553978,
+      "brushes": 1536,
+      "speedMmPerSecond": 250,
+      "liftAndDipSeconds": null,
+      "longestPreparation": 8.56895415206133,
+      "longestActiveTime": 0,
+      "picked": 52.30328156317359,
+      "reused": 6834.540670538785,
+      "rows": [
+       {
+        "name": "flake white",
+        "initial": 0,
+        "added": 33345.621887454996,
+        "deposited": 29622.79790853404,
+        "mobile": 1183.7218399074557,
+        "set": 28439.076068626586,
+        "brush": 120.43610930803904,
+        "cup": 3602.387869617402,
+        "stock": 0,
+        "error": -4.486324201025127e-9
+       },
+       {
+        "name": "ivory black",
+        "initial": 0,
+        "added": 4652.711395476889,
+        "deposited": 4417.151585842115,
+        "mobile": 2244.4575498269,
+        "set": 2172.6940360152157,
+        "brush": 27.624196727939793,
+        "cup": 207.9356129067811,
+        "stock": 0,
+        "error": 5.305977879288548e-11
+       },
+       {
+        "name": "vermilion",
+        "initial": 0,
+        "added": 3902.0571778754124,
+        "deposited": 3543.257335235702,
+        "mobile": 371.9269257346599,
+        "set": 3171.330409501042,
+        "brush": 16.91309228737633,
+        "cup": 341.88675035231114,
+        "stock": 0,
+        "error": 2.2808421817899216e-11
+       },
+       {
+        "name": "yellow ochre",
+        "initial": 0,
+        "added": 13631.200750701737,
+        "deposited": 13035.099059979497,
+        "mobile": 1384.5733749770593,
+        "set": 11650.525685002438,
+        "brush": 62.12412038091124,
+        "cup": 533.9775703412673,
+        "stock": 0,
+        "error": 6.159694976304309e-11
+       },
+       {
+        "name": "rose madder",
+        "initial": 0,
+        "added": 545.6030055630858,
+        "deposited": 356.67191584513967,
+        "mobile": 74.94313167733489,
+        "set": 281.7287841678048,
+        "brush": 2.3207686308862594,
+        "cup": 186.61032108706416,
+        "stock": 0,
+        "error": -4.2450487569567485e-12
+       },
+       {
+        "name": "cobalt blue",
+        "initial": 0,
+        "added": 1237.5274074908655,
+        "deposited": 528.2975216232752,
+        "mobile": 45.66695899115945,
+        "set": 482.63056263211575,
+        "brush": 2.5136371393832966,
+        "cup": 706.7162487282263,
+        "stock": 0,
+        "error": -1.936006910341348e-11
+       },
+       {
+        "name": "Prussian blue",
+        "initial": 0,
+        "added": 353.38557062874236,
+        "deposited": 138.16480313366847,
+        "mobile": 7.711843179725708,
+        "set": 130.45295995394275,
+        "brush": 0.5839342924454921,
+        "cup": 214.63683320263397,
+        "stock": 0,
+        "error": -5.571654249081348e-12
+       },
+       {
+        "name": "viridian",
+        "initial": 0,
+        "added": 242.52456773032654,
+        "deposited": 36.804957029258205,
+        "mobile": 7.484884205399232,
+        "set": 29.320072823858972,
+        "brush": 0.3006871253188794,
+        "cup": 205.41892357574991,
+        "stock": 0,
+        "error": -4.4653170050423796e-13
+       },
+       {
+        "name": "linseed oil",
+        "initial": 0,
+        "added": 30578.8658370776,
+        "deposited": 27317.530366814593,
+        "mobile": 3695.7754291413275,
+        "set": 23621.754937673268,
+        "brush": 127.73911721310031,
+        "cup": 3133.5963530548074,
+        "stock": 0,
+        "error": -4.901892225461779e-9
+       }
+      ],
+      "failed": 46816,
+      "wipes": 29151,
+      "dips": 83326,
+      "blends": 70132,
+      "continued": 12969,
+      "serviceSeconds": 4138.858000002332,
+      "tools": {
+       "frame": 0,
+       "samples": 0,
+       "uses": 0,
+       "grants": 0,
+       "lastGrant": null,
+       "probes": 0,
+       "cardNL": 0,
+       "samplerSeconds": 0
+      },
+      "hand": "following",
+      "reach": "overlap",
+      "prehistory": 607.7333333333335,
+      "temperature": 19,
+      "setSites": 96768,
+      "elapsed": 0
+     },
+     "air": {
+      "liquid": 0.051615940794838604,
+      "vapor": 9.147191351960931,
+      "supply": 0.0005398861962827593,
+      "sea": -0.00011307308129033536,
+      "parent": 0.0006529592775730947,
+      "sensible": -27.44994669255933,
+      "initial": 9.198267406559484,
+      "residual": 3.2176003398123876e-15,
+      "vertical": 0.0846792982574389,
+      "condensed": 0.0002803951663521374,
+      "evaporated": 0.0028050290944561978,
+      "divergence": 0.000001767431473832465,
+      "cfl": 0.25782529530206183,
+      "cooling": 378.6226791991366
+     },
+     "point": {
+      "fog": {
+       "added": [
+        0.00006577985914191231,
+        0.000053974803449818864,
+        0.00004374556738184765
+       ],
+       "through": 0.9959774613380432,
+       "metres": 6.497224807739258
+      },
+      "water": {
+       "normal": [
+        0.00007111544982763007,
+        1,
+        -0.00005904299905523658
+       ],
+       "reflectedDirection": [
+        0.05437184497714043,
+        0.329475075006485,
+        0.9425973892211914
+       ],
+       "mirrorHit": false,
+       "reflectedLandFraction": 0,
+       "reflection": [
+        0.0183163620531559,
+        0.0167685654014349,
+        0.01484062522649765
+       ],
+       "weight": 0.1430053412914276,
+       "transmittedOrScattered": [
+        0.004866630304604769,
+        0.002650226466357708,
+        0.0010109853465110064
+       ],
+       "bedHit": [
+        0.3609876334667206,
+        -0.13912749290466309,
+        6.263901710510254
+       ],
+       "focus": 0.995931088924408,
+       "depth": 0.13912725448608398,
+       "surfacePoint": [
+        0.3529616892337799,
+        -2.384185791015625e-7,
+        6.1245198249816895
+       ],
+       "pathLength": 0.19709472358226776,
+       "fog": {
+        "added": [
+         0.01830938272178173,
+         0.016761379316449165,
+         0.014832272194325924
+        ],
+        "through": 0.000323716172715649
+       }
+      },
+      "skyUV": [
+       0.51796875,
+       0.22738095238095238
+      ],
+      "skyRay": {
+       "path": "reflected",
+       "screenUV": [
+        0.5367519112554747,
+        -0.10835879438709739
+       ],
+       "opticalDepth": 3.157816208899021
+      }
+     },
+     "exposure": 60.79389652461708,
+     "wind": [
+      1.1774328364014124,
+      -0.9536826847857864
+     ],
+     "column": 0.17039605230093002
+    },
+    "ridge": {
+     "account": {
+      "mode": "B",
+      "primerMicrons": 5,
+      "time": 607.7333333333335,
+      "strokes": 96375,
+      "contacts": 190777,
+      "travelMm": 202898.5456893727,
+      "flightMm": 544414.1006315183,
+      "brushes": 1536,
+      "speedMmPerSecond": 250,
+      "liftAndDipSeconds": null,
+      "longestPreparation": 8.510318502227959,
+      "longestActiveTime": 0,
+      "picked": 53.06441634517441,
+      "reused": 6764.323275737993,
+      "rows": [
+       {
+        "name": "flake white",
+        "initial": 0,
+        "added": 33218.78552003378,
+        "deposited": 29401.122361995214,
+        "mobile": 1165.2784733662693,
+        "set": 28235.843888628944,
+        "brush": 118.59632377058955,
+        "cup": 3699.0668342720473,
+        "stock": 0,
+        "error": -4.0712961890676524e-9
+       },
+       {
+        "name": "ivory black",
+        "initial": 0,
+        "added": 4864.067896895234,
+        "deposited": 4632.659845582653,
+        "mobile": 2436.969711282513,
+        "set": 2195.690134300141,
+        "brush": 33.29221186450392,
+        "cup": 198.11583944805415,
+        "stock": 0,
+        "error": 2.2872370664117625e-11
+       },
+       {
+        "name": "vermilion",
+        "initial": 0,
+        "added": 3958.7080974001683,
+        "deposited": 3620.9488385365203,
+        "mobile": 392.9602691410977,
+        "set": 3227.9885693954225,
+        "brush": 18.24715067373092,
+        "cup": 319.5121081898753,
+        "stock": 0,
+        "error": 4.18296508541971e-11
+       },
+       {
+        "name": "yellow ochre",
+        "initial": 0,
+        "added": 13418.47711038947,
+        "deposited": 12821.162183438368,
+        "mobile": 1388.5084312841007,
+        "set": 11432.653752154267,
+        "brush": 63.92187623478676,
+        "cup": 533.3930507162038,
+        "stock": 0,
+        "error": 1.1264233990004868e-10
+       },
+       {
+        "name": "rose madder",
+        "initial": 0,
+        "added": 559.9500940220536,
+        "deposited": 380.7018032835476,
+        "mobile": 93.8914054171708,
+        "set": 286.8103978663768,
+        "brush": 2.8858106526341043,
+        "cup": 176.3624800858728,
+        "stock": 0,
+        "error": -8.93507490218326e-13
+       },
+       {
+        "name": "cobalt blue",
+        "initial": 0,
+        "added": 1228.0400952607515,
+        "deposited": 532.0017733029661,
+        "mobile": 38.583243555472755,
+        "set": 493.4185297474933,
+        "brush": 2.0656869953217036,
+        "cup": 693.9726349625001,
+        "stock": 0,
+        "error": -3.638511714143533e-11
+       },
+       {
+        "name": "Prussian blue",
+        "initial": 0,
+        "added": 336.2600091236615,
+        "deposited": 125.40898336444003,
+        "mobile": 13.825544013167839,
+        "set": 111.58343935127219,
+        "brush": 0.9108869626008398,
+        "cup": 209.9401387966264,
+        "stock": 0,
+        "error": -5.739630992707134e-12
+       },
+       {
+        "name": "viridian",
+        "initial": 0,
+        "added": 238.46030002544364,
+        "deposited": 29.486614492707876,
+        "mobile": 6.3633527875184965,
+        "set": 23.12326170518938,
+        "brush": 0.3004051311770833,
+        "cup": 208.67328040156488,
+        "stock": 0,
+        "error": -6.1926574979054294e-12
+       },
+       {
+        "name": "linseed oil",
+        "initial": 0,
+        "added": 30603.849276848967,
+        "deposited": 27330.973541266332,
+        "mobile": 3894.1386193605695,
+        "set": 23436.834921905764,
+        "brush": 134.3385929591874,
+        "cup": 3138.5371426279157,
+        "stock": 0,
+        "error": -4.468461156648118e-9
+       }
+      ],
+      "failed": 47964,
+      "wipes": 28577,
+      "dips": 83159,
+      "blends": 69353,
+      "continued": 13216,
+      "serviceSeconds": 4111.4990000025155,
+      "tools": {
+       "frame": 0,
+       "samples": 0,
+       "uses": 0,
+       "grants": 0,
+       "lastGrant": null,
+       "probes": 0,
+       "cardNL": 0,
+       "samplerSeconds": 0
+      },
+      "hand": "following",
+      "reach": "overlap",
+      "prehistory": 607.7333333333335,
+      "temperature": 19,
+      "setSites": 96768,
+      "elapsed": 0
+     },
+     "air": {
+      "liquid": 0.051615940794838604,
+      "vapor": 9.147191351960931,
+      "supply": 0.0005398861962827593,
+      "sea": -0.00011307308129033536,
+      "parent": 0.0006529592775730947,
+      "sensible": -27.44994669255933,
+      "initial": 9.198267406559484,
+      "residual": 3.2176003398123876e-15,
+      "vertical": 0.0846792982574389,
+      "condensed": 0.0002803951663521374,
+      "evaporated": 0.0028050290944561978,
+      "divergence": 0.000001767431473832465,
+      "cfl": 0.25782529530206183,
+      "cooling": 378.6226791991366
+     },
+     "point": {
+      "fog": {
+       "added": [
+        0.00005792144293081947,
+        0.000047572968469467014,
+        0.00003859883872792125
+       ],
+       "through": 0.9959774613380432,
+       "metres": 6.497224807739258
+      },
+      "water": {
+       "normal": [
+        0.00007111544982763007,
+        1,
+        -0.00005904299905523658
+       ],
+       "reflectedDirection": [
+        0.05437184497714043,
+        0.329475075006485,
+        0.9425973892211914
+       ],
+       "mirrorHit": false,
+       "reflectedLandFraction": 0,
+       "reflection": [
+        0.01823308877646923,
+        0.016691818833351135,
+        0.014771590009331703
+       ],
+       "weight": 0.1430053412914276,
+       "transmittedOrScattered": [
+        0.004336385987699032,
+        0.002361804246902466,
+        0.0009010698413476348
+       ],
+       "bedHit": [
+        0.3609876334667206,
+        -0.13912749290466309,
+        6.263901710510254
+       ],
+       "focus": 0.995931088924408,
+       "depth": 0.13912725448608398,
+       "surfacePoint": [
+        0.3529616892337799,
+        -2.384185791015625e-7,
+        6.1245198249816895
+       ],
+       "pathLength": 0.19709472358226776,
+       "fog": {
+        "added": [
+         0.018226109445095062,
+         0.016684632748365402,
+         0.014763236977159977
+        ],
+        "through": 0.000323716172715649
+       }
+      },
+      "skyUV": [
+       0.51796875,
+       0.22738095238095238
+      ],
+      "skyRay": {
+       "path": "reflected",
+       "screenUV": [
+        0.5367519112554747,
+        -0.10835879438709739
+       ],
+       "opticalDepth": 3.157816208899021
+      }
+     },
+     "exposure": 64.41291167459725,
+     "wind": [
+      1.1774328364014124,
+      -0.9536826847857864
+     ],
+     "column": 0.17039605230093002
+    },
+    "air": {
+     "account": {
+      "mode": "B",
+      "primerMicrons": 5,
+      "time": 607.7333333333335,
+      "strokes": 96490,
+      "contacts": 190762,
+      "travelMm": 202897.21473693414,
+      "flightMm": 545375.8125679629,
+      "brushes": 1536,
+      "speedMmPerSecond": 250,
+      "liftAndDipSeconds": null,
+      "longestPreparation": 8.49028622463592,
+      "longestActiveTime": 0,
+      "picked": 50.16791387976473,
+      "reused": 7082.620489555654,
+      "rows": [
+       {
+        "name": "flake white",
+        "initial": 0,
+        "added": 32986.62001222599,
+        "deposited": 29241.652518465955,
+        "mobile": 1139.0204219816123,
+        "set": 28102.632096484343,
+        "brush": 118.06497501598936,
+        "cup": 3626.9025187481757,
+        "stock": 0,
+        "error": -4.129319108869822e-9
+       },
+       {
+        "name": "ivory black",
+        "initial": 0,
+        "added": 5049.9244081377165,
+        "deposited": 4781.382435542401,
+        "mobile": 2612.0749346359125,
+        "set": 2169.3075009064887,
+        "brush": 36.11716952584029,
+        "cup": 232.424803069472,
+        "stock": 0,
+        "error": 2.9061197892588098e-12
+       },
+       {
+        "name": "vermilion",
+        "initial": 0,
+        "added": 4142.419646725133,
+        "deposited": 3794.0947168592143,
+        "mobile": 415.15074431239316,
+        "set": 3378.943972546821,
+        "brush": 18.816684662261654,
+        "cup": 329.5082452035894,
+        "stock": 0,
+        "error": 6.781064598726516e-11
+       },
+       {
+        "name": "yellow ochre",
+        "initial": 0,
+        "added": 13408.6638960508,
+        "deposited": 12784.779278074444,
+        "mobile": 1374.8199658595383,
+        "set": 11409.959312214905,
+        "brush": 59.83763135622594,
+        "cup": 564.0469866203051,
+        "stock": 0,
+        "error": -1.7423928966309177e-10
+       },
+       {
+        "name": "rose madder",
+        "initial": 0,
+        "added": 543.0430675254499,
+        "deposited": 345.55405620950273,
+        "mobile": 94.62000111341924,
+        "set": 250.9340550960835,
+        "brush": 2.5213800911011797,
+        "cup": 194.9676312248536,
+        "stock": 0,
+        "error": -7.561062886907166e-12
+       },
+       {
+        "name": "cobalt blue",
+        "initial": 0,
+        "added": 1211.2311296918938,
+        "deposited": 521.0402609362934,
+        "mobile": 43.94704519272985,
+        "set": 477.0932157435636,
+        "brush": 2.558579727446821,
+        "cup": 687.6322890281579,
+        "stock": 0,
+        "error": -4.300559908188006e-12
+       },
+       {
+        "name": "Prussian blue",
+        "initial": 0,
+        "added": 322.53587234424936,
+        "deposited": 108.47128199304005,
+        "mobile": 9.228406807094416,
+        "set": 99.24287518594564,
+        "brush": 0.6017918282661863,
+        "cup": 213.46279852294387,
+        "stock": 0,
+        "error": -7.669420654110581e-13
+       },
+       {
+        "name": "viridian",
+        "initial": 0,
+        "added": 241.64640106260995,
+        "deposited": 30.95854363727158,
+        "mobile": 7.906395419160574,
+        "set": 23.052148218111004,
+        "brush": 0.35148970800376345,
+        "cup": 210.33636771733902,
+        "stock": 0,
+        "error": -4.41457981281701e-12
+       },
+       {
+        "name": "linseed oil",
+        "initial": 0,
+        "added": 30709.211566235655,
+        "deposited": 27395.790402718998,
+        "mobile": 4045.8641549809295,
+        "set": 23349.92624773807,
+        "brush": 134.17919982480234,
+        "cup": 3179.2419636965615,
+        "stock": 0,
+        "error": -4.706265599452308e-9
+       }
+      ],
+      "failed": 48275,
+      "wipes": 29540,
+      "dips": 83697,
+      "blends": 69068,
+      "continued": 12793,
+      "serviceSeconds": 4131.66300000243,
+      "tools": {
+       "frame": 0,
+       "samples": 0,
+       "uses": 0,
+       "grants": 0,
+       "lastGrant": null,
+       "probes": 0,
+       "cardNL": 0,
+       "samplerSeconds": 0
+      },
+      "hand": "following",
+      "reach": "overlap",
+      "prehistory": 607.7333333333335,
+      "temperature": 19,
+      "setSites": 96768,
+      "elapsed": 0
+     },
+     "air": {
+      "liquid": 0.042247535258486624,
+      "vapor": 8.659658748863487,
+      "supply": 0.0006420214544276117,
+      "sea": -0.0000957278471502969,
+      "parent": 0.0007377493015779087,
+      "sensible": -27.652130631361572,
+      "initial": 8.701264262667522,
+      "residual": 2.396830834933833e-14,
+      "vertical": 0.34423421347025246,
+      "condensed": 0.0029437274198495177,
+      "evaporated": 0.006307872581471367,
+      "divergence": 0.00003520869773125134,
+      "cfl": 0.29556127449499964,
+      "cooling": 335.52844351131574
+     },
+     "point": {
+      "fog": {
+       "added": [
+        0.0000025057640868908493,
+        0.000002110332161464612,
+        0.000001754878212523181
+       ],
+       "through": 0.999813437461853,
+       "metres": 6.497222423553467
+      },
+      "water": {
+       "normal": [
+        0.0002627598587423563,
+        0.9999999403953552,
+        0.00021596143778879195
+       ],
+       "reflectedDirection": [
+        0.05449796840548515,
+        0.3289356827735901,
+        0.942778468132019
+       ],
+       "mirrorHit": false,
+       "reflectedLandFraction": 0,
+       "reflection": [
+        0.01728622242808342,
+        0.015797952190041542,
+        0.013927088119089603
+       ],
+       "weight": 0.14321748912334442,
+       "transmittedOrScattered": [
+        0.004244681913405657,
+        0.0023122287821024656,
+        0.0008822739473544061
+       ],
+       "bedHit": [
+        0.3609701991081238,
+        -0.13912749290466309,
+        6.263874530792236
+       ],
+       "focus": 0.99808669090271,
+       "depth": 0.1391279697418213,
+       "surfacePoint": [
+        0.35296157002449036,
+        4.76837158203125e-7,
+        6.124517917633057
+       ],
+       "pathLength": 0.19709472358226776,
+       "fog": {
+        "added": [
+         0.01727844960987568,
+         0.015789948403835297,
+         0.01391778327524662
+        ],
+        "through": 0.00035997782833874226
+       }
+      },
+      "skyUV": [
+       0.51796875,
+       0.22738095238095238
+      ],
+      "skyRay": {
+       "path": "reflected",
+       "screenUV": [
+        0.5368300873840948,
+        -0.10773814752237176
+       ],
+       "opticalDepth": 3.157816208899021
+      }
+     },
+     "exposure": 65.96284690678164,
+     "wind": [
+      1.0684357283587844,
+      -0.2832832579544733
+     ],
+     "column": 0.16583943367004395
+    }
+   },
+   "pairs": {
+    "column-open": {
+     "linear": {
+      "mean": 0.00030762269538605496,
+      "rms": 0.0005406921577691419,
+      "before": 0.007501979258118404,
+      "after": 0.00726003416156071
+     },
+     "light": {
+      "mean": 2.311594742063492,
+      "rms": 2.93525201048894,
+      "before": 124.09542534722222,
+      "after": 124.12179935515873
+     },
+     "oil": {
+      "mean": 3.4312723214285716,
+      "rms": 4.787264541020716,
+      "before": 126.97109375,
+      "after": 126.89801091269841
+     },
+     "microlitres": [
+      184.90480380826236,
+      55.57186939954569,
+      72.8111921401863,
+      167.74084157199138,
+      18.76254818381655,
+      23.98988727253707,
+      8.542238092857808,
+      2.49174119152382,
+      130.3030847952539
+     ]
+    },
+    "open-shade": {
+     "linear": {
+      "mean": 4.097745413818057e-9,
+      "rms": 1.7889919900003253e-7,
+      "before": 0.00726003416156071,
+      "after": 0.007260030063815297
+     },
+     "light": {
+      "mean": 0.00004340277777777778,
+      "rms": 0.0065880784586841235,
+      "before": 124.12179935515873,
+      "after": 124.12175595238095
+     },
+     "oil": {
+      "mean": 1.1663851686507936,
+      "rms": 2.391605742130933,
+      "before": 126.89801091269841,
+      "after": 126.93503100198413
+     },
+     "microlitres": [
+      31.480837644632192,
+      8.256313149925285,
+      16.609799846886144,
+      38.738593944113944,
+      5.17729958152179,
+      3.07524009196611,
+      1.0507534137697039,
+      0.7436763279982785,
+      24.134800238798345
+     ]
+    },
+    "open-ridge": {
+     "linear": {
+      "mean": 0.0003265942083228202,
+      "rms": 0.0006309056653265229,
+      "before": 0.00726003416156071,
+      "after": 0.00693343995323789
+     },
+     "light": {
+      "mean": 2.2381460813492065,
+      "rms": 2.392890791341242,
+      "before": 124.12179935515873,
+      "after": 123.663125
+     },
+     "oil": {
+      "mean": 3.0328000992063493,
+      "rms": 4.194588291184211,
+      "before": 126.89801091269841,
+      "after": 126.41039682539683
+     },
+     "microlitres": [
+      153.914261538281,
+      38.7659504779376,
+      63.03141779545382,
+      139.1050421102411,
+      18.763493963021833,
+      16.62784873635231,
+      7.22298841543764,
+      1.7582983502156944,
+      96.07471530393994
+     ]
+    },
+    "shade-ridge": {
+     "linear": {
+      "mean": 0.00032659011057740636,
+      "rms": 0.0006308984451660619,
+      "before": 0.007260030063815297,
+      "after": 0.00693343995323789
+     },
+     "light": {
+      "mean": 2.238110119047619,
+      "rms": 2.3928542555064314,
+      "before": 124.12175595238095,
+      "after": 123.663125
+     },
+     "oil": {
+      "mean": 3.04179191468254,
+      "rms": 4.206886980354499,
+      "before": 126.93503100198413,
+      "after": 126.41039682539683
+     },
+     "microlitres": [
+      154.92572129679036,
+      39.062178895188296,
+      63.206409303144476,
+      140.1610305376757,
+      18.884278318724522,
+      16.653313660611136,
+      7.43080758556698,
+      1.8601242956318995,
+      96.11417842260893
+     ]
+    },
+    "ridge-air": {
+     "linear": {
+      "mean": 0.00012342989888219607,
+      "rms": 0.00027102653083564985,
+      "before": 0.00693343995323789,
+      "after": 0.006831573990528427
+     },
+     "light": {
+      "mean": 1.0255989583333334,
+      "rms": 3.6543069894868845,
+      "before": 123.663125,
+      "after": 123.48874379960317
+     },
+     "oil": {
+      "mean": 2.1160714285714284,
+      "rms": 3.4260368028675896,
+      "before": 126.41039682539683,
+      "after": 126.30738095238095
+     },
+     "microlitres": [
+      97.6553521793629,
+      35.902403515263465,
+      46.14631623377456,
+      90.65816305608983,
+      13.55668591789227,
+      14.106103607784972,
+      4.108152705607542,
+      1.2175059793927199,
+      74.92873498681887
+     ]
+    },
+    "open-air": {
+     "linear": {
+      "mean": 0.0004373046264998497,
+      "rms": 0.0007926132440129762,
+      "before": 0.00726003416156071,
+      "after": 0.006831573990528427
+     },
+     "light": {
+      "mean": 3.174375,
+      "rms": 4.684385737966451,
+      "before": 124.12179935515873,
+      "after": 123.48874379960317
+     },
+     "oil": {
+      "mean": 3.620076884920635,
+      "rms": 4.941701547696698,
+      "before": 126.89801091269841,
+      "after": 126.30738095238095
+     },
+     "microlitres": [
+      176.76565509172144,
+      50.574197438350296,
+      72.74779432657026,
+      156.04553419479595,
+      19.644844734491215,
+      21.319860912948702,
+      7.71623838304648,
+      1.880563526128404,
+      107.18602232549834
+     ]
+    }
+   }
+  },
+  "6": {
+   "notes": {
+    "column": {
+     "account": {
+      "mode": "B",
+      "primerMicrons": 5,
+      "time": 613.7333333333382,
+      "strokes": 174361,
+      "contacts": 283172,
+      "travelMm": 297343.48860961065,
+      "flightMm": 943747.8185753361,
+      "brushes": 1536,
+      "speedMmPerSecond": 250,
+      "liftAndDipSeconds": null,
+      "longestPreparation": 8.595272208906824,
+      "longestActiveTime": 5.998982550795025,
+      "picked": 1151.9185019548452,
+      "reused": 12641.99460619766,
+      "rows": [
+       {
+        "name": "flake white",
+        "initial": 0,
+        "added": 34168.23295300894,
+        "deposited": 30244.439732781168,
+        "mobile": 1836.8093076711573,
+        "set": 28407.630425110012,
+        "brush": 135.63755396427405,
+        "cup": 3788.155666267395,
+        "stock": 0,
+        "error": -3.895820555044338e-9
+       },
+       {
+        "name": "ivory black",
+        "initial": 0,
+        "added": 4463.087648388639,
+        "deposited": 4160.890636392297,
+        "mobile": 1895.5646562738737,
+        "set": 2265.325980118423,
+        "brush": 23.579951544937977,
+        "cup": 278.6170604514146,
+        "stock": 0,
+        "error": -1.0935252703347942e-11
+       },
+       {
+        "name": "vermilion",
+        "initial": 0,
+        "added": 4054.383311502149,
+        "deposited": 3698.1676298155135,
+        "mobile": 486.69745094037427,
+        "set": 3211.470178875139,
+        "brush": 21.508595322162115,
+        "cup": 334.70708636441293,
+        "stock": 0,
+        "error": 6.038902711225091e-11
+       },
+       {
+        "name": "yellow ochre",
+        "initial": 0,
+        "added": 15058.329635619295,
+        "deposited": 14220.32333596227,
+        "mobile": 1884.186999153523,
+        "set": 12336.136336808748,
+        "brush": 88.1168046039216,
+        "cup": 749.8894950531188,
+        "stock": 0,
+        "error": -1.5404566511278972e-11
+       },
+       {
+        "name": "rose madder",
+        "initial": 0,
+        "added": 576.8160344529134,
+        "deposited": 375.6362787869806,
+        "mobile": 83.07257575390062,
+        "set": 292.56370303307995,
+        "brush": 3.180459467023984,
+        "cup": 197.99929619890483,
+        "stock": 0,
+        "error": 4.0030201375884644e-12
+       },
+       {
+        "name": "cobalt blue",
+        "initial": 0,
+        "added": 1221.6280434432076,
+        "deposited": 547.4367971832302,
+        "mobile": 63.9880895615051,
+        "set": 483.4487076217251,
+        "brush": 2.5945083874351513,
+        "cup": 671.5967378725423,
+        "stock": 0,
+        "error": -5.284661597215745e-14
+       },
+       {
+        "name": "Prussian blue",
+        "initial": 0,
+        "added": 392.3252325159952,
+        "deposited": 174.138907770757,
+        "mobile": 14.857217742963728,
+        "set": 159.28169002779325,
+        "brush": 1.258682033118098,
+        "cup": 216.9276427121314,
+        "stock": 0,
+        "error": -1.127542503809309e-11
+       },
+       {
+        "name": "viridian",
+        "initial": 0,
+        "added": 254.4903640452523,
+        "deposited": 50.883451605258834,
+        "mobile": 14.392631596132915,
+        "set": 36.49082000912592,
+        "brush": 0.974980794232042,
+        "cup": 202.63193164576074,
+        "stock": 0,
+        "error": 6.789013795582832e-13
+       },
+       {
+        "name": "linseed oil",
+        "initial": 0,
+        "added": 31759.66037702345,
+        "deposited": 28209.71843445607,
+        "mobile": 4043.5452567563184,
+        "set": 24166.17317769975,
+        "brush": 150.32275565652,
+        "cup": 3399.6191869142367,
+        "stock": 0,
+        "error": -3.3762432849471224e-9
+       }
+      ],
+      "failed": 73405,
+      "wipes": 52685,
+      "dips": 149540,
+      "blends": 106265,
+      "continued": 24821,
+      "serviceSeconds": 7322.415999987206,
+      "tools": {
+       "frame": 90,
+       "samples": 27318,
+       "uses": 24255,
+       "grants": 0,
+       "lastGrant": null,
+       "probes": 0,
+       "cardNL": 0,
+       "samplerSeconds": 0
+      },
+      "hand": "following",
+      "reach": "overlap",
+      "prehistory": 607.7333333333335,
+      "temperature": 19,
+      "setSites": 96768,
+      "elapsed": 6.000000000004775
+     },
+     "air": {
+      "liquid": 0.050871741633663384,
+      "vapor": 9.148132805150883,
+      "supply": 0.0007371402250763953,
+      "sea": -0.00015748249781590815,
+      "parent": 0.0008946227228923035,
+      "sensible": -38.112483825847164,
+      "initial": 9.198267406559484,
+      "residual": -1.3735161012023989e-14,
+      "vertical": 0.08311909259315645,
+      "condensed": 0.000504481096475462,
+      "evaporated": 0.003764759699362873,
+      "divergence": 0.000001411056563506805,
+      "cfl": 0.2542535570238698,
+      "cooling": 547.9756086578159
+     },
+     "point": {
+      "fog": {
+       "added": [
+        0.0000012666140492001432,
+        0.0000010483037158337538,
+        8.495217684867384e-7
+       ],
+       "through": 0.9999236464500427,
+       "metres": 6.4972381591796875
+      },
+      "water": {
+       "normal": [
+        -0.0037337038666009903,
+        0.9999768137931824,
+        0.0056983246468007565
+       ],
+       "reflectedDirection": [
+        0.051904093474149704,
+        0.31900396943092346,
+        0.9463310241699219
+       ],
+       "mirrorHit": false,
+       "reflectedLandFraction": 0,
+       "reflection": [
+        0.019441112875938416,
+        0.017790650948882103,
+        0.0157313272356987
+       ],
+       "weight": 0.14718063175678253,
+       "transmittedOrScattered": [
+        0.0052317967638373375,
+        0.0028150605503469706,
+        0.0010489252163097262
+       ],
+       "bedHit": [
+        0.36132311820983887,
+        -0.13941411674022675,
+        6.263205051422119
+       ],
+       "focus": 0.9991214871406555,
+       "depth": 0.13940934836864471,
+       "surfacePoint": [
+        0.3529624342918396,
+        -0.00000476837158203125,
+        6.124532699584961
+       ],
+       "pathLength": 0.19683106243610382,
+       "fog": {
+        "added": [
+         0.019437892362475395,
+         0.01778741553425789,
+         0.015727737918496132
+        ],
+        "through": 0.00012976862490177155
+       }
+      },
+      "skyUV": [
+       0.51640625,
+       0.21785714285714286
+      ],
+      "skyRay": {
+       "path": "reflected",
+       "screenUV": [
+        0.5349454489219218,
+        -0.09627722516777243
+       ],
+       "opticalDepth": 3.183298110961914
+      }
+     },
+     "exposure": 58.14058629644363,
+     "wind": [
+      2.0461447155730252,
+      -0.28235755765914494
+     ],
+     "column": 0.23465846478939056
+    },
+    "open": {
+     "account": {
+      "mode": "B",
+      "primerMicrons": 5,
+      "time": 613.7333333333382,
+      "strokes": 172456,
+      "contacts": 278529,
+      "travelMm": 292265.9785826729,
+      "flightMm": 932875.5890089144,
+      "brushes": 1536,
+      "speedMmPerSecond": 250,
+      "liftAndDipSeconds": null,
+      "longestPreparation": 8.531666734400824,
+      "longestActiveTime": 5.999819527592722,
+      "picked": 1086.0657008382257,
+      "reused": 12201.990191434188,
+      "rows": [
+       {
+        "name": "flake white",
+        "initial": 0,
+        "added": 33930.89186318829,
+        "deposited": 30267.357558938726,
+        "mobile": 1822.7459557812517,
+        "set": 28444.611603157475,
+        "brush": 136.72087912027655,
+        "cup": 3526.8134251339648,
+        "stock": 0,
+        "error": -4.675257514463738e-9
+       },
+       {
+        "name": "ivory black",
+        "initial": 0,
+        "added": 4807.290117210088,
+        "deposited": 4501.437828603406,
+        "mobile": 2318.1989112653328,
+        "set": 2183.238917338073,
+        "brush": 25.62136534065275,
+        "cup": 280.23092326595616,
+        "stock": 0,
+        "error": 7.320721806536312e-11
+       },
+       {
+        "name": "vermilion",
+        "initial": 0,
+        "added": 4046.146085630481,
+        "deposited": 3645.91851395746,
+        "mobile": 469.55316275135385,
+        "set": 3176.3653512061064,
+        "brush": 22.473636228593744,
+        "cup": 377.7539354443736,
+        "stock": 0,
+        "error": 5.362110755413596e-11
+       },
+       {
+        "name": "yellow ochre",
+        "initial": 0,
+        "added": 14145.638587424097,
+        "deposited": 13413.157736294168,
+        "mobile": 1756.6680051458015,
+        "set": 11656.489731148366,
+        "brush": 84.44275414206973,
+        "cup": 648.0380969878784,
+        "stock": 0,
+        "error": -1.9241497284383513e-11
+       },
+       {
+        "name": "rose madder",
+        "initial": 0,
+        "added": 547.3459259722506,
+        "deposited": 368.7555433416062,
+        "mobile": 84.01515438013098,
+        "set": 284.7403889614752,
+        "brush": 3.5241877886022097,
+        "cup": 175.06619484204563,
+        "stock": 0,
+        "error": -3.4434677331773855e-12
+       },
+       {
+        "name": "cobalt blue",
+        "initial": 0,
+        "added": 1245.5301420618785,
+        "deposited": 548.547587954175,
+        "mobile": 58.899829978589295,
+        "set": 489.6477579755857,
+        "brush": 2.702277250272931,
+        "cup": 694.2802768574742,
+        "stock": 0,
+        "error": -4.367262107507486e-11
+       },
+       {
+        "name": "Prussian blue",
+        "initial": 0,
+        "added": 360.3496413723051,
+        "deposited": 144.68273949181852,
+        "mobile": 12.593476750368104,
+        "set": 132.08926274145043,
+        "brush": 1.4099657803300472,
+        "cup": 214.2569361001693,
+        "stock": 0,
+        "error": -1.2782441771719277e-11
+       },
+       {
+        "name": "viridian",
+        "initial": 0,
+        "added": 242.88092903120662,
+        "deposited": 39.218625136711324,
+        "mobile": 11.742612507780336,
+        "set": 27.476012628930985,
+        "brush": 1.0059512153434975,
+        "cup": 202.65635267916272,
+        "stock": 0,
+        "error": -1.0924816606916465e-11
+       },
+       {
+        "name": "linseed oil",
+        "initial": 0,
+        "added": 31364.89630810908,
+        "deposited": 27982.38750276467,
+        "mobile": 4335.685663865121,
+        "set": 23646.70183889955,
+        "brush": 151.371973337688,
+        "cup": 3231.1368320116126,
+        "stock": 0,
+        "error": -4.891802518613986e-9
+       }
+      ],
+      "failed": 74099,
+      "wipes": 50667,
+      "dips": 148725,
+      "blends": 103548,
+      "continued": 23731,
+      "serviceSeconds": 7197.358999987448,
+      "tools": {
+       "frame": 90,
+       "samples": 27157,
+       "uses": 24152,
+       "grants": 0,
+       "lastGrant": null,
+       "probes": 0,
+       "cardNL": 0,
+       "samplerSeconds": 0
+      },
+      "hand": "following",
+      "reach": "overlap",
+      "prehistory": 607.7333333333335,
+      "temperature": 19,
+      "setSites": 96768,
+      "elapsed": 6.000000000004775
+     },
+     "air": {
+      "liquid": 0.050871741633663384,
+      "vapor": 9.148132805150883,
+      "supply": 0.0007371402250763953,
+      "sea": -0.00015748249781590815,
+      "parent": 0.0008946227228923035,
+      "sensible": -38.112483825847164,
+      "initial": 9.198267406559484,
+      "residual": -1.3735161012023989e-14,
+      "vertical": 0.08311909259315645,
+      "condensed": 0.000504481096475462,
+      "evaporated": 0.003764759699362873,
+      "divergence": 0.000001411056563506805,
+      "cfl": 0.2542535570238698,
+      "cooling": 547.9756086578159
+     },
+     "point": {
+      "fog": {
+       "added": [
+        0.000001173222244688077,
+        9.820382729230914e-7,
+        8.11924735444336e-7
+       ],
+       "through": 0.9999236464500427,
+       "metres": 6.4972381591796875
+      },
+      "water": {
+       "normal": [
+        -0.0037337038666009903,
+        0.9999768137931824,
+        0.0056983246468007565
+       ],
+       "reflectedDirection": [
+        0.051904093474149704,
+        0.31900396943092346,
+        0.9463310241699219
+       ],
+       "mirrorHit": false,
+       "reflectedLandFraction": 0,
+       "reflection": [
+        0.0191669724881649,
+        0.01756683550775051,
+        0.01558664720505476
+       ],
+       "weight": 0.14718063175678253,
+       "transmittedOrScattered": [
+        0.004773491527885199,
+        0.0025940618943423033,
+        0.0009885943727567792
+       ],
+       "bedHit": [
+        0.36132311820983887,
+        -0.13941411674022675,
+        6.263205051422119
+       ],
+       "focus": 0.9991214871406555,
+       "depth": 0.13940934836864471,
+       "surfacePoint": [
+        0.3529624342918396,
+        -0.00000476837158203125,
+        6.124532699584961
+       ],
+       "pathLength": 0.19683106243610382,
+       "fog": {
+        "added": [
+         0.01916375197470188,
+         0.017563600093126297,
+         0.015583056956529617
+        ],
+        "through": 0.00012976862490177155
+       }
+      },
+      "skyUV": [
+       0.51640625,
+       0.21785714285714286
+      ],
+      "skyRay": {
+       "path": "reflected",
+       "screenUV": [
+        0.5349454489219218,
+        -0.09627722516777243
+       ],
+       "opticalDepth": 3.183298110961914
+      }
+     },
+     "exposure": 61.56556772946472,
+     "wind": [
+      2.0461447155730252,
+      -0.28235755765914494
+     ],
+     "column": 0.23465846478939056
+    },
+    "shade": {
+     "account": {
+      "mode": "B",
+      "primerMicrons": 5,
+      "time": 613.7333333333382,
+      "strokes": 172226,
+      "contacts": 277930,
+      "travelMm": 291570.0526090753,
+      "flightMm": 931155.6695372867,
+      "brushes": 1536,
+      "speedMmPerSecond": 250,
+      "liftAndDipSeconds": null,
+      "longestPreparation": 8.56895415206133,
+      "longestActiveTime": 5.999644457776634,
+      "picked": 1084.008575540573,
+      "reused": 12050.019703230311,
+      "rows": [
+       {
+        "name": "flake white",
+        "initial": 0,
+        "added": 34006.23720011776,
+        "deposited": 30273.131532279687,
+        "mobile": 1825.7056696896143,
+        "set": 28447.425862590073,
+        "brush": 135.93383880138495,
+        "cup": 3597.1718290411063,
+        "stock": 0,
+        "error": -4.421195853865356e-9
+       },
+       {
+        "name": "ivory black",
+        "initial": 0,
+        "added": 4823.6395995034245,
+        "deposited": 4500.374910751909,
+        "mobile": 2317.896908712805,
+        "set": 2182.478002039104,
+        "brush": 27.128679080048787,
+        "cup": 296.13600967140115,
+        "stock": 0,
+        "error": 6.573586119884567e-11
+       },
+       {
+        "name": "vermilion",
+        "initial": 0,
+        "added": 4054.5116887604895,
+        "deposited": 3643.626079250805,
+        "mobile": 466.9620461686715,
+        "set": 3176.6640330821338,
+        "brush": 21.72179508265733,
+        "cup": 389.16381442700794,
+        "stock": 0,
+        "error": 1.9134915874019498e-11
+       },
+       {
+        "name": "yellow ochre",
+        "initial": 0,
+        "added": 14242.213568664469,
+        "deposited": 13404.361544340862,
+        "mobile": 1741.83305726258,
+        "set": 11662.528487078282,
+        "brush": 85.87514944067206,
+        "cup": 751.976874882869,
+        "stock": 0,
+        "error": 6.608047442568932e-11
+       },
+       {
+        "name": "rose madder",
+        "initial": 0,
+        "added": 579.4373545436791,
+        "deposited": 370.24618619924985,
+        "mobile": 83.65109413146394,
+        "set": 286.5950920677859,
+        "brush": 3.2560586100964493,
+        "cup": 205.93510973434175,
+        "stock": 0,
+        "error": -8.913758620110457e-12
+       },
+       {
+        "name": "cobalt blue",
+        "initial": 0,
+        "added": 1245.6561521588417,
+        "deposited": 545.4776148502285,
+        "mobile": 60.096253151289794,
+        "set": 485.3813616989387,
+        "brush": 2.542122756257799,
+        "cup": 697.6364145523754,
+        "stock": 0,
+        "error": -2.0053736449199278e-11
+       },
+       {
+        "name": "Prussian blue",
+        "initial": 0,
+        "added": 360.3496413723051,
+        "deposited": 144.01213625860066,
+        "mobile": 12.667834760864316,
+        "set": 131.34430149773635,
+        "brush": 1.3139026956402524,
+        "cup": 215.0236024180666,
+        "stock": 0,
+        "error": -2.4165114353991157e-12
+       },
+       {
+        "name": "viridian",
+        "initial": 0,
+        "added": 247.17589038703287,
+        "deposited": 41.11673145681814,
+        "mobile": 11.772754366673047,
+        "set": 29.343977090145092,
+        "brush": 0.9141634126380543,
+        "cup": 205.14499551757822,
+        "stock": 0,
+        "error": -1.556643702826932e-12
+       },
+       {
+        "name": "linseed oil",
+        "initial": 0,
+        "added": 31509.14370449168,
+        "deposited": 27977.963817209275,
+        "mobile": 4326.99422610236,
+        "set": 23650.969591106914,
+        "brush": 152.48642507079003,
+        "cup": 3378.693462216601,
+        "stock": 0,
+        "error": -4.987128932043561e-9
+       }
+      ],
+      "failed": 73867,
+      "wipes": 50626,
+      "dips": 148449,
+      "blends": 104200,
+      "continued": 23777,
+      "serviceSeconds": 7200.338999987454,
+      "tools": {
+       "frame": 90,
+       "samples": 27051,
+       "uses": 24082,
+       "grants": 0,
+       "lastGrant": null,
+       "probes": 0,
+       "cardNL": 0,
+       "samplerSeconds": 0
+      },
+      "hand": "following",
+      "reach": "overlap",
+      "prehistory": 607.7333333333335,
+      "temperature": 19,
+      "setSites": 96768,
+      "elapsed": 6.000000000004775
+     },
+     "air": {
+      "liquid": 0.050871741633663384,
+      "vapor": 9.148132805150883,
+      "supply": 0.0007371402250763953,
+      "sea": -0.00015748249781590815,
+      "parent": 0.0008946227228923035,
+      "sensible": -38.112483825847164,
+      "initial": 9.198267406559484,
+      "residual": -1.3735161012023989e-14,
+      "vertical": 0.08311909259315645,
+      "condensed": 0.000504481096475462,
+      "evaporated": 0.003764759699362873,
+      "divergence": 0.000001411056563506805,
+      "cfl": 0.2542535570238698,
+      "cooling": 547.9756086578159
+     },
+     "point": {
+      "fog": {
+       "added": [
+        0.0000011732220173144015,
+        9.82038045549416e-7,
+        8.119246217574982e-7
+       ],
+       "through": 0.9999236464500427,
+       "metres": 6.4972381591796875
+      },
+      "water": {
+       "normal": [
+        -0.0037337038666009903,
+        0.9999768137931824,
+        0.0056983246468007565
+       ],
+       "reflectedDirection": [
+        0.051904093474149704,
+        0.31900396943092346,
+        0.9463310241699219
+       ],
+       "mirrorHit": false,
+       "reflectedLandFraction": 0,
+       "reflection": [
+        0.0191669724881649,
+        0.01756683550775051,
+        0.01558664720505476
+       ],
+       "weight": 0.14718063175678253,
+       "transmittedOrScattered": [
+        0.004773490130901337,
+        0.002594061428681016,
+        0.0009885942563414574
+       ],
+       "bedHit": [
+        0.36132311820983887,
+        -0.13941411674022675,
+        6.263205051422119
+       ],
+       "focus": 0.9991214871406555,
+       "depth": 0.13940934836864471,
+       "surfacePoint": [
+        0.3529624342918396,
+        -0.00000476837158203125,
+        6.124532699584961
+       ],
+       "pathLength": 0.19683106243610382,
+       "fog": {
+        "added": [
+         0.01916375197470188,
+         0.017563600093126297,
+         0.015583056956529617
+        ],
+        "through": 0.00012976862490177155
+       }
+      },
+      "skyUV": [
+       0.51640625,
+       0.21785714285714286
+      ],
+      "skyRay": {
+       "path": "reflected",
+       "screenUV": [
+        0.5349454489219218,
+        -0.09627722516777243
+       ],
+       "opticalDepth": 3.183298110961914
+      }
+     },
+     "exposure": 61.56556772946472,
+     "wind": [
+      2.0461447155730252,
+      -0.28235755765914494
+     ],
+     "column": 0.23465846478939056
+    },
+    "ridge": {
+     "account": {
+      "mode": "B",
+      "primerMicrons": 5,
+      "time": 613.7333333333382,
+      "strokes": 172247,
+      "contacts": 277948,
+      "travelMm": 291554.5013105202,
+      "flightMm": 930655.7952981201,
+      "brushes": 1536,
+      "speedMmPerSecond": 250,
+      "liftAndDipSeconds": null,
+      "longestPreparation": 8.510318502227959,
+      "longestActiveTime": 5.99903693539549,
+      "picked": 1060.516353910322,
+      "reused": 12065.731791253564,
+      "rows": [
+       {
+        "name": "flake white",
+        "initial": 0,
+        "added": 33898.60032684562,
+        "deposited": 30046.605710724405,
+        "mobile": 1805.2910058067507,
+        "set": 28241.314704917655,
+        "brush": 132.1900422654831,
+        "cup": 3719.804573859743,
+        "stock": 0,
+        "error": -4.012292720290134e-9
+       },
+       {
+        "name": "ivory black",
+        "initial": 0,
+        "added": 5033.399639782579,
+        "deposited": 4713.137650962466,
+        "mobile": 2508.6253054815425,
+        "set": 2204.512345480924,
+        "brush": 29.13872670541201,
+        "cup": 291.12326211468246,
+        "stock": 0,
+        "error": 1.801936377887614e-11
+       },
+       {
+        "name": "vermilion",
+        "initial": 0,
+        "added": 4131.646888819795,
+        "deposited": 3715.3415158945872,
+        "mobile": 482.27549985276084,
+        "set": 3233.0660160418265,
+        "brush": 21.679270191619217,
+        "cup": 394.6261027335451,
+        "stock": 0,
+        "error": 4.3520742565306136e-11
+       },
+       {
+        "name": "yellow ochre",
+        "initial": 0,
+        "added": 13997.879154603923,
+        "deposited": 13172.68622629537,
+        "mobile": 1729.6303385374254,
+        "set": 11443.055887757944,
+        "brush": 82.02961324376167,
+        "cup": 743.1633150646636,
+        "stock": 0,
+        "error": 1.2846612662542611e-10
+       },
+       {
+        "name": "rose madder",
+        "initial": 0,
+        "added": 603.7531201785424,
+        "deposited": 401.47376982794333,
+        "mobile": 108.1324430708232,
+        "set": 293.3413267571201,
+        "brush": 4.318326623947777,
+        "cup": 197.96102372665814,
+        "stock": 0,
+        "error": -6.829203869074263e-12
+       },
+       {
+        "name": "cobalt blue",
+        "initial": 0,
+        "added": 1256.9801590590343,
+        "deposited": 543.2210508390244,
+        "mobile": 46.49560668063425,
+        "set": 496.7254441583902,
+        "brush": 2.45762068382327,
+        "cup": 711.3014875362376,
+        "stock": 0,
+        "error": -5.092237742587713e-11
+       },
+       {
+        "name": "Prussian blue",
+        "initial": 0,
+        "added": 348.9011996164739,
+        "deposited": 132.29895432191955,
+        "mobile": 19.781708862991962,
+        "set": 112.5172454589276,
+        "brush": 1.422407583876196,
+        "cup": 215.17983771068418,
+        "stock": 0,
+        "error": -6.042277789219952e-12
+       },
+       {
+        "name": "viridian",
+        "initial": 0,
+        "added": 241.64640106260995,
+        "deposited": 32.99064504495783,
+        "mobile": 9.857809923464727,
+        "set": 23.132835121493102,
+        "brush": 0.6581633107677275,
+        "cup": 207.99759270689242,
+        "stock": 0,
+        "error": -8.023248732058619e-12
+       },
+       {
+        "name": "linseed oil",
+        "initial": 0,
+        "added": 31555.557910030988,
+        "deposited": 27977.165412043534,
+        "mobile": 4512.406868530805,
+        "set": 23464.75854351273,
+        "brush": 151.21632071488824,
+        "cup": 3427.1761772770433,
+        "stock": 0,
+        "error": -4.477840320760151e-9
+       }
+      ],
+      "failed": 75256,
+      "wipes": 49932,
+      "dips": 148511,
+      "blends": 102699,
+      "continued": 23736,
+      "serviceSeconds": 7165.018999987542,
+      "tools": {
+       "frame": 90,
+       "samples": 27292,
+       "uses": 24289,
+       "grants": 0,
+       "lastGrant": null,
+       "probes": 0,
+       "cardNL": 0,
+       "samplerSeconds": 0
+      },
+      "hand": "following",
+      "reach": "overlap",
+      "prehistory": 607.7333333333335,
+      "temperature": 19,
+      "setSites": 96768,
+      "elapsed": 6.000000000004775
+     },
+     "air": {
+      "liquid": 0.050871741633663384,
+      "vapor": 9.148132805150883,
+      "supply": 0.0007371402250763953,
+      "sea": -0.00015748249781590815,
+      "parent": 0.0008946227228923035,
+      "sensible": -38.112483825847164,
+      "initial": 9.198267406559484,
+      "residual": -1.3735161012023989e-14,
+      "vertical": 0.08311909259315645,
+      "condensed": 0.000504481096475462,
+      "evaporated": 0.003764759699362873,
+      "divergence": 0.000001411056563506805,
+      "cfl": 0.2542535570238698,
+      "cooling": 547.9756086578159
+     },
+     "point": {
+      "fog": {
+       "added": [
+        0.0000010351692480981,
+        8.671931936987676e-7,
+        7.174899110395927e-7
+       ],
+       "through": 0.9999236464500427,
+       "metres": 6.4972381591796875
+      },
+      "water": {
+       "normal": [
+        -0.0037337038666009903,
+        0.9999768137931824,
+        0.0056983246468007565
+       ],
+       "reflectedDirection": [
+        0.051904093474149704,
+        0.31900396943092346,
+        0.9463310241699219
+       ],
+       "mirrorHit": false,
+       "reflectedLandFraction": 0,
+       "reflection": [
+        0.01908653788268566,
+        0.01749263145029545,
+        0.015519851818680763
+       ],
+       "weight": 0.14718063175678253,
+       "transmittedOrScattered": [
+        0.004242601804435253,
+        0.0023061453830450773,
+        0.0008790515130385756
+       ],
+       "bedHit": [
+        0.36132311820983887,
+        -0.13941411674022675,
+        6.263205051422119
+       ],
+       "focus": 0.9991214871406555,
+       "depth": 0.13940934836864471,
+       "surfacePoint": [
+        0.3529624342918396,
+        -0.00000476837158203125,
+        6.124532699584961
+       ],
+       "pathLength": 0.19683106243610382,
+       "fog": {
+        "added": [
+         0.01908331736922264,
+         0.017489396035671234,
+         0.01551626157015562
+        ],
+        "through": 0.00012976862490177155
+       }
+      },
+      "skyUV": [
+       0.51640625,
+       0.21785714285714286
+      ],
+      "skyRay": {
+       "path": "reflected",
+       "screenUV": [
+        0.5349454489219218,
+        -0.09627722516777243
+       ],
+       "opticalDepth": 3.183298110961914
+      }
+     },
+     "exposure": 65.25543655303912,
+     "wind": [
+      2.0461447155730252,
+      -0.28235755765914494
+     ],
+     "column": 0.23465846478939056
+    },
+    "air": {
+     "account": {
+      "mode": "B",
+      "primerMicrons": 5,
+      "time": 613.7333333333382,
+      "strokes": 171126,
+      "contacts": 276661,
+      "travelMm": 290325.4912092568,
+      "flightMm": 928299.7733738268,
+      "brushes": 1536,
+      "speedMmPerSecond": 250,
+      "liftAndDipSeconds": null,
+      "longestPreparation": 8.49028622463592,
+      "longestActiveTime": 5.999696985437774,
+      "picked": 1051.499482925001,
+      "reused": 12405.147946319186,
+      "rows": [
+       {
+        "name": "flake white",
+        "initial": 0,
+        "added": 33665.517412077264,
+        "deposited": 29848.176935787968,
+        "mobile": 1738.8980695019768,
+        "set": 28109.27886628599,
+        "brush": 136.0985729029331,
+        "cup": 3681.2419033904876,
+        "stock": 0,
+        "error": -4.123734242966748e-9
+       },
+       {
+        "name": "ivory black",
+        "initial": 0,
+        "added": 5179.42275126626,
+        "deposited": 4856.431049891789,
+        "mobile": 2679.1230110824695,
+        "set": 2177.3080388093194,
+        "brush": 28.725460163331018,
+        "cup": 294.2662412111328,
+        "stock": 0,
+        "error": 6.895817250551772e-12
+       },
+       {
+        "name": "vermilion",
+        "initial": 0,
+        "added": 4320.27409915228,
+        "deposited": 3889.4156082645836,
+        "mobile": 505.71794068893485,
+        "set": 3383.6976675756487,
+        "brush": 23.121366533802764,
+        "cup": 407.7371243538244,
+        "stock": 0,
+        "error": 6.88302748130809e-11
+       },
+       {
+        "name": "yellow ochre",
+        "initial": 0,
+        "added": 13891.065966507273,
+        "deposited": 13125.521356226189,
+        "mobile": 1704.9853631731428,
+        "set": 11420.535993053047,
+        "brush": 82.57707479778813,
+        "cup": 682.9675354834671,
+        "stock": 0,
+        "error": -1.7146817299362738e-10
+       },
+       {
+        "name": "rose madder",
+        "initial": 0,
+        "added": 547.9808665999252,
+        "deposited": 359.7948018028884,
+        "mobile": 103.77216505096723,
+        "set": 256.02263675192114,
+        "brush": 3.368961155206214,
+        "cup": 184.8171036418367,
+        "stock": 0,
+        "error": -6.1031180109694105e-12
+       },
+       {
+        "name": "cobalt blue",
+        "initial": 0,
+        "added": 1237.4269633469212,
+        "deposited": 532.1720253008062,
+        "mobile": 52.15832833226515,
+        "set": 480.0136969685411,
+        "brush": 2.138847834308748,
+        "cup": 703.1160902118106,
+        "stock": 0,
+        "error": -4.419131727217973e-12
+       },
+       {
+        "name": "Prussian blue",
+        "initial": 0,
+        "added": 332.38563994680226,
+        "deposited": 117.08895569672893,
+        "mobile": 17.063993353628984,
+        "set": 100.02496234309994,
+        "brush": 1.5757814649747108,
+        "cup": 213.72090278509975,
+        "stock": 0,
+        "error": -1.1373124664260104e-12
+       },
+       {
+        "name": "viridian",
+        "initial": 0,
+        "added": 243.5979741311796,
+        "deposited": 34.31574617510974,
+        "mobile": 11.24245180627483,
+        "set": 23.073294368834905,
+        "brush": 0.91480089050482,
+        "cup": 208.36742706557033,
+        "stock": 0,
+        "error": -5.299205518838335e-12
+       },
+       {
+        "name": "linseed oil",
+        "initial": 0,
+        "added": 31524.894726971605,
+        "deposited": 28008.591247819157,
+        "mobile": 4632.729120255201,
+        "set": 23375.862127563956,
+        "brush": 152.68310156390314,
+        "cup": 3363.6203775933213,
+        "stock": 0,
+        "error": -4.776637752001989e-9
+       }
+      ],
+      "failed": 76230,
+      "wipes": 50667,
+      "dips": 147102,
+      "blends": 100616,
+      "continued": 24024,
+      "serviceSeconds": 7078.8479999878355,
+      "tools": {
+       "frame": 90,
+       "samples": 27955,
+       "uses": 24747,
+       "grants": 0,
+       "lastGrant": null,
+       "probes": 0,
+       "cardNL": 0,
+       "samplerSeconds": 0
+      },
+      "hand": "following",
+      "reach": "overlap",
+      "prehistory": 607.7333333333335,
+      "temperature": 19,
+      "setSites": 96768,
+      "elapsed": 6.000000000004775
+     },
+     "air": {
+      "liquid": 0.04071664662615217,
+      "vapor": 8.661361211473144,
+      "supply": 0.0008135954317672831,
+      "sea": -0.00013311066016268882,
+      "parent": 0.000946706091929972,
+      "sensible": -38.36113054000775,
+      "initial": 8.701264262667522,
+      "residual": 6.778106721727628e-15,
+      "vertical": 0.3127316138150534,
+      "condensed": 0.003330534755018831,
+      "evaporated": 0.00821548850992374,
+      "divergence": 0.00001563869402897121,
+      "cfl": 0.278154903128656,
+      "cooling": 483.25362381113916
+     },
+     "point": {
+      "fog": {
+       "added": [
+        3.29208091898181e-8,
+        2.8128852136433125e-8,
+        2.3705561957854115e-8
+       ],
+       "through": 0.9999974370002747,
+       "metres": 6.497232913970947
+      },
+      "water": {
+       "normal": [
+        -0.0020963409915566444,
+        0.999991774559021,
+        0.0034640615340322256
+       ],
+       "reflectedDirection": [
+        0.05295726656913757,
+        0.32305774092674255,
+        0.944896399974823
+       ],
+       "mirrorHit": false,
+       "reflectedLandFraction": 0,
+       "reflection": [
+        0.018420957028865814,
+        0.016859902068972588,
+        0.014913874678313732
+       ],
+       "weight": 0.1455499678850174,
+       "transmittedOrScattered": [
+        0.004161850083619356,
+        0.002262272173538804,
+        0.0008623527246527374
+       ],
+       "bedHit": [
+        0.36117738485336304,
+        -0.13930246233940125,
+        6.263465881347656
+       ],
+       "focus": 1.0001716613769531,
+       "depth": 0.13929936289787292,
+       "surfacePoint": [
+        0.3529621362686157,
+        -0.0000030994415283203125,
+        6.124527931213379
+       ],
+       "pathLength": 0.19691894948482513,
+       "fog": {
+        "added": [
+         0.018417099490761757,
+         0.016855867579579353,
+         0.01490906160324812
+        ],
+        "through": 0.00019399735901970416
+       }
+      },
+      "skyUV": [
+       0.51796875,
+       0.2226190476190476
+      ],
+      "skyRay": {
+       "path": "reflected",
+       "screenUV": [
+        0.5357086521660018,
+        -0.10093934506496505
+       ],
+       "opticalDepth": 3.3470446169376373
+      }
+     },
+     "exposure": 66.31751447142227,
+     "wind": [
+      1.8651890377306992,
+      0.35694964771300597
+     ],
+     "column": 0.3338416516780853
+    }
+   },
+   "pairs": {
+    "column-open": {
+     "linear": {
+      "mean": 0.0002907803307272612,
+      "rms": 0.0005155022865991802,
+      "before": 0.007569009677196543,
+      "after": 0.007327325730214989
+     },
+     "light": {
+      "mean": 2.1251959325396825,
+      "rms": 2.7143198488872846,
+      "before": 124.02237971230159,
+      "after": 124.05873387896825
+     },
+     "oil": {
+      "mean": 3.363781001984127,
+      "rms": 4.581356310618207,
+      "before": 127.06541790674603,
+      "after": 126.9871130952381
+     },
+     "microlitres": [
+      191.8239162352492,
+      54.86818453794039,
+      73.21266936632223,
+      168.87911297393123,
+      18.99308671402882,
+      24.319035585124134,
+      8.714591403123647,
+      2.634830494571148,
+      134.46402882317568
+     ]
+    },
+    "open-shade": {
+     "linear": {
+      "mean": 8.160898846293253e-10,
+      "rms": 7.949522492606472e-8,
+      "before": 0.007327325730214989,
+      "after": 0.007327324914125105
+     },
+     "light": {
+      "mean": 0.0000074404761904761905,
+      "rms": 0.002727723627949905,
+      "before": 124.05873387896825,
+      "after": 124.05872643849206
+     },
+     "oil": {
+      "mean": 1.3837934027777778,
+      "rms": 2.542418165638425,
+      "before": 126.9871130952381,
+      "after": 127.02668526785715
+     },
+     "microlitres": [
+      37.112950297528016,
+      9.51700014784904,
+      17.63458394154566,
+      42.18593138981414,
+      5.365347227943705,
+      3.33211072233732,
+      1.2304531900976043,
+      0.9017276068698019,
+      31.611643200554074
+     ]
+    },
+    "open-ridge": {
+     "linear": {
+      "mean": 0.00032021582577495823,
+      "rms": 0.0006358301873909852,
+      "before": 0.007327325730214989,
+      "after": 0.007007109904440031
+     },
+     "light": {
+      "mean": 2.2681758432539683,
+      "rms": 2.426239506899776,
+      "before": 124.05873387896825,
+      "after": 123.61318452380952
+     },
+     "oil": {
+      "mean": 3.065689484126984,
+      "rms": 4.119683924152511,
+      "before": 126.9871130952381,
+      "after": 126.53054811507937
+     },
+     "microlitres": [
+      162.3365427884164,
+      38.9775604980671,
+      63.34030949839386,
+      140.10426668312724,
+      19.09378328913472,
+      16.848709262984215,
+      7.427249001914763,
+      1.8939939749504402,
+      101.88009013041592
+     ]
+    },
+    "shade-ridge": {
+     "linear": {
+      "mean": 0.0003202150096850736,
+      "rms": 0.0006358287157012586,
+      "before": 0.007327324914125105,
+      "after": 0.007007109904440031
+     },
+     "light": {
+      "mean": 2.268168402777778,
+      "rms": 2.426230306871985,
+      "before": 124.05872643849206,
+      "after": 123.61318452380952
+     },
+     "oil": {
+      "mean": 3.0630071924603173,
+      "rms": 4.11093365862731,
+      "before": 127.02668526785715,
+      "after": 126.53054811507937
+     },
+     "microlitres": [
+      163.14945192992218,
+      39.214168981810595,
+      63.46656191536256,
+      141.1965737447277,
+      19.19714019824448,
+      16.876131346426757,
+      7.6302628908756125,
+      1.9941246352853925,
+      101.99816024610323
+     ]
+    },
+    "ridge-air": {
+     "linear": {
+      "mean": 0.00012838987988375483,
+      "rms": 0.0003070353967145038,
+      "before": 0.007007109904440031,
+      "after": 0.0069058538830676485
+     },
+     "light": {
+      "mean": 0.8909164186507936,
+      "rms": 4.250819686360782,
+      "before": 123.61318452380952,
+      "after": 123.48709201388888
+     },
+     "oil": {
+      "mean": 2.1284015376984127,
+      "rms": 3.3011341019605647,
+      "before": 126.53054811507937,
+      "after": 126.38348090277778
+     },
+     "microlitres": [
+      103.74786310396892,
+      35.937078533877525,
+      46.63379903745947,
+      91.97525601445396,
+      13.854350545072087,
+      14.304233876932953,
+      4.306748746332562,
+      1.324949230405454,
+      80.40082383016431
+     ]
+    },
+    "open-air": {
+     "linear": {
+      "mean": 0.0004334799511476405,
+      "rms": 0.000777702399542842,
+      "before": 0.007327325730214989,
+      "after": 0.0069058538830676485
+     },
+     "light": {
+      "mean": 2.9132886904761905,
+      "rms": 5.095947950663646,
+      "before": 124.05873387896825,
+      "after": 123.48709201388888
+     },
+     "oil": {
+      "mean": 3.588483382936508,
+      "rms": 4.701409917070977,
+      "before": 126.9871130952381,
+      "after": 126.38348090277778
+     },
+     "microlitres": [
+      182.89245220515292,
+      50.3160263652868,
+      73.1330327136878,
+      157.09284645945934,
+      19.888521676809958,
+      21.544438987819618,
+      7.967611010481917,
+      2.0166160168043192,
+      111.38015604303166
+     ]
+    }
+   }
+  },
+  "20": {
+   "notes": {
+    "column": {
+     "account": {
+      "mode": "B",
+      "primerMicrons": 5,
+      "time": 627.7333333333494,
+      "strokes": 394589,
+      "contacts": 521317,
+      "travelMm": 537078.2402620413,
+      "flightMm": 2089500.198881532,
+      "brushes": 1536,
+      "speedMmPerSecond": 250,
+      "liftAndDipSeconds": null,
+      "longestPreparation": 8.595272208906824,
+      "longestActiveTime": 19.999062418915813,
+      "picked": 3934.349360470292,
+      "reused": 27250.96693196709,
+      "rows": [
+       {
+        "name": "flake white",
+        "initial": 0,
+        "added": 35201.57042899504,
+        "deposited": 31374.226472975195,
+        "mobile": 2944.836389103605,
+        "set": 28429.39008387159,
+        "brush": 144.55331952901324,
+        "cup": 3682.790636494689,
+        "stock": 0,
+        "error": -3.859980779452599e-9
+       },
+       {
+        "name": "ivory black",
+        "initial": 0,
+        "added": 4683.500323042802,
+        "deposited": 4111.052947975326,
+        "mobile": 1820.1080676938675,
+        "set": 2290.9448802814586,
+        "brush": 26.910250274567833,
+        "cup": 545.5371247929097,
+        "stock": 0,
+        "error": -1.4814816040598089e-12
+       },
+       {
+        "name": "vermilion",
+        "initial": 0,
+        "added": 4232.853101830846,
+        "deposited": 3715.1710649319866,
+        "mobile": 495.26052878206633,
+        "set": 3219.91053614992,
+        "brush": 24.16707332322059,
+        "cup": 493.5149635755708,
+        "stock": 0,
+        "error": 6.784617312405317e-11
+       },
+       {
+        "name": "yellow ochre",
+        "initial": 0,
+        "added": 15562.404839043604,
+        "deposited": 14244.981531180074,
+        "mobile": 1874.6972412847358,
+        "set": 12370.284289895339,
+        "brush": 88.04687519043371,
+        "cup": 1229.3764326730577,
+        "stock": 0,
+        "error": 3.835509687633021e-11
+       },
+       {
+        "name": "rose madder",
+        "initial": 0,
+        "added": 613.6713054525718,
+        "deposited": 383.08120864848667,
+        "mobile": 80.6711448577334,
+        "set": 302.41006379075327,
+        "brush": 3.8643523516339275,
+        "cup": 226.72574445244163,
+        "stock": 0,
+        "error": 9.57633972120675e-12
+       },
+       {
+        "name": "cobalt blue",
+        "initial": 0,
+        "added": 1231.9933722796575,
+        "deposited": 553.4920102717906,
+        "mobile": 65.44202183612128,
+        "set": 488.04998843566926,
+        "brush": 2.3301526385517404,
+        "cup": 676.1712093693152,
+        "stock": 0,
+        "error": -5.950795411990839e-14
+       },
+       {
+        "name": "Prussian blue",
+        "initial": 0,
+        "added": 396.62805793504157,
+        "deposited": 181.09250155516983,
+        "mobile": 19.88239049495393,
+        "set": 161.2101110602159,
+        "brush": 1.252445684905758,
+        "cup": 214.28311069497593,
+        "stock": 0,
+        "error": -9.954037594184229e-12
+       },
+       {
+        "name": "viridian",
+        "initial": 0,
+        "added": 260.34508325096124,
+        "deposited": 54.25571464448174,
+        "mobile": 17.678263168192537,
+        "set": 36.577451476289205,
+        "brush": 1.2800849506588265,
+        "cup": 204.80928365582096,
+        "stock": 0,
+        "error": -2.928768338961163e-13
+       },
+       {
+        "name": "linseed oil",
+        "initial": 0,
+        "added": 32848.047888169334,
+        "deposited": 28701.39807638511,
+        "mobile": 4464.025197498221,
+        "set": 24237.37287888689,
+        "brush": 159.07708429786186,
+        "cup": 3987.572727489861,
+        "stock": 0,
+        "error": -3.4988829611393157e-9
+       }
+      ],
+      "failed": 122883,
+      "wipes": 106218,
+      "dips": 330368,
+      "blends": 185900,
+      "continued": 64221,
+      "serviceSeconds": 15578.479999941137,
+      "tools": {
+       "frame": 300,
+       "samples": 76796,
+       "uses": 71901,
+       "grants": 0,
+       "lastGrant": null,
+       "probes": 0,
+       "cardNL": 0,
+       "samplerSeconds": 0
+      },
+      "hand": "following",
+      "reach": "overlap",
+      "prehistory": 607.7333333333335,
+      "temperature": 19,
+      "setSites": 96768,
+      "elapsed": 20.000000000015916
+     },
+     "air": {
+      "liquid": 0.050081953402883995,
+      "vapor": 9.149503280796804,
+      "supply": 0.00131782764022287,
+      "sea": -0.000258420659607977,
+      "parent": 0.0015762482998308471,
+      "sensible": -62.10334282998731,
+      "initial": 9.198267406559484,
+      "residual": -1.915313610836855e-14,
+      "vertical": 0.07280209019096393,
+      "condensed": 0.0012655673480277514,
+      "evaporated": 0.005300899136546984,
+      "divergence": 0.000001129505117005306,
+      "cfl": 0.25251542619735456,
+      "cooling": 954.0716940626644
+     },
+     "point": {
+      "fog": {
+       "added": [
+        0.00012533894914668053,
+        0.00010073545126942918,
+        0.0000787774843047373
+       ],
+       "through": 0.991684079170227,
+       "metres": 6.497224807739258
+      },
+      "water": {
+       "normal": [
+        -0.0002757518959697336,
+        0.9999976754188538,
+        -0.002128750318661332
+       ],
+       "reflectedDirection": [
+        0.05414222925901413,
+        0.33341166377067566,
+        0.9412254095077515
+       ],
+       "mirrorHit": false,
+       "reflectedLandFraction": 0,
+       "reflection": [
+        0.02411477640271187,
+        0.022013267502188683,
+        0.01935853622853756
+       ],
+       "weight": 0.14146699011325836,
+       "transmittedOrScattered": [
+        0.004473533481359482,
+        0.0023869171272963285,
+        0.0008788236300460994
+       ],
+       "bedHit": [
+        0.3610261380672455,
+        -0.13907656073570251,
+        6.264212608337402
+       ],
+       "focus": 1.0135148763656616,
+       "depth": 0.1390763223171234,
+       "surfacePoint": [
+        0.3529616892337799,
+        -2.384185791015625e-7,
+        6.1245198249816895
+       ],
+       "pathLength": 0.19727051258087158,
+       "fog": {
+        "added": [
+         0.02411217987537384,
+         0.022010361775755882,
+         0.019354788586497307
+        ],
+        "through": 0.00015494943363592029
+       }
+      },
+      "skyUV": [
+       0.51796875,
+       0.22976190476190475
+      ],
+      "skyRay": {
+       "path": "reflected",
+       "screenUV": [
+        0.5366500509096864,
+        -0.11291405200890225
+       ],
+       "opticalDepth": 1.9991504270583391
+      }
+     },
+     "exposure": 60.48205744811567,
+     "wind": [
+      0.5879830392085978,
+      -0.6256629544250807
+     ],
+     "column": 1.0613328600302339
+    },
+    "open": {
+     "account": {
+      "mode": "B",
+      "primerMicrons": 5,
+      "time": 627.7333333333494,
+      "strokes": 388652,
+      "contacts": 511184,
+      "travelMm": 526272.1432231703,
+      "flightMm": 2054108.1178068074,
+      "brushes": 1536,
+      "speedMmPerSecond": 250,
+      "liftAndDipSeconds": null,
+      "longestPreparation": 8.531666734400824,
+      "longestActiveTime": 19.999491526170484,
+      "picked": 3734.987801976009,
+      "reused": 26096.338167747257,
+      "rows": [
+       {
+        "name": "flake white",
+        "initial": 0,
+        "added": 35202.660755072415,
+        "deposited": 31380.587478650636,
+        "mobile": 2919.0529354164237,
+        "set": 28461.53454323421,
+        "brush": 141.21625703388733,
+        "cup": 3680.857019392495,
+        "stock": 0,
+        "error": -4.603379011314246e-9
+       },
+       {
+        "name": "ivory black",
+        "initial": 0,
+        "added": 4997.363408325239,
+        "deposited": 4423.790283540906,
+        "mobile": 2216.6020437943585,
+        "set": 2207.188239746547,
+        "brush": 32.102539427091656,
+        "cup": 541.4705853571761,
+        "stock": 0,
+        "error": 6.546940767293563e-11
+       },
+       {
+        "name": "vermilion",
+        "initial": 0,
+        "added": 4174.875218209653,
+        "deposited": 3669.841249949524,
+        "mobile": 484.5832455089499,
+        "set": 3185.258004440574,
+        "brush": 22.337633314334617,
+        "cup": 482.69633494575623,
+        "stock": 0,
+        "error": 3.846167828669422e-11
+       },
+       {
+        "name": "yellow ochre",
+        "initial": 0,
+        "added": 14611.680236672848,
+        "deposited": 13488.29092201335,
+        "mobile": 1804.0127096856802,
+        "set": 11684.27821232767,
+        "brush": 80.97418534385555,
+        "cup": 1042.41512931565,
+        "stock": 0,
+        "error": -7.176481631177012e-12
+       },
+       {
+        "name": "rose madder",
+        "initial": 0,
+        "added": 619.0254916479738,
+        "deposited": 378.7139246477806,
+        "mobile": 85.21354708901953,
+        "set": 293.50037755876104,
+        "brush": 4.514883451517396,
+        "cup": 235.79668354867806,
+        "stock": 0,
+        "error": -2.2213342276700132e-12
+       },
+       {
+        "name": "cobalt blue",
+        "initial": 0,
+        "added": 1254.2563699103337,
+        "deposited": 555.7448879621879,
+        "mobile": 61.06571450380372,
+        "set": 494.67917345838424,
+        "brush": 2.448132106588639,
+        "cup": 696.0633498416083,
+        "stock": 0,
+        "error": -5.1238568943290375e-11
+       },
+       {
+        "name": "Prussian blue",
+        "initial": 0,
+        "added": 379.4142676061474,
+        "deposited": 154.23009477081953,
+        "mobile": 21.18978322488632,
+        "set": 133.0403115459332,
+        "brush": 1.8448436299393898,
+        "cup": 223.3393292053995,
+        "stock": 0,
+        "error": -1.102695712518198e-11
+       },
+       {
+        "name": "viridian",
+        "initial": 0,
+        "added": 252.65704474564373,
+        "deposited": 42.36842260412399,
+        "mobile": 14.828929786268823,
+        "set": 27.539492817855173,
+        "brush": 1.085941998346614,
+        "cup": 209.2026801431893,
+        "stock": 0,
+        "error": -1.6173506978134355e-11
+       },
+       {
+        "name": "linseed oil",
+        "initial": 0,
+        "added": 32532.69440780942,
+        "deposited": 28479.849005941167,
+        "mobile": 4770.871553492284,
+        "set": 23708.977452448882,
+        "brush": 158.33373406517973,
+        "cup": 3894.511667807981,
+        "stock": 0,
+        "error": -4.9076902541855816e-9
+       }
+      ],
+      "failed": 123009,
+      "wipes": 101665,
+      "dips": 331541,
+      "blends": 178084,
+      "continued": 57111,
+      "serviceSeconds": 15242.226999940427,
+      "tools": {
+       "frame": 300,
+       "samples": 76067,
+       "uses": 71373,
+       "grants": 0,
+       "lastGrant": null,
+       "probes": 0,
+       "cardNL": 0,
+       "samplerSeconds": 0
+      },
+      "hand": "following",
+      "reach": "overlap",
+      "prehistory": 607.7333333333335,
+      "temperature": 19,
+      "setSites": 96768,
+      "elapsed": 20.000000000015916
+     },
+     "air": {
+      "liquid": 0.050081953402883995,
+      "vapor": 9.149503280796804,
+      "supply": 0.00131782764022287,
+      "sea": -0.000258420659607977,
+      "parent": 0.0015762482998308471,
+      "sensible": -62.10334282998731,
+      "initial": 9.198267406559484,
+      "residual": -1.915313610836855e-14,
+      "vertical": 0.07280209019096393,
+      "condensed": 0.0012655673480277514,
+      "evaporated": 0.005300899136546984,
+      "divergence": 0.000001129505117005306,
+      "cfl": 0.25251542619735456,
+      "cooling": 954.0716940626644
+     },
+     "point": {
+      "fog": {
+       "added": [
+        0.00011003867257386446,
+        0.0000898058497114107,
+        0.00007252714567584917
+       ],
+       "through": 0.991684079170227,
+       "metres": 6.497224807739258
+      },
+      "water": {
+       "normal": [
+        -0.0002757518959697336,
+        0.9999976754188538,
+        -0.002128750318661332
+       ],
+       "reflectedDirection": [
+        0.05414222925901413,
+        0.33341166377067566,
+        0.9412254095077515
+       ],
+       "mirrorHit": false,
+       "reflectedLandFraction": 0,
+       "reflection": [
+        0.022887246683239937,
+        0.021010659635066986,
+        0.018709687516093254
+       ],
+       "weight": 0.14146699011325836,
+       "transmittedOrScattered": [
+        0.003907922655344009,
+        0.002116407034918666,
+        0.000805310090072453
+       ],
+       "bedHit": [
+        0.3610261380672455,
+        -0.13907656073570251,
+        6.264212608337402
+       ],
+       "focus": 1.0135148763656616,
+       "depth": 0.1390763223171234,
+       "surfacePoint": [
+        0.3529616892337799,
+        -2.384185791015625e-7,
+        6.1245198249816895
+       ],
+       "pathLength": 0.19727051258087158,
+       "fog": {
+        "added": [
+         0.02288465015590191,
+         0.021007753908634186,
+         0.018705939874053
+        ],
+        "through": 0.00015494943363592029
+       }
+      },
+      "skyUV": [
+       0.51796875,
+       0.22976190476190475
+      ],
+      "skyRay": {
+       "path": "reflected",
+       "screenUV": [
+        0.5366500509096864,
+        -0.11291405200890225
+       ],
+       "opticalDepth": 1.9991504270583391
+      }
+     },
+     "exposure": 64.55189783080952,
+     "wind": [
+      0.5879830392085978,
+      -0.6256629544250807
+     ],
+     "column": 1.0613328600302339
+    },
+    "shade": {
+     "account": {
+      "mode": "B",
+      "primerMicrons": 5,
+      "time": 627.7333333333494,
+      "strokes": 387724,
+      "contacts": 509757,
+      "travelMm": 524732.8913477645,
+      "flightMm": 2047836.3259608962,
+      "brushes": 1536,
+      "speedMmPerSecond": 250,
+      "liftAndDipSeconds": null,
+      "longestPreparation": 8.56895415206133,
+      "longestActiveTime": 19.99980213886875,
+      "picked": 3701.613295546692,
+      "reused": 25841.141252658403,
+      "rows": [
+       {
+        "name": "flake white",
+        "initial": 0,
+        "added": 35261.097325537005,
+        "deposited": 31392.019249861893,
+        "mobile": 2926.121180803816,
+        "set": 28465.898069058076,
+        "brush": 143.6937906713166,
+        "cup": 3725.3842850081633,
+        "stock": 0,
+        "error": -4.3679619921022095e-9
+       },
+       {
+        "name": "ivory black",
+        "initial": 0,
+        "added": 5000.950355367982,
+        "deposited": 4421.612109005047,
+        "mobile": 2215.483560822545,
+        "set": 2206.1285481825025,
+        "brush": 30.538273071028712,
+        "cup": 548.7999732918468,
+        "stock": 0,
+        "error": 5.95576921114116e-11
+       },
+       {
+        "name": "vermilion",
+        "initial": 0,
+        "added": 4219.650055557719,
+        "deposited": 3673.1076762275593,
+        "mobile": 487.33781193841395,
+        "set": 3185.7698642891455,
+        "brush": 23.850644204084997,
+        "cup": 522.6917351260511,
+        "stock": 0,
+        "error": 2.3224089318318875e-11
+       },
+       {
+        "name": "yellow ochre",
+        "initial": 0,
+        "added": 14633.603429159137,
+        "deposited": 13480.522544510564,
+        "mobile": 1790.2543398776902,
+        "set": 11690.268204632874,
+        "brush": 79.15328246888474,
+        "cup": 1073.9276021796566,
+        "stock": 0,
+        "error": 3.1164404390437994e-11
+       },
+       {
+        "name": "rose madder",
+        "initial": 0,
+        "added": 617.9702261749098,
+        "deposited": 379.42652167306704,
+        "mobile": 84.08202797022945,
+        "set": 295.3444937028376,
+        "brush": 3.619391284133971,
+        "cup": 234.92431321771798,
+        "stock": 0,
+        "error": -9.15445497184919e-12
+       },
+       {
+        "name": "cobalt blue",
+        "initial": 0,
+        "added": 1253.2450390460815,
+        "deposited": 552.1645268001159,
+        "mobile": 61.50882657466063,
+        "set": 490.6557002254553,
+        "brush": 2.5665812481434824,
+        "cup": 698.5139309978507,
+        "stock": 0,
+        "error": -2.8624658199305486e-11
+       },
+       {
+        "name": "Prussian blue",
+        "initial": 0,
+        "added": 376.9473590775349,
+        "deposited": 154.3746018421922,
+        "mobile": 21.997371166057064,
+        "set": 132.37723067613513,
+        "brush": 1.8013249196158179,
+        "cup": 220.77143231573234,
+        "stock": 0,
+        "error": -5.466294084044421e-12
+       },
+       {
+        "name": "viridian",
+        "initial": 0,
+        "added": 256.8294298342961,
+        "deposited": 44.98401516027537,
+        "mobile": 15.5544865048707,
+        "set": 29.429528655404667,
+        "brush": 1.2015110859318263,
+        "cup": 210.64390358809547,
+        "stock": 0,
+        "error": -6.564748744608551e-12
+       },
+       {
+        "name": "linseed oil",
+        "initial": 0,
+        "added": 32593.031580245,
+        "deposited": 28479.902431883478,
+        "mobile": 4765.981910987413,
+        "set": 23713.920520896063,
+        "brush": 156.75848528144942,
+        "cup": 3956.370663085297,
+        "stock": 0,
+        "error": -5.226041821515537e-9
+       }
+      ],
+      "failed": 122487,
+      "wipes": 100959,
+      "dips": 330977,
+      "blends": 180082,
+      "continued": 56747,
+      "serviceSeconds": 15287.46899994043,
+      "tools": {
+       "frame": 300,
+       "samples": 75671,
+       "uses": 70901,
+       "grants": 0,
+       "lastGrant": null,
+       "probes": 0,
+       "cardNL": 0,
+       "samplerSeconds": 0
+      },
+      "hand": "following",
+      "reach": "overlap",
+      "prehistory": 607.7333333333335,
+      "temperature": 19,
+      "setSites": 96768,
+      "elapsed": 20.000000000015916
+     },
+     "air": {
+      "liquid": 0.050081953402883995,
+      "vapor": 9.149503280796804,
+      "supply": 0.00131782764022287,
+      "sea": -0.000258420659607977,
+      "parent": 0.0015762482998308471,
+      "sensible": -62.10334282998731,
+      "initial": 9.198267406559484,
+      "residual": -1.915313610836855e-14,
+      "vertical": 0.07280209019096393,
+      "condensed": 0.0012655673480277514,
+      "evaporated": 0.005300899136546984,
+      "divergence": 0.000001129505117005306,
+      "cfl": 0.25251542619735456,
+      "cooling": 954.0716940626644
+     },
+     "point": {
+      "fog": {
+       "added": [
+        0.00011003865802194923,
+        0.00008980583515949547,
+        0.00007252713839989156
+       ],
+       "through": 0.991684079170227,
+       "metres": 6.497224807739258
+      },
+      "water": {
+       "normal": [
+        -0.0002757518959697336,
+        0.9999976754188538,
+        -0.002128750318661332
+       ],
+       "reflectedDirection": [
+        0.05414222925901413,
+        0.33341166377067566,
+        0.9412254095077515
+       ],
+       "mirrorHit": false,
+       "reflectedLandFraction": 0,
+       "reflection": [
+        0.022887246683239937,
+        0.021010659635066986,
+        0.018709687516093254
+       ],
+       "weight": 0.14146699011325836,
+       "transmittedOrScattered": [
+        0.003907922189682722,
+        0.0021164065692573786,
+        0.000805310090072453
+       ],
+       "bedHit": [
+        0.3610261380672455,
+        -0.13907656073570251,
+        6.264212608337402
+       ],
+       "focus": 1.0135148763656616,
+       "depth": 0.1390763223171234,
+       "surfacePoint": [
+        0.3529616892337799,
+        -2.384185791015625e-7,
+        6.1245198249816895
+       ],
+       "pathLength": 0.19727051258087158,
+       "fog": {
+        "added": [
+         0.02288465015590191,
+         0.021007753908634186,
+         0.018705939874053
+        ],
+        "through": 0.00015494943363592029
+       }
+      },
+      "skyUV": [
+       0.51796875,
+       0.22976190476190475
+      ],
+      "skyRay": {
+       "path": "reflected",
+       "screenUV": [
+        0.5366500509096864,
+        -0.11291405200890225
+       ],
+       "opticalDepth": 1.9991504270583391
+      }
+     },
+     "exposure": 64.55189783080952,
+     "wind": [
+      0.5879830392085978,
+      -0.6256629544250807
+     ],
+     "column": 1.0613328600302339
+    },
+    "ridge": {
+     "account": {
+      "mode": "B",
+      "primerMicrons": 5,
+      "time": 627.7333333333494,
+      "strokes": 386383,
+      "contacts": 507996,
+      "travelMm": 522918.87201177736,
+      "flightMm": 2043475.6291027528,
+      "brushes": 1536,
+      "speedMmPerSecond": 250,
+      "liftAndDipSeconds": null,
+      "longestPreparation": 8.510318502227959,
+      "longestActiveTime": 19.998291352542417,
+      "picked": 3673.7454769927817,
+      "reused": 25470.912362370775,
+      "rows": [
+       {
+        "name": "flake white",
+        "initial": 0,
+        "added": 35001.08956074932,
+        "deposited": 31134.493850351937,
+        "mobile": 2878.8959306428133,
+        "set": 28255.597919709122,
+        "brush": 143.50821033787403,
+        "cup": 3723.0875000633346,
+        "stock": 0,
+        "error": -3.82348730454396e-9
+       },
+       {
+        "name": "ivory black",
+        "initial": 0,
+        "added": 5227.865952272908,
+        "deposited": 4630.145090851784,
+        "mobile": 2408.103986362921,
+        "set": 2222.0411044888624,
+        "brush": 32.922334482398824,
+        "cup": 564.7985269386963,
+        "stock": 0,
+        "error": 2.886224592657527e-11
+       },
+       {
+        "name": "vermilion",
+        "initial": 0,
+        "added": 4305.896162966094,
+        "deposited": 3729.2577004090954,
+        "mobile": 486.3850355376214,
+        "set": 3242.872664871474,
+        "brush": 21.533087804685376,
+        "cup": 555.1053747522559,
+        "stock": 0,
+        "error": 5.772804456682934e-11
+       },
+       {
+        "name": "yellow ochre",
+        "initial": 0,
+        "added": 14470.104383109465,
+        "deposited": 13243.679380917956,
+        "mobile": 1776.1895040089112,
+        "set": 11467.489876909045,
+        "brush": 76.9787590363472,
+        "cup": 1149.4462431550103,
+        "stock": 0,
+        "error": 1.511324398961733e-10
+       },
+       {
+        "name": "rose madder",
+        "initial": 0,
+        "added": 642.0860893325481,
+        "deposited": 411.9755256685168,
+        "mobile": 104.69408080862318,
+        "set": 307.2814448598936,
+        "brush": 5.187609467592151,
+        "cup": 224.92295419644768,
+        "stock": 0,
+        "error": -8.523848293862102e-12
+       },
+       {
+        "name": "cobalt blue",
+        "initial": 0,
+        "added": 1263.1741543415117,
+        "deposited": 552.076691457405,
+        "mobile": 48.227132393166954,
+        "set": 503.849559064238,
+        "brush": 1.9825502537508795,
+        "cup": 709.1149126304105,
+        "stock": 0,
+        "error": -5.466183061741958e-11
+       },
+       {
+        "name": "Prussian blue",
+        "initial": 0,
+        "added": 357.81354213095767,
+        "deposited": 139.80927103637075,
+        "mobile": 25.594581510114477,
+        "set": 114.21468952625627,
+        "brush": 1.6838159895896199,
+        "cup": 216.3204551050081,
+        "stock": 0,
+        "error": -1.0801803895787998e-11
+       },
+       {
+        "name": "viridian",
+        "initial": 0,
+        "added": 249.33011706971465,
+        "deposited": 35.982987098610394,
+        "mobile": 12.768912772340942,
+        "set": 23.214074326269454,
+        "brush": 1.0317489973074698,
+        "cup": 212.315380973808,
+        "stock": 0,
+        "error": -1.120792347819588e-11
+       },
+       {
+        "name": "linseed oil",
+        "initial": 0,
+        "added": 32633.065638027034,
+        "deposited": 28451.62476311115,
+        "mobile": 4926.541121424475,
+        "set": 23525.083641686677,
+        "brush": 157.53678022883196,
+        "cup": 4023.9040946917503,
+        "stock": 0,
+        "error": -4.69935912406072e-9
+       }
+      ],
+      "failed": 123802,
+      "wipes": 99817,
+      "dips": 330424,
+      "blends": 176513,
+      "continued": 55959,
+      "serviceSeconds": 15187.313999940632,
+      "tools": {
+       "frame": 300,
+       "samples": 75838,
+       "uses": 71034,
+       "grants": 0,
+       "lastGrant": null,
+       "probes": 0,
+       "cardNL": 0,
+       "samplerSeconds": 0
+      },
+      "hand": "following",
+      "reach": "overlap",
+      "prehistory": 607.7333333333335,
+      "temperature": 19,
+      "setSites": 96768,
+      "elapsed": 20.000000000015916
+     },
+     "air": {
+      "liquid": 0.050081953402883995,
+      "vapor": 9.149503280796804,
+      "supply": 0.00131782764022287,
+      "sea": -0.000258420659607977,
+      "parent": 0.0015762482998308471,
+      "sensible": -62.10334282998731,
+      "initial": 9.198267406559484,
+      "residual": -1.915313610836855e-14,
+      "vertical": 0.07280209019096393,
+      "condensed": 0.0012655673480277514,
+      "evaporated": 0.005300899136546984,
+      "divergence": 0.000001129505117005306,
+      "cfl": 0.25251542619735456,
+      "cooling": 954.0716940626644
+     },
+     "point": {
+      "fog": {
+       "added": [
+        0.00009799396502785385,
+        0.00008012104808585718,
+        0.00006483060133177787
+       ],
+       "through": 0.991684079170227,
+       "metres": 6.497224807739258
+      },
+      "water": {
+       "normal": [
+        -0.0002757518959697336,
+        0.9999976754188538,
+        -0.002128750318661332
+       ],
+       "reflectedDirection": [
+        0.05414222925901413,
+        0.33341166377067566,
+        0.9412254095077515
+       ],
+       "mirrorHit": false,
+       "reflectedLandFraction": 0,
+       "reflection": [
+        0.02279556542634964,
+        0.020926106721162796,
+        0.018633313477039337
+       ],
+       "weight": 0.14146699011325836,
+       "transmittedOrScattered": [
+        0.0035126444417983294,
+        0.0019038721220567822,
+        0.0007249467307701707
+       ],
+       "bedHit": [
+        0.3610261380672455,
+        -0.13907656073570251,
+        6.264212608337402
+       ],
+       "focus": 1.0135148763656616,
+       "depth": 0.1390763223171234,
+       "surfacePoint": [
+        0.3529616892337799,
+        -2.384185791015625e-7,
+        6.1245198249816895
+       ],
+       "pathLength": 0.19727051258087158,
+       "fog": {
+        "added": [
+         0.022792968899011612,
+         0.020923200994729996,
+         0.018629565834999084
+        ],
+        "through": 0.00015494943363592029
+       }
+      },
+      "skyUV": [
+       0.51796875,
+       0.22976190476190475
+      ],
+      "skyRay": {
+       "path": "reflected",
+       "screenUV": [
+        0.5366500509096864,
+        -0.11291405200890225
+       ],
+       "opticalDepth": 1.9991504270583391
+      }
+     },
+     "exposure": 68.03561040327254,
+     "wind": [
+      0.5879830392085978,
+      -0.6256629544250807
+     ],
+     "column": 1.0613328600302339
+    },
+    "air": {
+     "account": {
+      "mode": "B",
+      "primerMicrons": 5,
+      "time": 627.7333333333494,
+      "strokes": 390215,
+      "contacts": 512594,
+      "travelMm": 527634.5086634973,
+      "flightMm": 2063410.6910959575,
+      "brushes": 1536,
+      "speedMmPerSecond": 250,
+      "liftAndDipSeconds": null,
+      "longestPreparation": 8.49028622463592,
+      "longestActiveTime": 19.999526589764947,
+      "picked": 3673.6880538897444,
+      "reused": 26531.487298992517,
+      "rows": [
+       {
+        "name": "flake white",
+        "initial": 0,
+        "added": 34888.4920001356,
+        "deposited": 31056.279428671958,
+        "mobile": 2931.3368014497314,
+        "set": 28124.942627222226,
+        "brush": 140.3900648112169,
+        "cup": 3691.8225066564883,
+        "stock": 0,
+        "error": -4.062911784785683e-9
+       },
+       {
+        "name": "ivory black",
+        "initial": 0,
+        "added": 5327.637245172912,
+        "deposited": 4764.185085995292,
+        "mobile": 2567.9442905006413,
+        "set": 2196.2407954946507,
+        "brush": 34.358005937006325,
+        "cup": 529.0941532405891,
+        "stock": 0,
+        "error": 2.474109805916669e-11
+       },
+       {
+        "name": "vermilion",
+        "initial": 0,
+        "added": 4497.903058668037,
+        "deposited": 3919.02798052732,
+        "mobile": 525.2397408678357,
+        "set": 3393.788239659484,
+        "brush": 23.291861653560975,
+        "cup": 555.5832164870682,
+        "stock": 0,
+        "error": 8.835954190544726e-11
+       },
+       {
+        "name": "yellow ochre",
+        "initial": 0,
+        "added": 14333.488656250296,
+        "deposited": 13226.237008321057,
+        "mobile": 1780.589810980168,
+        "set": 11445.64719734089,
+        "brush": 76.04958320544189,
+        "cup": 1031.2020647238926,
+        "stock": 0,
+        "error": -9.551115454087267e-11
+       },
+       {
+        "name": "rose madder",
+        "initial": 0,
+        "added": 586.7076942385896,
+        "deposited": 372.69005306807145,
+        "mobile": 103.466611635869,
+        "set": 269.22344143220243,
+        "brush": 4.251393700994417,
+        "cup": 209.76624746953195,
+        "stock": 0,
+        "error": -8.189893208054855e-12
+       },
+       {
+        "name": "cobalt blue",
+        "initial": 0,
+        "added": 1252.1376115369558,
+        "deposited": 540.2216826903623,
+        "mobile": 54.3196397975902,
+        "set": 485.90204289277204,
+        "brush": 2.2212398378848097,
+        "cup": 709.6946890086969,
+        "stock": 0,
+        "error": 1.1822987033838217e-11
+       },
+       {
+        "name": "Prussian blue",
+        "initial": 0,
+        "added": 348.8028005758288,
+        "deposited": 127.39446999487373,
+        "mobile": 25.99845314282633,
+        "set": 101.3960168520474,
+        "brush": 2.0331983832377856,
+        "cup": 219.37513219771657,
+        "stock": 0,
+        "error": 7.420730696594546e-13
+       },
+       {
+        "name": "viridian",
+        "initial": 0,
+        "added": 247.50112026831889,
+        "deposited": 37.61793964693762,
+        "mobile": 14.479516872606016,
+        "set": 23.138422774331605,
+        "brush": 1.0131196910779983,
+        "cup": 208.87006093030766,
+        "stock": 0,
+        "error": -4.4002579357993454e-12
+       },
+       {
+        "name": "linseed oil",
+        "initial": 0,
+        "added": 32604.85621315296,
+        "deposited": 28556.36374950684,
+        "mobile": 5119.436438263862,
+        "set": 23436.927311242976,
+        "brush": 157.15777002893986,
+        "cup": 3891.334693622125,
+        "stock": 0,
+        "error": -4.943046860717004e-9
+       }
+      ],
+      "failed": 127250,
+      "wipes": 101642,
+      "dips": 333264,
+      "blends": 175563,
+      "continued": 56951,
+      "serviceSeconds": 15222.631999939702,
+      "tools": {
+       "frame": 300,
+       "samples": 78975,
+       "uses": 73861,
+       "grants": 0,
+       "lastGrant": null,
+       "probes": 0,
+       "cardNL": 0,
+       "samplerSeconds": 0
+      },
+      "hand": "following",
+      "reach": "overlap",
+      "prehistory": 607.7333333333335,
+      "temperature": 19,
+      "setSites": 96768,
+      "elapsed": 20.000000000015916
+     },
+     "air": {
+      "liquid": 0.03804921640122277,
+      "vapor": 8.664363411946647,
+      "supply": 0.0011483656803571143,
+      "sea": -0.0002203257548919453,
+      "parent": 0.0013686914352490597,
+      "sensible": -63.098407520023144,
+      "initial": 8.701264262667522,
+      "residual": -8.297019755271196e-15,
+      "vertical": 0.2701486263571624,
+      "condensed": 0.0042697068359771745,
+      "evaporated": 0.011803778458958348,
+      "divergence": 0.000018931052201799228,
+      "cfl": 0.2575954743244674,
+      "cooling": 828.4253404427665
+     },
+     "point": {
+      "fog": {
+       "added": [
+        0.000007232398729684064,
+        0.000006031686098140199,
+        0.000004977878234058153
+       ],
+       "through": 0.9993463754653931,
+       "metres": 6.497223854064941
+      },
+      "water": {
+       "normal": [
+        -0.0009273025207221508,
+        0.9999989867210388,
+        -0.00109118374530226
+       ],
+       "reflectedDirection": [
+        0.053712137043476105,
+        0.33152809739112854,
+        0.9419151544570923
+       ],
+       "mirrorHit": false,
+       "reflectedLandFraction": 0,
+       "reflection": [
+        0.02313622646033764,
+        0.021197674795985222,
+        0.018792571499943733
+       ],
+       "weight": 0.1422007977962494,
+       "transmittedOrScattered": [
+        0.0034830321092158556,
+        0.0018878666451200843,
+        0.0007188624585978687
+       ],
+       "bedHit": [
+        0.3610849976539612,
+        -0.139099583029747,
+        6.264118194580078
+       ],
+       "focus": 1.0079084634780884,
+       "depth": 0.139099583029747,
+       "surfacePoint": [
+        0.35296162962913513,
+        0,
+        6.124518871307373
+       ],
+       "pathLength": 0.19727051258087158,
+       "fog": {
+        "added": [
+         0.023132357746362686,
+         0.0211936067789793,
+         0.018787741661071777
+        ],
+        "through": 0.0001857514143921435
+       }
+      },
+      "skyUV": [
+       0.51796875,
+       0.22738095238095238
+      ],
+      "skyRay": {
+       "path": "reflected",
+       "screenUV": [
+        0.5363322872698028,
+        -0.1107207353460734
+       ],
+       "opticalDepth": 2.6298172920942307
+      }
+     },
+     "exposure": 69.98762422497283,
+     "wind": [
+      0.47791383748499144,
+      0.09329410091042312
+     ],
+     "column": 1.1953055255216896
+    }
+   },
+   "pairs": {
+    "column-open": {
+     "linear": {
+      "mean": 0.0003781892386605106,
+      "rms": 0.0006453506232343062,
+      "before": 0.007711547903553952,
+      "after": 0.00734843934960072
+     },
+     "light": {
+      "mean": 2.03797123015873,
+      "rms": 2.3117979414780656,
+      "before": 124.42610491071429,
+      "after": 124.12329489087301
+     },
+     "oil": {
+      "mean": 3.1186061507936507,
+      "rms": 4.088818897940912,
+      "before": 127.46464657738095,
+      "after": 127.33420262896826
+     },
+     "microlitres": [
+      193.03348252869105,
+      53.530785021701256,
+      72.53926130890856,
+      166.55696181981435,
+      18.872414798419054,
+      24.187159403434116,
+      8.83005732770192,
+      2.6271802561555657,
+      132.9992934241387
+     ]
+    },
+    "open-shade": {
+     "linear": {
+      "mean": 3.162061884289696e-10,
+      "rms": 3.9155427550424875e-8,
+      "before": 0.00734843934960072,
+      "after": 0.007348439033394532
+     },
+     "light": {
+      "mean": 0.00000496031746031746,
+      "rms": 0.0022271770159368698,
+      "before": 124.12329489087301,
+      "after": 124.12328993055556
+     },
+     "oil": {
+      "mean": 1.389563492063492,
+      "rms": 2.3532515077505334,
+      "before": 127.33420262896826,
+      "after": 127.34976810515873
+     },
+     "microlitres": [
+      39.862362114746475,
+      10.077009229738366,
+      17.226658955825815,
+      41.76837590600731,
+      5.328899382047825,
+      3.3132820008964026,
+      1.404000658150293,
+      0.9406924211425469,
+      33.68598787330194
+     ]
+    },
+    "open-ridge": {
+     "linear": {
+      "mean": 0.0002537938936184796,
+      "rms": 0.0004716975990267722,
+      "before": 0.00734843934960072,
+      "after": 0.007094645455982241
+     },
+     "light": {
+      "mean": 1.970763888888889,
+      "rms": 2.1078792095148056,
+      "before": 124.12329489087301,
+      "after": 123.71171254960318
+     },
+     "oil": {
+      "mean": 2.905017361111111,
+      "rms": 3.800775623119785,
+      "before": 127.33420262896826,
+      "after": 126.88257564484127
+     },
+     "microlitres": [
+      165.7573600989514,
+      38.27390155771058,
+      62.81988868208721,
+      138.56715620103384,
+      18.959505762356358,
+      16.939850430770278,
+      7.50367381264657,
+      1.9118636848237256,
+      101.18654558745868
+     ]
+    },
+    "shade-ridge": {
+     "linear": {
+      "mean": 0.0002537935774122912,
+      "rms": 0.0004716970999021566,
+      "before": 0.007348439033394532,
+      "after": 0.007094645455982241
+     },
+     "light": {
+      "mean": 1.9707589285714286,
+      "rms": 2.107872738131676,
+      "before": 124.12328993055556,
+      "after": 123.71171254960318
+     },
+     "oil": {
+      "mean": 2.9147594246031745,
+      "rms": 3.8025546837640447,
+      "before": 127.34976810515873,
+      "after": 126.88257564484127
+     },
+     "microlitres": [
+      166.85506011256274,
+      38.511968713157415,
+      62.99777098413905,
+      139.52262799626087,
+      19.091854278250338,
+      16.99340998808433,
+      7.719887560482022,
+      2.023711095663545,
+      101.07776869875445
+     ]
+    },
+    "ridge-air": {
+     "linear": {
+      "mean": 0.00011772502775466631,
+      "rms": 0.0002513684800774857,
+      "before": 0.007094645455982241,
+      "after": 0.007047215948945709
+     },
+     "light": {
+      "mean": 1.4858072916666667,
+      "rms": 3.9412291801412445,
+      "before": 123.71171254960318,
+      "after": 123.5859548611111
+     },
+     "oil": {
+      "mean": 2.007454117063492,
+      "rms": 2.9930887238982717,
+      "before": 126.88257564484127,
+      "after": 126.81443948412698
+     },
+     "microlitres": [
+      109.09707487258545,
+      35.0941499413805,
+      46.30774367412212,
+      90.55088459619738,
+      13.724776112077704,
+      14.325882873414464,
+      4.386446781070566,
+      1.348055219817558,
+      82.71925748106537
+     ]
+    },
+    "open-air": {
+     "linear": {
+      "mean": 0.0003219955272617794,
+      "rms": 0.0005449319904951575,
+      "before": 0.00734843934960072,
+      "after": 0.007047215948945709
+     },
+     "light": {
+      "mean": 3.302511160714286,
+      "rms": 4.849508929279204,
+      "before": 124.12329489087301,
+      "after": 123.5859548611111
+     },
+     "oil": {
+      "mean": 3.472952628968254,
+      "rms": 4.385059721363055,
+      "before": 127.33420262896826,
+      "after": 126.81443948412698
+     },
+     "microlitres": [
+      186.85254396845812,
+      49.05580515458071,
+      72.77956398050308,
+      155.60951669345218,
+      19.834458258368578,
+      21.62730832902327,
+      8.121916169006722,
+      2.0398865153627024,
+      110.74992880444593
+     ]
+    }
+   }
+  },
+  "60": {
+   "notes": {
+    "column": {
+     "account": {
+      "mode": "B",
+      "primerMicrons": 5,
+      "time": 667.7333333333812,
+      "strokes": 1191938,
+      "contacts": 1367009,
+      "travelMm": 1387546.536849894,
+      "flightMm": 6286555.018340279,
+      "brushes": 1536,
+      "speedMmPerSecond": 250,
+      "liftAndDipSeconds": null,
+      "longestPreparation": 8.595272208906824,
+      "longestActiveTime": 59.99909614678964,
+      "picked": 9730.52014117828,
+      "reused": 61903.86735525879,
+      "rows": [
+       {
+        "name": "flake white",
+        "initial": 0,
+        "added": 36854.78777510102,
+        "deposited": 32374.13066453411,
+        "mobile": 3907.960915523597,
+        "set": 28466.169749010514,
+        "brush": 345.21224108196037,
+        "cup": 4135.444869488956,
+        "stock": 0,
+        "error": -4.010132670373423e-9
+       },
+       {
+        "name": "ivory black",
+        "initial": 0,
+        "added": 4874.970844901693,
+        "deposited": 3992.9247350758055,
+        "mobile": 1639.7867547556348,
+        "set": 2353.1379803201708,
+        "brush": 30.87046554575409,
+        "cup": 851.1756442801585,
+        "stock": 0,
+        "error": -2.467359649926948e-11
+       },
+       {
+        "name": "vermilion",
+        "initial": 0,
+        "added": 4500.444832080933,
+        "deposited": 3718.2022005410495,
+        "mobile": 483.74367525377954,
+        "set": 3234.45852528727,
+        "brush": 29.402121681877826,
+        "cup": 752.8405098579934,
+        "stock": 0,
+        "error": 1.2608580846062978e-11
+       },
+       {
+        "name": "yellow ochre",
+        "initial": 0,
+        "added": 16404.3478169861,
+        "deposited": 14286.829022320966,
+        "mobile": 1866.6751560231826,
+        "set": 12420.153866297784,
+        "brush": 108.16459415436432,
+        "cup": 2009.354200510648,
+        "stock": 0,
+        "error": 1.2252598935447168e-10
+       },
+       {
+        "name": "rose madder",
+        "initial": 0,
+        "added": 660.3215382473653,
+        "deposited": 388.25616102148774,
+        "mobile": 79.13033282681342,
+        "set": 309.12582819467434,
+        "brush": 5.554617126307996,
+        "cup": 266.5107600995596,
+        "stock": 0,
+        "error": 9.968026404294505e-12
+       },
+       {
+        "name": "cobalt blue",
+        "initial": 0,
+        "added": 1249.1632686924847,
+        "deposited": 555.5518992120308,
+        "mobile": 62.292886641630844,
+        "set": 493.2590125703999,
+        "brush": 4.7441162267911015,
+        "cup": 688.8672532536968,
+        "stock": 0,
+        "error": -3.398703540824499e-11
+       },
+       {
+        "name": "Prussian blue",
+        "initial": 0,
+        "added": 415.28571055817827,
+        "deposited": 187.72695665111866,
+        "mobile": 25.638014558465642,
+        "set": 162.088942092653,
+        "brush": 2.4074545133925946,
+        "cup": 225.1512993936902,
+        "stock": 0,
+        "error": -2.319300307362937e-11
+       },
+       {
+        "name": "viridian",
+        "initial": 0,
+        "added": 310.28511612691256,
+        "deposited": 57.13040730731562,
+        "mobile": 20.35288338969953,
+        "set": 36.77752391761609,
+        "brush": 1.619607029411532,
+        "cup": 251.5351017901859,
+        "stock": 0,
+        "error": -5.17585974080248e-13
+       },
+       {
+        "name": "linseed oil",
+        "initial": 0,
+        "added": 34478.84749730518,
+        "deposited": 29072.65537949791,
+        "mobile": 4715.069296477273,
+        "set": 24357.58608302064,
+        "brush": 269.6218907907712,
+        "cup": 5136.570227019989,
+        "stock": 0,
+        "error": -3.494051270536147e-9
+       }
+      ],
+      "failed": 432815,
+      "wipes": 232306,
+      "dips": 797510,
+      "blends": 327654,
+      "continued": 394428,
+      "serviceSeconds": 37525.13800065446,
+      "tools": {
+       "frame": 900,
+       "samples": 386728,
+       "uses": 369962,
+       "grants": 0,
+       "lastGrant": null,
+       "probes": 0,
+       "cardNL": 0,
+       "samplerSeconds": 0
+      },
+      "hand": "following",
+      "reach": "overlap",
+      "prehistory": 607.7333333333335,
+      "temperature": 19,
+      "setSites": 96768,
+      "elapsed": 60.00000000004775
+     },
+     "air": {
+      "liquid": 0.049458456919085216,
+      "vapor": 9.145986646448806,
+      "supply": -0.0028223031915623215,
+      "sea": -0.0005293486958261289,
+      "parent": -0.0022929544957361924,
+      "sensible": -125.12326605228066,
+      "initial": 9.198267406559484,
+      "residual": -3.0501859718534696e-14,
+      "vertical": 0.02408337976749123,
+      "condensed": 0.0030761889479471415,
+      "evaporated": 0.007681252950548029,
+      "divergence": 2.224634079796004e-7,
+      "cfl": 0.24739559313940826,
+      "cooling": 2149.9924992034075
+     },
+     "point": {
+      "fog": {
+       "added": [
+        0.0009051930974237621,
+        0.0007319636642932892,
+        0.000576711492612958
+       ],
+       "through": 0.9343277215957642,
+       "metres": 6.497228622436523
+      },
+      "water": {
+       "normal": [
+        -0.0025082482025027275,
+        0.9999955892562866,
+        0.0015665366081520915
+       ],
+       "reflectedDirection": [
+        0.052679434418678284,
+        0.326684832572937,
+        0.9436640739440918
+       ],
+       "mirrorHit": false,
+       "reflectedLandFraction": 0,
+       "reflection": [
+        0.02573683112859726,
+        0.02349327690899372,
+        0.020702848210930824
+       ],
+       "weight": 0.14410541951656342,
+       "transmittedOrScattered": [
+        0.004099472891539335,
+        0.002183610340580344,
+        0.0008051547920331359
+       ],
+       "bedHit": [
+        0.36122140288352966,
+        -0.13923296332359314,
+        6.263758182525635
+       ],
+       "focus": 0.9986304044723511,
+       "depth": 0.13923129439353943,
+       "surfacePoint": [
+        0.3529618978500366,
+        -0.0000016689300537109375,
+        6.124523639678955
+       ],
+       "pathLength": 0.19709472358226776,
+       "fog": {
+        "added": [
+         0.025736821815371513,
+         0.023493267595767975,
+         0.02070283703505993
+        ],
+        "through": 3.6973065675738326e-7
+       }
+      },
+      "skyUV": [
+       0.51796875,
+       0.225
+      ],
+      "skyRay": {
+       "path": "reflected",
+       "screenUV": [
+        0.5355676993147468,
+        -0.1051044985388156
+       ],
+       "opticalDepth": 3.752769734710455
+      }
+     },
+     "exposure": 55.23949316781761,
+     "wind": [
+      0.8423007518753988,
+      -0.9844738707623402
+     ],
+     "column": 1.4776881858706474
+    },
+    "open": {
+     "account": {
+      "mode": "B",
+      "primerMicrons": 5,
+      "time": 667.7333333333812,
+      "strokes": 1157985,
+      "contacts": 1325430,
+      "travelMm": 1344984.1938527972,
+      "flightMm": 6095886.141108545,
+      "brushes": 1536,
+      "speedMmPerSecond": 250,
+      "liftAndDipSeconds": null,
+      "longestPreparation": 8.531666734400824,
+      "longestActiveTime": 59.99887062359236,
+      "picked": 9286.21878714128,
+      "reused": 59455.038709260465,
+      "rows": [
+       {
+        "name": "flake white",
+        "initial": 0,
+        "added": 36565.142872774835,
+        "deposited": 32250.349591771996,
+        "mobile": 3748.998099081277,
+        "set": 28501.35149269072,
+        "brush": 332.8022162644059,
+        "cup": 3981.991064742992,
+        "stock": 0,
+        "error": -4.558216915029334e-9
+       },
+       {
+        "name": "ivory black",
+        "initial": 0,
+        "added": 5218.81818184929,
+        "deposited": 4262.710706805063,
+        "mobile": 1995.859233972427,
+        "set": 2266.8514728326354,
+        "brush": 29.1930570297817,
+        "cup": 926.9144180143609,
+        "stock": 0,
+        "error": 8.503775461576879e-11
+       },
+       {
+        "name": "vermilion",
+        "initial": 0,
+        "added": 4407.940599099586,
+        "deposited": 3676.70119263716,
+        "mobile": 477.9838299187339,
+        "set": 3198.717362718426,
+        "brush": 27.39377263674927,
+        "cup": 703.8456338256235,
+        "stock": 0,
+        "error": 5.267253300189623e-11
+       },
+       {
+        "name": "yellow ochre",
+        "initial": 0,
+        "added": 15407.231979196533,
+        "deposited": 13547.316023251238,
+        "mobile": 1813.6340779216525,
+        "set": 11733.681945329587,
+        "brush": 100.8752718967177,
+        "cup": 1759.040684048572,
+        "stock": 0,
+        "error": 4.845901457883883e-12
+       },
+       {
+        "name": "rose madder",
+        "initial": 0,
+        "added": 657.5831319311861,
+        "deposited": 387.04848328861686,
+        "mobile": 87.03386395693461,
+        "set": 300.01461933168224,
+        "brush": 6.253954762106763,
+        "cup": 264.2806938804671,
+        "stock": 0,
+        "error": -4.580336110393546e-12
+       },
+       {
+        "name": "cobalt blue",
+        "initial": 0,
+        "added": 1271.426266323161,
+        "deposited": 560.1499861466614,
+        "mobile": 59.859522861092564,
+        "set": 500.29046328556876,
+        "brush": 4.67703117824812,
+        "cup": 706.5992489983025,
+        "stock": 0,
+        "error": -5.1107562626384606e-11
+       },
+       {
+        "name": "Prussian blue",
+        "initial": 0,
+        "added": 400.13612625690047,
+        "deposited": 162.58386428262526,
+        "mobile": 29.045539231651528,
+        "set": 133.53832505097373,
+        "brush": 2.8604014479229094,
+        "cup": 234.69186052637025,
+        "stock": 0,
+        "error": -1.794697723767058e-11
+       },
+       {
+        "name": "viridian",
+        "initial": 0,
+        "added": 260.46333701992234,
+        "deposited": 44.464091847950634,
+        "mobile": 16.73068057833255,
+        "set": 27.733411269618085,
+        "brush": 1.3469486749630863,
+        "cup": 214.65229649703323,
+        "stock": 0,
+        "error": -2.4626300998420447e-11
+       },
+       {
+        "name": "linseed oil",
+        "initial": 0,
+        "added": 33987.231905548266,
+        "deposited": 28771.650914579244,
+        "mobile": 4944.453843777472,
+        "set": 23827.197070801772,
+        "brush": 258.1395229245328,
+        "cup": 4957.441468049392,
+        "stock": 0,
+        "error": -4.903199624095578e-9
+       }
+      ],
+      "failed": 433614,
+      "wipes": 223314,
+      "dips": 781002,
+      "blends": 311035,
+      "continued": 376983,
+      "serviceSeconds": 36223.26600063775,
+      "tools": {
+       "frame": 900,
+       "samples": 386672,
+       "uses": 370353,
+       "grants": 0,
+       "lastGrant": null,
+       "probes": 0,
+       "cardNL": 0,
+       "samplerSeconds": 0
+      },
+      "hand": "following",
+      "reach": "overlap",
+      "prehistory": 607.7333333333335,
+      "temperature": 19,
+      "setSites": 96768,
+      "elapsed": 60.00000000004775
+     },
+     "air": {
+      "liquid": 0.049458456919085216,
+      "vapor": 9.145986646448806,
+      "supply": -0.0028223031915623215,
+      "sea": -0.0005293486958261289,
+      "parent": -0.0022929544957361924,
+      "sensible": -125.12326605228066,
+      "initial": 9.198267406559484,
+      "residual": -3.0501859718534696e-14,
+      "vertical": 0.02408337976749123,
+      "condensed": 0.0030761889479471415,
+      "evaporated": 0.007681252950548029,
+      "divergence": 2.224634079796004e-7,
+      "cfl": 0.24739559313940826,
+      "cooling": 2149.9924992034075
+     },
+     "point": {
+      "fog": {
+       "added": [
+        0.0008139392593875527,
+        0.0006661827210336924,
+        0.000538729946129024
+       ],
+       "through": 0.9343277215957642,
+       "metres": 6.497228622436523
+      },
+      "water": {
+       "normal": [
+        -0.0025082482025027275,
+        0.9999955892562866,
+        0.0015665366081520915
+       ],
+       "reflectedDirection": [
+        0.052679434418678284,
+        0.326684832572937,
+        0.9436640739440918
+       ],
+       "mirrorHit": false,
+       "reflectedLandFraction": 0,
+       "reflection": [
+        0.024282673373818398,
+        0.022307271137833595,
+        0.0199351254850626
+       ],
+       "weight": 0.14410541951656342,
+       "transmittedOrScattered": [
+        0.003678083885461092,
+        0.0019825375638902187,
+        0.0007505510002374649
+       ],
+       "bedHit": [
+        0.36122140288352966,
+        -0.13923296332359314,
+        6.263758182525635
+       ],
+       "focus": 0.9986304044723511,
+       "depth": 0.13923129439353943,
+       "surfacePoint": [
+        0.3529618978500366,
+        -0.0000016689300537109375,
+        6.124523639678955
+       ],
+       "pathLength": 0.19709472358226776,
+       "fog": {
+        "added": [
+         0.02428266406059265,
+         0.02230726182460785,
+         0.019935114309191704
+        ],
+        "through": 3.6973065675738326e-7
+       }
+      },
+      "skyUV": [
+       0.51796875,
+       0.225
+      ],
+      "skyRay": {
+       "path": "reflected",
+       "screenUV": [
+        0.5355676993147468,
+        -0.1051044985388156
+       ],
+       "opticalDepth": 3.752769734710455
+      }
+     },
+     "exposure": 58.72046455913004,
+     "wind": [
+      0.8423007518753988,
+      -0.9844738707623402
+     ],
+     "column": 1.4776881858706474
+    },
+    "shade": {
+     "account": {
+      "mode": "B",
+      "primerMicrons": 5,
+      "time": 667.7333333333812,
+      "strokes": 1156700,
+      "contacts": 1323519,
+      "travelMm": 1342955.9714146429,
+      "flightMm": 6089450.542660766,
+      "brushes": 1536,
+      "speedMmPerSecond": 250,
+      "liftAndDipSeconds": null,
+      "longestPreparation": 8.56895415206133,
+      "longestActiveTime": 59.99983494148439,
+      "picked": 9176.705342929621,
+      "reused": 59253.7212633566,
+      "rows": [
+       {
+        "name": "flake white",
+        "initial": 0,
+        "added": 36743.105610821265,
+        "deposited": 32266.80016486462,
+        "mobile": 3759.7371046738144,
+        "set": 28507.063060190805,
+        "brush": 333.20064831021904,
+        "cup": 4143.104797650743,
+        "stock": 0,
+        "error": -4.317769253248116e-9
+       },
+       {
+        "name": "ivory black",
+        "initial": 0,
+        "added": 5170.965140869556,
+        "deposited": 4257.750774136525,
+        "mobile": 1991.4490142648351,
+        "set": 2266.30175987169,
+        "brush": 29.604166325868505,
+        "cup": 883.6102004071228,
+        "stock": 0,
+        "error": 3.979039320256561e-11
+       },
+       {
+        "name": "vermilion",
+        "initial": 0,
+        "added": 4484.130433749532,
+        "deposited": 3685.9508938517174,
+        "mobile": 487.1271045951565,
+        "set": 3198.8237892565608,
+        "brush": 29.088213642947828,
+        "cup": 769.0913262548545,
+        "stock": 0,
+        "error": 1.2398970739013748e-11
+       },
+       {
+        "name": "yellow ochre",
+        "initial": 0,
+        "added": 15411.363603255084,
+        "deposited": 13537.028479149645,
+        "mobile": 1799.2531893635662,
+        "set": 11737.77528978608,
+        "brush": 101.18297078209484,
+        "cup": 1773.152153323184,
+        "stock": 0,
+        "error": 1.6002843494788976e-10
+       },
+       {
+        "name": "rose madder",
+        "initial": 0,
+        "added": 663.06626408455,
+        "deposited": 385.08423830434367,
+        "mobile": 83.2744919380047,
+        "set": 301.80974636633897,
+        "brush": 5.4391815364700475,
+        "cup": 272.54284424374794,
+        "stock": 0,
+        "error": -1.1683987111155147e-11
+       },
+       {
+        "name": "cobalt blue",
+        "initial": 0,
+        "added": 1273.5409122024366,
+        "deposited": 555.7383808428835,
+        "mobile": 60.203431019689404,
+        "set": 495.5349498231941,
+        "brush": 4.5729299966300845,
+        "cup": 713.229601362928,
+        "stock": 0,
+        "error": -4.949818332988798e-12
+       },
+       {
+        "name": "Prussian blue",
+        "initial": 0,
+        "added": 408.1896233927285,
+        "deposited": 164.09508916649185,
+        "mobile": 30.8058861670203,
+        "set": 133.28920299947154,
+        "brush": 3.3183920558996087,
+        "cup": 240.77614217034352,
+        "stock": 0,
+        "error": -6.481037928551814e-12
+       },
+       {
+        "name": "viridian",
+        "initial": 0,
+        "added": 264.63572210857467,
+        "deposited": 47.43529392030034,
+        "mobile": 17.832581629028265,
+        "set": 29.60271229127207,
+        "brush": 1.4034859158567516,
+        "cup": 215.7969422724287,
+        "stock": 0,
+        "error": -1.1144418721187321e-11
+       },
+       {
+        "name": "linseed oil",
+        "initial": 0,
+        "added": 34071.473089515945,
+        "deposited": 28770.571419767963,
+        "mobile": 4938.858194326724,
+        "set": 23831.71322544124,
+        "brush": 259.1432706462181,
+        "cup": 5041.758399106952,
+        "stock": 0,
+        "error": -5.188496743357973e-9
+       }
+      ],
+      "failed": 433006,
+      "wipes": 222737,
+      "dips": 780796,
+      "blends": 308735,
+      "continued": 375904,
+      "serviceSeconds": 36154.81600063637,
+      "tools": {
+       "frame": 900,
+       "samples": 386190,
+       "uses": 369766,
+       "grants": 0,
+       "lastGrant": null,
+       "probes": 0,
+       "cardNL": 0,
+       "samplerSeconds": 0
+      },
+      "hand": "following",
+      "reach": "overlap",
+      "prehistory": 607.7333333333335,
+      "temperature": 19,
+      "setSites": 96768,
+      "elapsed": 60.00000000004775
+     },
+     "air": {
+      "liquid": 0.049458456919085216,
+      "vapor": 9.145986646448806,
+      "supply": -0.0028223031915623215,
+      "sea": -0.0005293486958261289,
+      "parent": -0.0022929544957361924,
+      "sensible": -125.12326605228066,
+      "initial": 9.198267406559484,
+      "residual": -3.0501859718534696e-14,
+      "vertical": 0.02408337976749123,
+      "condensed": 0.0030761889479471415,
+      "evaporated": 0.007681252950548029,
+      "divergence": 2.224634079796004e-7,
+      "cfl": 0.24739559313940826,
+      "cooling": 2149.9924992034075
+     },
+     "point": {
+      "fog": {
+       "added": [
+        0.0008138400735333562,
+        0.0006661279476247728,
+        0.0005386797711253166
+       ],
+       "through": 0.9343277215957642,
+       "metres": 6.497228622436523
+      },
+      "water": {
+       "normal": [
+        -0.0025082482025027275,
+        0.9999955892562866,
+        0.0015665366081520915
+       ],
+       "reflectedDirection": [
+        0.052679434418678284,
+        0.326684832572937,
+        0.9436640739440918
+       ],
+       "mirrorHit": false,
+       "reflectedLandFraction": 0,
+       "reflection": [
+        0.02428227849304676,
+        0.022306976839900017,
+        0.01993493363261223
+       ],
+       "weight": 0.14410541951656342,
+       "transmittedOrScattered": [
+        0.0036777814384549856,
+        0.0019823918119072914,
+        0.0007505109533667564
+       ],
+       "bedHit": [
+        0.36122140288352966,
+        -0.13923296332359314,
+        6.263758182525635
+       ],
+       "focus": 0.9986304044723511,
+       "depth": 0.13923129439353943,
+       "surfacePoint": [
+        0.3529618978500366,
+        -0.0000016689300537109375,
+        6.124523639678955
+       ],
+       "pathLength": 0.19709472358226776,
+       "fog": {
+        "added": [
+         0.024282269179821014,
+         0.02230696752667427,
+         0.019934922456741333
+        ],
+        "through": 3.6973065675738326e-7
+       }
+      },
+      "skyUV": [
+       0.51796875,
+       0.225
+      ],
+      "skyRay": {
+       "path": "reflected",
+       "screenUV": [
+        0.5355676993147468,
+        -0.1051044985388156
+       ],
+       "opticalDepth": 3.752769734710455
+      }
+     },
+     "exposure": 58.726608902392854,
+     "wind": [
+      0.8423007518753988,
+      -0.9844738707623402
+     ],
+     "column": 1.4776881858706474
+    },
+    "ridge": {
+     "account": {
+      "mode": "B",
+      "primerMicrons": 5,
+      "time": 667.7333333333812,
+      "strokes": 1121209,
+      "contacts": 1284151,
+      "travelMm": 1303098.7851974652,
+      "flightMm": 5895412.911071908,
+      "brushes": 1536,
+      "speedMmPerSecond": 250,
+      "liftAndDipSeconds": null,
+      "longestPreparation": 8.510318502227959,
+      "longestActiveTime": 59.99876242075045,
+      "picked": 9068.838117743458,
+      "reused": 57842.242907092805,
+      "rows": [
+       {
+        "name": "flake white",
+        "initial": 0,
+        "added": 36465.92598726263,
+        "deposited": 31902.622199472848,
+        "mobile": 3608.616342509567,
+        "set": 28294.005856963282,
+        "brush": 325.64873780710076,
+        "cup": 4237.655049986572,
+        "stock": 0,
+        "error": -3.891898359142942e-9
+       },
+       {
+        "name": "ivory black",
+        "initial": 0,
+        "added": 5434.994386696938,
+        "deposited": 4458.459356829235,
+        "mobile": 2180.219215316035,
+        "set": 2278.2401415132,
+        "brush": 37.778231341668224,
+        "cup": 938.7567985260297,
+        "stock": 0,
+        "error": 5.17985654369113e-12
+       },
+       {
+        "name": "vermilion",
+        "initial": 0,
+        "added": 4508.252570740074,
+        "deposited": 3741.3630787339507,
+        "mobile": 484.09397374333616,
+        "set": 3257.2691049906143,
+        "brush": 26.694878848866473,
+        "cup": 740.1946131572241,
+        "stock": 0,
+        "error": 3.2365221613872563e-11
+       },
+       {
+        "name": "yellow ochre",
+        "initial": 0,
+        "added": 15090.124380674808,
+        "deposited": 13286.247294256174,
+        "mobile": 1771.2070464330575,
+        "set": 11515.040247823117,
+        "brush": 97.38841800479676,
+        "cup": 1706.4886684136577,
+        "stock": 0,
+        "error": 1.7908519112097565e-10
+       },
+       {
+        "name": "rose madder",
+        "initial": 0,
+        "added": 685.1202879735041,
+        "deposited": 415.12463797529307,
+        "mobile": 101.2486177042234,
+        "set": 313.87602027106965,
+        "brush": 6.635620125254606,
+        "cup": 263.3600298729664,
+        "stock": 0,
+        "error": -9.949374657480803e-12
+       },
+       {
+        "name": "cobalt blue",
+        "initial": 0,
+        "added": 1290.7184572056428,
+        "deposited": 557.3351470572823,
+        "mobile": 48.36287681165459,
+        "set": 508.9722702456277,
+        "brush": 4.069328585148174,
+        "cup": 729.3139815632711,
+        "stock": 0,
+        "error": -5.870859354217828e-11
+       },
+       {
+        "name": "Prussian blue",
+        "initial": 0,
+        "added": 370.68984501955947,
+        "deposited": 144.67169142028365,
+        "mobile": 29.82411714550602,
+        "set": 114.84757427477764,
+        "brush": 2.7829744030958525,
+        "cup": 223.23517919620338,
+        "stock": 0,
+        "error": -2.340838634040665e-11
+       },
+       {
+        "name": "viridian",
+        "initial": 0,
+        "added": 261.05780585272146,
+        "deposited": 38.62213934589986,
+        "mobile": 15.298643268594686,
+        "set": 23.323496077305176,
+        "brush": 1.3244803145977038,
+        "cup": 221.11118619224803,
+        "stock": 0,
+        "error": -2.4126478592734202e-11
+       },
+       {
+        "name": "linseed oil",
+        "initial": 0,
+        "added": 34006.19147857366,
+        "deposited": 28674.25584485668,
+        "mobile": 5035.651720703551,
+        "set": 23638.60412415313,
+        "brush": 260.4089949042969,
+        "cup": 5071.52663881765,
+        "stock": 0,
+        "error": -4.969081146555254e-9
+       }
+      ],
+      "failed": 426125,
+      "wipes": 218374,
+      "dips": 771968,
+      "blends": 297237,
+      "continued": 349241,
+      "serviceSeconds": 35269.98800060693,
+      "tools": {
+       "frame": 900,
+       "samples": 378161,
+       "uses": 362202,
+       "grants": 0,
+       "lastGrant": null,
+       "probes": 0,
+       "cardNL": 0,
+       "samplerSeconds": 0
+      },
+      "hand": "following",
+      "reach": "overlap",
+      "prehistory": 607.7333333333335,
+      "temperature": 19,
+      "setSites": 96768,
+      "elapsed": 60.00000000004775
+     },
+     "air": {
+      "liquid": 0.049458456919085216,
+      "vapor": 9.145986646448806,
+      "supply": -0.0028223031915623215,
+      "sea": -0.0005293486958261289,
+      "parent": -0.0022929544957361924,
+      "sensible": -125.12326605228066,
+      "initial": 9.198267406559484,
+      "residual": -3.0501859718534696e-14,
+      "vertical": 0.02408337976749123,
+      "condensed": 0.0030761889479471415,
+      "evaporated": 0.007681252950548029,
+      "divergence": 2.224634079796004e-7,
+      "cfl": 0.24739559313940826,
+      "cooling": 2149.9924992034075
+     },
+     "point": {
+      "fog": {
+       "added": [
+        0.0007442501373589039,
+        0.0006101570907048881,
+        0.0004942919476889074
+       ],
+       "through": 0.9343277215957642,
+       "metres": 6.497228622436523
+      },
+      "water": {
+       "normal": [
+        -0.0025082482025027275,
+        0.9999955892562866,
+        0.0015665366081520915
+       ],
+       "reflectedDirection": [
+        0.052679434418678284,
+        0.326684832572937,
+        0.9436640739440918
+       ],
+       "mirrorHit": false,
+       "reflectedLandFraction": 0,
+       "reflection": [
+        0.024023883044719696,
+        0.02207096852362156,
+        0.019723379984498024
+       ],
+       "weight": 0.14410541951656342,
+       "transmittedOrScattered": [
+        0.003395718289539218,
+        0.0018317921785637736,
+        0.0006939254817552865
+       ],
+       "bedHit": [
+        0.36122140288352966,
+        -0.13923296332359314,
+        6.263758182525635
+       ],
+       "focus": 0.9986304044723511,
+       "depth": 0.13923129439353943,
+       "surfacePoint": [
+        0.3529618978500366,
+        -0.0000016689300537109375,
+        6.124523639678955
+       ],
+       "pathLength": 0.19709472358226776,
+       "fog": {
+        "added": [
+         0.02402387373149395,
+         0.022070959210395813,
+         0.01972336880862713
+        ],
+        "through": 3.6973065675738326e-7
+       }
+      },
+      "skyUV": [
+       0.51796875,
+       0.225
+      ],
+      "skyRay": {
+       "path": "reflected",
+       "screenUV": [
+        0.5355676993147468,
+        -0.1051044985388156
+       ],
+       "opticalDepth": 3.752769734710455
+      }
+     },
+     "exposure": 61.43718965405431,
+     "wind": [
+      0.8423007518753988,
+      -0.9844738707623402
+     ],
+     "column": 1.4776881858706474
+    },
+    "air": {
+     "account": {
+      "mode": "B",
+      "primerMicrons": 5,
+      "time": 667.7333333333812,
+      "strokes": 1102672,
+      "contacts": 1264975,
+      "travelMm": 1284020.953811753,
+      "flightMm": 5807359.04350404,
+      "brushes": 1536,
+      "speedMmPerSecond": 250,
+      "liftAndDipSeconds": null,
+      "longestPreparation": 8.49028622463592,
+      "longestActiveTime": 59.99921391186276,
+      "picked": 9145.877195659383,
+      "reused": 58726.0643637667,
+      "rows": [
+       {
+        "name": "flake white",
+        "initial": 0,
+        "added": 36367.92173231248,
+        "deposited": 31736.70977766573,
+        "mobile": 3578.8218662635268,
+        "set": 28157.887911402202,
+        "brush": 361.7669153174139,
+        "cup": 4269.445039333351,
+        "stock": 0,
+        "error": -4.010075826954562e-9
+       },
+       {
+        "name": "ivory black",
+        "initial": 0,
+        "added": 5513.61465234258,
+        "deposited": 4560.586291171818,
+        "mobile": 2298.7795224102133,
+        "set": 2261.806768761605,
+        "brush": 32.682698493942816,
+        "cup": 920.3456626768327,
+        "stock": 0,
+        "error": -1.3677947663381929e-11
+       },
+       {
+        "name": "vermilion",
+        "initial": 0,
+        "added": 4727.3476659181515,
+        "deposited": 3925.2852930797767,
+        "mobile": 511.22367151184045,
+        "set": 3414.061621567936,
+        "brush": 29.4473509457061,
+        "cup": 772.6150218925976,
+        "stock": 0,
+        "error": 7.110401156751323e-11
+       },
+       {
+        "name": "yellow ochre",
+        "initial": 0,
+        "added": 15086.392050511895,
+        "deposited": 13256.265808168762,
+        "mobile": 1766.3818469006821,
+        "set": 11489.88396126808,
+        "brush": 100.1631235641641,
+        "cup": 1729.963118778999,
+        "stock": 0,
+        "error": -3.041122909053229e-11
+       },
+       {
+        "name": "rose madder",
+        "initial": 0,
+        "added": 633.8221749607299,
+        "deposited": 376.18103501352095,
+        "mobile": 96.43001169702698,
+        "set": 279.75102331649396,
+        "brush": 6.34538649616592,
+        "cup": 251.29575345104953,
+        "stock": 0,
+        "error": -6.5565330942263245e-12
+       },
+       {
+        "name": "cobalt blue",
+        "initial": 0,
+        "added": 1269.1983542783842,
+        "deposited": 545.1967366718005,
+        "mobile": 52.352775651449434,
+        "set": 492.8439610203511,
+        "brush": 4.032374753911666,
+        "cup": 719.969242852684,
+        "stock": 0,
+        "error": -1.2063239296367101e-11
+       },
+       {
+        "name": "Prussian blue",
+        "initial": 0,
+        "added": 380.65812741094976,
+        "deposited": 133.75148737805924,
+        "mobile": 31.578943912158074,
+        "set": 102.17254346590117,
+        "brush": 3.5308022840091535,
+        "cup": 243.37583774888333,
+        "stock": 0,
+        "error": -1.9593215938584763e-12
+       },
+       {
+        "name": "viridian",
+        "initial": 0,
+        "added": 255.30741254259746,
+        "deposited": 39.792492355798075,
+        "mobile": 16.479631340312498,
+        "set": 23.312861015485574,
+        "brush": 1.3988512765643002,
+        "cup": 214.1160689102441,
+        "stock": 0,
+        "error": -9.0374374650537e-12
+       },
+       {
+        "name": "linseed oil",
+        "initial": 0,
+        "added": 34067.51062972171,
+        "deposited": 28701.974912274884,
+        "mobile": 5139.881611833866,
+        "set": 23562.093300441018,
+        "brush": 274.7925571175423,
+        "cup": 5090.743160334199,
+        "stock": 0,
+        "error": -4.911612450086977e-9
+       }
+      ],
+      "failed": 419637,
+      "wipes": 219114,
+      "dips": 750995,
+      "blends": 294180,
+      "continued": 351677,
+      "serviceSeconds": 34589.63700059054,
+      "tools": {
+       "frame": 900,
+       "samples": 371362,
+       "uses": 355387,
+       "grants": 0,
+       "lastGrant": null,
+       "probes": 0,
+       "cardNL": 0,
+       "samplerSeconds": 0
+      },
+      "hand": "following",
+      "reach": "overlap",
+      "prehistory": 607.7333333333335,
+      "temperature": 19,
+      "setSites": 96768,
+      "elapsed": 60.00000000004775
+     },
+     "air": {
+      "liquid": 0.03346659848206808,
+      "vapor": 8.66382460944333,
+      "supply": -0.0039730547421067235,
+      "sea": -0.00046353635598999016,
+      "parent": -0.0035095183861167333,
+      "sensible": -130.94478038026958,
+      "initial": 8.701264262667522,
+      "residual": -1.7225804116449694e-14,
+      "vertical": 0.2112825406811798,
+      "condensed": 0.007063786303743296,
+      "evaporated": 0.019130327639681775,
+      "divergence": 0.000007679606964907602,
+      "cfl": 0.2503534575841288,
+      "cooling": 1771.442694713494
+     },
+     "point": {
+      "fog": {
+       "added": [
+        0.0006841160939075053,
+        0.000562110508326441,
+        0.0004565531562548131
+       ],
+       "through": 0.9442613124847412,
+       "metres": 6.497224807739258
+      },
+      "water": {
+       "normal": [
+        -0.0018383018905296922,
+        0.9999982118606567,
+        0.00042514337110333145
+       ],
+       "reflectedDirection": [
+        0.053115133196115494,
+        0.3287673592567444,
+        0.9429160952568054
+       ],
+       "mirrorHit": false,
+       "reflectedLandFraction": 0,
+       "reflection": [
+        0.025830205529928207,
+        0.023713847622275352,
+        0.0211485568434
+       ],
+       "weight": 0.14328333735466003,
+       "transmittedOrScattered": [
+        0.0037179479841142893,
+        0.002011888660490513,
+        0.0007645576260983944
+       ],
+       "bedHit": [
+        0.36116403341293335,
+        -0.13918662071228027,
+        6.263920307159424
+       ],
+       "focus": 0.9980625510215759,
+       "depth": 0.13918614387512207,
+       "surfacePoint": [
+        0.3529617190361023,
+        -4.76837158203125e-7,
+        6.124520301818848
+       ],
+       "pathLength": 0.19718262553215027,
+       "fog": {
+        "added": [
+         0.025830190628767014,
+         0.02371383272111416,
+         0.02114854007959366
+        ],
+        "through": 5.658548047904333e-7
+       }
+      },
+      "skyUV": [
+       0.51796875,
+       0.22738095238095238
+      ],
+      "skyRay": {
+       "path": "reflected",
+       "screenUV": [
+        0.5358903189253293,
+        -0.10751539127873883
+       ],
+       "opticalDepth": 3.700728926807642
+      }
+     },
+     "exposure": 59.520907490342076,
+     "wind": [
+      0.71002172619155,
+      -0.1910635721303826
+     ],
+     "column": 1.0225811041891575
+    }
+   },
+   "pairs": {
+    "column-open": {
+     "linear": {
+      "mean": 0.0005042291281833535,
+      "rms": 0.0006485086362135043,
+      "before": 0.008281951014780336,
+      "after": 0.007777721886596982
+     },
+     "light": {
+      "mean": 0.9877542162698413,
+      "rms": 1.280940971249416,
+      "before": 125.86285466269841,
+      "after": 125.35059399801587
+     },
+     "oil": {
+      "mean": 2.7977938988095237,
+      "rms": 3.734593185330985,
+      "before": 127.5349751984127,
+      "after": 127.23678943452381
+     },
+     "microlitres": [
+      189.80464374116858,
+      50.92840024411588,
+      71.93785194531664,
+      164.7161273408542,
+      18.72282792182313,
+      23.973337683442338,
+      8.875624575454694,
+      2.59457737899238,
+      130.40649985136855
+     ]
+    },
+    "open-shade": {
+     "linear": {
+      "mean": 3.661030519103247e-7,
+      "rms": 0.0000016591369266154101,
+      "before": 0.007777721886596982,
+      "after": 0.007777355783545072
+     },
+     "light": {
+      "mean": 0.004655257936507937,
+      "rms": 0.06822945065371651,
+      "before": 125.35059399801587,
+      "after": 125.3501847718254
+     },
+     "oil": {
+      "mean": 1.2949441964285715,
+      "rms": 2.2327582881746735,
+      "before": 127.23678943452381,
+      "after": 127.22534722222223
+     },
+     "microlitres": [
+      41.845132228429044,
+      10.58282247235905,
+      16.58097117516982,
+      39.70849834540695,
+      5.288300741207759,
+      3.3471078755639425,
+      1.4804989859486322,
+      0.9000030124805347,
+      34.214026559916405
+     ]
+    },
+    "open-ridge": {
+     "linear": {
+      "mean": 0.0002751979758105581,
+      "rms": 0.00035153145914597664,
+      "before": 0.007777721886596982,
+      "after": 0.007502523910786424
+     },
+     "light": {
+      "mean": 1.320905257936508,
+      "rms": 1.452344847326404,
+      "before": 125.35059399801587,
+      "after": 124.89733754960318
+     },
+     "oil": {
+      "mean": 2.640845734126984,
+      "rms": 3.476899389553768,
+      "before": 127.23678943452381,
+      "after": 126.80029389880953
+     },
+     "microlitres": [
+      160.10469676161415,
+      36.828432419233124,
+      62.25217536697247,
+      136.5928714279539,
+      18.599258908687947,
+      16.88972550248506,
+      7.425429087814841,
+      1.862860770660924,
+      96.97678972653026
+     ]
+    },
+    "shade-ridge": {
+     "linear": {
+      "mean": 0.00027483187275864775,
+      "rms": 0.00035105553697437406,
+      "before": 0.007777355783545072,
+      "after": 0.007502523910786424
+     },
+     "light": {
+      "mean": 1.3196726190476191,
+      "rms": 1.4509344621629412,
+      "before": 125.3501847718254,
+      "after": 124.89733754960318
+     },
+     "oil": {
+      "mean": 2.6353062996031746,
+      "rms": 3.4686555292440837,
+      "before": 127.22534722222223,
+      "after": 126.80029389880953
+     },
+     "microlitres": [
+      161.15268304409528,
+      37.078886576862764,
+      62.38630059471739,
+      137.51171092528216,
+      18.74774809029709,
+      16.93188719761987,
+      7.650610500827579,
+      1.9827150892751584,
+      96.78087811087418
+     ]
+    },
+    "ridge-air": {
+     "linear": {
+      "mean": 0.0002906334493309259,
+      "rms": 0.0004903795922856659,
+      "before": 0.007502523910786424,
+      "after": 0.007780928460230666
+     },
+     "light": {
+      "mean": 1.2655853174603175,
+      "rms": 3.29565234889269,
+      "before": 124.89733754960318,
+      "after": 125.27181671626984
+     },
+     "oil": {
+      "mean": 1.8329489087301587,
+      "rms": 2.812612431615168,
+      "before": 126.80029389880953,
+      "after": 126.82998883928572
+     },
+     "microlitres": [
+      104.40432779181134,
+      32.78751173234092,
+      45.631041480101395,
+      88.30887050619637,
+      13.390059023274308,
+      14.239966900666492,
+      4.327468347204529,
+      1.3045431444949744,
+      79.75516571285233
+     ]
+    },
+    "open-air": {
+     "linear": {
+      "mean": 0.0001468872277450467,
+      "rms": 0.0003150081455618372,
+      "before": 0.007777721886596982,
+      "after": 0.007780928460230666
+     },
+     "light": {
+      "mean": 1.0871850198412698,
+      "rms": 3.270604708418637,
+      "before": 125.35059399801587,
+      "after": 125.27181671626984
+     },
+     "oil": {
+      "mean": 3.1275669642857142,
+      "rms": 3.9808413952688086,
+      "before": 127.23678943452381,
+      "after": 126.82998883928572
+     },
+     "microlitres": [
+      182.00680463394409,
+      46.355143698586616,
+      72.27195203862665,
+      153.83139092702993,
+      19.555609852497966,
+      21.51811758168599,
+      8.093761032604721,
+      1.979926554473127,
+      107.79139275284022
+     ]
+    }
+   }
+  }
+ }
+}

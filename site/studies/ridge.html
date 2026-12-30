@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The unseen ridge · Red Sky</title>
+<meta name="description" content="At The Ledge Below, put a ridge behind the observer. What passes through the fog and into the paint?">
+<link rel="icon" href="../favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180">
+<link rel="mask-icon" href="../pinned-tab.svg" color="#c93324">
+<link rel="stylesheet" href="./studio.css">
+<link rel="stylesheet" href="./ridge.css">
+</head>
+<body>
+<header><a href="../">Red Sky</a> / <a href="./#ridge">Studies</a></header>
+<main>
+<div class="tag">Study X &ensp; / &ensp; The Ledge Below</div>
+<h1>The unseen ridge</h1>
+<p>What can you see of a mountain behind you?</p>
+<noscript><img src="./records/ridge/air-oil-20.webp" alt="Foam among the teeth of a folded shelf in the fog."><p>Turn on JavaScript to compare mornings.</p></noscript>
+<div id="study" hidden>
+<div class="rail">
+  <select id="pair" aria-label="Comparison">
+    <option value="open-air">Raise the ridge</option>
+    <option value="open-ridge">Hold the weather alike</option>
+    <option value="ridge-air">Let the wind meet the rock</option>
+    <option value="open-shade">Cast only a solar shadow</option>
+    <option value="shade-ridge">Cover part of the sky</option>
+    <option value="column-open">Follow the sun through the fog</option>
+  </select>
+  <div id="dates" class="group" role="group" aria-label="Time in the recording">
+    <button value="0">Opening</button><button value="6">6 s</button><button value="20">20 s</button><button value="60">60 s</button>
+  </div>
+  <div id="clock" class="group" hidden>
+    <output id="time"></output><button id="play">Play</button><button id="step">One look</button><button id="stop">Back to stills</button>
+  </div>
+</div>
+<div id="plates">
+  <figure><button class="frame"><canvas width="640" height="420"></canvas></button><figcaption></figcaption></figure>
+  <figure><button class="frame"><canvas width="640" height="420"></canvas></button><figcaption></figcaption></figure>
+  <figure hidden><canvas width="640" height="420"></canvas><figcaption>II minus I, magnified eight times. Unchanged areas are grey.</figcaption></figure>
+</div>
+<div class="rail">
+  <div id="mode" class="group" role="group" aria-label="Medium">
+    <button value="oil">Oil</button><button value="light">Light</button>
+  </div>
+  <div id="view" class="group" role="group" aria-label="Layout">
+    <button value="both">Together</button><button value="first">I</button><button value="second">II</button><button value="difference">Difference</button>
+  </div>
+</div>
+<div class="notes">
+<p id="status" class="small" role="status"></p>
+<p id="reason"></p>
+<p class="small">Tap either view to enlarge it, then tap again to trade places. Light shows the unpainted view after exposure. Each hand keeps its own oil.</p>
+<details id="settings">
+<summary>Move the ridge</summary>
+<p class="small">These controls start a fresh sitting. The stills always use a 360 m survey and, where present, a ridge 64 m high and 42 m back.</p>
+<div id="terrain">
+<p>The crest runs behind the seat, from left to right. The line across the section follows the sun past the crest. The dot is the eye.</p>
+<svg id="section" viewBox="0 0 660 175" role="img" aria-label="A section through the ridge, the observer and the sea">
+  <rect width="660" height="175" fill="#e7e5d9"/>
+  <path id="shadow" fill="#bfc6c3"/>
+  <path id="soil" fill="#836853"/>
+  <path id="sea" fill="#6c9699"/>
+  <path id="sun" stroke="#bc5928" stroke-width="1.6"/>
+  <circle id="eye" r="4" fill="#132d37" stroke="white" stroke-width="1.4"/>
+</svg>
+<div class="controls">
+  <label class="slider">Height <input id="height" type="range" min="0" max="96" step="8" value="64"><output id="heightLabel"></output></label>
+  <label>Setback <select id="distance"></select></label>
+</div>
+<p id="sectionReading" class="small"></p>
+</div>
+<div class="controls">
+<label>Sunward survey <select id="reach">
+<option value="360">360 m</option><option value="240">240 m</option>
+<option value="98">98 m</option><option value="0">Local column</option>
+</select></label>
+<button id="run">Paint this pair</button>
+</div>
+<p class="small">A fresh sitting uses WebGL 2. It begins at the opening and runs up to a minute of simulated time, fifteen looks per second. This may take several minutes. The coastal air can meet a crest up to 70 m behind the seat. For a more distant ridge, hold the weather alike.</p>
+</details>
+<details id="readings">
+<summary>Light, wind and paint</summary>
+<div id="numbers"></div>
+<p class="small">We measure the wind one metre up, five metres seaward. The droplet column is the vertical optical depth over the seat. The display difference is the root mean square across RGB channels, in counts out of 255.</p>
+<a class="small" href="./records/ridge/readings.json">Recorded measurements</a>
+</details>
+<details>
+<summary>What travels around the ridge?</summary>
+<p>The sun is behind us and to the left. We follow its light through the moving droplets. Along the sunward path we sample the air for a chosen horizontal distance, then extend the last vertical column. The gallery uses the column overhead.</p>
+<p>The ridge can block the sun, replace a patch of diffuse sky with darker rock, and divert the wind. The first two changes leave the air untouched. In the third, air has to flow over the ridge from the beginning. Its vapour and droplets move with it.</p>
+<p>The recordings use a 64 m crest 42 m behind us and a 360 m survey. We estimate that rock returns a fifth of the diffuse light it replaces. The local air resolves 14 m horizontally and 8 m vertically. Its sides still wrap. None of the three gallery paintings has acquired a ridge.</p>
+</details>
+<footer><a href="https://github.com/Protonk/redsky/blob/main/docs/ridge.md">Field notes</a> &ensp;·&ensp; <a href="../the-ledge/">The Ledge Below</a> &ensp;·&ensp; <a href="./#ridge">Studies</a></footer>
+</div>
+</div>
+</main>
+<script type="module">import './ridge-page.js'</script>
+</body>
+</html>
