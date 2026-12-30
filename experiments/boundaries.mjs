@@ -9,7 +9,7 @@ import { notes } from './painting-notes.mjs';
 const root = new URL('../site/', import.meta.url);
 const library = {
   base: ['math', 'gl/screen', 'vendor/motion', 'vendor/reading'],
-  policy: ['instrument'],
+  policy: ['instrument', 'compare/forms'],
   transport: ['refraction', 'light-field', 'immersion'],
   material: ['survey'],
   models: ['firs', 'shore', 'island', 'ledge'],
@@ -52,6 +52,8 @@ const library = {
     'painter',
     'relief',
     'studio',
+    'compare/program',
+    'compare/bench',
     'studies/pair',
     'studies/workshop',
     'studies/hours-clock',

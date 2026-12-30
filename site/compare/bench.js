@@ -1,0 +1,97 @@
+// No seat, renderer or study presets here. An interval runs from the last
+// available observation to the next one. The two hands sample opposite ends.
+import { instrument } from '../instrument.js';
+import { speed } from '../attention.js';
+import { Studio } from '../studio.js';
+import { interval, second, Workshop } from '../studies/workshop.js';
+import { places } from './program.js';
+
+const dt = interval / second;
+const sum = (xs) => xs.reduce((s, x) => s + x, 0);
+
+export function prepare(rule, w, h, opening) {
+  if (instrument.mode !== 'B' || instrument.hand !== 'following' || opening.length !== 5) {
+    throw Error('Expected five impressions for the continuing, following hand');
+  }
+  const studio = new Studio(
+    w,
+    h,
+    instrument.mode,
+    undefined,
+    rule.room,
+    rule.reach,
+    instrument.hand,
+    rule.ground,
+  );
+  opening.forEach((light, stage) => studio.apply(light.slice(), dt, stage));
+  const { surface: f, brush } = studio;
+  const capacity = places(rule.places, f.heads.length);
+  const shop = rule.stroke === 'committed' ? new Workshop(studio, capacity) : null;
+  const base = {
+    contacts: f.contacts,
+    failed: brush.failed,
+    service: brush.mixTime,
+    flight: f.air,
+    contact: f.distance,
+  };
+  let frame = 0;
+
+  function advance(start, end) {
+    if (shop) {
+      for (let j = 0; j < rule.rate; j++) shop.apply(start.slice());
+    } else studio.apply(end.slice(), dt);
+    frame++;
+  }
+
+  function account() {
+    const looks = frame * rule.rate, available = capacity * looks * interval;
+    const contacts = f.contacts - base.contacts, failed = brush.failed - base.failed;
+    const stats = studio.account();
+    let time;
+    if (shop) {
+      const l = shop.ledger();
+      if (
+        l.available !== available || l.elapsed !== looks * interval ||
+        l.contacts !== contacts || l.failed !== failed
+      ) throw Error('Workshop and brush disagree');
+      time = { ...l, credit: 0 };
+    } else {
+      // Exposure service and travel are continuous seconds. Keep fractional
+      // ticks here. Unspent credit is reserved, neither work nor idle time.
+      const service = (brush.mixTime - base.service) * second;
+      const flight = (f.air - base.flight) / speed * second;
+      const contact = (f.distance - base.contact) / speed * second;
+      let idle = 0, credit = 0;
+      for (const head of f.heads) {
+        const held = head.credit / speed, spare = frame * dt - head.spent - held;
+        if (spare < -1e-8) throw Error('Exposure brush exceeded its allowance');
+        credit += held * second;
+        idle += Math.max(0, spare) * second;
+      }
+      time = { available, service, flight, contact, credit, idle };
+    }
+    if (!(Math.abs(time.service + time.contact + time.flight + time.credit + time.idle - available) < 1)) {
+      throw Error('Unbalanced time account');
+    }
+    for (const row of stats.rows) {
+      const spare = row.initial + row.added - row.stock - row.mobile - row.set - row.cup - row.brush;
+      if (!(Math.abs(spare) < 1e-6)) throw Error('Unbalanced ' + row.name);
+    }
+    return {
+      rule,
+      brushes: f.heads.length,
+      places: capacity,
+      looks,
+      time,
+      rows: stats.rows,
+      totals: {
+        budget: available / second,
+        contacts,
+        transfers: contacts - failed,
+        'free-oil': sum(f.free) * 50,
+        'mean-height': sum(f.height) * 50 / f.n,
+      },
+    };
+  }
+  return { studio, advance, account };
+}

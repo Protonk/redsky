@@ -1,4 +1,4 @@
-import { instrument } from './instrument.js';
+import { instrument, present } from './instrument.js';
 import { getProfile } from './profiles.js';
 import { proportional } from './world.js';
 import { validStock } from './paint.js';
@@ -6,7 +6,7 @@ import { validStock } from './paint.js';
 const clocks = Object.fromEntries(Object.keys(proportional).map((k) => [k, [0, k === 'sun' ? 600 : 32]]));
 // All seats share this viewing tempo. Preparation and bare World runs
 // keep proportional time. The URL can still set any individual clock.
-const viewingRates = { ...proportional, sea: .35 };
+const viewingRates = { ...proportional, sea: .35, paint: present.rate };
 const forcing = { wind: [0, 14], humidity: [-.6, .4], temperature: [-20, 45] };
 const controls = { rates: clocks, forcing, exchange: Boolean, opacity: [0, 24], gain: [.01, 100] };
 

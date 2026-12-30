@@ -1,0 +1,58 @@
+import { forms, natural, painter } from './forms.js';
+import { present } from '../instrument.js';
+
+export const proposal = '(painter proposed present (stroke committed) (rate 2) (places 1/2))';
+const library = new Map([[present.name, present]]);
+painter(forms(proposal)[0], library);
+
+const scalar = ['budget', 'contacts', 'transfers', 'free-oil', 'mean-height'];
+
+// The first painter is the reference. A comparison has one input, never
+// a separate recording, preparation or observation date for each arm.
+export function compile(text) {
+  const list = forms(text), last = list.pop();
+  if (last?.[0] !== 'compare') throw Error('End with (compare present proposed (on …))');
+  const names = new Map(library);
+  for (const form of list) painter(form, names);
+  const group = [], checks = [];
+  let source, through;
+  for (const part of last.slice(1)) {
+    if (typeof part === 'string') {
+      if (source || checks.length) throw Error('Name the painters before the readings');
+      if (!names.has(part)) throw Error('Unknown painter ' + part);
+      const arm = names.get(part);
+      if (group.includes(arm)) throw Error('Repeated painter ' + part);
+      group.push(arm);
+      continue;
+    }
+    const [op, body] = part;
+    if (op === 'on') {
+      if (source || typeof body !== 'string' || !/^[a-z][a-z0-9-]*$/.test(body) || part.length > 3) {
+        throw Error('Use one (on passage) or (on passage exposures)');
+      }
+      source = body;
+      if (part.length === 3) through = natural(part[2], 1, 900);
+    } else {
+      if (
+        !['ask', 'require'].includes(op) || part.length !== 2 || !Array.isArray(body) || body.length !== 2
+      ) {
+        throw Error('Expected (ask (same rgb)) or another comparison, received ' + op);
+      }
+      const [relation, field] = body;
+      if (
+        !['same', 'more', 'less'].includes(relation) ||
+        !(scalar.includes(field) || (relation === 'same' && ['rgb', 'height', 'direction'].includes(field)))
+      ) {
+        throw Error('Unsupported comparison — ' + body.join(' '));
+      }
+      checks.push({ op, relation, field });
+    }
+  }
+  if (group.length < 2 || group.length > 4) throw Error('Compare two to four distinct painters');
+  if (!source) throw Error('Choose a passage with (on …)');
+  return { group, source, through, checks };
+}
+
+export function places(rule, count) {
+  return rule === 'all' ? count : Math.ceil(count / Number(rule.slice(2)));
+}

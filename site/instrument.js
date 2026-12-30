@@ -1,3 +1,13 @@
+import { forms, painter } from './compare/forms.js';
+
+// This declaration supplies the gallery and the comparison reader together.
+// A migration to committed strokes also needs a different gallery clock.
+export const presentSource = `(painter present
+  (stroke exposure) (rate 1) (places all)
+  (reach overlap) (room 19) (ground 5))`;
+export const present = painter(forms(presentSource)[0], new Map());
+if (present.stroke !== 'exposure') throw Error('The gallery still uses exposure strokes');
+
 // A site is 1 mm² on the support. At 960 pixels a contact spans 2.5 px.
 // A smaller display samples the same canvas. A study can specify pixel pitch.
 export const instrument = Object.freeze({
@@ -6,14 +16,14 @@ export const instrument = Object.freeze({
   longSide: 384,
   mode: 'B',
   hand: 'following',
-  reach: 'overlap',
-  prime: 5,
+  reach: present.reach,
+  prime: present.ground,
   meterMode: 'instant',
   response: 'partial',
   gain: 1,
   raking: 1,
   grain: 1,
-  studioTemperature: 19,
+  studioTemperature: present.room,
   weatherModel: 'historical',
   opacity: 3.3,
 });

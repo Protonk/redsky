@@ -1,6 +1,7 @@
 {
   "tasks": {
-    "style": "deno fmt --check && deno lint"
+    "style": "deno fmt --check && deno lint",
+    "compare": "deno run --allow-read experiments/compare.mjs"
   },
   "fmt": {
     "include": ["site/**/*.js", "experiments/**/*js", "deno.json"],

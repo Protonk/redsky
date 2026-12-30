@@ -1,0 +1,125 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { compare } from '../site/compare/compare.js';
+import { examples } from '../site/compare/examples.js';
+import { passage } from '../site/compare/light.js';
+import { compile, places } from '../site/compare/program.js';
+import { paintStep } from '../site/simulation.js';
+import { settingsFrom } from '../site/settings.js';
+import { makeFilm } from '../site/studio.js';
+import { interval, second, Workshop } from '../site/studies/workshop.js';
+
+const run = (text, observe) => compare(text, readFile, observe);
+const [ledge, firline, birthday, pulse] = Object.values(examples);
+const [present, proposed] = compile(ledge).group;
+const settings = settingsFrom();
+assert.equal(interval / second, paintStep);
+assert.equal(present.rate, settings.rates.paint);
+assert.equal(present.stroke, 'exposure');
+assert.equal(proposed.stroke, 'committed');
+for (let heads = 1; heads <= 2304; heads++) {
+  assert.equal(proposed.rate * places(proposed.places, heads), heads + heads % 2);
+}
+
+// Check actual gallery film construction and Study IX's start-of-interval
+// exposures independently of the comparison runner on a common recording.
+const { bytes, w, h } = await passage('the-ledge', readFile);
+const light = (i) => bytes.subarray(i * w * h * 4, (i + 1) * w * h * 4);
+const films = [0, 1].map(() =>
+  makeFilm(
+    w,
+    h,
+    settings.mode,
+    settings.budget,
+    settings.hand,
+    settings.studioTemperature,
+    settings.reach,
+    settings.prime,
+  )
+);
+for (let i = 0; i < 5; i++) for (const s of films) s.apply(light(i), paintStep, i);
+const work = new Workshop(films[1], 192);
+const recorded = await run(ledge, (t, views) => {
+  if (t) {
+    films[0].apply(light(4 + t), paintStep);
+    work.apply(light(3 + t));
+    work.apply(light(3 + t));
+  }
+  for (const [i, f] of films.entries()) {
+    for (const field of ['color', 'height', 'direction']) assert.deepEqual(views[i][field], f[field]);
+    // An observer has no access to mutable painting state.
+    views[i].color.fill(0);
+  }
+});
+const { reports, pairs: [pair] } = recorded.evidence;
+assert.ok(recorded.passed);
+assert.deepEqual(reports.map((r) => r.totals.budget), [1536, 1536]);
+assert.deepEqual(reports[1].time, { ...work.ledger(), credit: 0 });
+assert.deepEqual(pair.answers.map((a) => a.met), [true, false]);
+assert.equal(pair.first.rgb.frame, 1);
+assert.deepEqual(recorded, await run(ledge));
+const reversed = await run('(compare proposed present (on the-ledge))');
+assert.deepEqual(reversed.evidence.reports, reports.toReversed());
+assert.deepEqual(reversed.evidence.pairs[0].first.rgb.values, pair.first.rgb.values.toReversed());
+assert.equal((await run(firline)).evidence.pairs.length, 2);
+assert.ok((await run(birthday)).evidence.pairs[0].first.height);
+
+const clone = '(painter twin proposed) (compare proposed twin (on firline 3) (require (same rgb)))';
+const matched = await run(clone);
+assert.ok(matched.passed);
+assert.deepEqual(matched.evidence.pairs[0].first, {});
+assert.deepEqual(matched.evidence.reports[0].film, matched.evidence.reports[1].film);
+const altered = await run(clone.replace('twin proposed)', 'twin proposed (ground 0) (room 25))'));
+assert.equal(altered.passed, false);
+assert.equal(altered.evidence.pairs[0].first.rgb.frame, 0);
+
+// A single place can't be halved. Identical colour can hide different oil.
+const tiny = await run(pulse);
+assert.deepEqual(tiny.evidence.pairs[0].answers.map((a) => a.met), [false, true, false]);
+const strict = await run(pulse.replace('ask', 'require'));
+assert.ok(tiny.passed && !strict.passed);
+assert.deepEqual(tiny.evidence, strict.evidence);
+for (
+  const bad of [
+    '(compare present (on pulse))',
+    '(compare present present (on pulse))',
+    '(compare present proposed (on pulse 3))',
+    '(compare present proposed (on wrong))',
+    '(compare present proposed (on pulse) (on pulse))',
+    '(compare present proposed (on pulse) (ask (more rgb)))',
+    '(compare present proposed (on pulse) (require (same rgb) ignored))',
+    '(painter proposed present) ' + pulse,
+    '(painter x unknown) ' + pulse,
+    '(painter x present (rate 2)) ' + pulse,
+    '(painter x present (places 1/2)) ' + pulse,
+    '(painter y proposed (rate 2) (rate 1)) ' + pulse,
+    '(painter y proposed (__proto__ 1)) ' + pulse,
+    '(painter y proposed (rate 1.2)) ' + pulse,
+    '(painter y proposed (places 1/0)) ' + pulse,
+    '(painter y proposed (site the-ledge)) ' + pulse,
+    '(eval js) ' + pulse,
+    pulse + ' )',
+    pulse + '(',
+  ]
+) await assert.rejects(run(bad));
+
+const cmd = fileURLToPath(new URL('compare.mjs', import.meta.url));
+function cli(code, args, input) {
+  const result = spawnSync(process.execPath, [cmd, ...args], { encoding: 'utf8', input });
+  assert.equal(result.status, code, result.stdout + result.stderr);
+  if (code === 2) assert.equal(result.stdout, '');
+  return result.stdout;
+}
+const saved = cli(0, ['--json', pulse]);
+assert.deepEqual(JSON.parse(saved), tiny);
+const verify = ['--verify', '-'];
+cli(2, verify, 'null');
+cli(0, verify, saved);
+cli(1, [...verify, strict.text], saved);
+cli(2, [...verify, pulse.replace('same budget', 'more budget')], saved);
+cli(2, verify, saved.replace('"passed": true', '"passed": false'));
+cli(2, verify, saved.replace('"contacts": 1', '"contacts": 99'));
+cli(2, ['(compare unknown present (on pulse))']);
+console.log('Gallery, workshop, three recordings, isolation, clock limits, policy and replay passed.');
