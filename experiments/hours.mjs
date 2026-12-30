@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { Studio } from '../site/studio.js';
 import { interval, second, Workshop } from '../site/studies/workshop.js';
-import { Sitting } from '../site/studies/hours-clock.js';
+import { readFileSync } from 'node:fs';
+import { profiles } from '../site/profiles.js';
+import { choices, Sitting } from '../site/studies/hours-clock.js';
 import { random } from '../site/math.js';
 function start(w, h) {
   const s = new Studio(w, h, 'B', undefined, 19, 'overlap', 'following', 5);
@@ -111,3 +113,40 @@ for (const seconds of [30, 60, 120, 600]) {
 console.log(
   'Partial contact, expired opportunity, no banking, place limits, independent occupation, inventory, optical dates and return passed.',
 );
+
+// The public stills are historical observations. Require a single source
+// and common opening at every seat, with complete time and material ledgers.
+for (const [id] of Object.entries(profiles)) {
+  const root = new URL('../site/studies/records/hours/' + id + '/', import.meta.url);
+  const { receipt, reports } = JSON.parse(readFileSync(new URL('accounts.json', root)));
+  assert.equal(receipt.mark.settings.profile, id);
+  assert.equal(receipt.count, 965);
+  const opening = reports['30-384'];
+  const still = (key, t) => {
+    const bytes = readFileSync(new URL(key + '-' + t + '.webp', root));
+    assert.equal(bytes.toString('ascii', 8, 16), 'WEBPVP8L');
+    const size = bytes.readUInt32LE(21);
+    assert.deepEqual([1 + (size & 16383), 1 + ((size >>> 14) & 16383)], [640, 420]);
+  };
+  for (const t of [0, 10, 20, 40, 60, 64]) {
+    still('light', t);
+    still('ordinary', t);
+    if (!t) continue;
+    for (const [seconds, k] of choices) {
+      const name = seconds + '-' + k;
+      still(name, t);
+      const r = reports[name];
+      assert.equal(r.start, opening.start);
+      assert.deepEqual(r.opening, { ...opening.opening, ledger: { ...opening.opening.ledger, places: k } });
+      const { rows, ledger: l } = r[t];
+      assert.equal(l.available, second * (Math.min(t, 60) / 60 * seconds * k + Math.max(0, t - 60) * 1536));
+      assert.equal(l.service + l.flight + l.contact + l.idle, l.available);
+      assert.equal(l.proposed, l.finished + l.active + l.queued + l.faded + l.overtaken);
+      assert.ok(
+        rows.length === 9 &&
+          rows.every((x) => Math.abs(x.initial + x.added - x.mobile - x.set - x.cup - x.brush) < 1e-6),
+      );
+    }
+  }
+}
+console.log('Verified the lossless plates and time and material accounts for all three mornings.');
