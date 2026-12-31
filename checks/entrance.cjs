@@ -167,10 +167,10 @@ async function visit(b, width, height, js = true) {
   if (width >= 1024) assert.equal(await p.evaluate(() => document.documentElement.scrollHeight), height);
   await check('paintings');
   for (
-    const [id, poster] of [
-      ['firline', 'before.jpg'],
-      ['monkeys-birthday', 'monkeys-birthday.jpg'],
-      ['the-ledge', 'the-ledge.jpg'],
+    const [id, poster, title] of [
+      ['firline', 'before.jpg', 'Firline'],
+      ['monkeys-birthday', 'monkeys-birthday.jpg', 'Monkey’s birthday'],
+      ['the-ledge', 'the-ledge.jpg', 'The Ledge Below'],
     ]
   ) {
     await follow('.collection a[href="./' + id + '/"]', 'paintings/' + id + '/');
@@ -189,7 +189,7 @@ async function visit(b, width, height, js = true) {
     await follow('.front figcaption a', id + '/');
     await watch(1);
     assert.equal(await p.locator('html').getAttribute('data-profile'), id);
-    assert.doesNotMatch(await p.title(), /Studio/);
+    assert.equal(await p.title(), 'Red Sky · ' + title);
     await exitLink(id);
     if (!js) assert.ok((await p.locator('img').getAttribute('src')).endsWith('/' + poster));
     await check(id);
@@ -208,7 +208,7 @@ async function visit(b, width, height, js = true) {
   if (js && width >= 1024) {
     await p.goto(root + 'firline/?studio');
     await watch(1);
-    assert.match(await p.title(), /firline .*Studio/);
+    assert.equal(await p.title(), 'Red Sky · Firline · Studio');
     assert.ok(await p.evaluate(() => !globalThis.redsky));
     await exitLink('firline');
   }

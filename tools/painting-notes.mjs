@@ -16,7 +16,7 @@ export const notes = {
       'start': 'We kept the breaks in this stand so that the sky can fit between individual sprays.',
     },
     model: [
-      'From this low seat, a few inches of rock can hide a stretch of sea. The basin runs across the foreground, with eight stones rising from its bed.',
+      'From this low seat, a few centimetres of rock can hide a stretch of sea. The basin runs across the foreground, with eight stones rising from its bed.',
       'The trees crowd the point on the left. We left openings between the crowns so that a little of the sky can come and go as the branches move. The shore faces the brightening sky so that some of it can be seen again in the pool.',
       'Dark needles transmit a little light. A distant ridge of solid ground behind the trees breaks the horizon. The grey and ochre stone continues down into the basin.',
     ],

@@ -75,5 +75,9 @@ export function particulars(p, note) {
     ],
   ];
   assert.deepEqual(rows.map((r) => r[0]), Object.keys(choices));
-  return rows.map(([key, title, values]) => ({ title, values, why: note.why[key] }));
+  return rows.map(([key, title, values]) => ({
+    title,
+    values: values.replace(/-(?=\d)/g, '−'),
+    why: note.why[key],
+  }));
 }

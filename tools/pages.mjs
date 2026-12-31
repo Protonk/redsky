@@ -50,7 +50,7 @@ const poster = (p, base, alt) => `<img src="${base}${escape(p.poster)}" alt="${e
 const links = entries.map((p) =>
   `    <a id="${p.id}" href="./${p.id}/">
       <span class="plate" data-painting="${p.id}">${poster(p, '../', p.description)}</span>
-      ${escape(p.name)}
+      ${escape(notes[p.id].title)}
     </a>`
 );
 const collection = page(
@@ -115,7 +115,7 @@ ${
 </a>
 <main class="view">${poster(p, '../', p.description)}</main>
 <script type="module">import '../painting.js'</script>`;
-  emit('site/' + p.id + '/index.html', page(p.name, '../painting.css', body, { id: p.id }));
+  emit('site/' + p.id + '/index.html', page(title, '../painting.css', body, { id: p.id }));
 }
 
 const front = readFileSync('site/index.html', 'utf8');
