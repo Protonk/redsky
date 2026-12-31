@@ -74,6 +74,8 @@ The pictures now use a signed displacement for wind-wave phase. Each point integ
 
 ## III · [Light and a measured addition of water](https://protonk.github.io/redsky/studies/light.html)
 
+The [catalogue pictures](https://protonk.github.io/redsky/studies/#light) keep an earlier morning. The live study uses today's light. [Reproduce the original pair](studio.md#which-morning-is-in-the-catalogue) to compare the same addition of water in both.
+
 The experiment uses the production shaders at 800 × 500. It first sets solar irradiance to zero at the source of both direct and diffuse illumination. It reads every RGB component of the full scene before exposure, including the sea. All must vanish. The sky, reflections, shadows, geometry, wave modes and water materials still run. Turning on the single sun restores the direct and scattered components with the same scalar multiplier. The meter is locked to the original full-source reading. The study presents the unpainted image.
 
 The left and right views then use a motionless pool with identical surroundings. [Pool.dose](../site/pool.js) adds a specified volume in cubic metres across its wet cells. A separate signed entry in the inventory distinguishes this intervention from the inlet. Raising the water 10 mm takes 62.208 L in firline and 36.032 L on the island. The wet mask stays fixed. This is a controlled level experiment, with no claim to predict shoreline migration.

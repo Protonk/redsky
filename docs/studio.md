@@ -203,7 +203,33 @@ The one-hour run tests the solvers with the inlet enabled, independently of disp
 
 The public frame stays 8∶5 through rotation. The headless script uses `?dev&paused&viewport` to honour the requested `W` and `H`, including the 640 × 420 recordings. For a phone layout check use the [entrance walk](../experiments/entrance.cjs). It checks the frame on desktop with Reduce Motion, on a phone in both orientations and with scripting disabled. `LIVE=1` walks the published pages.
 
-The [catalogue](https://protonk.github.io/redsky/studies/) contains no running experiments. To renew its stills, package the site, then use `node experiments/studies.cjs --plates` in WebKit. The image provenance check uses local Git at 19e4767. It reconstructs the complete island at 120 seconds and checks every pixel of the selected area against the archived painting. The two rectangles come from the island observation window and the resting pool crop. The marks on the page stay separate from the optical and paint calculations. Study V uses the [departure at Firline](second-sitting.md#repeat-the-measurements). Rebuild the package after changing the plates.
+### Which morning is in the catalogue?
+
+The [catalogue](https://protonk.github.io/redsky/studies/) shows stills. After packaging, run `node experiments/studies.cjs` in WebKit to exercise the studies. Adding `--plates` writes to the source tree. Use a disposable clone for comparison. The rectangles on the page come from the observation windows and never enter the calculations.
+
+* **III.** The full pool and its two details reproduce at [87f438b](https://github.com/Protonk/redsky/tree/87f438b75507e020021e46e12eb4025e9557bd18). Running the writer today uses the current light. On WebKit we got the same addition of 62.208 litres and the same 160 × 70 rectangle at (259, 412), with different colours in all three pictures.
+* **IV.** The present writer takes the island from local Git at [19e4767](https://github.com/Protonk/redsky/tree/19e4767c4a89c1bae9f2b96f1c5ca48f0f82be36). It reconstructs the full view at 120 seconds and checks every pixel of the selected area against the archived detail.
+* **V.** Use the [departure at Firline](second-sitting.md#repeat-the-measurements).
+
+To check just the original pool plates from the repository root, with Playwright WebKit installed as above, run
+
+```sh
+original=$PWD
+copy=$(mktemp -d)
+git clone --quiet "$original" "$copy"
+(
+  set -e
+  cd "$copy"
+  git switch --detach 87f438b75507e020021e46e12eb4025e9557bd18
+  node experiments/pages.mjs
+  NODE_PATH="$original/node_modules${NODE_PATH:+:$NODE_PATH}" node experiments/studies.cjs --plates
+  for name in pool rest raised; do
+    cmp "site/studies/plates/$name.png" "$original/site/studies/plates/$name.png"
+  done
+)
+```
+
+All three files matched byte for byte on macOS arm64 with Playwright 1.62.1 WebKit. A byte comparison also sees changes in PNG encoding. Compare decoded pixels before attributing a difference to the light.
 
 ### Repeating the new trials
 
