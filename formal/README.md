@@ -1,5 +1,7 @@
 # What reaches the next cell?
 
+[When the brush says zero](../docs/correspondence.md) follows the hypotheses into the numerical clients. [Build both examples](../examples/borrow/README.md) in a separate Lake project.
+
 [Red Sky](../README.md) · [The water study](https://protonk.github.io/redsky/studies/#water)
 
 The [Lean library](../lean/README.md) builds with `lake build`. [Afterimage](../examples/lean/Afterimage.lean) imports the window theorem to calculate when two films can be told apart.
