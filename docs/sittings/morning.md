@@ -26,9 +26,9 @@ At pixel (225, 499), the reflected direction led to approximately (227, 249), (2
 
 The sea gave us a correction. Its glints persisted in the light. The painting softened them. In this interval the loss of detail belongs largely to the hand.
 
-[The test](../../experiments/reflection.cjs) starts at x = 140 and looks for the first nine-pixel window with mean blue minus red below 18 display counts, across rows 245–255 and 495–502. Sea contrast averages absolute channel differences three pixels apart vertically over x = 65–315, y = 408–455. It uses the upper left as origin. These thresholds and locations are particular to the observation and live only in the experiment.
+[The test](https://github.com/Protonk/redsky/blob/b21cb067eec575803c987f9f7a712933f47d7458/experiments/reflection.cjs) starts at x = 140 and looks for the first nine-pixel window with mean blue minus red below 18 display counts, across rows 245–255 and 495–502. Sea contrast averages absolute channel differences three pixels apart vertically over x = 65–315, y = 408–455. It uses the upper left as origin. These thresholds and locations are particular to the observation and live only in the experiment.
 
-Run `node tools/pages.mjs` then `node experiments/reflection.cjs --paint` in WebKit. Omit `--paint` to repeat only the ray and opacity controls. The direct and reflected readings are labelled separately in the [probe](../studio.md#time-and-light).
+The direct and reflected readings are labelled separately in the [probe](../studio.md#time-and-light).
 
 ## When the sun reached firline
 

@@ -26,9 +26,9 @@ These are choices for an idealized material. They are uncalibrated. Fixing them 
 
 ## Measurement
 
-Run `node checks/pollen.mjs` for the small controlled cases, including a surface current opposing the upper half of the water column. Run `node experiments/tracers.mjs --long` for the paired observations below. Omitting `--long` takes readings at 1 and 10 seconds instead. The output is one JSON record per profile and time, including the area accounts.
+Run `node checks/pollen.mjs` for the small controlled cases, including a surface current opposing the upper half of the water column. The same check follows matched markers with two readings of the velocity. Use `node checks/pollen.mjs --long` for 60, 210 and 600 seconds. Without `--long` the readings are at 1 and 10 seconds.
 
-[The trial](../experiments/tracers.mjs) starts with fresh stock and empty air after the world's prehistory. It shares one sequence of landings across all six pools. These comparisons use the final current on every step. A seventh tracer shares the first pool and the same landings, using the [integrated surface current](coasts.md) now used in the application. The artificial rotations define only an endpoint. For the matched control, if the input pair is $d$ and the [A pulso step](columns.md) is $T$, we use $d\,\|T(d)\|/\|d\|$, with zero mapped to zero. We check agreement in kinetic energy on each individual input. Once the height fields diverge, the two pools generally present different inputs and their cumulative energy losses can differ.
+[The trial](https://github.com/Protonk/redsky/blob/16040cc6ce4f6ece94c183821cbc166bd25abca5/experiments/tracers.mjs) starts with fresh stock and empty air after the world's prehistory. It shares one sequence of landings across all six pools. These comparisons use the final current on every step. A seventh tracer shares the first pool and the same landings, using the [integrated surface current](coasts.md) now used in the application. The artificial rotations define only an endpoint. For the matched control, if the input pair is $d$ and the [A pulso step](columns.md) is $T$, we use $d\,\|T(d)\|/\|d\|$, with zero mapped to zero. We check agreement in kinetic energy on each individual input. Once the height fields diverge, the two pools generally present different inputs and their cumulative energy losses can differ.
 
 [The tracer](../site/pollen.js) remaps airborne area horizontally with bilinear weights, settles and diffuses it vertically, and assigns each wet cell to the air column over its centre. On each wet face it divides the surface discharge averaged over the coast by resting face depth. It moves floating area by conservative upwind fluxes, substepping to keep the largest face Courant number at or below 0.2. This bounds the sum of the outgoing fractions of any one cell by 0.8. Wall faces carry no flux. Grains can strand in any wet cell adjacent to rock.
 
@@ -83,7 +83,7 @@ Even in firline the position of the grid can matter as much as the choice of col
 
 ## Another wind
 
-The observations above use the historical weather. In a follow-up with the [coupled atmosphere](weather.md), the matched control separates markers by 160.09 mm in firline and 88.77 mm on the island after 600 seconds. Peak cell coverage in the ordinary pools is 9.74 × 10⁻⁵ and 2.11 × 10⁻¹⁰ respectively. The weak delivery persists across this change of weather model. Run `node experiments/tracers.mjs --long --coupled` for the second history.
+The observations above use the historical weather. In a follow-up with the [coupled atmosphere](weather.md), the matched control separates markers by 160.09 mm in firline and 88.77 mm on the island after 600 seconds. Peak cell coverage in the ordinary pools is 9.74 × 10⁻⁵ and 2.11 × 10⁻¹⁰ respectively. The weak delivery persists across this change of weather model. Run `node checks/pollen.mjs --long --coupled` for the paired markers under the second history.
 
 ## From coverage to paint
 
@@ -91,7 +91,7 @@ The observations above use the historical weather. In a follow-up with the [coup
 
 `redsky.stats().pollen` gives the area account. For a visible basin point, `redsky.inspect(u,v).water` includes `grainCoverage` and `grainRadiance`. The shader weights water light and diffuse grain light by uncovered and covered area. Grains receive the same ambient estimate as the bed above its attenuation, plus direct light on a horizontal surface. Coverage uses a single-precision texture. The ordinary radiance buffer rounds the mixture to half precision. No tracer information crosses the easel.
 
-After the transport trial, we tried removing just the coverage with the rest of each view held still. Run `node tools/pages.mjs` and `node experiments/pollen-light.cjs --long` with Playwright WebKit. A repeat with coverage restored tests for drift. A separate opaque test exercises the shader. Use the same gain for both observations at each instant and give each set of bristle readings to a fresh looking hand with the original square territories. This tests one lay-in, excluding history and the final display.
+After the transport trial, we tried removing just the coverage with the rest of each view held still. The [optical comparison](https://github.com/Protonk/redsky/blob/5bd1a852bc2cb3ffc7a794d27ab61be79397a88b/experiments/pollen-light.cjs) used Playwright WebKit. A repeat with coverage restored tests for drift. A separate opaque test exercises the shader. Use the same gain for both observations at each instant and give each set of bristle readings to a fresh looking hand with the original square territories. This tests one lay-in, excluding history and the final display.
 
 The counts below come from a 960 × 600 WebKit window in firline. RGB columns count locations where any channel differed. The angle is a separate byte. There are 68,724 brush sites.
 

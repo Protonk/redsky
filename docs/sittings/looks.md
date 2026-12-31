@@ -116,20 +116,8 @@ Count from the top left, starting at zero. Take 0.2126 R + 0.7152 G + 0.0722 B o
 
 The first interval gave away a great deal. To find out whether that mattered, we could start a later sitting after the ripples have softened. We could also let the visitor choose the last line.
 
-## Repeat the sitting
+## How the pictures were dealt
 
-The [recorder](../../experiments/diary.cjs) needs Node, Playwright and WebKit. The [operator](../../experiments/visitors.mjs) uses an experimental local app-server interface tested with Codex CLI 0.180.0. Only `visit` invokes a model. Each invocation sends eight pictures and asks one further question, using the local default model and account. The operator refuses a second visit to an occupied seat.
+The [recorder](https://github.com/Protonk/redsky/blob/13713a47876b8eeec84f505fe189aba436d3afec/experiments/diary.cjs) used Playwright WebKit. The [operator](https://github.com/Protonk/redsky/blob/13713a47876b8eeec84f505fe189aba436d3afec/experiments/visitors.mjs) sent eight pictures per session and asked one further question. Readers saw only the diaries until they had recorded their judgments. The two groups had independent keys. Each group used letters A through H. Here the second group is lettered I through P.
 
-```sh
-node tools/pages.mjs
-d=$(mktemp -d)
-node experiments/diary.cjs "$d/film"
-node experiments/visitors.mjs deal "$d/film" "$d/room"
-for letter in A B C D E F G H
-do
-  node experiments/visitors.mjs visit "$d/film" "$d/room" "$letter" || break
-done
-node experiments/visitors.mjs check "$d/film" "$d/room"
-```
-
-For the second invitation, use a new room directory and add `--open` to `deal`. Hand readers only the `diaries` directory. Keep `answers`, `receipts` and `key.json` separate until they have recorded their judgments. The two groups have independent keys. The operator names each group A through H. Here the second group is lettered I through P.
+For another sitting, start with [seven views](../looking.md) and decide who holds the key before showing the pictures.

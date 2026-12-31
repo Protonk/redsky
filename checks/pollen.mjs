@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { Pollen } from '../site/pollen.js';
 import { columnRate, ds, nx, Pool, poolStep } from '../site/pool.js';
 import { coast } from '../site/shore.js';
-import { clock, fastMean, slowMean, surfaceMean } from '../site/vendor/motion.js';
+import { clock, fastMean, slowMean, surfaceMean, surfaceVelocity } from '../site/vendor/motion.js';
+import { World } from '../site/world.js';
 
 const sum = (a) => a.reduce((s, x) => s + x, 0);
 const near = (x, y, tol = 1e-15) => assert.ok(Math.abs(x - y) < tol, x + ' vs ' + y);
@@ -85,3 +86,68 @@ for (let n = 0; n < 15; n++) trial.step(forest, blow);
 assert.ok(trial.inspect().escaped > 0);
 near(trial.inspect().error, 0);
 console.log('Signed transport, stranding, release, grounding, escape and area balance passed.');
+
+// Follow one marker from each wet cell. Both observers get the same pool
+// and the same fall. Only the reading of surface current changes.
+function markers(pool, field) {
+  const x = Float64Array.from(pool.wet, (i) => i % nx + .5);
+  const z = Float64Array.from(pool.wet, (i) => Math.floor(i / nx) + .5);
+  return { pool, x, z, pollen: new Pollen(field) };
+}
+
+// Linear interpolation of normal components vanishes at dry faces.
+function drift(trial, parts) {
+  const { x, z, pool, pollen: { u, w } } = trial;
+  const fraction = poolStep / (parts * ds);
+  for (let n = 0; n < parts; n++) {
+    for (let j = 0; j < x.length; j++) {
+      const l = Math.floor(x[j]), k = Math.floor(z[j]), i = l + nx * k;
+      const a = x[j] - l, b = z[j] - k;
+      const X = x[j] + fraction * ((1 - a) * u[i - 1] + a * u[i]);
+      const Z = z[j] + fraction * ((1 - b) * w[i - nx] + b * w[i]);
+      if (pool.depth[Math.floor(X) + nx * Math.floor(Z)]) {
+        x[j] = X;
+        z[j] = Z;
+      }
+    }
+  }
+}
+
+function paired(profile) {
+  const weatherModel = process.argv.includes('--coupled') ? 'coupled' : 'historical';
+  const world = new World({ profile, pollen: false, weatherModel });
+  world.prepare();
+  const pool = world.pool;
+  const field = { ...pool, topX: pool.topX.slice(), topZ: pool.topZ.slice() };
+  const end = markers(pool, field), mean = markers(pool, pool);
+  const step = pool.step.bind(pool);
+  pool.step = (head) => {
+    assert.equal(head, null);
+    step(head);
+    for (const j of pool.wet) {
+      field.topX[j] = surfaceVelocity(pool.mx[j], pool.sx[j]);
+      field.topZ[j] = surfaceVelocity(pool.mz[j], pool.sz[j]);
+    }
+    const fall = end.pollen.step(world.forest, world.weather);
+    drift(end, end.pollen.parts);
+    drift(mean, mean.pollen.surfaceStep(fall));
+  };
+  for (const seconds of process.argv.includes('--long') ? [60, 210, 600] : [1, 10]) {
+    while (world.ticks < seconds * 30) world.step();
+    const { error, initial, delivered } = end.pollen.inspect();
+    assert.ok(Math.abs(error) < initial * 1e-10 && Math.abs(pool.inspect().error) < 1e-12);
+    for (const { pollen } of [end, mean]) {
+      assert.ok(Math.abs(sum(pollen.floating) + pollen.stranded - delivered) <= 1e-11 * delivered);
+      assert.ok(pollen.floating.every((v) => v >= 0) && pollen.coverage.every((v) => v >= 0 && v <= 1));
+    }
+    const gap = end.x.reduce(
+      (total, u, k) => total + ((u - mean.x[k]) ** 2 + (end.z[k] - mean.z[k]) ** 2),
+      0,
+    );
+    const mm = 1e3 * ds * Math.sqrt(gap / end.x.length);
+    assert.ok(Number.isFinite(mm) && mm > 0);
+    console.log(profile, weatherModel, seconds, 's · marker separation (RMS mm)', mm);
+  }
+}
+
+for (const profile of ['firline', 'monkeys-birthday', 'the-ledge']) paired(profile);

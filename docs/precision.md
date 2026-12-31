@@ -2,12 +2,12 @@
 
 [Soundings](soundings.md) · [Lean](../formal/Face.lean) · [Sampler](../experiments/soundings/face-trials.mjs) · [Run the comparison](../experiments/soundings/precision.mjs)
 
-Take the Firline face (10, 17, z) just after 0.4 seconds. On the next pool step change the initial contrast discharge by 9,003 representable numbers towards positive infinity. In Node, both receiving cells finish at exactly the same height. Go one number farther and the two heights are neighbours.
+Take the Firline face (10, 17, z) just after 0.4 seconds. On the next pool step change the initial contrast discharge by 44,261 representable numbers towards positive infinity. In Node, both receiving cells finish at exactly the same height. Go one number farther and the two heights are neighbours.
 
 | Steps from the original contrast | Real change in height, approximately, m | Difference of stored heights in Node, m |
 |---:|---:|---:|
-| 9,003 | 4.46090 × 10⁻²¹ | 0 |
-| 9,004 | 4.46140 × 10⁻²¹ | 6.77626 × 10⁻²¹ |
+| 44,261 | 2.74136 × 10⁻²¹ | 0 |
+| 44,262 | 2.74143 × 10⁻²¹ | 3.38813 × 10⁻²¹ |
 
 The input here is the **depth times the half-difference of layer velocities** in m²/s. The step between representable numbers depends on that input. This pair illustrates a crossing on one run. It would be a poor constant to put into a regression test.
 
@@ -35,34 +35,38 @@ $$
 
 This checks a translation of a real calculation on sampled inputs. The mathematical library does not prove Python, JavaScript, the enclosures, the upstream calculation of the inputs, or a later pool step in which the neighbours answer. A tie here is far below a visible change in the painting.
 
+## What changed with the air?
+
+In [the original trial](https://github.com/Protonk/redsky/blob/a916e88/docs/precision.md), 9,003 steps tied in Node and 9,004 separated the heights. With the inshore air both changes now disappear here. The table above uses a new pair. The once-rounded heights tie for both offsets in Node. On the second offset it is the intermediate rounding that lets the receiver distinguish the currents.
+
 ## The first 1,536 pairs
 
-On Apple Silicon, Node 24.22.1, Playwright 1.62.1, seed 20967, 512 trials per wet seat. The two extra Firline examples above are excluded. “Once” rounds each full reference **height** once, then compares. Rounding the **difference** answers a different question.
+On 30 December 2026 with instrument 11 on Apple Silicon, Node 24.22.1, Playwright 1.62.1, seed 20967, 512 trials per wet seat. The two extra Firline examples above are excluded. “Once” rounds each full reference **height** once, then compares. Rounding the **difference** answers a different question.
 
 | Engine | Both methods tie | Only JS ties | Only once ties | Both distinguish | Strict margin |
 |---|---:|---:|---:|---:|---:|
-| Node | 138 | 15 | 12 | 1,371 | 1,358 |
-| WebKit | 146 | 15 | 6 | 1,369 | 1,356 |
-| Chromium | 135 | 17 | 13 | 1,371 | 1,360 |
+| Node | 145 | 18 | 10 | 1,363 | 1,356 |
+| WebKit | 138 | 25 | 5 | 1,368 | 1,352 |
+| Chromium | 142 | 20 | 8 | 1,366 | 1,358 |
 
 The last column overlaps the others. No step reversed the signal. The largest distance from a once-rounded height was 6.78 × 10⁻²¹ m. These are deliberately difficult perturbations. The counts say little about the prevalence of ties in ordinary water.
 
-In Node the first equality fell at the wind kick twice, the weighted contribution five times, the discharge 107 times, the divergence 13 times and the final addition 26 times. In Firline trial 235 the discharge already tied, although rounding each real height only once would distinguish the pair. In trial 8 the real heights round together, yet the stored heights differ. Intermediate rounding can work in either direction.
+In Node the first equality fell at the wind kick four times, the weighted contribution twice, the discharge 112 times, the divergence 18 times, the increment once and the final addition 26 times. In Firline trial 88 the stored heights tied although rounding each real height only once would distinguish the pair. In trial 170 the real heights round together, yet the stored heights differ.
 
-**The browser starts with slightly different water.** On the two extra offsets, WebKit distinguished both pairs and Chromium tied both. Replaying the exact face inputs from each browser in Node reproduced both of those decisions. Across the other 1,536 pairs per browser, the replay changed at least one height in four WebKit pairs and five Chromium pairs, without changing a single tie decision. Here the different counts travel with the inputs.
+**The browser starts with slightly different water.** WebKit and Chromium distinguished both extra pairs. Replaying the exact face inputs from each browser in Node reproduced those decisions. Across the other 1,536 pairs per browser the replay changed at least one height in ten WebKit pairs and seven Chromium pairs. It changed one tie decision per browser.
 
 ## How did the water get there?
 
-For the two Firline offsets we [replayed the preparation](../experiments/soundings/prehistory.mjs) as well. Every engine had the same depths. We took both stress arrays on each of 143 weather ticks, from the first tick of preparation up to and including the stress for step 25. Each of the 286 arrays differed somewhere from its Node counterpart in both browsers. We also recorded the two exponential decay factors at every active face. Of 3,622 distinct arguments, WebKit gave a different last value from Node at 53, Chromium at 44.
+For the two Firline offsets we [replayed the preparation](../experiments/soundings/prehistory.mjs) as well. Every engine had the same depths. We recorded the two stress arrays used by the pool itself, including the response of inshore air, on each of 143 weather ticks, from the first tick of preparation up to and including the stress for step 25. Each of the 286 arrays differed somewhere from its Node counterpart in both browsers. We also recorded the two exponential decay factors at every active face. Of 3,622 distinct arguments, WebKit gave a different last value from Node at 53, Chromium at 44.
 
-In the table each entry describes offsets 9,003 and 9,004 in that order. A **step** is a difference of one representable height. Each run starts from rest and uses the same Node basin code. The offset is relative to the contrast reached in that run.
+In the table each entry describes offsets 44,261 and 44,262 in that order. A **step** is a difference of one representable height. Each run starts from rest and uses the same Node basin code. The offset is relative to the contrast reached in that run.
 
 | Browser supplying the history | Both inputs from Node | Substitute browser stress | Substitute browser decays | Substitute both |
 |---|---|---|---|---|
-| WebKit | tie, step | step, step | tie, tie | step, step |
-| Chromium | tie, step | step, step | step, step | tie, tie |
+| WebKit | tie, step | step, step | step, step | step, step |
+| Chromium | tie, step | step, step | step, step | step, step |
 
-In the Chromium row either substitution alone makes both changes distinguishable. Combining them loses both distinctions. A single comparison at the end could easily lead us to blame the wrong operation.
+Either substitution sufficed on this pair. In the [earlier Chromium run](https://github.com/Protonk/redsky/blob/a916e88/docs/precision.md#how-did-the-water-get-there) either substitution alone made both changes distinguishable and combining them lost both distinctions. A single comparison at the end could easily lead us to blame the wrong operation.
 
 The replay reads the stored wind fields in place of new forcing. During the synchronous Node replay only, it answers the generated calls to `Math.exp` from the table of measured arguments and restores the function on exit. Unrecorded arguments fail the run. With both inputs replaced we recovered the browser's entering mean and contrast, the old height and the three stored heights exactly. That check covers the observed face on this step. It does not establish equality of every field or explain why the two upstream histories differ.
 
@@ -79,6 +83,6 @@ node experiments/soundings/precision.mjs --browser --long --history
 ENGINE=chromium node experiments/soundings/precision.mjs --browser --long --history
 ```
 
-The short check on each build takes the first 48 trials per seat plus the two offsets. Pass `--seed=1228` for another draw. With `--rows` each line retains the full pair and inputs. In Node, `shrink(row)` from the sampler bisects just the contrast distance, preserving the first collision by default. A reduced witness need not be minimal. Use the originating engine for a collision that depends on its arithmetic.
+The short check on each build takes the first 48 trials per seat plus the two offsets. It replays the recorded Node preparation and checks the entering currents and receiving heights against the whole pools. Pass `--offset=9003` to try the earlier pair with today’s forcing. Pass `--seed=1228` for another draw. With `--rows` each line retains the full pair and inputs. In Node, `shrink(row)` from the sampler bisects just the contrast distance, preserving the first collision by default. A reduced witness need not be minimal. Use the originating engine for a collision that depends on its arithmetic.
 
 A pressure sign reversal is a negative control. Failed replays, inconsistent references, unresolved rounding, reversed signals and departures larger than 32 machine epsilons times an absolute input scale fail the run. That last limit is a numerical alarm before cancellation. It plays no role in deciding a tie or computing the sufficient margin. The tests allow counts and crossing offsets to change.

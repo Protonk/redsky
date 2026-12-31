@@ -2,21 +2,30 @@
 // to the two Firline offsets. The only browser operation is record().
 import { columnRate, nx, Pool, poolStep } from '../../site/pool.js';
 import { getProfile } from '../../site/profiles.js';
-import { settingsFrom } from '../../site/settings.js';
 import { coast } from '../../site/shore.js';
 import { fork } from '../../site/soundings/state.js';
 import { clock } from '../../site/vendor/motion.js';
-import { Weather } from '../../site/weather.js';
-import { tick } from '../../site/world.js';
-import { shift } from './face-trials.mjs';
+import { World } from '../../site/world.js';
+import { approach, shift } from './face-trials.mjs';
 
 const profile = getProfile('firline');
-const basin = () => new Pool(coast(profile.seed));
+const basin = () => new Pool(coast(profile.seed, profile.view.eye));
 const encode = (array) => btoa(String.fromCharCode(...new Uint8Array(array.buffer)));
 const decode = (s) => new Float64Array(Uint8Array.from(atob(s), (c) => c.charCodeAt(0)).buffer);
 
 export function record() {
-  const pool = basin(), factors = new Map(), wind = [];
+  const factors = new Map(), wind = [];
+  // Record the actual stress after each tick, including the constructor's
+  // spin-up. The pool consumes these arrays without changing them.
+  class Recording extends World {
+    step(...args) {
+      super.step(...args);
+      wind.push(encode(this.pool.windX), encode(this.pool.windZ));
+    }
+  }
+  const world = approach(Recording);
+  world.step(); // Include the stress applied on step 25.
+  const { pool } = world;
   for (const i of pool.wet) {
     for (const d of [1, nx]) {
       if (!pool.depth[i + d]) continue;
@@ -24,15 +33,6 @@ export function record() {
       const t = clock(columnRate, poolStep, h);
       for (const u of [-t, -9 * t]) factors.set(u, Math.exp(u));
     }
-  }
-  const { seed, forcing, weatherModel } = settingsFrom(profile);
-  const weather = new Weather(seed, { temperature: profile.temperature, ...forcing, weatherModel });
-  // Simulation takes 120 ticks, then 5 preparatory and 6 ordinary
-  // exposures of two ticks each. Include stress for the following tick.
-  for (let n = 0; n <= 120 + 2 * (5 + 6); n++) {
-    weather.advance(tick);
-    pool.stress(weather);
-    wind.push(encode(pool.windX), encode(pool.windZ));
   }
   return { depth: encode(pool.depth), wind, factors: [...factors] };
 }
@@ -76,18 +76,27 @@ function replay(wind, factors, pair) {
   }
 }
 
-export function exchange(assert, browser, browserPair, nodePair) {
-  const node = record();
-  assert.equal(node.depth, browser.depth, 'Different basin depths');
-  const local = new Map(node.factors);
-  assert.equal(local.size, browser.factors.length);
-  const expected = ([p, q]) => ({
+function expected([p, q]) {
+  return {
     s: p.s,
     m: p.m,
     before: p.rightBefore,
     base: p.actual.base.rise,
     changed: [p.actual.changed.rise, q.actual.changed.rise],
-  });
+  };
+}
+
+export function verifyPreparation(assert, pair) {
+  const { wind, factors } = record();
+  assert.deepEqual(replay(wind, factors, pair), expected(pair));
+}
+
+export function exchange(assert, browser, browserPair, nodePair) {
+  const node = record();
+  assert.equal(node.wind.length, browser.wind.length);
+  assert.equal(node.depth, browser.depth, 'Different basin depths');
+  const local = new Map(node.factors);
+  assert.equal(local.size, browser.factors.length);
   const runs = {
     node: replay(node.wind, node.factors, nodePair),
     stressOnly: replay(browser.wind, node.factors, nodePair),

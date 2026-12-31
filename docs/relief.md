@@ -109,21 +109,11 @@ The hand chooses a place to work from a colour discrepancy, the relief and its o
 
 [Receipts for each return](stills/relief/receipts.csv) include the counts above. The first five measurements after the three identifying columns refer to the first four seconds. The signed difference sums the changes in discrepancy. The limit column counts sites at the instant of return, before the first touch. First, four and minute refer to cumulative readings at one impression, four seconds and one minute. Change compares the film with departure. Pair compares open with sealed and is reported once per pair. Projections use the corresponding ordinary brush in the same painting.
 
-## Repeating the experiment
+## Trying the rules
 
-Use the [browser setup](studio.md#headless-checks-and-stills). Both runs used WebKit on Apple Silicon at 640 × 420 and the ordinary 384 × 252 support. The five preparatory impressions and first 900 exposures use the ordinary hand. We then compare four pairs for up to another 900 exposures at 15 per second.
+In [Study V](https://protonk.github.io/redsky/studies/sitting.html), change the wait and compare the first touches. Run `node checks/contact.mjs` to check transfer at a single contact. [The browser check](../checks/sitting-return.cjs) exercises the controls and the saved departure.
 
-```sh
-node tools/pages.mjs
-node checks/contact.mjs
-d=$(mktemp -d)
-STEPS=900 node experiments/relief.cjs "$d/views"
-RELIEF="$d/views" node checks/sitting-return.cjs
-STEPS=60 node experiments/relief.cjs "$d/short"
-STEPS=900 WATCH=214,289,37,10 node experiments/relief.cjs "$d/cove" firline
-```
-
-The [recorder](../experiments/relief.cjs) saves the paintings, light and measurements. WATCH selects a half-open screen rectangle by left, top, width and height. If it contains exactly one nominal contact centre, the record includes its individual touches. [The browser check](../checks/sitting-return.cjs) repeats all seven comparisons through the controls and compares the PNGs on the same machine at departure and four seconds.
+The [four pairs](https://github.com/Protonk/redsky/blob/13713a47876b8eeec84f505fe189aba436d3afec/experiments/relief.cjs) above used WebKit on Apple Silicon at 640 × 420 and the ordinary 384 × 252 support. The five preparatory impressions and first 900 exposures used the ordinary hand. Each pair worked for up to another 900 exposures at 15 per second.
 
 <details>
 <summary>Count the corrections in a browser</summary>

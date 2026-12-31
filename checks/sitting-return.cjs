@@ -79,7 +79,7 @@ async function visit(browser, profile, width, remember) {
   await snap('away');
   if (remember) {
     assert.match(await p.innerText('#hint'), /Saved in this browser/);
-    const directory = process.env.RELIEF ?? process.env.REFERENCE;
+    const directory = process.env.REFERENCE;
     if (directory) {
       // Independent WebKit recording on the same device. Repeating the visit
       // must leave the reader's own saved departure untouched.
@@ -87,25 +87,16 @@ async function visit(browser, profile, width, remember) {
         const bytes = readFileSync(path.join(directory, profile, name + '.png'));
         assert.ok(bytes.equals(Buffer.from((await still()).split(',')[1], 'base64')), name);
       };
-      const relief = !!process.env.RELIEF;
-      await p.goto(root + 'studies/sitting.html?visit=' + profile + (relief ? '&pair=mobile-level' : ''));
+      await p.goto(root + 'studies/sitting.html?visit=' + profile);
       await p.waitForSelector('#views', { timeout: 240000 });
-      for (
-        const pair of relief
-          ? ['mobile-level', 'ground', 'half-level', 'level', 'half', 'mobile-ground', 'mobile']
-          : ['mobile']
-      ) {
-        if (await p.inputValue('#pair') !== pair) await change(pair);
-        assert.equal(!!(await p.textContent('#limit')), pair.includes('ground'));
-        await match(relief ? 'departure' : 'past900');
-        await go(60);
-        const [one, two] = pair.split('-');
-        await match(relief ? one + '-open60' : 'open60');
-        await select('two');
-        await match(relief ? (two ? two + '-open60' : one + '-sealed60') : 'sealed60');
-        await select('light');
-        await match('light60');
-      }
+      if (await p.inputValue('#pair') !== 'mobile') await change('mobile');
+      await match('past900');
+      await go(60);
+      await match('open60');
+      await select('two');
+      await match('sealed60');
+      await select('light');
+      await match('light60');
       console.log(profile, 'matched the recorded departure and four-second views');
     }
     await p.close();

@@ -4,12 +4,7 @@ The [two grey drawdowns](../site/studies/swatch.js) begin at RGB 60. Give each a
 
 A [later experiment](reunion.md#one-number-under-the-paint) holds even the unrounded colour and the pigment masses fixed. What can the brush learn from a difference in free oil alone?
 
-[Run the comparison](../experiments/twins.cjs) with Node, Playwright and its WebKit browser. It serves the checkout to itself. The result is one JSON line per seat, hand and time. The optional stills directory must already exist.
-
-```sh
-node experiments/twins.cjs > twins.jsonl
-node experiments/twins.cjs --coupled --times=0,120 --stills /tmp > coupled.jsonl
-```
+Try the white yourself in [Study I](https://protonk.github.io/redsky/studies/swatch.html). The [search for pairs](https://github.com/Protonk/redsky/blob/d52978fde8429b35f37a32acd86ba5d2c363153c/experiments/twins.cjs) below used WebKit.
 
 Both persistent hands receive the **same array of samples** on every exposure from a single 960 × 600 world per seat, including the five preparatory exposures. The meter is instantaneous in both runs. The studio includes extra drying rests during preparation. The default uses historical weather at 0, 60 and 120 seconds. `--coupled` changes only the air. This is a headless study of the unmodified hands and their different working histories.
 
@@ -62,7 +57,7 @@ At 120 seconds in Firline, y-neighbours at the boundary differ by 1.85 counts in
 
 Keep the wells, persistent charges, travel costs, assignment counts and all the incoming samples. Before the first stroke, exchange nearby starts in a single seeded pass. A brush still has to reach the beginning of every stroke from its last contact. It can encounter small pieces of its neighbours’ passages and take paint from them. The display does no additional blending.
 
-Repeat with `node experiments/twins.cjs --overlap --times=120`. At 120 seconds, with the same historical air and instantaneous meter as above, we found the following mean gaps. Each entry gives the gap **across the old grid / inside it**.
+At 120 seconds, with the same historical air and instantaneous meter as above, we found the following mean gaps. Each entry gives the gap **across the old grid / inside it**.
 
 | Seat | Horizontal neighbours | Vertical neighbours |
 |---|---:|---:|

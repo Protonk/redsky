@@ -233,9 +233,9 @@ All three files matched byte for byte on macOS arm64 with Playwright 1.62.1 WebK
 
 ### Repeating the new trials
 
-The short Node checks are listed in the [Pages workflow](../.github/workflows/pages.yml). The [water comparison](precision.md) also uses Python 3.9 or later with the standard library. The longer runs below include independent solver controls, an optical comparison and a continuous sunrise. Use Playwright WebKit for the browser scripts.
+The short Node checks are listed in the [Pages workflow](../.github/workflows/pages.yml). The [water comparison](precision.md) also uses Python 3.9 or later with the standard library. The longer runs below include independent solver controls, an optical comparison and a record of each painting at seven dates. Use Playwright WebKit for the browser scripts.
 
-`sitting.cjs` runs all three paintings with the gallery settings. Set `SEAT` to choose one. It reads the packaged site by default or the deployed pages with `LIVE=1`. `TIMES` lists times to save. It still computes every exposure along the way. `PARAM` takes additional URL parameters. Include `studio` explicitly for the coupled air and slow meter used by earlier runs of this script.
+For an uninterrupted passage use [the seven views](looking.md). Keep the pictures separate from the instrument readings until after looking.
 
 ```sh
 node tools/pages.mjs
@@ -246,12 +246,10 @@ STILLS=/tmp/redsky-crossing node experiments/soundings/crossing.cjs
 node checks/atmosphere.mjs --long
 node checks/work.mjs --long
 node checks/direction.mjs --long
-node experiments/tracers.mjs --long
+node checks/pollen.mjs --long
 node checks/pollen-grid.mjs --long
-node experiments/pollen-light.cjs --long
-node experiments/reflection.cjs --paint
-node experiments/twins.cjs --overlap --times=120
-SEAT=firline PARAM='studio&resolution=480&sea=1&hand=looking' STILLS=/tmp/morning TIMES=120,400,420,450,750,1050,1100,1200 node experiments/sitting.cjs
+d=$(mktemp -d)
+node experiments/soundings/visits.cjs "$d/views"
 ```
 
 ## Lean

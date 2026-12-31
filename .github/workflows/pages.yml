@@ -112,7 +112,6 @@ jobs:
       - run: node checks/bearing.mjs
       - run: node checks/atmosphere.mjs
       - run: node checks/pollen.mjs
-      - run: node experiments/tracers.mjs
       - run: node checks/pollen-grid.mjs
       - run: node tools/pages.mjs
       - uses: actions/upload-pages-artifact@v5

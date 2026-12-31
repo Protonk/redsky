@@ -121,15 +121,15 @@ The first two residuals were below $3\times10^{-20}$ m on Node 24.22.1, macOS ar
 | Monkey’s birthday | 7,610,400 | 12,574 | 25,309 | 80.31 nm |
 | The Ledge Below | 5,745,600 | 6,389 | 12,580 | 34.47 nm |
 
-[Tracers](../experiments/tracers.mjs) holds the water and landings fixed, then follows markers with each reading. After 600 s the RMS separations on instrument 11 were 0.93, 0.80 and 0.46 mm respectively in the table’s order. This comparison includes all steps, even those with matching signs. [Older measurements](https://github.com/Protonk/redsky/blob/abaae68/docs/coasts.md) used an earlier world. The depth correction alone cannot explain a difference in tracer positions, since tracers already used face depth.
+[The paired marker check](../checks/pollen.mjs) holds the water and landings fixed, then follows markers with each reading. After 600 s the RMS separations on instrument 11 were 0.93, 0.80 and 0.46 mm respectively in the table’s order. This comparison includes all steps, even those with matching signs. [Older measurements](https://github.com/Protonk/redsky/blob/abaae68/docs/coasts.md) used an earlier world. The depth correction alone cannot explain a difference in tracer positions, since tracers already used face depth.
 
-Run both scripts with `--long`. Direction uses the default World and tracers uses its historical weather control. The latter also accepts `--coupled`. The separations measure sensitivity to sampling. They give no error estimate against real particles.
+Run both scripts with `--long`. Direction uses the default World and the marker check uses its historical weather control. The latter also accepts `--coupled`. The separations measure sensitivity to sampling. They give no error estimate against real particles.
 
 Comparing instruments 5 and 7 in WebKit at 640 × 420, 0.4 s after preparation, the displayed light changed by one byte level at 30 pixels in Firline and 14 on the island. The continuing paintings made 8 and 50 more strokes respectively. Individual marks appeared and disappeared, without a discernible gain or loss of a whole passage. Both images of The Ledge Below were byte-identical at this observation. This short comparison says little about long canvas histories. Instrument 7 keeps the same light, meter and hand across the three views.
 
 ## The depth correction in the paintings
 
-I compared instruments 10 and 11 with [the sitting script](../experiments/sitting.cjs) in WebKit at 960 × 600. I took the opening, 0.4, 4 and 15 seconds at each seat, with every exposure in between. A second local run and a run against GitHub Pages reproduced all 24 instrument 11 PNGs byte for byte. The table counts displayed pixels with at least one changed channel at 15 seconds. RMS uses all RGB bytes on the painted canvas.
+I compared instruments 10 and 11 with [the sitting script](https://github.com/Protonk/redsky/blob/7af4641669ae10897c651d5faf9552a689bd503d/experiments/sitting.cjs) in WebKit at 960 × 600. I took the opening, 0.4, 4 and 15 seconds at each seat, with every exposure in between. A second local run and a run against GitHub Pages reproduced all 24 instrument 11 PNGs byte for byte. The table counts displayed pixels with at least one changed channel at 15 seconds. RMS uses all RGB bytes on the painted canvas.
 
 | Seat | Changed in unpainted view | Changed in oil | RMS in oil, 0–255 |
 | --- | ---: | ---: | ---: |

@@ -41,6 +41,7 @@ export const examples = {
 (compare proposed cool
   (from cool)
   (on monkeys-birthday)
+  (ask (more free-oil))
   (ask (more transfers))
   (ask (more resisted)))`,
   'The Ledge Below · three clocks': `(painter short proposed (rate 1/2) (places all))

@@ -35,8 +35,8 @@ Run the first command with Node 24. The browser checks also need Playwright with
 
 ```sh
 node checks/ledge.mjs --hour
-DURATION=112 PAIR=1 PARAM=meter=locked STILLS=/tmp/ledge node experiments/veil.cjs
+mkdir -p /tmp/ledge
 W=960 H=720 TAPE=6,2 node tools/browser.cjs 'profile=the-ledge' /tmp/ledge/visit.png
 ```
 
-The first check exercises the connected pool, material bounds, reproducibility and independent weather and wash clocks. The optional hour advances just the air and fog. At each second it checks the least extinction in the three lowest slices and the horizontal standard deviation of the vertical optical depth. The [paired trial](../experiments/veil.cjs) runs twice with a 640 × 480 canvas. Only the marine layer is held at its opening state on the second visit. The same brush continues to work in both. Omit `PARAM=meter=locked` to repeat with the ordinary meter. The last command gives A, B and C one optical recording and saves their material accounts beside the reference. Use `'profile=the-ledge&stock=.305,.37,.095,.12,.053,.22,.19,.105'` to reduce C’s allowance of white. Its oil allowance scales with the total pigment stock.
+The first check exercises the connected pool, material bounds, reproducibility and independent weather and wash clocks. The optional hour advances just the air and fog. At each second it checks the least extinction in the three lowest slices and the horizontal standard deviation of the vertical optical depth. The [paired trial](https://github.com/Protonk/redsky/blob/69da3aefad37b8ec71a4984b4b07232f23a17b17/experiments/veil.cjs) ran twice with a 640 × 480 canvas. Only the marine layer is held at its opening state on the second visit. The same brush continues to work in both. That trial locked the meter. The last command gives A, B and C one optical recording and saves their material accounts beside the reference. Use `'profile=the-ledge&stock=.305,.37,.095,.12,.053,.22,.19,.105'` to reduce C’s allowance of white. Its oil allowance scales with the total pigment stock.

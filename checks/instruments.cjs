@@ -195,6 +195,19 @@ async function inspect(cases) {
   check(!same(before, painter.sample(optics.light)), 'Missed a private gain');
   painter.gain = 1;
   for (const { app, id, image } of group) {
+    const before = app.capture(), book = before.account;
+    check(app.stats().frames === 3 && app.stats().exposure > 0, id + ' clock and meter');
+    check(book.setSites > 0 && book.continued > 0, id + ' dry ground and retained loads');
+    check(
+      app.deposit(5, 7).heightMicrons > 0 && app.painter.film.height.every(Number.isFinite),
+      id + ' film',
+    );
+    const comparison = app.compare(app.record(2));
+    check(comparison.C.account.rows.every((r) => r.added === 0), id + ' limited stock');
+    check(
+      before.png === image() && JSON.stringify(book) === JSON.stringify(app.painter.film.account()),
+      id + ' comparison disturbed the original film',
+    );
     app.resize(height, width);
     app.advance(paintStep);
     const png = image();

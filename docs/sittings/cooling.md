@@ -24,7 +24,7 @@ A visiting reader ran the missing combination. Prepare at 12 °C and paint at 19
 
 In all six comparisons from a common start, a cold passage leaves more oil free. For Monkey’s birthday, chilling the preparation alone costs 5.89 µL at a warm finish. Chilling the passage too recovers 0.42 µL. The reversal comes from preparation. The same change of preparation at a warm finish leaves 22.56 µL more in Firline and 3.54 µL more in The Ledge Below. These are results for the committed hand on three recorded passages.
 
-Run `node experiments/cooling.mjs` for a fresh table. In [Compare painters](https://protonk.github.io/redsky/compare/) the example “Monkey’s birthday · cool at opening” gives the first two columns. Replace `(from proposed)` with `(from cool)` for the other two.
+In [Compare painters](https://protonk.github.io/redsky/compare/) run “Monkey’s birthday · cool at opening” for the first two columns and “Monkey’s birthday · warm at opening” for the last two. Read the free oil of each hand in µL. Both programs keep the passage order fixed. Replace `monkeys-birthday` in both with `firline` or `the-ledge` for the other rows. [What the handover copies](../compare.md#when-did-the-room-cool) matters here.
 
 ## The design visit
 
@@ -40,16 +40,18 @@ Opus reported that losing the brush loads, forgetting where the brushes were, or
 
 The receipts for [cool throughout](cool-throughout.json) and [cool at the opening](cool-at-opening.json) came from [00b5480](https://github.com/Protonk/redsky/tree/00b5480) on Node 24.22.1, macOS arm64. They use format 1 and instrument 9. The second records digests of both studios immediately after the handover. Neither records a closing studio. The current [instrument](../../site/instrument.js) and format 3 reader refuse these files.
 
-With the repository history available, extract the original reader and its recordings to a temporary directory. The [runner](../../experiments/cooling.mjs) uses that copy for the table and both replays. It uses the present diagnostic to compare each replay to its receipt. The working tree stays where it is.
+Extract the original reader and the [last comparison runner](https://github.com/Protonk/redsky/blob/69da3aefad37b8ec71a4984b4b07232f23a17b17/experiments/cooling.mjs) separately. The runner brings the diagnostic and the receipts. It loads the original instrument from the first directory.
 
 ```sh
 d=$(mktemp -d)
 git archive 00b54808441de3125b42a755cfb3432103d1f3f2 site | tar -xf - -C "$d"
-node experiments/cooling.mjs --original "$d"
+mkdir "$d/check"
+git archive 69da3aefad37b8ec71a4984b4b07232f23a17b17 site experiments/cooling.mjs docs/sittings | tar -xf - -C "$d/check"
+node "$d/check/experiments/cooling.mjs" --original "$d"
 ```
 
 On the original Node version and platform both receipts verified exactly. The two readers gave the same twelve amounts to the precision printed above. Matching those amounts alone cannot verify a receipt.
 
-The visitor reported a Linux replay with the same readings, verdicts and final films but two different handover digests. We cannot identify which bytes changed from the digests alone. On macOS arm64 we also tried `deno run --allow-read experiments/cooling.mjs --original "$d"` with Deno 2.9.10. Both replays agreed on readings and verdicts and differed in last digits of the material accounts. The always-cold comparison matched all final film digests. Cooling at the opening changed both handover digests and the direction layer of the cold hand. Its final colour and height matched. Comparing the direction bytes after every exposure located a single site (154, 36), counting from the lower left. It read 34 in Node and 39 in Deno from exposure 46 through 60.
+The visitor reported a Linux replay with the same readings, verdicts and final films but two different handover digests. We cannot identify which bytes changed from the digests alone. On macOS arm64 we also tried the runner with Deno 2.9.10. Both replays agreed on readings and verdicts and differed in last digits of the material accounts. The always-cold comparison matched all final film digests. Cooling at the opening changed both handover digests and the direction layer of the cold hand. Its final colour and height matched. Comparing the direction bytes after every exposure located a single site (154, 36), counting from the lower left. It read 34 in Node and 39 in Deno from exposure 46 through 60.
 
 Either kind of discrepancy fails exact replay. The runner prints the kinds of evidence that do agree and exits with status 2 if either receipt fails.

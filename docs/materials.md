@@ -49,7 +49,7 @@ The instant, locked and slow meters use the same spatial log-average. The locked
 
 With the agent interface open, `redsky.deposit(x,y)` examines a site in brush coordinates from the lower left. The readings include volumes, time of setting, observed colour at last attempt, intended colour, recent light and distinct attempt and transfer times. These diagnostics go to the investigator alone. Use `redsky.painter.film.account()` for charges, elapsed time, service and inventory. The counter for consecutive misses saturates at six.
 
-Run `node checks/attention.mjs` for a controlled defacement. In steady grey light the undamaged canvas received zero further visits in six seconds. The defaced one received six contacts. Its first channel at the damaged site went from 45 to 119. The historical policy never came back. This test asks whether the mark changes subsequent work. Run `node tools/pages.mjs` and `node experiments/sitting.cjs` with Playwright WebKit for a paired replay, ledger and A/B/C check. Set `STILLS` to an output directory and `TIMES=5,120` for longer observation. Use `ENGINE=chromium` for the alternate engine.
+Run `node checks/attention.mjs` for a controlled defacement. In steady grey light the undamaged canvas received zero further visits in six seconds. The defaced one received six contacts. Its first channel at the damaged site went from 45 to 119. The historical policy never came back. This test asks whether the mark changes subsequent work. Use `node tools/pages.mjs` then `node checks/instruments.cjs --strict` in Playwright WebKit to check replay, the three hands and the oil account. See [the seven views](looking.md) for a longer observation.
 
 ## Following light
 
@@ -63,15 +63,9 @@ These constants are choices. A broad increase in light can also recruit the hand
 
 ### A minute off firline
 
-How often does a large change appear alone? Can a change still be followed toward the shore? The [comparison](../experiments/sea.cjs) gives two persistent studio brushes the same samples at every exposure, including preparation. Each sea rate gets its own world. This is a test of paint before the display kernel. The rectangle belongs entirely to the measurement.
+How often does a large change appear alone? Can a change still be followed toward the shore? The [comparison](https://github.com/Protonk/redsky/blob/14225d4203fbdff8d3b7683ef350bf54a9bf71f1/experiments/sea.cjs) gives two persistent studio brushes the same samples at every exposure, including preparation. Each sea rate gets its own world. This is a test of paint before the display kernel. The rectangle belongs entirely to the measurement.
 
-Run with Playwright WebKit from the repository root.
-
-```sh
-node tools/pages.mjs
-node experiments/sea.cjs
-SEA=1 node experiments/sea.cjs
-```
+[Follow one wave](bundle.md#where-the-crossing-fades) through today's hand. The earlier rate comparison used the following measure of change.
 
 In a 960 × 600 view, count changes across sites x = 162–265 and y = 65–79 from the lower left of the 332 × 207 brush grid. These sit between the headland and the right rocks. Take 900 transitions from second 5 to second 65. A large change is at least 12 summed absolute RGB counts. An isolated change has no such change at any of its eight neighbours on the same, preceding or following exposure. Keep a margin for this test on all sides and in time. The threshold is an investigative choice.
 

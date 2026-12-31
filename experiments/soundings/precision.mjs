@@ -1,4 +1,4 @@
-// node experiments/soundings/precision.mjs [--long] [--seed=0x51e7] [--browser [--history]] [--rows]
+// node experiments/soundings/precision.mjs [--offset=44261] [--long] [--seed=0x51e7] [--browser [--history]] [--rows]
 // Requires Python ≥3.9 (standard library). See docs/precision.md.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -41,7 +41,7 @@ async function browserTrials(options) {
       const { cases, crossing } = await import(
         new URL('/experiments/soundings/face-trials.mjs', location.href).href
       );
-      return { samples: [...cases(options)], pair: crossing() };
+      return { samples: [...cases(options)], pair: crossing(options.offset) };
     }, options);
     if (values.history) {
       const { exchange } = await import('./prehistory.mjs');
@@ -49,7 +49,7 @@ async function browserTrials(options) {
         const { record } = await import(new URL('/experiments/soundings/prehistory.mjs', location.href).href);
         return record();
       });
-      result.history = exchange(assert, inputs, result.pair, crossing());
+      result.history = exchange(assert, inputs, result.pair, crossing(options.offset));
     }
     return result;
   } finally {
@@ -160,6 +160,7 @@ function replay(rows) {
 
 const { values } = parseArgs({
   options: {
+    offset: { type: 'string', default: '44261' },
     seed: { type: 'string', default: '0x51e7' },
     long: { type: 'boolean' },
     browser: { type: 'boolean' },
@@ -167,13 +168,15 @@ const { values } = parseArgs({
     rows: { type: 'boolean' },
   },
 });
-const options = { seed: Number(values.seed), count: values.long ? 512 : 48 };
+const offset = Number(values.offset);
+assert.ok(Number.isSafeInteger(offset) && Number.isSafeInteger(offset + 1) && offset > 0);
+const options = { offset, seed: Number(values.seed), count: values.long ? 512 : 48 };
 if (values.history && (!values.browser || values.rows)) {
   throw Error('Use --history with --browser and the summary output');
 }
 const { samples, pair, history } = values.browser
   ? await browserTrials(options)
-  : { samples: [...cases(options)], pair: crossing() };
+  : { samples: [...cases(options)], pair: crossing(options.offset) };
 assert.equal(samples.length, 3 * options.count);
 assert.equal(pair.length, 2);
 const all = samples.concat(pair);
@@ -193,6 +196,8 @@ const p = samples[n];
 const wrong = measure({ ...p, head: -p.head });
 assert.throws(() => compare({ ...p, actual: wrong }, exact[n]), /scale, signs and units/);
 if (!values.browser) {
+  const { verifyPreparation } = await import('./prehistory.mjs');
+  verifyPreparation(assert, pair);
   const s = samples.find((p) => p.offset && Math.abs(p.offset) > 1 && collision(p));
   if (s) {
     const reduced = shrink(s);

@@ -83,7 +83,7 @@ At 640 × 400 in WebKit, one second after preparation, we compared all three sea
 
 The [two diffuse streams](cut.md#light) include a return from the illuminated shore. All three run the same Sun, direct and diffuse occlusion, solid and mirror passes. The same angular cloud calculation supplies the view and the beam towards an offscreen Sun. Local fog and shadow then attenuate the beam. Wet and dry rays read the same bed material. The reflected ray starts in the water’s neighbourhood and the view path is added once. Fog uses up to 24 cubic-spaced steps over at most 7.4 km. The finite-target airlight term approximates clear-air extinction beyond 16 m. Wave variance removed by the pixel footprint broadens the reflected sample.
 
-In a [12 s check on The Ledge Below](../experiments/veil.cjs) with instrument 9 the largest transmission on three horizon rays was 0.0000096. After removing each row’s mean, the median temporal span of 27 sky patches in the diffuse paint was 0.57 counts out of 255, down from 1.41 in the earlier sitting. This checks for small changes under opaque fog. It says little about a long sitting.
+In a [12 s check on The Ledge Below](https://github.com/Protonk/redsky/blob/69da3aefad37b8ec71a4984b4b07232f23a17b17/experiments/veil.cjs) with instrument 9 the largest transmission on three horizon rays was 0.0000096. After removing each row’s mean, the median temporal span of 27 sky patches in the diffuse paint was 0.57 counts out of 255, down from 1.41 in the earlier sitting. This checks for small changes under opaque fog. It says little about a long sitting.
 
 One shadow map follows the clearance of the eye over nearby ground. Another covers the projection of the standing geometry. Both have finite reach. A [survey of light leaving the ground](return.md) supplies a single diffuse bounce through four layers of moving plant matter. The mirror has one depth per direction, corrects parallax once and uses a representative air path for the spread of reflected directions. The low-air source, the continuation beyond the chart, diffuse sky sampling and the three colour bands are approximations. The reference view and the ray readout remain available in [the studio](studio.md#time-and-light).
 
@@ -107,9 +107,7 @@ node checks/card.mjs
 node checks/relay.mjs
 node checks/inshore.mjs --long
 node tools/pages.mjs
-node experiments/veil.cjs
 node checks/opposite.cjs
-node experiments/return.cjs
 node checks/instruments.cjs --strict
 ENGINE=chromium node checks/instruments.cjs --strict
 node checks/entrance.cjs

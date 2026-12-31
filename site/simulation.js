@@ -101,7 +101,7 @@ export class Simulation {
     while (this.credit.pool >= poolStep) {
       observer?.beforePool(head);
       this.pool.step(head);
-      // Fresh stock on the first pool tick after prehistory, as in tracers.mjs.
+      // Fresh stock on the first pool tick after prehistory.
       if (this.prepared) this.pool.pollen?.step(this.forest, this.local);
       this.credit.pool -= poolStep;
       observer?.afterPool();

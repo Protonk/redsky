@@ -16,7 +16,7 @@ The [original measurements](https://github.com/Protonk/redsky/blob/13713a47876b8
 
 Three Opus accounts described much the same [sequence](stills/minute/the-ledge/) in the [recording](stills/minute/the-ledge.json). A small notch at the foot of the rock seemed to fill in at ten seconds, open again at forty and fill in at sixty. From the grid we offered, they could have read a point on the right shoulder. It caught rock at all seven exposures. The nearest deposit's last recorded transfer stayed at its preparation date through twenty seconds.
 
-We ran [a second sounding](../experiments/notch.cjs) at the foot. We asked which surface was in front at 126 places on the seven dates. A spot of white on the sea could come from foam, reflected light, mist or the brush. We used the renderer's ray trace to distinguish solid from water before paint. The painter has no access to that answer.
+We ran [a second sounding](https://github.com/Protonk/redsky/blob/c0c1d35d6b38dacad1efddf8007142d2d8d47100/experiments/notch.cjs) at the foot. We asked which surface was in front at 126 places on the seven dates. A spot of white on the sea could come from foam, reflected light, mist or the brush. We used the renderer's ray trace to distinguish solid from water before paint. The painter has no access to that answer.
 
 | Seconds | 1/15 | 1 | 4 | 10 | 20 | 40 | 60 |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -55,12 +55,11 @@ node tools/pages.mjs
 d=$(mktemp -d)
 node experiments/soundings/visits.cjs "$d/views"
 node experiments/soundings/visits.cjs "$d/views" --readings
-MASTER="$d/views/the-ledge.json" node experiments/notch.cjs
 DURATION=60 node experiments/soundings/passages.cjs
 HOLD=sea SEAT=the-ledge DURATION=60 node experiments/soundings/passages.cjs
 ```
 
-`LIVE=1` selects the deployed site. `DETAIL=1` gives per-ray data in the notch script. In its report, `#` marks solid, `~` marks a sea sample with foam weight above one half, and `.` marks the remaining sea samples.
+`LIVE=1` selects the deployed site. In the original report at the foot of the rock, `#` marks solid, `~` marks a sea sample with foam weight above one half, and `.` marks the remaining sea samples.
 
 Both runs used a 640 × 420 buffer on Apple Silicon with Playwright 1.62.1 WebKit. The passage comparisons use instrument 7. After preparation the sea advances 21 seconds in a minute of sitting. Other clocks advance sixty. Each 50 × 30 pixel rectangle includes 540 centres of the 384 × 252 contact grid. We read those sites five times a second while applying all fifteen exposures. The windows stay fixed even when the subject moves out. We chose the foot of the rock after the visits.
 

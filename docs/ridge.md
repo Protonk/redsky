@@ -80,7 +80,6 @@ Use Node 24, Playwright with WebKit and the WebP command-line tools. The last tw
 
 ```sh
 node checks/ridge.mjs
-node experiments/ridge-sun.mjs
 node experiments/studies/ridge-browser.cjs
 node experiments/studies/ridge-sweep.cjs --wind
 d=$(mktemp -d)

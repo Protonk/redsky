@@ -218,11 +218,16 @@ export function shrink(sample, fails = (p) => collision(p) === collision(sample)
 
 // The documented Firline face at the first step after .4 seconds.
 // Two adjacent offsets in the same direction. Replay both in whole pools.
-export function crossing() {
-  const profile = 'firline';
-  const world = new World(settingsFrom(getProfile(profile)));
+export function approach(WorldType = World) {
+  const world = new WorldType(settingsFrom(getProfile('firline')));
   world.prepare();
   for (let n = 0; n < 6; n++) world.exposure();
+  return world;
+}
+
+export function crossing(first = 44261) {
+  const profile = 'firline';
+  const world = approach();
   const pool = world.pool;
   const edge = edges(pool, 'z').find((p) => p.x === 10 && p.z === 17);
   const s = pool.sz[edge.i], pair = [];
@@ -231,7 +236,7 @@ export function crossing() {
     beforePool(head) {
       equal(head, null);
       if (++step !== 25) return;
-      for (const offset of [9003, 9004]) {
+      for (const offset of [first, first + 1]) {
         const r = shift(s, offset);
         pair.push(trial(pool, edge, step, { r, kind: 'steps', offset }));
       }

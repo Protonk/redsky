@@ -120,7 +120,7 @@ The [records](stills/remember/) are grouped by painting. Each `remember.json` gi
 
 ## Repeat the sitting
 
-Use the [local dependencies](studio.md#headless-checks-and-stills). [Revision 09c0b6a](https://github.com/Protonk/redsky/tree/09c0b6a874913d6fec89da7a1627e62a9c0fef05) contains the recorder, both readers and the original observations together. The first two commands need only Node 24. Recording and rendering need Playwright WebKit. Run the whole sequence in one shell from the root. Allow about 750 MB for the three recordings and films. The existing reunion recorder generates a held past and short future as well. The experiment consumes only `prep` and `ordinary`.
+Use the [local dependencies](studio.md#headless-checks-and-stills). [Revision 09c0b6a](https://github.com/Protonk/redsky/tree/09c0b6a874913d6fec89da7a1627e62a9c0fef05) contains the recorder, both readers and the original observations together. Use [the commands there](https://github.com/Protonk/redsky/blob/09c0b6a/docs/remember.md#repeat-the-sitting) in that checkout. The paths below are for this one. The first two commands need only Node 24. Recording and rendering need Playwright WebKit. Run the whole sequence in one shell from the root. Allow about 750 MB for the three recordings and films. The existing reunion recorder generates a held past and short future as well. The experiment consumes only `prep` and `ordinary`.
 
 ```sh
 set -e

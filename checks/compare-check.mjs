@@ -160,6 +160,9 @@ assert.ok((await run(bounded.replace('the-ledge 2', 'the-ledge 1'))).passed);
 assert.equal((await run(bounded.replace('present proposed', 'proposed present'))).passed, false);
 const warming = await run(examples['Monkey’s birthday · warm at opening']);
 const [heated, kept] = warming.evidence.reports;
+assert.deepEqual([shared, warming].map((r) => r.evidence.from.room), [19, 12]);
+assert.deepEqual([...shared.evidence.reports, heated, kept].map((r) => r.rule.room), [19, 12, 19, 12]);
+assert.deepEqual(shared.evidence.input, warming.evidence.input);
 assert.deepEqual(kept, recipe.evidence.reports[1]);
 assert.ok(heated.totals.resisted > heated.totals.transfers);
 assert.ok(heated.totals.resisted > 2 * shared.evidence.reports[0].totals.resisted);
@@ -225,7 +228,7 @@ for (
   assert.throws(() => verify(change, result), /closing studio/);
 }
 
-const cmd = fileURLToPath(new URL('compare.mjs', import.meta.url));
+const cmd = fileURLToPath(new URL('../tools/compare.mjs', import.meta.url));
 function cli(code, args, input) {
   const result = spawnSync(process.execPath, [cmd, ...args], { encoding: 'utf8', input });
   assert.equal(result.status, code, result.stdout + result.stderr);
