@@ -1,26 +1,36 @@
 import { getProfile } from './profiles.js';
+import { display } from './display.js';
+import { settingsFrom } from './settings.js';
 import { frame } from './frame.js';
 
 const query = new URLSearchParams(location.search);
 const profile = getProfile(document.documentElement.dataset.profile);
 if (query.has('studio')) document.title += ' · Studio';
-const canvas = document.querySelector('canvas');
-start(canvas, profile).catch((error) => {
+const host = document.querySelector('.view');
+const dev = query.has('dev') || query.has('toys');
+const pair = query.has('pair');
+
+start().catch((error) => {
+  host.dataset.still = '';
   console.error(error);
-  const still = new Image();
-  still.alt = profile.description + ', still image';
-  still.src = new URL(profile.poster, import.meta.url);
-  canvas.replaceWith(still);
 });
 
-async function start(canvas, profile) {
-  const [{ createPainting }, { settingsFrom }] = await Promise.all([
-    import('./main.js'),
-    import('./settings.js'),
-  ]);
+async function start() {
   const settings = settingsFrom(profile, query);
-  const dev = query.has('dev') || query.has('toys');
-  const pair = query.has('pair');
+  const size = frame(Math.max(innerWidth, innerHeight), settings.resolution);
+  if (!dev && !pair) {
+    const show = display(host, settings, { ...size, raw: query.has('raw') });
+    const update = () => show(!document.hidden);
+    document.addEventListener('visibilitychange', update);
+    addEventListener('pagehide', () => show(false));
+    addEventListener('pageshow', update);
+    update();
+    return;
+  }
+  // A console or comparison needs direct access to the painting.
+  const { createPainting } = await import('./main.js');
+  const canvas = document.createElement('canvas');
+  canvas.setAttribute('aria-hidden', 'true');
   // A paired view and experiments with specified capture dimensions own their framing.
   const viewport = pair || (dev && query.has('viewport'));
   if (viewport) document.body.classList.add('viewport');
@@ -33,12 +43,12 @@ async function start(canvas, profile) {
       height: Math.max(1, Math.round(innerHeight * scale)),
     };
   }
-  const size = viewport ? viewportSize() : frame(Math.max(innerWidth, innerHeight), settings.resolution);
   const painting = make(canvas, settings, {
-    ...size,
+    ...(viewport ? viewportSize() : size),
     paused: dev && query.has('paused'),
     raw: query.has('raw'),
   });
+  host.append(canvas);
   const events = new AbortController();
   const { signal } = events;
   let timer, request, api;
@@ -56,6 +66,7 @@ async function start(canvas, profile) {
   document.addEventListener('visibilitychange', () => painting.frame(0), { signal });
   canvas.addEventListener('webglcontextlost', (e) => {
     e.preventDefault();
+    canvas.hidden = true;
     api?.soundings.close();
     painting.pause();
   }, { signal });

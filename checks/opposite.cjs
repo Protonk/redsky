@@ -35,10 +35,12 @@ async function run() {
         });
       }
       await p.goto(root + id + '/?pair&dev&paused');
-      await p.waitForFunction(() => globalThis.redsky || document.querySelector('body>img'), null, {
+      await p.waitForFunction(() => globalThis.redsky || document.querySelector('.view[data-still]'), null, {
         timeout: 120000,
       });
       assert.ok(await p.evaluate(() => !!globalThis.redsky?.painters), 'Failed to open ' + id);
+      const size = await p.locator('.view canvas').boundingBox();
+      assert.deepEqual(size, { x: 0, y: 0, ...p.viewportSize() });
       const result = await p.evaluate(() => {
         const app = globalThis.redsky;
         const { world, gpu } = app;

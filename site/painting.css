@@ -1,15 +1,45 @@
 * { margin: 0 }
 html, body { height: 100%; background: #19212e; overflow: hidden }
-body { position: relative; height: 100dvh }
+html { height: 100dvh; container-type: size }
+body {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(44px, 1fr) auto minmax(0, 1fr);
+}
+.return {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  padding: 0 11px;
+  min-height: 44px;
+  color: #d8d5cc;
+  font: 1rem Georgia, serif;
+  text-decoration: none;
+}
+.return:hover, .return:focus-visible { color: white; text-decoration: underline }
+.return:focus-visible { outline: 2px solid white; outline-offset: -4px }
+.view {
+  position: relative;
+  grid-row: 2;
+  margin: auto;
+  width: min(100%, calc(160vh - 70.4px));
+  width: min(100%, calc(160dvh - 70.4px));
+  aspect-ratio: 8/5;
+}
 canvas, img {
   position: absolute;
   inset: 0;
-  margin: auto;
-  display: block;
-  width: min(100%, 160vh);
-  width: min(100%, 160dvh);
-  height: auto;
-  aspect-ratio: 8/5;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
-.viewport canvas { width: 100%; height: 100%; aspect-ratio: auto }
+/* Use the actual space left by Safari's bars after a rotation. */
+@container (min-width: calc(160dvh + 88px)) {
+  body { grid-template-rows: 0 auto 0 }
+  .view { width: 160dvh }
+  .return span { display: none }
+}
+body.viewport { display: block }
+.viewport .view { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto }

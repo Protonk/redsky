@@ -25,7 +25,9 @@ async function visit(b, width, height, js = true) {
   });
   p.on('request', (r) => {
     const u = new URL(r.url());
-    if (u.pathname.endsWith('.js')) versions.add(u.searchParams.get('v'));
+    if (u.pathname.endsWith('.js')) {
+      versions.add(u.searchParams.get('v') ?? u.pathname.match(/\/v\/([0-9a-f]{16})\//)?.[1]);
+    }
     if (u.pathname.includes('/soundings/')) errors.push('Visitor loaded ' + u.pathname);
   });
   if (!process.env.LIVE) {
@@ -58,14 +60,30 @@ async function visit(b, width, height, js = true) {
   async function watch(count) {
     if (!js) return framing(p);
     await p.waitForFunction((n) => document.querySelectorAll('canvas[width]').length >= n, count);
-    const moved = await p.evaluate(async () => {
-      const all = Array.from(document.querySelectorAll('canvas'));
-      const first = all.map((c) => c.toDataURL());
-      await new Promise((resolve) => setTimeout(resolve, 700));
-      return all.every((c, i) => first[i] !== c.toDataURL() && !c.getContext('webgl2').getError());
-    });
-    assert.ok(moved, p.url());
+    // A transferred canvas can be read here, but its context belongs to the worker.
+    const first = await p.evaluateHandle(() => new WeakMap());
+    await p.waitForFunction(
+      ({ first, count }) => {
+        const images = Array.from(document.querySelectorAll('canvas'), (canvas) => {
+          const pixels = canvas.toDataURL();
+          if (pixels.length < 100) return false;
+          if (!first.has(canvas)) first.set(canvas, pixels);
+          return first.get(canvas) !== pixels;
+        });
+        return images.length >= count && images.every(Boolean);
+      },
+      { first, count },
+      { polling: 500 },
+    );
+    await first.dispose();
     return framing(p);
+  }
+  async function exitLink(id) {
+    const back = p.getByRole('link', { name: /^Back to / });
+    assert.equal(await back.getAttribute('href'), '../paintings/' + id + '/');
+    assert.equal(await p.locator('a,button,input').count(), 1);
+    await back.focus();
+    assert.ok(await back.evaluate((b) => document.activeElement === b));
   }
   const follow = async (where, href) => {
     await p.locator(where).first().click();
@@ -106,13 +124,39 @@ async function visit(b, width, height, js = true) {
       assert.ok(await p.locator('input,select').count());
       await follow('header a[href*="#"]', 'studies/#' + id);
     }
+    if (width < 450) {
+      await p.locator('#ridge figure a').click();
+      const plates = p.locator('.frame');
+      const second = plates.nth(1);
+      await second.waitFor();
+      await second.evaluate((b) => scrollBy(0, b.getBoundingClientRect().top - 75));
+      const before = await second.boundingBox();
+      await second.click();
+      const after = await second.boundingBox();
+      assert.ok(after.y >= 0 && Math.abs(after.y - before.y) < 1, JSON.stringify({ before, after }));
+      await second.press('Enter');
+      assert.ok(await plates.first().evaluate((b) => document.activeElement === b));
+      await p.locator('details summary').first().click();
+      await p.click('#run');
+      await p.waitForSelector('#play');
+      assert.ok(
+        await p.locator('#play').evaluate((b) =>
+          document.activeElement === b && b.getBoundingClientRect().top >= 0 &&
+          b.getBoundingClientRect().bottom <= innerHeight
+        ),
+      );
+      await p.click('#stop');
+      assert.equal(await p.evaluate(() => document.activeElement.id), 'run');
+    }
   }
   await p.goto(root);
   await watch(1);
   await check('home');
-  await follow('.front figcaption a', 'firline/');
+  const picture = await p.locator('.front .plate').boundingBox();
+  await p.mouse.click(picture.x + picture.width / 2, picture.y + picture.height / 2);
+  await p.waitForURL(root + 'firline/');
   await watch(1);
-  assert.ok(await p.evaluate(() => !document.body.innerText.trim()));
+  await exitLink('firline');
   await p.goBack();
   await follow('#paintings a', 'paintings/');
   assert.deepEqual(
@@ -146,7 +190,7 @@ async function visit(b, width, height, js = true) {
     await watch(1);
     assert.equal(await p.locator('html').getAttribute('data-profile'), id);
     assert.doesNotMatch(await p.title(), /Studio/);
-    assert.ok(await p.evaluate(() => !document.body.innerText.trim()));
+    await exitLink(id);
     if (!js) assert.ok((await p.locator('img').getAttribute('src')).endsWith('/' + poster));
     await check(id);
     if (width < 450) {
@@ -156,19 +200,20 @@ async function visit(b, width, height, js = true) {
       await p.setViewportSize({ width, height });
       assert.deepEqual(await watch(1), original);
     }
-    await p.goBack();
-    await follow('header a', 'paintings/');
+    await follow('.return', 'paintings/' + id + '/');
+    await follow('header a', 'paintings/#' + id);
   }
-  await follow('header a', '');
+  await follow('header a', '#paintings');
   await follow('#studies a', 'studies/');
   if (js && width >= 1024) {
     await p.goto(root + 'firline/?studio');
     await watch(1);
     assert.match(await p.title(), /firline .*Studio/);
-    assert.ok(await p.evaluate(() => !globalThis.redsky && !document.body.innerText.trim()));
+    assert.ok(await p.evaluate(() => !globalThis.redsky));
+    await exitLink('firline');
   }
   assert.deepEqual(errors, []);
-  if (js) assert.ok(versions.size === 1 && !versions.has(null));
+  if (js) assert.ok(versions.size === 1 && /^[0-9a-f]{16}$/.test([...versions][0]));
   console.log({ root, width, js, versions: [...versions] });
   await p.close();
 }

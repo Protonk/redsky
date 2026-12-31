@@ -141,7 +141,9 @@ async function run() {
     const serve = (route) => {
       const url = new URL(route.request().url());
       if (url.origin !== 'https://redsky.test') return route.abort();
-      if (published && url.pathname.endsWith('.js')) versions.add(url.searchParams.get('v'));
+      if (published && url.pathname.endsWith('.js')) {
+        versions.add(url.searchParams.get('v') ?? url.pathname.match(/\/v\/([0-9a-f]{16})\//)?.[1]);
+      }
       const file = url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname;
       return route.fulfill({
         path: path.join(__dirname, published ? '../dist' : '../site', file),
@@ -274,7 +276,7 @@ async function run() {
       await page.waitForFunction(() => document.querySelector('canvas')?.hasAttribute('width'));
       assert.ok(
         await page.evaluate(() =>
-          !globalThis.redsky && !document.body.innerText.trim() &&
+          !globalThis.redsky && document.querySelector('a.return')?.pathname === '/paintings/firline/' &&
           document.querySelectorAll('canvas').length === 1
         ),
       );
@@ -298,7 +300,12 @@ async function run() {
         }
       }
     }
-    if (published) assert.ok(versions.size === 1 && !versions.has(null), 'Mixed or unversioned modules');
+    if (published) {
+      assert.ok(
+        versions.size === 1 && /^[0-9a-f]{16}$/.test([...versions][0]),
+        'Mixed or unversioned modules',
+      );
+    }
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();

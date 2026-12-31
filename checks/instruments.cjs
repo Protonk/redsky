@@ -488,6 +488,10 @@ async function requests(browser) {
       path: path.join(__dirname, '../site', url.pathname, url.pathname.endsWith('/') ? 'index.html' : ''),
     });
   });
+  // Keep the fake main.js and its recorded settings in this document.
+  await page.addInitScript(() => {
+    globalThis.Worker = undefined;
+  });
   async function check(address, ids) {
     await page.goto(root + address);
     await page.waitForFunction((n) => globalThis.requested?.length >= n, ids.length);

@@ -48,7 +48,7 @@ for (const [id, p] of Object.entries(profiles)) {
 }
 const poster = (p, base, alt) => `<img src="${base}${escape(p.poster)}" alt="${escape(alt)}">`;
 const links = entries.map((p) =>
-  `    <a href="./${p.id}/">
+  `    <a id="${p.id}" href="./${p.id}/">
       <span class="plate" data-painting="${p.id}">${poster(p, '../', p.description)}</span>
       ${escape(p.name)}
     </a>`
@@ -57,7 +57,7 @@ const collection = page(
   'Paintings',
   '../page.css',
   `<main>
-  <header><a href="../">Red Sky</a><h1>Paintings</h1></header>
+  <header><a href="../#paintings">Red Sky</a><h1>Paintings</h1></header>
   <nav class="collection" aria-label="Paintings">
 ${links.join('\n')}
   </nav>
@@ -70,7 +70,7 @@ for (const p of entries) {
   const { title, source, model } = notes[p.id];
   const choices = particulars(p, notes[p.id]);
   const article = `<main>
-  <header><a href="../">Paintings</a><h1>${escape(title)}</h1></header>
+  <header><a href="../#${p.id}">Paintings</a><h1>${escape(title)}</h1></header>
   <figure class="front">
     <div class="plate" data-painting="${p.id}">${poster(p, '../../', p.description)}</div>
     <figcaption>
@@ -107,10 +107,13 @@ ${
 <script type="module">import '../../plates.js'</script>`;
   emit('site/paintings/' + p.id + '/index.html', page(title, '../../page.css', article, { article: true }));
 
-  const body = `<canvas role="img" aria-label="${escape(p.description)}"></canvas>
-<noscript><style>canvas { display: none }</style>${
-    poster(p, '../', p.description + ', still image')
-  }</noscript>
+  const body = `<a class="return" href="../paintings/${p.id}/" aria-label="Back to ${escape(title)}">
+  <svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5">
+    <path d="M19 11H3m7-7-7 7 7 7"/>
+  </svg>
+  <span>${escape(title)}</span>
+</a>
+<main class="view">${poster(p, '../', p.description)}</main>
 <script type="module">import '../painting.js'</script>`;
   emit('site/' + p.id + '/index.html', page(p.name, '../painting.css', body, { id: p.id }));
 }
@@ -186,6 +189,9 @@ for (const file of globSync('**/*.html', { cwd: 'site' })) {
 // A second build must also drop modules removed since the first.
 rmSync('dist', { recursive: true, force: true });
 cpSync('site', 'dist', { recursive: true });
+// Module workers have no document import map. Give their relative imports
+// the same release identity as the page, including nested dependencies.
+for (const file of modules) cpSync('site/' + file, 'dist/v/' + revision + '/' + file);
 for (const { file, html } of pages) {
   writeFileSync('dist/' + file, html);
   // Check the emitted map as served under a repository prefix, including nested pages.

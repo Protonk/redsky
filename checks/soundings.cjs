@@ -69,7 +69,9 @@ async function check(browser, id, variant = false) {
   }
   const params = variant ? '&studio&hand=looking&painter=C&pollen&exchange' : '';
   await p.goto(root + id + '/?dev&paused&viewport&resolution=640' + params);
-  await p.waitForFunction(() => globalThis.redsky !== undefined || !!document.querySelector('body>img'));
+  await p.waitForFunction(() =>
+    globalThis.redsky !== undefined || !!document.querySelector('.view[data-still]')
+  );
   assert.ok(await p.evaluate(() => !!globalThis.redsky?.soundings), id + ' failed to load Soundings');
   const results = await p.evaluate(async ({ id, variant }) => {
     const home = globalThis.redsky, s = home.soundings;
