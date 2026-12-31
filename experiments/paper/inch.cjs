@@ -1,13 +1,13 @@
-// Build dist with node tools/pages.mjs. Then node experiments/paper/inch.cjs NEW.json
+// Build dist with node tools/pages.mjs. Then node experiments/paper/inch.cjs NEW.json [NEW-TAPE.json]
 // Fixed before observing the sitting: 120 display pixels/inch, 30 pixels/row.
 // The plate masks the meter for impression 2700 only. The hand sees the full view.
 const assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
-const { writeFileSync } = require('node:fs');
+const { closeSync, openSync, writeFileSync } = require('node:fs');
 const { webkit } = require('playwright');
 const { seat } = require('../../tools/minute.cjs');
 
-async function sitting() {
+async function sitting(trace) {
   const { world, painter: p, optics, gpu } = redsky;
   const module = (name) => import(new URL('../' + name + '.js', location.href).href);
   const { fork } = await module('fork');
@@ -63,7 +63,8 @@ async function sitting() {
 
   // All receipts are cumulative, but retain event lists only for the current look.
   const nextContact = new WeakMap();
-  function ledger(film) {
+  let currentFrame, recording = false, tape = [];
+  function ledger(film, name) {
     const { brush, mind, tools, surface: f } = film;
     const { box } = brush;
     const totals = {
@@ -122,8 +123,24 @@ async function sitting() {
       order.draws.push(dip);
       draw.call(this, well, wanted);
     };
+    const heads = new Map(f.heads.map((head, id) => [head.mass, id]));
+    function transfer(kind, id, out, back = 0) {
+      if (!trace || name !== 'three') return;
+      const brush = kind === 'set' || kind === 'card' ? -1 : heads.get(f.load);
+      check(brush !== undefined, 'Unknown brush');
+      if (!recording) {
+        if (
+          currentFrame !== 2700 || order?.head !== 8 || kind === 'contact' || kind === 'set' ||
+          kind === 'card'
+        ) return;
+        check(kind === 'wipe' && brush === 8 && id === 94, 'Initial service');
+        recording = true;
+      }
+      tape.push([currentFrame, kind, brush, id, out, back]);
+    }
     f.transfers = {
       draw(id, share) {
+        transfer('draw', id, share);
         const well = box.wells[id], dip = order.draws.at(-1);
         check(id === dip.well, 'Wrong well');
         dip.mass = portion(f.tray, well.k, f.reserveFree[id], share);
@@ -133,12 +150,20 @@ async function sitting() {
         add(totals.draw, dip.mass);
       },
       wipe(id, share) {
+        transfer('wipe', id, share);
         order.wipe = { well: id, mass: portion(f.load, 0, f.loadFree, share) };
         add(totals.wipe, order.wipe.mass);
         totals.wipes++;
       },
-      contact() {},
-      set() {},
+      contact(site, out, back) {
+        transfer('contact', site, out, back);
+      },
+      card(site, share) {
+        transfer('card', site, share);
+      },
+      set(site) {
+        transfer('set', site, 1);
+      },
     };
     f.observe = (site, give, take, pressure, moved) => {
       const out = f.loaded ? give / f.loaded : 0, back = f.mobile[site] ? take / f.mobile[site] : 0;
@@ -290,6 +315,7 @@ async function sitting() {
   }
 
   async function step(frame) {
+    currentFrame = frame;
     const dt = world.exposure(), light = optics.render(world);
     check(world.ticks === 2 * frame && dt === 1 / 15, 'Paint clock');
     const key = p.key, original = p.film, look = {};
@@ -305,7 +331,7 @@ async function sitting() {
           key,
         };
         for (const name of Object.keys(rows)) films[name] = name === 'ordinary' ? original : fork(original);
-        for (const [name, film] of Object.entries(films)) books[name] = ledger(film);
+        for (const [name, film] of Object.entries(films)) books[name] = ledger(film, name);
         for (const [name, film] of Object.entries(films)) {
           p.film = film;
           p.key = key;
@@ -371,6 +397,12 @@ async function sitting() {
   }
   return {
     step,
+    drain() {
+      check(recording, 'Missing initial wipe');
+      const chunk = JSON.stringify(tape);
+      tape = [];
+      return chunk;
+    },
     result() {
       return {
         mark,
@@ -390,15 +422,35 @@ async function sitting() {
 }
 
 async function main() {
-  const [out] = process.argv.slice(2);
-  assert.ok(out && !process.env.LIVE, 'Supply a fresh JSON path and unset LIVE');
-  const browser = await webkit.launch();
+  const [out, tapePath, ...extra] = process.argv.slice(2);
+  assert.ok(
+    out && !extra.length && tapePath !== '' && !process.env.LIVE,
+    'Supply fresh JSON paths and unset LIVE',
+  );
+  const tape = tapePath && openSync(tapePath, 'wx');
+  let browser;
   try {
+    browser = await webkit.launch();
     const { page, finish } = await seat(browser, 'monkeys-birthday');
-    const machine = await page.evaluateHandle(sitting);
+    const machine = await page.evaluateHandle(sitting, !!tapePath);
     const stats = await page.evaluate(() => redsky.advance(2699 / 15));
     assert.deepEqual([stats.frames, stats.ticks, stats.paused], [2699, 5398, true]);
-    for (let frame = 2700; frame <= 2760; frame++) await machine.evaluate((m, k) => m.step(k), frame);
+    if (tapePath) writeFileSync(tape, '[');
+    let separator = '';
+    for (let frame = 2700; frame <= 2760; frame++) {
+      if (!tapePath) {
+        await machine.evaluate((m, k) => m.step(k), frame);
+        continue;
+      }
+      const chunk = await machine.evaluate(async (m, k) => {
+        await m.step(k);
+        return m.drain();
+      }, frame);
+      if (chunk === '[]') continue;
+      writeFileSync(tape, separator + chunk.slice(1, -1));
+      separator = ',';
+    }
+    if (tapePath) writeFileSync(tape, ']\n');
     const record = await machine.evaluate((m) => m.result());
     await finish();
     record.runtime = {
@@ -411,7 +463,8 @@ async function main() {
     record.revision = execFileSync('git', ['rev-parse', 'HEAD:site'], { encoding: 'utf8' }).trim();
     writeFileSync(out, JSON.stringify(record, null, 2) + '\n', { flag: 'wx' });
   } finally {
-    await browser.close();
+    if (tapePath) closeSync(tape);
+    await browser?.close();
   }
 }
 main().catch((error) => {
