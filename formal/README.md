@@ -34,6 +34,12 @@ In [Face.lean](Face.lean), `detects` concerns a change to the initial contrast a
 
 [Cut.lean](Cut.lean) composes two-sided boundary relations. `Cut.move` proves associativity, `Cut.insert` the empty interface law and `Cut.interface` uniqueness of the two diffuse streams given a nonzero denominator. `Cut.subdivide` covers a segment with fixed source. [Scattering.lean](Scattering.lean) gives positivity, conservation and bounds for a reciprocal normalized redistribution in equal solid angles. The [coastal light calculation](../docs/cut.md#move-the-cut) tests the choice of discretization separately.
 
+## At the exchange
+
+[Packets.lean](Packets.lean) treats a scalar reading on finitely many binary choices. Reversing an ignored choice pairs equal readings with opposite weights. In `lower_order` each summand may ignore a different choice. With three choices this covers all sums of pair effects in [the eighth studio](../MIXING-PLAN.md). For any number of choices `least` and `attain` give the best uniform error among fits with zero alternating sum. The proof allows signed fits outside the display gamut.
+
+[Waiting.lean](Waiting.lean) compares [sets of attainable distances](../docs/waiting.md). If a later test can be prefixed by a common wait, `paid` charges for that wait and `free` gives monotonicity at fixed budget when waiting costs nothing. The observer, costs and ability to prefix a test must be justified for each use. `opportunity` intersects a closed waiting allowance with the open [pressure window](Return.lean). `clock` tests the first permitted tick strictly beyond the left endpoint.
+
 ## On the brush
 
 Run `sh formal/check.sh /path/to/a-pulso --painters` against the pinned checkout to check the three interfaces below without rebuilding the water calculation.
