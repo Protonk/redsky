@@ -239,6 +239,7 @@ export class Film {
   }
   contact(i, angle, pressure, amount, travel = 1, tools) {
     if (
+      !Number.isInteger(angle) || angle < 0 || angle > 255 ||
       !Number.isInteger(i) || i < 0 || i >= this.n || !Number.isFinite(amount) || amount < 0 ||
       !Number.isFinite(pressure) || pressure < 0 || pressure > 1 || !(travel > 0 && Number.isFinite(travel))
     ) throw RangeError('Invalid contact');

@@ -2,6 +2,7 @@ import { writeFileSync } from 'node:fs';
 import { transmission } from '@protonk/redsky/light';
 import { Oil, recipe } from '@protonk/redsky/oil';
 
+// Scene y increases downward. Reflect it into the film at each contact.
 const width = 480, height = 320;
 const canvas = new Oil(width, height);
 
@@ -31,22 +32,22 @@ function light(x, y) {
   return rgb.map((value) => Math.min(255, Math.round(value)));
 }
 
-// A short flat brush. Keep the colour picked up along each stroke.
+// A short flat brush along the near-horizontal axis (byte 128). Keep the colour picked up along each stroke.
 for (let y = 0; y < height; y++) {
   for (let x = 0; x < width; x += 8) {
     canvas.dip(recipe(...light(x + 4, y)), 8);
-    for (let i = 0; i < 8; i++) canvas.contact((height - 1 - y) * width + x + i, 0, .3, 1);
+    for (let i = 0; i < 8; i++) canvas.contact((height - 1 - y) * width + x + i, 128, .3, 1);
   }
 }
 
-// Pull a clean tooth down through each lamp, then let it skip.
+// Pull a clean tooth down through each lamp, then let it skip. Byte 0 is vertical.
 canvas.rest(25);
 for (const [position, radius] of lamps) {
   for (let x = position - radius; x <= position + radius; x += 3) {
     canvas.lift();
     for (let y = 99; y < height; y++) {
       if (Math.sin(y * .31 + x) > .35) continue;
-      canvas.contact((height - 1 - y) * width + x, Math.PI / 2, .9, .45);
+      canvas.contact((height - 1 - y) * width + x, 0, .9, .45);
     }
   }
 }

@@ -11,6 +11,10 @@ val with_studio : ?node:string -> ?worker:string -> preparation -> (t -> 'a) -> 
 val with_copy : t -> (t -> 'a) -> 'a
 (** A disposable, independent fork at the current instant. *)
 
+(** Sites start at zero at bottom left, running right then up by rows.
+    Light and contact angles are axis bytes b in 0..255. Measure
+    π(b/255 − ½) radians counterclockwise from right. Both endpoints
+    are vertical and 128 is nearly horizontal. *)
 type light = { red : int; green : int; blue : int; angle : int }
 type frame = { time : float; contacts : int }
 val step : t -> dt:float -> light array -> frame
@@ -40,7 +44,7 @@ type receipt = {
 }
 val contact : t -> site:int -> angle:int -> pressure:float -> amount:float ->
   travel:float -> receipt
-(** Manual brush. Raw given and taken, felt delivered and picked, and
+(** Manual brush. Raw [given] and [taken], felt [delivered] and [picked], and
     remaining load are in coats. Travel is in mm. *)
 
 val lift : t -> unit

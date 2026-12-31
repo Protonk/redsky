@@ -21,6 +21,15 @@ const film = new oil.Oil(3, 2, 'B', undefined, 19, 5);
 assert.ok(Math.abs(film.inspect(0).heightMicrons - 5) < 1e-6);
 film.rest(1);
 assert.ok(Math.abs(film.inspect(0).heightMicrons - 5) < 1e-6);
+const untouched = structuredClone(film);
+for (const angle of [-1, 256, .5, NaN, '128']) {
+  assert.throws(() => film.contact(0, angle, .5, 1), RangeError);
+}
+assert.deepEqual(structuredClone(film), untouched);
+assert.equal(observation.exposureAt(.001), observation.exposureAt(.001, 'partial'));
+assert.equal(observation.exposureAt(.001, 'full'), .143 / .001);
+assert.throws(() => observation.exposureAt(.001, 'parital'), RangeError);
+
 const easel = new observation.Easel(2, 2);
 easel.observe({ height: new Float32Array(4), color: new Uint8Array(16).fill(80) });
 assert.equal(easel.face[3], 255);

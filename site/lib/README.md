@@ -2,7 +2,8 @@
 
 A small ES module package exposing Red Sky's shared physical and painting calculations. It has no runtime
 dependencies and does not need a browser or DOM. The entry point groups the source layers as `water`, `air`,
-`light`, `oil`, `observation`, `hand`, `studio`, and `generated`.
+`light`, `oil`, `observation`, `hand`, `studio`, and `generated`. We test the packed library
+and the studio worker with Node 24. The gallery imports the same ES modules directly in the browser.
 
 ```js
 import { light, oil, studio } from '@protonk/redsky';
@@ -12,6 +13,26 @@ const film = new oil.Oil(12, 8, 'B', undefined, 19, 5);
 const workshop = new studio.Studio(12, 8, 'B', undefined, 19, 'overlap', 'looking', 5);
 console.log(sun.angle, film.inspect(0), workshop.account());
 ```
+
+Both examples use 12 × 8 sites in mode `'B'` (unlimited stock). The budget
+only applies to mode `'C'`, where `undefined` selects the default pigment stock.
+The room is at 19 °C and the requested white primer is 5 µm thick.
+The studio gives the `'looking'` hand overlapping brush reach (`'overlap'`).
+The public argument orders are
+
+```js
+new oil.Oil(w, h, mode, budget, temperature, prime)
+new studio.Studio(w, h, mode, budget, temperature, reach, hand, prime)
+studio.makeFilm(w, h, mode, budget, hand, temperature, reach, prime)
+```
+
+Sites run left to right from zero at bottom left, then upward by rows.
+For both optical samples and brush contacts, supply an integer axis byte
+`b` from 0 to 255. The angle is `Math.PI * (b / 255 - 0.5)` radians
+counterclockwise from right. Both endpoints are vertical, 128 is nearly
+horizontal and 191 rises to the right at about 45°. The film’s `picked`
+accumulates raw pickup in coats. The OCaml studio receipt calls raw pickup
+per contact `taken` and felt pickup `picked` (native OCaml `seen`).
 
 ## Assemble a world
 
@@ -51,7 +72,7 @@ const world = createWorld({
 
 prepare(world); // shared prehistory, once
 const firstLook = inspect(world); // detached summary, safe to retain or edit
-advance(world, 30); // 30 solver ticks
+advance(world, 30); // 30 ticks of 1/30 second each
 const trial = fork(world); // independent continuation
 trial.pool.dose(0.001); // an intervention on the trial only
 replay(world, [12, { ticks: 18, rates: { weather: 0.5 } }]);
@@ -86,7 +107,7 @@ The entry modules in this directory export the following implementations. Relati
   reflectance of 0.4.
 - [Oil](oil.js) holds the film, contact calculation and palette. Read `oil.pigments` for the available stock.
 - [Observation](observation.js) includes the exposure meter and sampling card. Pass a geometric mean of incident
-  light and the response mode to `observation.exposureAt`. A card sampled with
+  light and a response of `'partial'` (default) or `'full'` to `observation.exposureAt`. A card sampled with
   `observation.testCard(workshop, { site: 0, pressure: 0.5, where: 'fork', view: 'sighted' })` uses a copy of
   the paint at the first site. Choosing `'live'` removes the sample from the painting.
 - [Hand](hand.js) covers attention, following, brush motion and the paint box.

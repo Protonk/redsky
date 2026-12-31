@@ -6,6 +6,8 @@ In `mark.ppm` the **left** painter asks whether the brush carried any paint away
 
 ## Four spots
 
+Read each panel like a print. The two upper spots are older. The left column gets the gentle pressure and the right column the firmer one. The print puts the studio’s first row at the top, so the black strokes run up to the right. In the studio they run down to the right, along axis byte 64.
+
 At 19 °C, put down two spots of vermilion. Wait 120 seconds, put down another two, then let all four rest for 60 seconds. A spot is one coat on one square millimetre, equal parts pigment and linseed oil. All 25 nL of the oil starts free. Only the ages differ. Changing the oil ratio instead would change how much pigment the brush delivered.
 
 [Mark.lean](Mark.lean) starts the common clock when the younger spots land. Given the same positive binding rate and an older deposit that is still mobile, it identifies the open interval in which **some** common pressure lifts material from the younger spot alone. The lower endpoint is when the older film leaves saturation. It may already be past. The upper endpoint is when the younger film sets at 5% of its binder, or 0.025 coats.

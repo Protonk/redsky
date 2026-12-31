@@ -45,7 +45,8 @@ export function contactGrid(w, h, pitch) {
 
 // Retain one stop of four before tone mapping. Full adaptation is the old
 // laboratory meter. Both operate only on the geometric mean of incident light.
-export function exposureAt(mean, response) {
+export function exposureAt(mean, response = 'partial') {
+  if (response !== 'partial' && response !== 'full') throw RangeError('Expected partial or full response');
   const target = response === 'full' ? .143 : .20 * (mean / .001) ** .25;
   return target / mean;
 }

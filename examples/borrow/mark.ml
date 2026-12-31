@@ -43,12 +43,13 @@ let () =
         let whisper = pair 13 57 light in
         let control = pair 15 59 firm in
         assert control;
-        (* Draw up from the foot, letting the charge run thin. *)
+        (* Move right one column and down one film row per step. Byte 64
+           approximates −45°. The print reflects this stroke upward. *)
         let stroke foot =
           let load = dip s ~volume:4. ~oil_ratio:1. black in
           List.iteri (fun n amount ->
             let site = foot - n * 10 in
-            ignore (contact s ~site ~angle:32 ~pressure:0. ~amount ~travel:1.))
+            ignore (contact s ~site ~angle:64 ~pressure:0. ~amount ~travel:1.))
             [load *. 0.4; 1.2; 0.8; 0.35; 0.05];
           lift s
         in

@@ -1,4 +1,6 @@
-# Choosing pressure
+# The studio and its line protocol
+
+## Choosing pressure
 
 [Press](../../examples/ocaml/Press.ml) tries a clean brush at site 20 on
 a rested vermilion spot. The OCaml caller chooses each pressure from the
@@ -44,8 +46,9 @@ Start `node tools/studio.mjs`. Send one space-separated line per request,
 beginning with `1` and a command. Read one line back before sending the
 next. Replies begin with `ok` followed by numeric fields, or `error`
 followed by a message (OCaml raises `Redsky_studio.Error`). Close stdin
-to finish. Handles live in one process. Numbers are nonnegative and
-finite, sites are zero-based in row-major order, time is in seconds.
+to finish. Handles live in one process. Numbers are finite nonnegative decimals, with an optional exponent.
+Sites run left to right from zero at the bottom left and rows advance
+upward. Time is in seconds.
 An interval that would overflow the studio clock is rejected before the
 brush or film changes.
 Each coat is 50 nL on 1 mm².
@@ -65,7 +68,10 @@ Each coat is 50 nL on 1 mm².
 
 Palette order follows [Oil](../oil.mli), with total oil last for inspection.
 Free oil counts inside that total. Angles encode an unoriented axis in one
-byte. Pressure ranges from 0 to 1, amount offers coats, travel is positive
+byte. For byte b the angle is π(b/255 − ½) radians counterclockwise from
+the rightward horizontal. Both 0 and 255 are vertical, 128 is nearly
+horizontal and 191 rises to the right at about 45°.
+Pressure ranges from 0 to 1. The amount offers coats. Travel is positive
 in mm. Manual contacts bypass hand planning and memory. Lift a remaining
 manual charge before stepping the automatic brushes. The experimenter
 can inspect raw transfers even when both felt values are zero.

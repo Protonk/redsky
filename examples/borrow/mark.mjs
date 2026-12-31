@@ -27,7 +27,7 @@ for (let i = 0; i < 4; i++) {
   const [pressure, taken, picked] = receipts.splice(0, 3);
   let felt;
   film.contact(i, 0, pressure, 0, 1, {
-    contact(_, moved, delivered, back) {
+    contact(_, _moved, _delivered, back) {
       felt = back;
     },
   });
@@ -39,6 +39,7 @@ for (let i = 0; i < 4; i++) {
   film.lift();
 }
 
+// Print studio row zero at the top, reflecting the gallery's bottom-left origin.
 // Enlarge each studio site to a square of 16 × 16 pixels.
 assert.equal(numbers.length, 2 * 77 * 3);
 const left = numbers.splice(0, 77 * 3);

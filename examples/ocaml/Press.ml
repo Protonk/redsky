@@ -19,7 +19,7 @@ let () =
     in
     let show p =
       let r = test p in
-      Printf.printf "%.17g raw=%.17g felt=%.17g moved=%b\n" p r.taken r.picked r.moved;
+      Printf.printf "%.17g raw=%.17g coats felt=%.17g coats moved=%b\n" p r.taken r.picked r.moved;
       r
     in
     let p = choose 40 0. 1. in
