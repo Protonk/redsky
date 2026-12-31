@@ -225,6 +225,7 @@ byId('run').onclick = async () => {
     byId('play').disabled = byId('step').disabled = false;
     display();
     say('New sitting. Press Play to continue.');
+    byId('play').focus();
   } catch (e) {
     if (live) stop();
     transport(false);
@@ -245,7 +246,10 @@ byId('step').onclick = () => {
   say('');
   step();
 };
-byId('stop').onclick = stop;
+byId('stop').onclick = () => {
+  stop();
+  byId('run').focus();
+};
 byId('readings').ontoggle = () => {
   if (byId('readings').open) display();
 };
@@ -255,7 +259,16 @@ function switchView(value) {
   display();
 }
 for (const [i, b] of document.querySelectorAll('.frame').entries()) {
-  b.onclick = () => switchView(view === 'both' ? (i ? 'second' : 'first') : (i ? 'first' : 'second'));
+  b.onclick = () => {
+    // Hiding the first plate in a column removes a whole picture above the tap.
+    const top = b.getBoundingClientRect().top;
+    switchView(view === 'both' ? (i ? 'second' : 'first') : (i ? 'first' : 'second'));
+    const selected = figures.find((f) => !f.hidden).querySelector('.frame');
+    selected.focus({ preventScroll: true });
+    const box = selected.getBoundingClientRect();
+    const keep = Math.max(0, Math.min(top, innerHeight - box.height));
+    scrollBy(0, box.top - keep);
+  };
 }
 for (const b of byId('view').children) b.onclick = () => switchView(b.value);
 for (const b of byId('mode').children) {

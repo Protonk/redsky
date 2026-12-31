@@ -12,6 +12,8 @@ button:disabled,select:disabled{opacity:.55}
 #plates.single{display:block;max-width:min(880px,max(600px,90svh));margin:auto}
 figure{margin:0;min-width:0}
 .frame{border:0;padding:0;display:block;width:100%;background:#e4ddcf;cursor:zoom-in}
+#plates,.frame{touch-action:manipulation}
+.frame canvas{pointer-events:none}
 .single .frame{cursor:pointer}
 figcaption{text-align:center;color:var(--ink);font:17px Georgia,serif}
 .notes{max-width:740px;margin:1.4rem auto}
