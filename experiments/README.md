@@ -42,6 +42,10 @@ Run `node experiments/soundings/precision.mjs` with Python 3.9 or newer installe
 
 ## Paper
 
+### What if I change one move?
+
+Start with [the loose instruction sheet](../docs/workshop/instructions.md) for exact amounts, slips, unequal wells, prefixes and the two calculation checks. Then try the [mixing workshop](https://protonk.github.io/redsky/studies/mixing.html).
+
 ### Can a missed contact matter later?
 
 Run `node experiments/paper/read.mjs`. Find [three misses and two abandoned quotes](../docs/remember.md#where-to-find-a-reading) and follow the first change in colour. [Read the saved records](paper/read.mjs) or [replay new ones](paper/replay.mjs). The measurements follow [the clock](paper/windows.mjs), [the brush](paper/remember.mjs) and [one offer](paper/service.mjs).

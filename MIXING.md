@@ -4,7 +4,122 @@
 
 Working paper · 31 December 2026
 
-[Red Sky](README.md) · [Plan of the paper](MIXING-PLAN.md) · [Deal the paintings](https://protonk.github.io/redsky/studies/eighth.html) · [Check the exchange](docs/eighth.md#repeat-the-sitting) · [Brush readings](docs/remember.md#check-the-deal-from-the-archived-readings)
+[Red Sky](README.md) · [Original experimental plan](MIXING-PLAN.md) · [New workshop plan](MIXING-WORKSHOP-PLAN.md) · [Deal the paintings](https://protonk.github.io/redsky/studies/eighth.html) · [Check the exchange](docs/eighth.md#repeat-the-sitting) · [Brush readings](docs/remember.md#check-the-deal-from-the-archived-readings)
+
+[The editable sheet](https://protonk.github.io/redsky/studies/mixing.html#sheet) · [The deals](https://protonk.github.io/redsky/studies/mixing.html#deals) · [The words](https://protonk.github.io/redsky/studies/mixing.html#words) · [Crossing](docs/workshop/crossing.md) · [Instructions](docs/workshop/instructions.md) · [Sittings](docs/workshop/sittings.md)
+
+We’re writing from both ends. We drafted I and VI together to follow the same blue from the first well to the last card. Papers II through V are still to come.
+
+## I · Leave half behind
+
+Draw twenty-four wells in a circle. Number them from zero. Take [the opening walk in *Landfall*](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/book/introduction.md). Eve starts at four. Two steps of fourteen carry her once past zero and bring her to eight.
+
+**Eve leaves half the paint behind.**
+
+Give each well one measure. Four holds blue paint, the rest clear medium. At each step send half of every well the stated distance ahead, all at once. Stir each well thoroughly. We can measure the blue exactly and the volumes add.
+
+Cut a blue square into quarters. Put all four pieces at four. Give each a word from the top of the table. Read left to right, one digit per step. A 0 stays and a 1 goes. Try the two fourteens before looking down. How much blue reaches eight?
+
+| Eve’s steps | 00 | 10 | 01 | 11 |
+| --- | ---: | ---: | ---: | ---: |
+| 14 then 14 | 4 | 18 | 18 | 8 |
+| 13 then 15 | 4 | 17 | 19 | 8 |
+| 15 then 13 | 4 | 19 | 17 | 8 |
+
+Only 11 makes the walk. Half the blue stops at eighteen. Try covering seventeen through nineteen with one strip. It collects half the blue in every row. Narrow it to eighteen alone and try again.
+
+### Colour the histories
+
+Dido finds a speck of the original blue at eighteen. Did it move on the first step? Colour 10 and 11 red for yes, 00 and 01 black for no. At eighteen she has both colours. She knows the speck moved exactly once. Which time?
+
+An address answers a question whenever all the words ending there agree in colour. Try 13 then 15. Dido can now read the first move of each speck from its address. Give Eve a third step of two. Keep the same question and look at nineteen. The red 101 and the black 010 have come to rest together.
+
+### Keep the slip
+
+Go back to two steps. Have someone choose the order of thirteen and fifteen in secret. Even if you inspect **every well** at the end, can you tell which came first?
+
+Each well still holds one measure. Four, seventeen, nineteen and eight each hold a quarter measure of blue. Reversing the steps trades the words 10 and 01 in the last two rows. You can see the words in the book. Eve has stirred the paint.
+
+Let Dido read the fraction of blue in seventeen between moves without taking any paint. She writes $1/2$ if thirteen went first and $0$ if fifteen went first. Give her slip to the hand.
+
+After both moves draw three quarters of a measure from seventeen onto a clean brush. Either way it carries $3/4$ of the quarter of blue there, or $3/16$ of the original blue. In one sitting that blue travelled on the first step. In the other it travelled on the second.
+
+Fill the last quarter from fresh blue and clear medium in the proportion on the slip. If the slip goes missing, use the final proportion at seventeen. Try losing the zero. How much extra blue will you buy?
+
+| What reached the hand | Original blue from well 4 | Fresh blue ordered | Blue in the full measure |
+| --- | ---: | ---: | ---: |
+| A reading of $1/2$ | 3/16 | 2/16 | 5/16 |
+| A recorded zero | 3/16 | 0 | 3/16 |
+| No slip, either order | 3/16 | 1/16 | 4/16 |
+
+A zero orders a quarter measure of clear medium. Lose it and the hand buys a sixteenth of blue as well as three sixteenths of clear. The blue in four has found two ways to reach the brush. Some went through seventeen into the draw. News of how much was in seventeen travelled by slip to the hand and settled the purchase.
+
+Fold a scrap in two. Have Dido write her reading on either side of the crease, once on each half. Tear along the crease. Dido keeps her copy. Lose the other on the way to the hand.
+
+Under each name write both orders. Dido may consult her copy. The hand may see only the final wells. Each crosses out every order they can rule out. Now let the hand peek over Dido’s shoulder. Who gets to cross out another line?
+
+### Try the exchange
+
+Can the paint itself remember the order? Forbid Dido the halfway look. Arrange in advance to exchange the entire contents of seventeen and nineteen between moves. Read seventeen just once, at the end. Try both orders on [the sheet](https://protonk.github.io/redsky/studies/mixing.html#sheet) and trace the slip in the ordinary walk through [the words](https://protonk.github.io/redsky/studies/mixing.html#words).
+
+| Steps with exchange | Where the four quarters finish | Blue fraction at 17 | Original blue in the three-quarter draw |
+| --- | --- | ---: | ---: |
+| 13 then 15 | 4, 19, 19, 10 | 0 | 0 |
+| 15 then 13 | 4, 17, 17, 6 | 1/2 | 3/8 |
+
+Check the second row two ways. Send the amounts forward. After fifteen and the exchange, four and seventeen each have half a measure of blue. Seventeen keeps half of its own blue and receives half of four’s. Or follow the paths. The words 10 and 01 end at seventeen. Add their quarters. The sum alone loses the distinction. In the book you can still point to the quarter that passed through nineteen. Which word is it?
+
+### A recipe has a size
+
+Mix two measures of blue with three of white. Double the batch. Both are $2/5$ blue. Which will cover a board that takes seven measures?
+
+Shrink the circle to three wells. Give zero half a measure of blue, one a measure and a half of clear medium and two one measure of clear. Move one place. Well one keeps $3/4$ of clear and receives $1/4$ of blue. Well zero keeps the same amount of blue. Before you average the two starting colours at zero and two, see how much clear arrives at zero.
+
+| After one step | Total volume | Original blue | Blue fraction |
+| --- | ---: | ---: | ---: |
+| Well 1 | 1 | 1/4 | 1/4 |
+| Well 0 | 3/4 | 1/4 | 1/3 |
+
+Wipe a third of well one into the rag. The rag takes $1/3$ measure including $1/12$ of blue. Well one keeps $2/3$ measure including $1/6$ of blue. Add the volumes in the three wells and the rag to recover three measures. Count just the blue to recover half a measure.
+
+Now draw $5/8$ of a measure from well one onto an empty brush that holds one measure. How much blue have you taken? How much paint can you still buy?
+
+The draw carries $5/32$ of blue. The whole $5/8$ takes up room on the brush, leaving $3/8$ to buy. Keep a column for volume beside the one for blue.
+
+## VI · Leave one card face down
+
+Return to the two orders of thirteen and fifteen. Leave out the exchange and draw three quarters from seventeen as before. Give each studio fresh supplies, a clean card and a brush that can either empty its whole charge onto the card or keep it. Make the first three choices below. A takes the left instruction and B the right.
+
+| Letter | A | B |
+| --- | --- | --- |
+| First | 13 then 15 | 15 then 13 |
+| Second | Keep the slip | Discard it and use the final well |
+| Third | Empty the brush onto the card | Keep the charge on the brush |
+
+Leave AAA face down. Work out the other seven cards. For instance BAA delivers a zero and empties the brush. All its blue comes from four.
+
+Suppose we could reckon the blue on a card by adding up contributions each depending on at most two letters. Sort the cards into two packets by the number of Bs. Put AAA with the evens. For any contribution that ignores the last letter, flip that letter. Its twin in the other packet owes exactly as much. Try the [same trick](formal/Packets.lean) with either other letter.
+
+So the packets should balance. Add BAA, ABA, AAB and BBB. Subtract BBA, BAB and ABB. What should be under your thumb?
+
+| Studio | Total blue on card | Old blue from well 4 | Fresh blue |
+| --- | ---: | ---: | ---: |
+| AAA | 5/16 | 3/16 | 2/16 |
+| AAB | 0 | 0 | 0 |
+| ABA | 1/4 | 3/16 | 1/16 |
+| ABB | 0 | 0 | 0 |
+| BAA | 3/16 | 3/16 | 0 |
+| BAB | 0 | 0 | 0 |
+| BBA | 1/4 | 3/16 | 1/16 |
+| BBB | 0 | 0 | 0 |
+
+ABA and BBA cancel. BAA alone supplies the prediction of $3/16$. Lift your thumb. AAA has $5/16$. The even packet has an extra $1/8$ between four cards, a difference of $1/32$ in the means.
+
+Count only blue descended from four and the packets balance exactly. The entire difference came from fresh stock. In AAA the history of the blue in four reached the card twice, once in the paint and once in the instructions for buying paint.
+
+Try a fourth letter in [the deals](https://protonk.github.io/redsky/studies/mixing.html#deals). A has Dido read seventeen halfway through, B nineteen. Always draw from seventeen. Reading nineteen reverses the slips, turning the eight-card excess of $+1/8$ into $-1/8$. The fourth B also reverses the packets. Now every three-letter studio appears once in each packet and the gap is $1/4$ divided among eight cards, again $1/32$. Read four for both choices as a check. Both slips say $1/2$ and the gap vanishes.
+
+Put down the blue. At [the foot of the rock](docs/eighth.md) we’ll try to predict one square millimetre of a painting. Deal the canvas, the kit and the hand. Leave AAA face down.
 
 ## The eighth studio
 
