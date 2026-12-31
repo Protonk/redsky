@@ -4,6 +4,12 @@
 
 These notes keep the paintings, observations and conditions of each visit together. The instruments continue to change.
 
+## When does the brush forget?
+
+[The paper](../MIXING.md) · [Three pairs of plates and the experiment](remember.md) · [A common factor](../formal/Offers.lean)
+
+A brush fails to move paint twice on one look and once on another. When can the current in the pool influence its next mixture?
+
 ## The unseen ridge
 
 [Study X](https://protonk.github.io/redsky/studies/ridge.html) · [What reached the seat](ridge.md) · [Recorded measurements](../site/studies/records/ridge/readings.json)

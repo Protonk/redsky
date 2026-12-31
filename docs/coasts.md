@@ -109,6 +109,8 @@ JS
 
 The first two residuals were below $3\times10^{-20}$ m on Node 24.22.1, macOS arm64. The proof uses reals. It gives no minimum gap for rounded observations. For example, late windows lose the fifth contribution as $e^{-25s}$, and three closely spaced readings can be nearly redundant. [The receiver trials](precision.md) study finite precision separately.
 
+[Repeat this on the painter’s clock](../MIXING.md#a-difficulty-at-zero). One look takes four steps. A second release cancels over two whole looks. Its very small numerical remainder has a measurable effect on a brush.
+
 ## Two different tests
 
 [Direction](../experiments/direction.mjs) reconstructs both amplitudes independently from the layer integrals at each wet face. It checks the signed mean from the losses of those amplitudes. An endpoint can disagree with the mean. Counting every turn gives a second, larger number. We counted opposite launch and end signs with both speeds above $10^{-10}$ m/s and checked both legs and their signed difference for each such coast. The last column is the largest loss to cancellation $2\min(\text{forward},\text{backward})$ on one of those steps.

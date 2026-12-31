@@ -85,6 +85,8 @@ Try `(weighted-by sweep)` with the same face. It adds the forward and backward l
 
 Try `(weighted-by count)` in place of `(weighted-by flow)` and omit the `{ face }` argument. Leaving the memory in place across looks matters here. A common factor cancels out of a mean taken over a single look.
 
+In [the sixteen-second experiment](remember.md), each brush remembered only misses. Try `(when miss)` after `(at contact)` and compare `(forget on-load)` with `(forget on-transfer)`. Every service we observed under the first rule drew its remembered colours from at most one look. With the second rule, a brush can use several looks and then erase them by lifting paint elsewhere.
+
 `equip` accepts [painter declarations](compare.md) before the first advance. It keeps the canvas, loads, clocks and the hand’s optical history, and starts fresh instrument memories. Use the continuing B studio with the following hand, exposure strokes and the existing reach, room and ground. A rejected program leaves the copy unchanged. Only a sounding can supply a wet face. Recorded light alone cannot run a flow instrument.
 
 ## What did the painter have to work with?

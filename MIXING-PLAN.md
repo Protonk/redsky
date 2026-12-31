@@ -4,6 +4,16 @@
 
 Plan for a paper in Red Sky · 30 December 2026
 
+## Draft in hand
+
+[When does the brush forget?](MIXING.md) is the first section written. It brings the water and the hand together on the clock of a single service. [Deal four requests](MIXING.md#deal-the-four-requests) and we have a two-choice instance of the eight-studio argument. [The replay](docs/remember.md) holds the actions fixed before allowing the measurements to influence later work. The eighth studio below remains the proposed opening of the full paper.
+
+The pin review is complete at [A pulso f1e2d3f](formal/a-pulso.rev). Two signed readings can miss a moving surface. A brush can also receive two very different positive measurements and have exactly the same use for either. At the gallery's current reset, every consultation we saw concerned one look. The missing distinction in the second case is a ratio across looks. [Offers.lean](formal/Offers.lean) gives the exact criterion for two.
+
+Before changing the common hand, ask what ends a miss. At transfer a brush can forget a failed application on a different part of the support by lifting paint. Clearing sooner within a stroke and keeping a colour across services each have consequences. Retain both controls. Keep the extra water gauge in Soundings. Any gallery proposal should work from light, time and the painter's own history at every seat. Require a gain we can identify beyond the mere divergence of two films.
+
+## Proposed opening
+
 Two painters have spent a minute at [The Ledge Below](https://protonk.github.io/redsky/the-ledge/). One saw the sea move. For the other we held the sea and wash still. Now give both the same morning.
 
 **What can happen in the first fifteenth of a second they spend together?**
@@ -72,10 +82,10 @@ Count the Bs as $m$. The sign $xyz=e^{i\pi m}$ changes each time one origin chan
 
 Unequal means distinguish two distributions. Equal means can hide different distributions. When we have the films, also check whether the two packets can still be paired picture for picture. Keep that question separate from whether a visitor could tell us which packet supplied a single picture.
 
-## The next sitting · Change one impression
+## The next exchange · Change one impression
 
 1. **Check the reader.** Give it synthetic films containing only single and pair effects, then add a known $xyz$ term. Test all eight omissions, reversing the labels and changing the window. Compute the missing vector directly from the seven before opening the eighth. Hold out AAA at the test date. The opening axis can be made from ABB and BAA at the join. Use signed floating point predictions throughout, including values outside the paint gamut.
-2. **Rebuild the exchange with the present hand.** Use the [recorder](experiments/reunion-record.cjs), [tape](experiments/reunion-tape.mjs) and [exchange](experiments/exchange.mjs). Start with five preparatory looks and two 900-look pasts. Keep every clock, the meter and the gallery's [painter declaration](site/instrument.js) common except for holding sea and wash in B. Instrument 10 puts memory of unsuccessful contacts with the hand. Keep the historical result alongside this new run.
+2. **Rebuild the exchange with the present hand.** Use the [recorder](experiments/reunion-record.cjs), [tape](experiments/reunion-tape.mjs) and [exchange](experiments/exchange.mjs). Start with five preparatory looks and two 900-look pasts. Keep every clock, the meter and the gallery's [painter declaration](site/instrument.js) common except for holding sea and wash in B. Keep the memory of unsuccessful contacts with the hand and record the clearing rule alongside the instrument version. Keep the historical result alongside this new run.
 3. **Make two copies of each of the eight studios at the join.** Give the first set the ordinary world's next impression. Give the second set the next impression from B with its sea clock released. From the second look onward both sets receive the very same ordinary tape. Archive both candidate first impressions and their difference. If the alternatives coincide, record a null intervention.
 4. **Deal the first look too.** Append A or B for the source of that impression. Sort the sixteen continuations by the parity of all four letters. Each packet now contains every complete studio once, four copies of each first look and the same future. Every choice of three letters has the same distribution in both packets. Only the assignment of light to studios differs.
 
@@ -134,7 +144,7 @@ For this question take the mixing time to be the infimum of times $t$ for which 
 ### Three short arguments to develop
 
 - **Oil.** Start with [the exact pressure window](formal/Return.lean). For initially saturated specimens let $(l,r)$ be the interval in which one press can lift paint from just one specimen. If we can spend up to $b$ seconds waiting before a single press, the opportunity exists at time $t$ precisely when $t+b>l$ and $t<r$. Test the strict endpoints and a discrete contact clock. Each destructive pressure test gets a fresh pair.
-- **Water.** In [Study II](site/studies/column.js) the extra mode contributes a factor proportional to $e^{-9\tau}-e^{-25\tau}$ in the mean. It peaks at $\log(25/9)/16$ in dimensionless time. Derive the two crossings for a positive threshold below the peak and ask whether a permitted reading falls between them. Keep the [isolated face theorem](formal/Face.lean) separate from the evolving basin. The gallery never injects the fifth mode. Revisit the upstream mixing results in a separate pin review.
+- **Water.** In [Study II](site/studies/column.js) the extra mode contributes a factor proportional to $e^{-9\tau}-e^{-25\tau}$ in the mean. It peaks at $\log(25/9)/16$ in dimensionless time. Derive the two crossings for a positive threshold below the peak and ask whether a permitted reading falls between them. Keep the [isolated face theorem](formal/Face.lean) separate from the evolving basin. The gallery never injects the fifth mode. Compare this depth mean with the [signed surface windows](formal/Windows.lean) used in the draft. Specify the gauge resolution before passing a reading into a normalized memory.
 - **Light.** In [Sluggish light](docs/sluggish.md) change the angular aperture and ask when half the recorded return from each path has arrived. Keep the entrance plane, losses and observation horizon explicit. Use the section's artificial travel clock only here. In [The unseen ridge](docs/ridge.md) the useful scale of a measurement changes which part of the same weather is easiest to detect.
 
 Prove the cancellation once for a finite set of binary choices. Flipping any omitted choice pairs the two packets without changing a reading that ignores that choice. Use it for two, three and four choices. Prove the sharp scalar bound and the waiting argument in small Lean modules independent of the renderer. Check the integer sums in JavaScript against the archive.

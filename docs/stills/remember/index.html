@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When does the brush forget? · Red Sky</title>
+<style>
+  :root { color-scheme: light; background: #f4f0e6; color: #27353c; font: 17px/1.45 Georgia, serif }
+  body { margin: 0 auto; padding: 4vh 1rem 1rem; max-width: 40rem }
+  main { max-width: 640px; margin: auto }
+  h1 { font-size: 1.5rem; font-weight: normal; margin: 0 }
+  p { margin: .45rem 0 1.1rem }
+  fieldset { display: flex; flex-wrap: wrap; gap: .2rem 1.3rem; border: 0; padding: 0; margin: 0 }
+  label { cursor: pointer; padding: .45rem 0; color: #49585c }
+  input { accent-color: #883b27; margin: 0 .35em 0 0 }
+  label:has(:checked) { color: #883b27; text-decoration: underline; text-underline-offset: .28em }
+  figure { margin: .3rem 0; display: none }
+  img { display: none; height: auto; width: 100% }
+  main:has(#fir:checked) .fir, main:has(#island:checked) .island, main:has(#ledge:checked) .ledge,
+  main:has(#service:checked) .service, main:has(#transfer:checked) .transfer,
+  main:has(#light:checked) .light { display: block }
+  aside { border-top: 1px solid #c5c0b3; margin-top: .8em; padding-top: .6em; font-size: .9em }
+  @media (max-width: 32rem) {
+    fieldset { gap: 0 .65rem; font-size: .87rem }
+    label { padding: .7rem 0 }
+  }
+</style>
+<main>
+  <h1>When does the brush forget?</h1>
+  <p>Sixteen seconds of the same morning, held at the last look.</p>
+  <fieldset aria-label="Seat">
+    <label><input name="seat" type="radio" id="fir">Firline</label>
+    <label><input name="seat" type="radio" id="island">Monkey’s birthday</label>
+    <label><input name="seat" type="radio" id="ledge" checked>The Ledge Below</label>
+  </fieldset>
+  <figure class="fir" aria-label="Firline">
+    <img class="service" alt="Firline, gallery hand" src="firline/gallery.png" width="640" height="420">
+    <img class="transfer" alt="Firline, transfer rule" src="firline/until-transfer.png" width="640" height="420">
+    <img class="light" alt="Firline in light" src="firline/ordinary-light.png" width="640" height="420">
+  </figure>
+  <figure class="island" aria-label="Monkey’s birthday">
+    <img class="service" alt="Monkey’s birthday, gallery hand" src="monkeys-birthday/gallery.png" width="640" height="420">
+    <img class="transfer" alt="Monkey’s birthday, transfer rule" src="monkeys-birthday/until-transfer.png" width="640" height="420">
+    <img class="light" alt="Monkey’s birthday in light" src="monkeys-birthday/ordinary-light.png" width="640" height="420">
+  </figure>
+  <figure class="ledge" aria-label="The Ledge Below">
+    <img class="service" alt="The Ledge Below, gallery hand" src="the-ledge/gallery.png" width="640" height="420">
+    <img class="transfer" alt="The Ledge Below, transfer rule" src="the-ledge/until-transfer.png" width="640" height="420">
+    <img class="light" alt="The Ledge Below in light" src="the-ledge/ordinary-light.png" width="640" height="420">
+  </figure>
+  <fieldset aria-label="Reading">
+    <label><input name="view" type="radio" id="service" checked>Service</label>
+    <label><input name="view" type="radio" id="transfer">Transfer</label>
+    <label><input name="view" type="radio" id="light">Light</label>
+  </fieldset>
+  <aside>
+    <p>Each brush remembers the colours it tried to apply when it moved too little paint to register.
+    Both hands weight those colours by the distance the brush travelled.</p>
+    <p><b>Service</b> clears the memory when the brush accepts its next service, as in the gallery.
+    <b>Transfer</b> clears it the next time that brush delivers or picks up a measurable amount.
+    <b>Light</b> shows the common unpainted view.</p>
+  </aside>
+</main>
+</html>
