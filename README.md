@@ -8,6 +8,8 @@
 
 ## Paintings
 
+The [code is MIT licensed](LICENSE). [Credits and terms for the paintings](ARTWORK.md) travel with each view.
+
 [See all three paintings together](https://protonk.github.io/redsky/paintings/). Each painting has a page about its source and model, with a link to the full view.
 
 [Firline](https://protonk.github.io/redsky/paintings/firline/) opens three degrees before sunrise. The observer sits 1.15 metres above a small tide pool. At the latitude of this study it takes about eighteen minutes for the sun to come up.

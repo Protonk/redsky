@@ -4,3 +4,9 @@ node_modules/
 __pycache__/
 redsky.png
 /dist/
+/.lake/
+_build/
+*.cmi
+*.cmo
+*.cmx
+*.o
