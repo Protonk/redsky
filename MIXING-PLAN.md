@@ -107,7 +107,7 @@ Then exploit the identity $R_n=\sum_{j=1}^{n}(R_j-R_{j-1})$. Record the incremen
 
 ### Fix the readings before running
 
-Use 640 × 420 views and the 384 × 252 contact grid. The following 50 × 30 rectangles start at the indicated top-left display pixel. They extend the [earlier passages](experiments/passages.cjs). They belong exclusively to the observer.
+Use 640 × 420 views and the 384 × 252 contact grid for continuity with the [brush recordings](docs/remember.md#where-to-find-a-reading). This fixes the supply of labour at 1,536 brushes. A repeat in the [gallery frame](docs/common.md#which-canvas) with 1,440 brushes would also change what the painter sees. Give it its own controls and measurements. The following 50 × 30 rectangles start at the indicated top-left display pixel. They extend the [earlier passages](experiments/passages.cjs). They belong exclusively to the observer.
 
 | Seat | First passage | Second passage | Comparison |
 | --- | --- | --- | --- |

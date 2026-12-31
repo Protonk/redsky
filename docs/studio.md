@@ -177,6 +177,8 @@ Following [Idiomatic.js](https://github.com/rwaldron/idiomatic.js), use two spac
 
 [Common instrument checks](common.md#checks) cover the fields, the recorded histories and fifteen optical buffers.
 
+For a fresh checkout, start with `node experiments/paper/read.mjs` to check the [paper's arithmetic](remember.md#check-the-deal-from-the-archived-readings) without installing any packages. The [full replay](remember.md#repeat-the-sitting) also uses WebKit. A source download contains the readings. Use a Git clone with history to check the catalogue plates against their original revision.
+
 Run from the repository root with Node 24. Deno also runs the first two files. The browser test needs Playwright only for the developer. It intercepts requests at a private origin and serves this checkout in memory.
 
 ```sh
@@ -237,6 +239,8 @@ sh formal/check.sh ../redsky-pulso
 ```
 
 [The check](../formal/check.sh) uses A pulso’s own Lean toolchain and Lake manifest. It builds Freeboard and the proof dependencies, compiles A pulso’s expression printer and [our exporter](../formal/EmitCoast.lean), then compares three freshly generated browser modules and the license byte for byte. It checks the local Lean files with warnings as errors. No published Freeboard JavaScript is needed. The check leaves tracked files alone.
+
+The first build needs the upstream dependencies. To use precompiled Mathlib files, run `lake exe cache get` from the pinned A pulso checkout before the check. Use a clean Red Sky checkout too when testing a release. The check also sees any local drafts under `formal/*.lean`.
 
 To regenerate the modules in `site/vendor/`, run `sh formal/check.sh ../redsky-pulso --emit`. This only builds the export dependencies and writes the three modules. Inspect the diff and run the full check afterwards. [What changed in the water](coasts.md) includes the independent numerical checks.
 

@@ -30,139 +30,14 @@ The sample favours early brushes, overrepresents changes of affordability and re
 
 ## Count from the saved trials
 
-Run from the repository root. Each triple gives wins, losses and ties.
-
-```sh
-node <<'JS'
-const rooms = ['firline', 'monkeys-birthday', 'the-ledge'].map(id =>
-  require('./docs/stills/remember/' + id + '/trials.json'));
-const rows = rooms.flatMap(r => [...r.gallery, ...r.plain]);
-function scores(records, cut, channel) {
-  const counts = [0, 0, 0];
-  for (const r of records) {
-    const gap = r[cut][channel];
-    counts[gap < -1e-12 ? 0 : gap > 1e-12 ? 1 : 2]++;
-  }
-  return counts;
-}
-for (const cut of [1, 5, 15]) {
-  console.log(cut, [0, 1, 2, 3].map(j => scores(rows, cut, j)));
-}
-for (const g of ['share', 'plain', 'neither', 'both', 'recipe']) {
-  console.log(g, scores(rows.filter(r => r.group === g), 15, 0));
-}
-JS
-```
+From the root, run `node experiments/paper/read.mjs` with Node 24. The [reader](../../experiments/paper/read.mjs) checks both tables against `trials.json` at all three seats, then reports the whole-film outcomes for each selection group on the fifteenth look. Each triple gives wins, losses and ties. It needs only the checkout.
 
 ## Repeat the interventions
 
-This check uses the original [recordings](../remember.md#repeat-the-sitting) and exact recorded sample. Run it from the checkout containing these trial files in the same shell after recording. It checks the inputs before replay, so another capture with different light will stop there. The archived counts above need no tapes.
+The [recording instructions](../remember.md#repeat-the-sitting) include this step. If the recordings are still in `$d`, run just
 
 ```sh
-node --input-type=module - "$d/firline" "$d/monkeys-birthday" "$d/the-ledge" <<'JS'
-import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { tape, balance } from './experiments/reunion-tape.mjs';
-import { makeFilm } from './site/studio.js';
-import { paintStep } from './site/simulation.js';
-import { fork } from './site/fork.js';
-import { present } from './site/instrument.js';
-import { compilePainter } from './site/compare/program.js';
-import { Instruments } from './site/tools.js';
-
-const silent = compilePainter(`(instrument heard (at contact) (when miss)
-  (remember aim (weighted-by distance)) (offer none) (forget on-load))
-  (painter mute plain (tools heard))`);
-
-function change(f, row, live) {
-  const { tools: t, mind: m } = f, { plan, load } = t, { service } = m;
-  const share = new Instruments(f, present);
-  share.slots[0].memory = t.slots[0].memory;
-  let armed = false;
-  m.service = function(h, b, i) {
-    if (t.frame === row.look && h.number === row.brush && i === row.site) {
-      assert.ok(m.score[i] && t.slots[0].memory[4 * h.number + 3]);
-      armed = true;
-    }
-    return service.call(this, h, b, i);
-  };
-  t.plan = function(h, ...aim) {
-    if (!armed || h.number !== row.brush) return plan.call(this, h, ...aim);
-    return live ? aim : share.plan(h, ...aim);
-  };
-  t.load = function(h) {
-    if (armed && h.number === row.brush) {
-      assert.equal(t.frame, row.accepted);
-      delete t.plan;
-      delete t.load;
-      delete m.service;
-    }
-    load.call(this, h);
-  };
-}
-
-const decode = Array.from({ length: 256 }, (_, i) => (i / 255) ** 2.1);
-function cost(a, b, site) {
-  assert.deepEqual(a.mind.aim, b.mind.aim);
-  const { w, h } = a, A = a.surface.linear, B = b.surface.linear;
-  const aim = (i, c) => decode[a.mind.aim[4 * i + c]];
-  let all = 0;
-  for (let j = 0; j < A.length; j++) {
-    if (A[j] === B[j]) continue;
-    all += (A[j] - B[j]) * (A[j] + B[j] - 2 * aim(Math.floor(j / 3), j % 3));
-  }
-  function patch(lo, hi) {
-    let value = 0;
-    for (let c = 0; c < 3; c++) {
-      let x = 0, y = 0, n = 0;
-      for (let r = lo; r <= hi; r++) for (let s = lo; s <= hi; s++) {
-        const u = site % w + r, v = Math.floor(site / w) + s;
-        if (u < 0 || u >= w || v < 0 || v >= h) continue;
-        const i = u + w * v;
-        x += A[3 * i + c] - aim(i, c);
-        y += B[3 * i + c] - aim(i, c);
-        n++;
-      }
-      value += (x * x - y * y) / (n * n);
-    }
-    return value;
-  }
-  return [all, patch(0, 0), patch(-1, 1), patch(-3, 4)];
-}
-
-for (const dir of process.argv.slice(2)) {
-  const { info, play } = tape(dir), { grid, mark: { settings: s } } = info;
-  const read = name => JSON.parse(readFileSync('docs/stills/remember/' + s.profile + '/' + name + '.json'));
-  assert.deepEqual(info, read('remember').info);
-  const start = makeFilm(...grid, s.mode, s.budget, s.hand, s.studioTemperature, s.reach, s.prime);
-  play('prep', (v, k) => start.apply(v, paintStep, k - 1));
-  for (const [history, rows] of Object.entries(read('trials'))) {
-    const live = history === 'gallery', f = fork(start);
-    f.equip(live ? present : silent);
-    let trials = [];
-    play('ordinary', (v, k) => {
-      for (const row of rows.filter(r => r.look === k)) {
-        const other = fork(f);
-        change(other, row, live);
-        trials.push({ row, other });
-      }
-      f.apply(v, paintStep);
-      for (const { row, other } of trials) {
-        other.apply(v, paintStep);
-        const dt = k - row.look;
-        if (![1, 5, 15].includes(dt)) continue;
-        const result = live ? cost(f, other, row.site) : cost(other, f, row.site);
-        result.forEach((v, i) => assert.ok(Math.abs(v - row[dt][i]) < 1e-12));
-        if (dt === 15) {
-          assert.ok(!Object.hasOwn(other.tools, 'load'));
-          balance(other);
-        }
-      }
-      trials = trials.filter(({ row }) => k < row.look + 15);
-    });
-    assert.equal(trials.length, 0);
-    console.log(s.profile, history, rows.length, 'replayed');
-  }
-}
-JS
+node experiments/paper/replay.mjs "$d/firline" "$d/monkeys-birthday" "$d/the-ledge"
 ```
+
+The [replay](../../experiments/paper/replay.mjs) uses the saved sample. It checks the recording against the original inputs, forks the room at each selected look, and checks the time of payment, equality of aims, all four differences at all three dates (absolute tolerance $10^{-12}$) and the material balance. It does not select a fresh sample or measure how often the five groups occur. A changed light history is a different experiment.

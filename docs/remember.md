@@ -96,42 +96,34 @@ The second count is an **upper bound** on opportunities. At the beginning of thi
 
 ## Check the deal from the archived readings
 
-Run at the repository root with Node. This uses the three missed colours in the paper and the unrounded water readings. It also checks the single-look result at every seat. The contact trace below lets you check the colour inputs independently.
+From the repository root, run
 
 ```sh
-node <<'JS'
-const assert = require('node:assert/strict');
-const rooms = ['firline', 'monkeys-birthday', 'the-ledge'].map(id =>
-  require('./docs/stills/remember/' + id + '/remember.json'));
-for (const room of rooms) {
-  const [service] = room.listening.results;
-  assert.equal(service.mixed, 0);
-  assert.ok(room.looks.every(r => r.flow > 0));
-  for (const c of room.comparisons) {
-    if (c.left.startsWith('on-load-') && c.right.startsWith('on-load-')) {
-      assert.deepEqual(c.first, {});
-    }
-  }
-}
-const ledge = rooms[2];
-const [early, late] = ledge.looks.slice(62, 64);
-function red(weight) {
-  const a = 2 * early[weight], b = late[weight];
-  return (3 * 164 + (170 * a + 51 * b) / (a + b)) / 4;
-}
-const service = (3 * 164 + 51) / 4;
-const delta = red('sweep') - red('flow');
-assert.deepEqual(ledge.listening.results[1].at, [66, 618, 63, 64]);
-assert.ok(Math.abs(ledge.listening.results[1].maximum - delta) < 1e-12);
-console.log([service, service], [red('flow'), red('sweep')], delta / 2);
-JS
+node experiments/paper/read.mjs
 ```
+
+The [reader](../experiments/paper/read.mjs) needs only Node 24 and the tracked files. It checks the instrument, light receipts and shared gallery film, recomputes the deal from unrounded values and compares the contact, weight, request, service and closing tables in the [paper](../MIXING.md) and the two [trial tables](sittings/starts.md) with the records. It prints intermediate readings for checking the prose. The slow replay below independently repeats the interventions.
+
+### Where to find a reading
+
+The [records](stills/remember/) are grouped by painting. Each `remember.json` gives the runtime and the instrument, grid, clocks, preparation and optical receipts under `info`. All look numbers start at one. Only the contact trace is specific to The Ledge Below.
+
+| In the paper | Read in the records | What to compare |
+| --- | --- | --- |
+| [Brush 618](../MIXING.md#when-does-the-brush-forget) | [contact.json](stills/remember/the-ledge/contact.json) · `events` | Follow the three misses. Which quotes actually drew on the memory? |
+| [The four requests](../MIXING.md#deal-the-four-requests) | [remember.json](stills/remember/the-ledge/remember.json) · `looks` and [service.json](stills/remember/the-ledge/service.json) · `gallery.water.largest` | Weight each miss by `flow`, `folded` or `sweep`. Clear at the last paid service or the last transfer. Check the offers against the box. |
+| [Every accepted service](../MIXING.md#what-can-a-reading-change) | `remember.listening.results` and `service.gallery.water.gaps` | Sum over seats by clearing rule. Split the 330 gaps by recipe and price. |
+| [One actual purchase](../MIXING.md#what-did-the-brush-buy) | `service.single` and `contact.following` | Check the site of the first mass difference, the first colour difference and the colour one millimetre away. |
+| [The extra start](../MIXING.md#the-price-of-a-colour) | `service.gallery` and `service.plain` · `starts`, `saving` and [the trial rows](sittings/starts.md#selection-and-readings) | Count affordable starts on a fixed history separately from the effect of intervening. |
+| [Zero](../MIXING.md#a-difficulty-at-zero) | `remember.opening` and `remember.comparisons` | The records hold the first two computed weights. Run `node experiments/windows.mjs` for both isolated profiles and the third window. [Windows.lean](../formal/Windows.lean) gives the exact result. |
+| [The closing films](../MIXING.md#let-the-request-choose-the-next-contact) | `remember.comparisons` · `first.mass` and `dates[240].changed`, then `service.returns` | Compare the two measures under each rule. Restore brush distance for returns to the missed sites. |
 
 ## Repeat the sitting
 
-Use the [local dependencies](studio.md#headless-checks-and-stills). The [first revision with the explicit frame](https://github.com/Protonk/redsky/tree/1e0352ecf64abac7586eb6594b55faff8d4812ad) includes the service replay and saved trials as well as the original experiment. The first command needs only Node 24. The rest also need Playwright WebKit. Allow about 750 MB for the three recordings and films. The existing reunion recorder generates a held past and short future as well. The experiment consumes only `prep` and `ordinary`.
+Use the [local dependencies](studio.md#headless-checks-and-stills). The [first revision with the explicit frame](https://github.com/Protonk/redsky/tree/1e0352ecf64abac7586eb6594b55faff8d4812ad) includes the service replay and saved trials as well as the original experiment. The first two commands need only Node 24. Recording and rendering need Playwright WebKit. Run the whole sequence in one shell from the root. Allow about 750 MB for the three recordings and films. The existing reunion recorder generates a held past and short future as well. The experiment consumes only `prep` and `ordinary`.
 
 ```sh
+set -e
 node experiments/windows.mjs
 node experiments/pages.mjs
 d=$(mktemp -d)
@@ -141,6 +133,17 @@ for id in firline monkeys-birthday the-ledge; do
   node experiments/remember.mjs "$d/$id"
   node experiments/service.mjs "$d/$id"
   ALL=1 VERIFY=1 node experiments/reunion-view.cjs "$d/$id"
+  node experiments/paper/replay.mjs "$d/$id"
+done
+```
+
+The recorder writes to a new directory for each painting. The last command checks the chosen 220 [interventions](sittings/starts.md) across the three seats. It requires the archived input digests. A mismatch can come from the browser, the instrument or the settings. Keep fresh results alongside the original observation. To compare bytes on the recorded runtime, run
+
+```sh
+for id in firline monkeys-birthday the-ledge; do
+  for f in remember.json service.json ordinary-light.png gallery.png until-transfer.png plain.png single-flow.png single-sweep.png; do
+    cmp "docs/stills/remember/$id/$f" "$d/$id/$f"
+  done
 done
 ```
 
@@ -164,39 +167,13 @@ We did not isolate the source of the cross-engine differences. Keep the arms of 
 
 ### Inspect the service in the paper
 
-This replays the gallery hand. It prints the contacts and services of brush 618 around the largest passive gap on the ledge. For each contact it gives the look, site, detectable transfer and intended RGB. A colour proposed at the well can be abandoned. Print it only at an accepted service.
+Inspect the [saved trace](stills/remember/the-ledge/contact.json) or reconstruct it from the Ledge recording in the same shell.
 
 ```sh
-node --input-type=module - "$d/the-ledge" <<'JS'
-import { tape } from './experiments/reunion-tape.mjs';
-import { makeFilm } from './site/studio.js';
-import { paintStep } from './site/simulation.js';
-
-const { info, play } = tape(process.argv[2]);
-const { grid, mark: { settings: s } } = info;
-const f = makeFilm(...grid, s.mode, s.budget, s.hand, s.studioTemperature, s.reach, s.prime);
-play('prep', (v, i) => f.apply(v, paintStep, i - 1));
-const t = f.tools, { contact, plan, load } = t;
-let latest;
-const watching = id => id === 618 && t.frame >= 62 && t.frame <= 67;
-t.plan = function (head, ...aim) {
-  const request = plan.call(this, head, ...aim);
-  if (watching(head.number)) latest = [aim, Array.from(request)];
-  return request;
-};
-t.load = function (head) {
-  if (watching(head.number)) console.log('service', t.frame, ...latest);
-  load.call(this, head);
-};
-t.contact = function (i, moved, ...rest) {
-  if (watching(t.current)) {
-    console.log(t.frame, i % grid[0], Math.floor(i / grid[0]), moved, ...t.aim.slice(i*4, i*4 + 3));
-  }
-  contact.call(this, i, moved, ...rest);
-};
-play('ordinary', (v, i) => { if (i <= 67) f.apply(v, paintStep); });
-JS
+node experiments/paper/replay.mjs --trace "$d/the-ledge"
 ```
+
+Each `quote` or `contact` gives the site as $x + 384 y$ from the lower left. `paid` records whether the brush accepted service. At the site numbered 39890 the request stays the same on looks 64, 65 and 66. Only the third quote is paid. `following` shows look 67 after the two single substitutions. The ordinary replay above also checks this trace against the saved one.
 
 All three missed places are assigned to brush 618 as potential starts after the initial exchange of sites. At look 66 their waits have 4.606, 1.312 and 4.477 seconds left. Each has zero score and a difference between current aim and face large enough to warrant work if awake. A sufficient change of face or aim can end the wait early.
 
@@ -204,13 +181,4 @@ In the archived run, service at look 66 gave the two earlier colours **zero** in
 
 ### Repeat the location count
 
-The [service replay](../experiments/service.mjs) above now performs the location count. It checks the list of pending sites against the actual register after every contact, verifies every same-site return met the eligibility condition and checks the gallery and transfer films against the original run. To inspect the result without the raw tapes, run
-
-```sh
-node <<'JS'
-for (const id of ['firline', 'monkeys-birthday', 'the-ledge']) {
-  const { returns } = require('./docs/stills/remember/' + id + '/service.json');
-  console.log(id, returns);
-}
-JS
-```
+The [service replay](../experiments/service.mjs) above now performs the location count. It checks the list of pending sites against the actual register after every contact, verifies every same-site return met the eligibility condition and checks the gallery and transfer films against the original run. The [reader](#check-the-deal-from-the-archived-readings) prints `returns` for all three seats. For the passage in the paper compare `clears` with `same`, `awayPickup` and `possible` at The Ledge Below.

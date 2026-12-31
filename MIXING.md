@@ -4,7 +4,7 @@
 
 Working paper · First section · 30 December 2026
 
-[Red Sky](README.md) · [Plan of the paper](MIXING-PLAN.md) · [Plates, readings and reproduction](docs/remember.md)
+[Red Sky](README.md) · [Plan of the paper](MIXING-PLAN.md) · [Plates](docs/remember.md#the-plates) · [Check the readings](docs/remember.md#check-the-deal-from-the-archived-readings)
 
 ## When does the brush forget?
 

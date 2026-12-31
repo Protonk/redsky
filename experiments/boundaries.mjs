@@ -113,13 +113,25 @@ const { profiles, getProfile } = await import('../site/profiles.js');
 const { settingsFrom } = await import('../site/settings.js');
 const { Wash } = await import('../site/wash.js');
 const { World } = await import('../site/world.js');
-const { paintOptions, instrument } = await import('../site/instrument.js');
+const { contactGrid, paintOptions, instrument } = await import('../site/instrument.js');
+const { makeFilm } = await import('../site/studio.js');
 const { shelf, survey } = await import('../site/survey.js');
 const views = Object.values(profiles);
 assert.deepEqual(views.map((x) => x.id), ['firline', 'monkeys-birthday', 'the-ledge']);
 assert.deepEqual(views.map((x) => x.name), ['firline', "monkey's birthday", 'the ledge below']);
 assert.deepEqual(views.map((x) => x.landscape), ['coast', 'island', 'bluff']);
 const base = views[0];
+// The browser check covers the 8:5 frame. Count the workers it actually hires.
+const common = readFileSync(new URL('../docs/common.md', import.meta.url), 'utf8');
+const s = settingsFrom(base);
+const grid = contactGrid(640, 400, s.pitch);
+const studio = makeFilm(...grid, s.mode, s.budget, s.hand, s.studioTemperature, s.reach, s.prime);
+const brushes = studio.surface.heads.length.toLocaleString('en-US');
+const published = `| Gallery | ${instrument.version} | 8∶5 at any resolution | ${
+  grid.join(' × ')
+} | ${brushes} |`;
+assert.ok(common.includes(published), 'Check the public canvas in docs/common.md\n' + published);
+assert.equal(studio.brush.box.wells.length, 171);
 function contract(p, settings) {
   assert.deepEqual(paintOptions(settings), paintOptions(settingsFrom()));
   assert.equal(settings.hand, instrument.hand);

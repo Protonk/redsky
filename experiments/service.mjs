@@ -300,7 +300,7 @@ function substitute(f, v) {
 
 // Change one request, before the affordability decision. Later requests
 // all use the untouched gallery rule, even in the rest of this look.
-function oneOffer(f, v, target, key) {
+export function oneOffer(f, v, target, key) {
   const { tools: t, mind, surface } = f, { service, stroke } = mind, plan = target[key];
   let tried = false, accepted = false;
   const contacts = [];
@@ -461,5 +461,7 @@ async function run(dir) {
   writeFileSync(join(dir, 'service.json'), JSON.stringify(result, null, 2) + '\n');
   console.log(s.profile, gallery.starts, plain.starts, result.returns);
 }
-assert.ok(process.argv.length > 2, 'Supply the directory of a 16 second replay from remember.mjs');
-for (const dir of process.argv.slice(2)) await run(dir);
+if (import.meta.main) {
+  assert.ok(process.argv.length > 2, 'Supply the directory of a 16 second replay from remember.mjs');
+  for (const dir of process.argv.slice(2)) await run(dir);
+}

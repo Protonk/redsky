@@ -63,7 +63,7 @@ The [profile](../site/profiles.js) describes a model, camera, seed, equinox Sun,
 | Gallery | 11 | 8∶5 at any resolution | 384 × 240 | 1,440 |
 | Brush experiment | 11 | 640 × 420 | 384 × 252 | 1,536 |
 
-The [gallery](../site/frame.js) and [recorded experiment](remember.md) use the same rule for assigning one brush to each 8 × 8 block, including partial blocks. The extra twelve rows of sites in the experiment occupy two more rows of 48 brushes. At one fifteenth of a second per brush the additional 96 brushes have 6.4 seconds of work available between them per look. A brush number identifies a particular worker within a run. To repeat a purchase, keep the frame and the history that led to it.
+The [gallery](../site/frame.js) and [recorded experiment](remember.md) start with one brush for each 8 × 8 block, including partial blocks. The brushes then exchange starting sites. The extra twelve rows of sites in the experiment occupy two more rows of 48 brushes. At one fifteenth of a second per brush the extra allowance is 6.4 brush-seconds per look. A brush can leave time unused. A brush number identifies a particular worker within a run. To repeat a purchase, keep the frame and the history that led to it.
 
 The public frame stays 8∶5. On a tall phone the whole coast is visible at a smaller scale. In full view the spare space falls above and below the canvas. Rotation scales the existing film without taking another exposure or starting a fresh ground. Experiments can still request a [different frame](studio.md) with `?dev&viewport`.
 

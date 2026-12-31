@@ -24,6 +24,8 @@ How far can a brush carry a little blue? What can we learn about a current by wa
 
 [When is a mixture mixed?](MIXING.md) is a working paper. Its first section follows three missed contacts at The Ledge Below. [Compare the paintings](docs/remember.md#the-plates) when a brush forgets at service and when it waits for paint to move.
 
+Run `node experiments/paper/read.mjs` with Node 24 to [check the readings](docs/remember.md#check-the-deal-from-the-archived-readings) from the saved records.
+
 ## Lean
 
 The pool uses [A pulso](https://github.com/Protonk/a-pulso)'s column calculation, preserved with its [MIT license](site/vendor/LICENSE). [Our exporter](formal/EmitCoast.lean) generates browser arithmetic from both Lean libraries. The isolated coast, the surrounding fluid solver and the brush have different mathematical status. See the [Lean sources](formal/), [one closed basin](docs/columns.md) and [the distinction](docs/model.md#what-is-proved).

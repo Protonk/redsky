@@ -1,0 +1,28 @@
+name: Paper readings
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'MIXING.md'
+      - 'docs/common.md'
+      - 'docs/sittings/starts.md'
+      - 'docs/stills/remember/**/*.json'
+      - 'experiments/paper/**'
+      - '.github/workflows/readings.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: node experiments/paper/read.mjs
+      - run: node experiments/boundaries.mjs
