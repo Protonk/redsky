@@ -150,4 +150,6 @@ JS
 
 The first claim fails. On II both a half and zero fit the missing slip. The hand gets `1/16` of a measure of fresh blue either way. The amount of the sand’s return we can claim for the oil stays open. At *inch* the two paths part again. A cut in the finished plate leaves every purchase alone. A change of the meter’s field makes a [different order](inch.md).
 
+[May I borrow *more* again?](no-more.md) is our second letter to the editors.
+
 Each path has `edges`. Read each edge’s `relation`, `conditions` and `source` before taking the sentence home. [The third graph](https://github.com/Protonk/redsky/blob/1671bf8/site/studies/mixing/another.js) keeps both leaves with their captions. Run `node checks/another-inch.mjs` to compare its answer with the recorded purchase.
