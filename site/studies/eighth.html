@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The eighth studio · Red Sky</title>
+<meta name="description" content="Leave one painting face down. Use seven others to predict it, then look for the first change at the foot of the rock.">
+<link rel="icon" href="../favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180">
+<link rel="mask-icon" href="../pinned-tab.svg" color="#c93324">
+<link rel="stylesheet" href="./studio.css">
+<link rel="stylesheet" href="./eighth.css">
+</head>
+<body>
+<header><a href="../">Red Sky</a> / <a href="./#eighth">Studies</a></header>
+<main>
+<div class="tag">Study XI &ensp; / &ensp; One impression</div>
+<h1>The eighth studio</h1>
+<p>Two painters spend a minute at the same seat. For A the sea moves. For B we hold the sea and wash still. Now give both the same morning.</p>
+<p>Exchange the <em>canvas</em>, the <em>kit</em> and the <em>hand</em>. The letters give their origins in that order. Can seven of the eight paintings tell us what lies under the last card?</p>
+<noscript>Turn on JavaScript to deal the paintings. The <a href="https://github.com/Protonk/redsky/blob/main/docs/eighth.md">field notes</a> include the readings.</noscript>
+<div id="study" hidden>
+  <div class="controls">
+    <label>Seat <select id="seat"><option value="the-ledge">The Ledge Below</option><option value="firline">Firline</option><option value="monkeys-birthday">Monkey’s birthday</option></select></label>
+    <label>Time together <select id="date"></select></label>
+    <label>Withhold <select id="omit"></select></label>
+  </div>
+  <div id="cards" aria-label="Seven inputs and the missing studio"></div>
+  <p id="formula"></p>
+  <div class="small">Add each studio one or three letters away from the missing one. Subtract each two letters away. This works exactly if every effect uses at most two origins.</div>
+  <p id="status" class="small" role="status"></p>
+  <button id="predict" class="primary" disabled>Predict AAA</button>
+  <section id="comparison" hidden>
+    <div class="row">
+      <h2 id="title">The prediction</h2>
+      <button id="uncover" class="primary">Uncover AAA</button>
+    </div>
+    <div class="controls" id="modes" role="group" aria-label="Reading" hidden>
+      <button value="0">Prediction</button><button value="1">Two packets</button><button value="2" hidden>One impression</button>
+    </div>
+    <p class="small" id="rule"></p>
+    <div id="groups" class="small" hidden></div>
+    <div id="source" class="controls" hidden>
+      <label>Compare <select id="which"><option value="">The two packets</option></select></label>
+    </div>
+    <div id="plates"></div>
+    <div id="legend" class="small"></div>
+    <div class="controls" id="focus" hidden>
+      <label>Passage <select id="window"></select></label>
+      <label>Error scale <select id="gain"><option value="1">×1</option><option value="4">×4</option><option value="16">×16</option><option value="64">×64</option></select></label>
+      <button id="largest">Largest difference here</button>
+    </div>
+    <div id="readout" hidden>
+      <div class="small" id="site"></div>
+      <div class="small">Choose a place on any picture or detail. With the picture in focus, use the arrow keys to move one millimetre. The largest difference uses all three channels within the selected passage.</div>
+      <table>
+        <caption>Signed difference in diffuse RGB counts</caption>
+        <thead><tr><th>Where</th><th>RMS</th><th>Along opening</th><th>Across</th><th>Opening RMS</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="small" id="finding"></p>
+      <button id="next" class="primary">Deal two packets</button>
+      <div id="again" hidden>
+        <label>First look for all eight <select id="look"><option value="A">A · ordinary</option><option value="B">B · released</option></select></label>
+        <button id="reset">Deal again</button>
+      </div>
+      <details id="history" hidden>
+        <summary>Follow the packets through ten dates</summary>
+        <label>Where <select id="region"></select></label>
+        <p id="historyStatus" class="small" role="status"></p>
+        <table>
+          <caption>Even mean minus odd mean, RMS in RGB counts</caption>
+          <thead><tr><th>Seconds</th><th>A first</th><th>B first</th><th>Deal the look</th></tr></thead>
+          <tbody id="dates"></tbody>
+        </table>
+        <p class="small">The first two columns of readings use four pictures in each packet. The last uses eight. It measures half the difference of the two earlier vectors. We subtract the colours at each site before taking the RMS.</p>
+      </details>
+    </div>
+  </section>
+  <details>
+    <summary>What did the hand bring with it?</summary>
+    <p>The canvas carries wet and set paint. The kit holds the wells and the loads on the brushes. The hand brings position, attention, time left to work and a memory of colours it failed to put down. A brush clears that memory at its next service.</p>
+    <p>All eight studios already have a full minute of work behind them at the join. The painter receives light and a direction at each site. Only the observer sees the letters and rectangles.</p>
+  </details>
+  <details>
+    <summary>How to read the plates and table</summary>
+    <p>Each picture shows the 384 × 252 sites of paint before the gallery adds texture and raking light. Each detail covers 30 × 18 of those sites. Grey means zero in a difference picture. A positive red difference raises red above grey. Only the display can clip.</p>
+    <p>RMS is the square root of the mean squared difference across all sites and colours. The opening direction runs from B’s canvas to A’s at the join. “Along” is the signed part of the difference in this direction. “Across” measures what remains at right angles to it. Without an opening difference there is no direction.</p>
+    <p>Changing the missing studio can reverse the error. Its size stays the same. Whether a visitor could recognise that error is another question.</p>
+    <a id="data" class="small">All dates, windows and receipts for this seat (JSON)</a>
+  </details>
+</div>
+<footer><a href="https://github.com/Protonk/redsky/blob/main/docs/eighth.md">Field notes</a> &ensp;·&ensp; <a href="./#eighth">Studies</a></footer>
+</main>
+<script type="module">import './eighth.js'</script>
+</body>
+</html>

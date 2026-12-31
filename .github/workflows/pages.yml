@@ -47,6 +47,8 @@ jobs:
       - if: matrix.suite == 'observers'
         run: node checks/opposite.cjs
       - if: matrix.suite == 'observers'
+        run: node checks/eighth.cjs
+      - if: matrix.suite == 'observers'
         run: node checks/hours.cjs
       - if: matrix.suite == 'observers'
         run: node checks/compare.cjs
@@ -96,6 +98,9 @@ jobs:
       - run: node checks/absence.mjs
       - run: node checks/shelf.mjs
       - run: node checks/card.mjs
+      - run: node checks/opportunity.mjs
+      - run: node checks/deal.mjs
+      - run: node checks/eighth.mjs
       - run: node checks/contact.mjs
       - run: node experiments/paper/exchange.mjs
       - run: node checks/attention.mjs

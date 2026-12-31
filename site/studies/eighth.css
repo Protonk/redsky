@@ -1,0 +1,64 @@
+[hidden]{display:none!important}
+body{max-width:1150px}
+em{color:var(--umber)}
+button,select{min-height:44px}
+:focus-visible{outline:3px solid #ae5628;outline-offset:3px}
+button.primary{background:var(--ink);color:var(--paper);padding:.65em 1.15em}
+button.primary:disabled{opacity:.55}
+button:hover:not(:disabled){border-color:var(--umber)}
+button.primary:hover:not(:disabled){background:var(--umber)}
+#cards,#plates,#groups{display:grid;gap:clamp(8px,1.4vw,18px);grid-template-columns:repeat(4,minmax(0,1fr))}
+#cards{margin-top:1.6em}
+#plates{grid-template-columns:repeat(3,minmax(0,1fr));margin:.9em 0}
+#plates.single{display:block;max-width:640px}
+#groups{grid-template-columns:1fr 1fr;margin:1em 0 1.5em}
+#groups div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5em}
+#groups b{grid-column:1/-1;color:var(--umber)}
+#groups span{white-space:nowrap;font-size:13px}
+#groups canvas{margin-bottom:.2em}
+#groups i{color:var(--umber);font-style:normal;font-weight:bold}
+figure{margin:0;min-width:0}
+figcaption{margin:.35em 0;display:flex;justify-content:space-between;gap:.5em;flex-wrap:wrap}
+figcaption strong{color:var(--ink);letter-spacing:.06em}
+#cards figure:last-child figcaption strong,#formula{color:var(--umber)}
+#cards figure:last-child canvas{border:1px dashed #988570;background:repeating-linear-gradient(-45deg,#e9e2d2,#e9e2d2 3px,#eee9de 3px,#eee9de 7px)}
+#cards canvas, #plates canvas{aspect-ratio:384/252}
+#formula{font-size:clamp(16px,2.2vw,24px);letter-spacing:.02em;margin:.6em 0 .25em}
+#formula span{display:inline-block;white-space:nowrap}
+.row,#again{display:flex;align-items:center;flex-wrap:wrap;gap:.6em 1.25em}
+.row{justify-content:space-between}
+h2{margin:.3em 0}
+#comparison{margin:1.4em 0;scroll-margin-top:.6em}
+#comparison .controls{margin:.8em 0;gap:.45em}
+#focus label{margin-right:.8em}
+#plates:not(.single) canvas{cursor:crosshair}
+#plates .zoom{position:relative;margin-top:.8em}
+#plates .zoom span{position:absolute;width:calc(100% / 30);height:calc(100% / 18);outline:1px solid white;box-shadow:0 0 0 2px #15242f;pointer-events:none}
+#plates canvas.detail{aspect-ratio:30/18;image-rendering:pixelated}
+#plates output{text-align:left;font-size:14px;display:block;margin-top:.35em}
+#site{color:var(--ink);font-weight:600;margin-top:1.25em}
+caption{text-align:left;margin-bottom:.5em;color:var(--ink);font-size:14px}
+#finding{margin-bottom:1.2em}
+#again{margin:1em 0;font-size:15px}
+#history label{flex-wrap:wrap;margin:1em 0;font-size:15px}
+#history select{max-width:100%}
+#dates tr[aria-current]{font-weight:bold;color:var(--umber);background:#eae3d4}
+#comparison+details{margin-top:2em}
+#status:empty{display:none}
+#predict{margin-top:1em}
+@media(max-width:670px){
+ #groups{grid-template-columns:1fr}
+ #source label{flex-wrap:wrap}
+ #cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}
+ #plates{grid-template-columns:1fr;gap:15px}
+ #plates:not(.single) figure{display:grid;grid-template-columns:1fr 1fr;gap:0 9px;align-items:center}
+ #plates figcaption{grid-column:1;grid-row:1}
+ #plates output{grid-column:2;grid-row:1;font-size:12px}
+ #plates .zoom{margin:0;grid-column:2;grid-row:2}
+ #plates canvas{grid-row:2}
+ figcaption{font-size:13px}
+ #modes button{font-size:13px;padding:.5em}
+ #again label{flex-wrap:wrap}
+ table{table-layout:fixed}
+ th{overflow-wrap:anywhere}
+}
