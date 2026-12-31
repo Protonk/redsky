@@ -85,9 +85,9 @@ How can we know this without the eight films? Take the signed projections in the
 
 Any sum of readings that each use at most two origins gives equal packet means. To predict AAA on those terms, fill its place so the two totals agree. The error in that prediction is four times the packet difference. At sixty seconds, relative to BBB at the foot of the rock, the prediction was **−0.044082** and the reading **+0.016616**. Over the whole film both signs were positive.
 
-From the Paddlewheel checkout root, run `node experiments/paper/reunion-report.mjs --saved --omit ABA`. The comparison is always against the studio with all three letters reversed. Changing the omitted studio changes the two readings. Their signed error depends only on which packet contains that studio. The [derivation](https://github.com/Protonk/paddlewheel/blob/main/MIXING-PLAN.md#check-the-historical-arithmetic) explains how much the historical projections allow us to reconstruct.
+From the Paddlewheel checkout root, run `node experiments/paper/reunion-report.mjs --saved --omit ABA`. The comparison is always against the studio with all three letters reversed. Changing the omitted studio changes the two readings. Their signed error depends only on which packet contains that studio. The [derivation](https://github.com/Protonk/paddlewheel/blob/main/history/MIXING-PLAN.md#check-the-historical-arithmetic) explains how much the historical projections allow us to reconstruct.
 
-The visitor picked that minute after seeing all ten dates. This is arithmetic on recorded RGB bytes. Rounding and a succession of ordinary contacts could both contribute. We cannot tell from these sums whether someone looking at the paintings could detect the difference. [Repeat the arithmetic](https://github.com/Protonk/paddlewheel/blob/main/MIXING-PLAN.md#check-the-historical-arithmetic) for every saved date.
+The visitor picked that minute after seeing all ten dates. This is arithmetic on recorded RGB bytes. Rounding and a succession of ordinary contacts could both contribute. We cannot tell from these sums whether someone looking at the paintings could detect the difference. [Repeat the arithmetic](https://github.com/Protonk/paddlewheel/blob/main/history/MIXING-PLAN.md#check-the-historical-arithmetic) for every saved date.
 
 ## One number under the paint
 

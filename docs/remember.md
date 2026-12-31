@@ -14,7 +14,7 @@ The [second sitting](sittings/service.md#one-request) adds **Plain**, which leav
 | Monkey’s birthday | [I](stills/remember/monkeys-birthday/gallery.png) | [II](stills/remember/monkeys-birthday/until-transfer.png) | [View](stills/remember/monkeys-birthday/ordinary-light.png) | [JSON](stills/remember/monkeys-birthday/remember.json) |
 | The Ledge Below | [I](stills/remember/the-ledge/gallery.png) | [II](stills/remember/the-ledge/until-transfer.png) | [View](stills/remember/the-ledge/ordinary-light.png) | [JSON](stills/remember/the-ledge/remember.json) |
 
-Here are the nine [passages chosen in the plan](https://github.com/Protonk/paddlewheel/blob/main/MIXING-PLAN.md#fix-the-readings-before-running). In each group read down from light to service to transfer. Each block shows 50 × 30 display pixels at 4×, without smoothing. The coordinates below start at the upper left of the 640 × 420 display.
+Here are the nine [passages chosen in the plan](https://github.com/Protonk/paddlewheel/blob/main/history/MIXING-PLAN.md#fix-the-readings-before-running). In each group read down from light to service to transfer. Each block shows 50 × 30 display pixels at 4×, without smoothing. The coordinates below start at the upper left of the 640 × 420 display.
 
 ![Three groups of details showing the same passage in light and in each hand](stills/remember/passages.png)
 

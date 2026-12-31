@@ -108,6 +108,8 @@ async function run() {
     const picture = '#words article:nth-of-type(2) [role=status]';
     await page.click('[data-reading=crop]');
     assert.match(await read(picture), /\s0%/);
+    const cropSource = paper + 'history/MIXING-WORKSHOP-PLAN.md#leaving-the-beach-out';
+    assert.equal(await page.locator(`${picture} a[href="${cropSource}"]`).count(), 1);
     await page.click('[data-reading=return]');
     assert.match(await read(picture), /42\.4%/);
     await choose('lightQuestion', 'deposit');

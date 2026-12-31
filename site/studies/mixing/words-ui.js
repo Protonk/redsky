@@ -20,7 +20,7 @@ function evidence(edges) {
   return edges.map(({ relation, conditions, source }) => {
     const href = source.startsWith('https:')
       ? source
-      : source.startsWith('docs/') || source === 'MIXING-WORKSHOP-PLAN.md'
+      : source.startsWith('docs/') || source.startsWith('history/')
       ? `https://github.com/Protonk/paddlewheel/blob/main/${source}`
       : source.includes('/')
       ? './mixing/' + source.split('/').pop()

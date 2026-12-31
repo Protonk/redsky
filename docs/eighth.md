@@ -1,10 +1,10 @@
 # The eighth studio
 
-[Study XI](https://protonk.github.io/redsky/studies/eighth.html) · [The paper](https://github.com/Protonk/paddlewheel/blob/main/MIXING.md#the-eighth-studio) · [The plan](https://github.com/Protonk/paddlewheel/blob/main/MIXING-PLAN.md) · [A minute away](reunion.md)
+[Study XI](https://protonk.github.io/redsky/studies/eighth.html) · [The paper](https://github.com/Protonk/paddlewheel/blob/main/MIXING.md#the-eighth-studio) · [Original experimental plan](https://github.com/Protonk/paddlewheel/blob/main/history/MIXING-PLAN.md) · [A minute away](reunion.md)
 
 Leave AAA face down at The Ledge Below. Choose the first fifteenth of a second. Add the four pictures marked **+** and subtract the other three. A pale patch this arithmetic promises at the foot of the rock owes its light to a dark stroke in another studio.
 
-Uncover the card and choose **Largest difference here**. The mark is at (290, 114), in millimetres from the top left, counting from zero. We chose the place after seeing the error. We fixed the rectangle [before the sitting](https://github.com/Protonk/paddlewheel/blob/main/MIXING-PLAN.md#fix-the-readings-before-running).
+Uncover the card and choose **Largest difference here**. The mark is at (290, 114), in millimetres from the top left, counting from zero. We chose the place after seeing the error. We fixed the rectangle [before the sitting](https://github.com/Protonk/paddlewheel/blob/main/history/MIXING-PLAN.md#fix-the-readings-before-running).
 
 | Canvas | Kit | Hand | At the join | After one ordinary look |
 | --- | --- | --- | --- | --- |
