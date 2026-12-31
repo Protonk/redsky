@@ -54,7 +54,9 @@ async function record(browser, id, root) {
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   try {
-    await page.goto('http://127.0.0.1:' + server.address().port + '/' + id + '/?dev&paused&resolution=640');
+    await page.goto(
+      'http://127.0.0.1:' + server.address().port + '/' + id + '/?dev&paused&viewport&resolution=640',
+    );
     await page.waitForFunction(() => !!globalThis.redsky?.painter);
     const mark = await page.evaluate(async (url) => {
       const a = globalThis.redsky, mark = a.bookmark();

@@ -24,7 +24,7 @@ const page = (title, css, body, { id, article } = {}) =>
   } by node experiments/pages.mjs --write -->
 <html lang="en"${article ? ' data-entrance' : ''}${id ? ' data-profile="' + id + '"' : ''}>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="${id ? '#19212e' : '#ffffff'}">
 <title>Red Sky · ${escape(title)}</title>
 ${icons(css.slice(0, css.lastIndexOf('/') + 1)).join('\n')}
@@ -46,8 +46,7 @@ for (const [id, p] of Object.entries(profiles)) {
   if (p.id !== id || !/^[a-z][a-z0-9-]*$/.test(id)) throw Error('Invalid profile id ' + id);
   accessSync('site/' + p.poster);
 }
-const poster = (p, base, alt) =>
-  `<img src="${base}${escape(p.poster)}" alt="${escape(alt)}" style="object-position:${p.focus}% 50%">`;
+const poster = (p, base, alt) => `<img src="${base}${escape(p.poster)}" alt="${escape(alt)}">`;
 const links = entries.map((p) =>
   `    <a href="./${p.id}/">
       <span class="plate" data-painting="${p.id}">${poster(p, '../', p.description)}</span>
@@ -162,11 +161,13 @@ function checkLinks(file, source) {
   }
 }
 
-// Pages caches modules independently. Each import map gives the entire graph
-// the same release key, including dynamic imports and nested shader modules.
+// Keep the CSS frame and its drawing buffer on the same release, even
+// when Pages caches stylesheets and modules independently.
 const modules = globSync('**/*.js', { cwd: 'site' }).map((file) => file.replaceAll('\\', '/')).sort();
 const hash = createHash('sha256');
-for (const file of modules) hash.update(file).update(readFileSync('site/' + file));
+for (const file of [...modules, 'page.css', 'painting.css']) {
+  hash.update(file).update(readFileSync('site/' + file));
+}
 const revision = hash.digest('hex').slice(0, 16);
 const pages = [];
 for (const file of globSync('**/*.html', { cwd: 'site' })) {
@@ -179,7 +180,8 @@ for (const file of globSync('**/*.html', { cwd: 'site' })) {
   const imports = {};
   for (const module of modules) imports[base + module] = base + module + '?v=' + revision;
   const map = '<script type="importmap">' + JSON.stringify({ imports }) + '</script>';
-  pages.push({ file, html: src.replace(tag, map + '\n' + tag) });
+  const styled = src.replace(/(href="[^"]*\/(?:page|painting)\.css)"/g, `$1?v=${revision}"`);
+  pages.push({ file, html: styled.replace(tag, map + '\n' + tag) });
 }
 // A second build must also drop modules removed since the first.
 rmSync('dist', { recursive: true, force: true });

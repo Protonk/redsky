@@ -6,7 +6,7 @@ export const notes = {
       `Firline began with a written description of a forest meeting the sea. Two influences were the lost edges in Whistler’s <i>Harmony in Blue and Silver: Trouville</i> and the layers of illuminated cloud in the Mutara Nebula in <i>Star Trek II</i>.`,
     why: {
       'seat':
-        'The pool surface is the height datum. The low eye holds the near stones against the far point. On a narrow screen the frame keeps a strip of both forest and water.',
+        'The pool surface is the height datum. The low eye holds the near stones against the far point.',
       'sun':
         'We look a little to one side of sunrise. The upper air can receive sunlight while the crowns remain in shadow.',
       'air':
@@ -49,7 +49,7 @@ export const notes = {
       `Stilfehler photographed <a href="https://commons.wikimedia.org/wiki/File:Montana_de_Oro_State_Park_-_Bluff_Trail_(16).jpg">the bluff south of Spooner’s Cove</a> at Montaña de Oro on 23 August 2022. The photograph is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.`,
     why: {
       'seat':
-        'The eye looks over a narrow pool towards the break in the strata. The pool surface is the height datum. The portrait frame follows the groove.',
+        'The eye looks over a narrow pool towards the break in the strata. The pool surface is the height datum.',
       'sun': 'The Sun is inland and well above the horizon, sending light into the wet air over the bluff.',
       'air':
         'Cold water keeps supplying droplets. The full reference concentration and a moist supply aloft keep the far shore out of sight even as individual parcels move on.',

@@ -3,6 +3,7 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { webkit, chromium } = require('playwright');
+const framing = require('./framing.cjs');
 
 async function inspect(cases) {
   const { createPainting } = await import('/main.js');
@@ -462,6 +463,8 @@ async function requests(browser) {
         body: `
         globalThis.requested=[];
         export function createPainting(canvas,settings,options){
+          canvas.width=options.width;
+          canvas.height=options.height;
           globalThis.requested.push({settings,raw:!!options.raw,paused:!!options.paused});
           return { frame(){},resize(){},dispose(){},gpu:{gl:{canvas}} };
         }
@@ -479,6 +482,7 @@ async function requests(browser) {
     const ordered = (list) => list.sort((a, b) => a.settings.profile.localeCompare(b.settings.profile));
     const wanted = ids.map((id) => ({ settings: settingsFrom(profiles[id]), raw: false, paused: false }));
     assert.deepEqual(ordered(seen), ordered(wanted), address || 'Figure 1');
+    return framing(page);
   }
   const ids = Object.keys(profiles);
   await check('', ['firline']);
@@ -487,6 +491,13 @@ async function requests(browser) {
     await check('paintings/' + id + '/', [id]);
     await check(id + '/', [id]);
   }
+  await page.setViewportSize({ width: 402, height: 714 });
+  await check('', ['firline']);
+  await check('paintings/the-ledge/', ['the-ledge']);
+  const upright = await check('the-ledge/', ['the-ledge']);
+  await page.setViewportSize({ width: 714, height: 402 });
+  assert.deepEqual(await framing(page), upright);
+  await check('', ['firline']);
   await page.close();
   console.log('Figure 1, collection, notes and full views all requested the public settings.');
 }

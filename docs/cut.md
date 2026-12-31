@@ -12,7 +12,7 @@ At The Ledge Below, follow the two small points of rock in the surf. After a min
 
 The first row of numbers is the optical depth of the vertical column at the seat, from the floor of the air grid to its top. The second is direct transmission through the air between the eye and a point on the pool. In the first ten seconds the column more than doubles in optical depth as the short path clears. By the minute mark both have thickened. There is one history of droplets. There is no prescribed interval between these events.
 
-To repeat this, open [the paused painting](https://protonk.github.io/redsky/the-ledge/?dev&paused) at 640 × 420 CSS pixels and a device pixel ratio of one. In the console, advance in **increments** of 0, 10, 20, 30 and 78 seconds. Each exposure applies paint. Long steps can take time.
+To repeat this, open [the paused painting](https://protonk.github.io/redsky/the-ledge/?dev&paused&viewport) at 640 × 420 CSS pixels and a device pixel ratio of one. In the console, advance in **increments** of 0, 10, 20, 30 and 78 seconds. Each exposure applies paint. Long steps can take time.
 
 ```js
 function look(seconds) {
@@ -59,7 +59,7 @@ The second seat at [Firline](https://protonk.github.io/redsky/firline/?pair) sho
 
 I recorded the horizontal coordinates accepted by the sea pass and tested them with the shore’s signed boundary. At 640 × 420 per seat in WebKit the opening had 125 such pixels in the original seat and 593 across the pool. Repeating the original view at [the preceding revision](https://github.com/Protonk/redsky/tree/f2f189e) also gave 125. Five seconds in, both views of Firline had zero. Monkey’s birthday had five in its original seat then. I found none at The Ledge Below at 0, 0.2, 5, 15, 30, 60 or 120 seconds. These samples leave other times open.
 
-At the opening of [paused Firline](https://protonk.github.io/redsky/firline/?dev&paused) with a 640 × 420 canvas, try `redsky.inspect(.42890625, .875).water`. The open-sea hit is near (−0.442, −0.136, 3.519) m. Its foam fraction is 1. The shore’s edge function there is −0.848, well inside the pool perimeter. This older defect is still present for the comparison.
+At the opening of [paused Firline](https://protonk.github.io/redsky/firline/?dev&paused&viewport) with a 640 × 420 canvas, try `redsky.inspect(.42890625, .875).water`. The open-sea hit is near (−0.442, −0.136, 3.519) m. Its foam fraction is 1. The shore’s edge function there is −0.848, well inside the pool perimeter. This older defect is still present for the comparison.
 
 ## The calculation
 
@@ -111,7 +111,7 @@ The surveyed surface accounts for about 23% of the green **added by the air** he
 <details>
 <summary>Repeat the two interventions on a copy</summary>
 
-Reload [the paused Ledge](https://protonk.github.io/redsky/the-ledge/?dev&paused) and run the following in the browser console. This uses a separate graphics context and advances the copy without spending paint. The basin is 64 × 40 cells of 8 cm. The three readings use its original wet mask, which is fixed in this closed case. Results can differ across GPUs.
+Reload [the paused Ledge](https://protonk.github.io/redsky/the-ledge/?dev&paused&viewport) and run the following in the browser console. This uses a separate graphics context and advances the copy without spending paint. The basin is 64 × 40 cells of 8 cm. The three readings use its original wet mask, which is fixed in this closed case. Results can differ across GPUs.
 
 ```js
 async function fromBelow() {

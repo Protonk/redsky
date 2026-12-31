@@ -130,7 +130,7 @@ async function run() {
       const params = new URLSearchParams({ seed });
       if (process.env.SEA) params.set('sea', process.env.SEA);
       await p.goto(
-        'https://redsky.test/firline/?dev&paused&studio&pitch=2.9&prime=0&response=full&' + params,
+        'https://redsky.test/firline/?dev&paused&viewport&studio&pitch=2.9&prime=0&response=full&' + params,
       );
       await p.waitForFunction(() => globalThis.redsky);
       const result = await p.evaluate(compare);

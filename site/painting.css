@@ -1,4 +1,15 @@
 * { margin: 0 }
 html, body { height: 100%; background: #19212e; overflow: hidden }
-canvas, img { display: block; width: 100%; height: 100% }
-img { object-fit: cover }
+body { position: relative; height: 100dvh }
+canvas, img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: block;
+  width: min(100%, 160vh);
+  width: min(100%, 160dvh);
+  height: auto;
+  aspect-ratio: 8/5;
+  object-fit: contain;
+}
+.viewport canvas { width: 100%; height: 100%; aspect-ratio: auto }

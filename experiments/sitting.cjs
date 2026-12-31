@@ -28,7 +28,7 @@ async function run() {
         });
       }
       const url = (process.env.LIVE ? 'https://protonk.github.io/redsky/' : 'https://redsky.test/') + id +
-        '/?dev&paused&' + params;
+        '/?dev&paused&viewport&' + params;
       await p.goto(url);
       await p.waitForFunction(() => globalThis.redsky, null, { timeout: 10000 });
       assert.deepEqual(await p.evaluate(() => redsky.bookmark().settings), expected);

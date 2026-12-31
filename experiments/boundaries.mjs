@@ -135,7 +135,7 @@ for (const [i, p] of views.entries()) {
   const settings = settingsFrom(p);
   contract(p, settings);
   const other = views[(i + 1) % views.length];
-  const alias = { ...p, id: other.id, name: 'Study', poster: other.poster, description: 'Study', focus: 0 };
+  const alias = { ...p, id: other.id, name: 'Study', poster: other.poster, description: 'Study' };
   const changed = settingsFrom(alias);
   assert.deepEqual(changed, { ...settings, profile: other.id });
   const a = new World(settings);

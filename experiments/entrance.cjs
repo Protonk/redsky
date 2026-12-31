@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
 const { webkit, chromium } = require('playwright');
+const framing = require('./framing.cjs');
 const root = process.env.LIVE ? 'https://protonk.github.io/redsky/' : 'https://redsky.test/redsky/';
 const engine = process.env.ENGINE === 'chromium' ? chromium : webkit;
 const stills = process.env.STILLS;
@@ -55,7 +56,7 @@ async function visit(b, width, height, js = true) {
     }
   }
   async function watch(count) {
-    if (!js) return;
+    if (!js) return framing(p);
     await p.waitForFunction((n) => document.querySelectorAll('canvas[width]').length >= n, count);
     const moved = await p.evaluate(async () => {
       const all = Array.from(document.querySelectorAll('canvas'));
@@ -64,6 +65,7 @@ async function visit(b, width, height, js = true) {
       return all.every((c, i) => first[i] !== c.toDataURL() && !c.getContext('webgl2').getError());
     });
     assert.ok(moved, p.url());
+    return framing(p);
   }
   const follow = async (where, href) => {
     await p.locator(where).first().click();
@@ -147,17 +149,12 @@ async function visit(b, width, height, js = true) {
     assert.ok(await p.evaluate(() => !document.body.innerText.trim()));
     if (!js) assert.ok((await p.locator('img').getAttribute('src')).endsWith('/' + poster));
     await check(id);
-    if (js && width === 393) {
+    if (width < 450) {
+      const original = await framing(p);
       await p.setViewportSize({ width: height, height: width });
-      await p.waitForFunction(() =>
-        document.querySelector('canvas')?.width > document.querySelector('canvas')?.height
-      );
-      await watch(1);
+      assert.deepEqual(await watch(1), original);
       await p.setViewportSize({ width, height });
-      await p.waitForFunction(() =>
-        document.querySelector('canvas')?.height > document.querySelector('canvas')?.width
-      );
-      await watch(1);
+      assert.deepEqual(await watch(1), original);
     }
     await p.goBack();
     await follow('header a', 'paintings/');

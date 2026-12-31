@@ -124,7 +124,7 @@ async function run() {
     }
     const root = process.env.LIVE ? 'https://protonk.github.io/redsky/' : 'https://redsky.test/';
     const sit = async (hold) => {
-      await p.goto(root + 'the-ledge/?dev&paused&' + (process.env.PARAM || ''));
+      await p.goto(root + 'the-ledge/?dev&paused&viewport&' + (process.env.PARAM || ''));
       await p.waitForFunction(() => !!globalThis.redsky);
       if (hold) {
         await p.evaluate(() => {

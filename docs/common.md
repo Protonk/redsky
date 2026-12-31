@@ -54,7 +54,11 @@ At the change to three paintings we checked each full view against the [precedin
 
 ## Where the differences end
 
-The [profile](../site/profiles.js) describes a model, camera, seed, equinox Sun, wind, offshore fetch, sea level and atmospheric boundary conditions. Titles, descriptions, poster and crop are for the host. Each [painting page](https://protonk.github.io/redsky/paintings/) gives the reasons and the numerical values under **Initial conditions and framing**. We chose these conditions for the composition.
+The [profile](../site/profiles.js) describes a model, camera, seed, equinox Sun, wind, offshore fetch, sea level and atmospheric boundary conditions. Titles, descriptions and poster are for the host. Each [painting page](https://protonk.github.io/redsky/paintings/) gives the reasons and the numerical values under **Initial conditions and framing**. We chose these conditions for the composition.
+
+The public [frame](../site/frame.js) is 8∶5, with 384 × 240 sites of paint. On a tall phone the whole coast is visible at a smaller scale. In full view the spare space falls above and below the canvas. Rotation scales the existing film without taking another exposure or starting a fresh ground. Experiments can still request a [different frame](studio.md) with `?dev&viewport`.
+
+At 640 × 400 in WebKit, one second after preparation, we compared all three seats at window sizes 1280 × 960 and 402 × 714, then turned the second window sideways. The linear light, displayed reference, painted image and pigment accounts matched exactly within each seat. The wide frame restores the left rim of the pool in Monkey’s birthday and more of the bluff in The Ledge Below. Individual marks in the surf have less room on an upright phone.
 
 [World](../site/world.js) selects the builder once. Shapes, joints, wet cells and a sampled [survey](../site/survey.js) come out of the model. The near wash needs the whole interval from 5 to 23 m in the surveyed range. Each basin has a signed boundary. A survey contains height in metres, two dimensionless slopes, linear RGB reflectance, mesh materials with a thin-tissue fraction, and the chart coefficients. The expanding grid subtracts the effect of lateral spreading from its depth derivative. Geometry includes the two distant ridges. The wrack, dipping seams and leaves get their material properties here. The [simulation](../site/simulation.js), [optics](../site/optics.js) and [film](../site/studio.js) have no catalogue dependency.
 

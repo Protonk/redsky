@@ -98,6 +98,7 @@ The pool cell comes from the displaced entry point. Use `redsky.world.pool.read(
 | URL parameter | Default | Meaning |
 |---|---|---|
 | `dev` or `toys`, `paused` | absent | Expose the console, optionally begin paused |
+| `viewport` | absent | With `dev`, use the window proportions for experiments with specified dimensions. Resizing can start a fresh film. |
 | `seed`, `elev` | 61, −3 | Initial seed and solar elevation in degrees |
 | `wind`, `humidity` | 5.8, 0 | Base m/s and additive reservoir saturation fraction |
 | `fetch`, `exchange` | 14000, absent | Fetch in m and optional inlet |
@@ -187,7 +188,7 @@ ENGINE=chromium node experiments/instruments.cjs --strict
 node experiments/browser.cjs '' before.png
 node experiments/browser.cjs raw light.png
 W=960 H=600 TAPE=19,20 node experiments/browser.cjs 'sun=130&weather=4&sea=1' film.png
-ENGINE=chromium W=480 H=975 CHECK=1 node experiments/browser.cjs '' phone.png
+ENGINE=chromium W=480 H=300 CHECK=1 node experiments/browser.cjs '' small.png
 ```
 
 The [route walkthrough](../experiments/entrance.cjs) uses WebKit by default. With `ENGINE=chromium` it requests Metal on macOS. Set `SOFTWARE=1` to request SwiftShader there. The strict Chromium replay uses SwiftShader for consistency with CI.
@@ -196,7 +197,7 @@ The headless script accepts `profile=monkeys-birthday` to choose the correspondi
 
 The one-hour run tests the solvers with the inlet enabled, independently of display and painting. At seed 61 it started at 1.07642794774 m³ and admitted 0.00007593947 m³. There was no outflow in this run. The maximum absolute inventory error at one-second observations was 4.32 × 10⁻¹⁵ m³ or less. The shorter test explicitly exercises both discharge signs. These figures concern this grid and these initial conditions.
 
-The [entrance walk](../experiments/entrance.cjs) checks the desktop with Reduce Motion, a phone and a browser without scripting. The local run hangs duplicate paintings in a temporary second row to check the layout. `LIVE=1` walks the published pages as they are.
+The public frame stays 8∶5 through rotation. The headless script uses `?dev&paused&viewport` to honour the requested `W` and `H`, including the 640 × 420 recordings. For a phone layout check use the [entrance walk](../experiments/entrance.cjs). It checks the frame on desktop with Reduce Motion, on a phone in both orientations and with scripting disabled. `LIVE=1` walks the published pages.
 
 The [catalogue](https://protonk.github.io/redsky/studies/) contains no running experiments. To renew its stills, package the site, then use `node experiments/studies.cjs --plates` in WebKit. The image provenance check uses local Git at 19e4767. It reconstructs the complete island at 120 seconds and checks every pixel of the selected area against the archived painting. The two rectangles come from the island observation window and the resting pool crop. The marks on the page stay separate from the optical and paint calculations. Study V uses the [departure at Firline](second-sitting.md#repeat-the-measurements). Rebuild the package after changing the plates.
 

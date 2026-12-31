@@ -152,7 +152,7 @@ async function run() {
     const { getProfile } = await import('../site/profiles.js');
     const args = new URLSearchParams(process.argv[2] || '');
     const { id } = getProfile(args.get('profile'));
-    await page.goto('https://redsky.test/' + id + '/?dev&paused&' + args);
+    await page.goto('https://redsky.test/' + id + '/?dev&paused&viewport&' + args);
     await page.waitForFunction(() => globalThis.redsky, null, { timeout: 15000 });
     const result = await page.evaluate(({ seconds, check, tape, index }) => {
       const r = globalThis.redsky;

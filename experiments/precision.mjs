@@ -33,7 +33,7 @@ async function browserTrials(options) {
         path: path('../dist/' + pathname.slice(6) + (pathname.endsWith('/') ? 'index.html' : '')),
       });
     });
-    await page.goto(origin + '/site/firline/?dev&paused&resolution=640');
+    await page.goto(origin + '/site/firline/?dev&paused&viewport&resolution=640');
     await page.waitForFunction(() => !!globalThis.redsky?.soundings);
     const result = await page.evaluate(async (options) => {
       const { cases, crossing } = await import(new URL('/experiments/face-trials.mjs', location.href).href);

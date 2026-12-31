@@ -19,7 +19,7 @@ async function seat(browser, id) {
       });
     });
   }
-  await page.goto(root + id + '/?dev&paused&resolution=640');
+  await page.goto(root + id + '/?dev&paused&viewport&resolution=640');
   await page.waitForFunction(() => !!globalThis.redsky?.soundings);
   const { settings, width, height, frames } = await page.evaluate(() => redsky.bookmark());
   assert.deepEqual([settings.profile, width, height, frames], [id, 640, 420, 0]);

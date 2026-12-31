@@ -11,7 +11,7 @@ From the repository root, use [Node 24 and Playwright WebKit](studio.md#headless
 ```sh
 d=$(mktemp -d)
 echo "$d"
-W=640 H=420 SECONDS_RUN=4 node experiments/browser.cjs 'profile=firline' "$d/first.png"
+W=640 H=400 SECONDS_RUN=4 node experiments/browser.cjs 'profile=firline' "$d/first.png"
 ```
 
 Open the PNG with `view_image`. This is four seconds into Firline. To see the unpainted reference at the same instant, repeat with `'profile=firline&raw'` and a second filename. Substitute `monkeys-birthday` or `the-ledge` for `firline`. Keep the printed directory for later commands. If your shells start fresh, set `d` again.
@@ -34,7 +34,7 @@ Then put the images side by side and ask what changed. Keep both accounts. In [s
 
 Every intervening stroke happened. The gaps between your looks vary from under a second to twenty seconds. Report the intervals you compared. These images alone give poor evidence of how fast the motion feels.
 
-Rebuild `dist/` with `pages.mjs` after source changes. Prefix Visits and the strip command below with `LIVE=1` to use GitHub Pages. Keep the browser, dimensions and exposure numbers fixed across comparisons. For a phone view, set `W` and `H` on `browser.cjs` in a fresh run. Resizing can start a new canvas.
+Rebuild `dist/` with `pages.mjs` after source changes. Prefix Visits and the strip command below with `LIVE=1` to use GitHub Pages. Keep the browser, dimensions and exposure numbers fixed across comparisons. The public paintings keep their 8∶5 frame even on a phone. Use `node experiments/entrance.cjs` to check how they fit. Changing `W` and `H` on `browser.cjs` changes the experimental frame itself.
 
 If the question concerns playback, open [a running painting with the console enabled](https://protonk.github.io/redsky/firline/?dev). Check `redsky.stats()` twice with the tab visible. Compare `frames` and `lag` with elapsed wall time. A browser can show the fallback still if WebGL fails. The stepped captures above bypass display timing.
 

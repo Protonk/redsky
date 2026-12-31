@@ -62,7 +62,7 @@ async function run() {
         path: path.join(__dirname, '../site', name, name.endsWith('/') ? 'index.html' : ''),
       });
     });
-    await page.goto('https://redsky.test/the-ledge/?dev&paused&resolution=1120');
+    await page.goto('https://redsky.test/the-ledge/?dev&paused&viewport&resolution=1120');
     await page.waitForFunction(() => globalThis.redsky !== undefined || !!document.querySelector('body>img'));
     assert.equal(await page.locator('body>img').count(), 0, 'The Ledge Below fell back to its poster');
     const measured = await page.evaluate(sky);

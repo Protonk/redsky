@@ -3,6 +3,7 @@
 import { getProfile } from './profiles.js';
 import { createPainting } from './main.js';
 import { settingsFrom } from './settings.js';
+import { frame } from './frame.js';
 
 const front = document.documentElement.hasAttribute('data-entrance');
 exhibit();
@@ -20,31 +21,17 @@ function exhibit() {
   function wake() {
     if (!request && visible.size && !document.hidden) request = requestAnimationFrame(draw);
   }
-  function size(plate) {
-    const { width, height } = plate.getBoundingClientRect();
-    const scale = Math.min(devicePixelRatio, (front ? 1440 : 960) / Math.max(width, height));
-    return [Math.max(1, Math.round(width * scale)), Math.max(1, Math.round(height * scale))];
-  }
-  const resize = new ResizeObserver((entries) => {
-    for (const { target } of entries) {
-      const p = paintings.get(target);
-      const [w, h] = size(target);
-      if (p && (p.gpu.gl.canvas.width !== w || p.gpu.gl.canvas.height !== h)) p.resize(w, h);
-    }
-  });
   function hang(plate) {
     const canvas = document.createElement('canvas');
     canvas.setAttribute('aria-hidden', 'true');
-    const [width, height] = size(plate);
+    const size = frame(plate.getBoundingClientRect().width, front ? 1440 : 960);
     const profile = getProfile(plate.dataset.painting);
-    const p = createPainting(canvas, settingsFrom(profile), { width, height });
+    const p = createPainting(canvas, settingsFrom(profile), size);
     paintings.set(plate, p);
     plate.append(canvas);
-    resize.observe(plate);
     canvas.addEventListener('webglcontextlost', () => {
       visible.delete(plate);
       observer.unobserve(plate);
-      resize.unobserve(plate);
       paintings.delete(plate);
       canvas.remove();
       p.dispose();

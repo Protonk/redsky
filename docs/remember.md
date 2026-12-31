@@ -28,7 +28,7 @@ RMS here uses all 4,500 displayed RGB components in a rectangle. The pale openin
 
 ## Run a private copy
 
-Open paused [Firline](https://protonk.github.io/redsky/firline/?dev&paused&resolution=640), [Monkey’s birthday](https://protonk.github.io/redsky/monkeys-birthday/?dev&paused&resolution=640) or [The Ledge Below](https://protonk.github.io/redsky/the-ledge/?dev&paused&resolution=640). The plate proportions require a 640 × 420 viewport. Other sizes give a different sitting. In the console run
+Open paused [Firline](https://protonk.github.io/redsky/firline/?dev&paused&viewport&resolution=640), [Monkey’s birthday](https://protonk.github.io/redsky/monkeys-birthday/?dev&paused&viewport&resolution=640) or [The Ledge Below](https://protonk.github.io/redsky/the-ledge/?dev&paused&viewport&resolution=640). The plate proportions require a 640 × 420 viewport. Other sizes give a different sitting. In the console run
 
 ```js
 const s = redsky.soundings

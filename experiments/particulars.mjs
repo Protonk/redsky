@@ -1,7 +1,7 @@
 // Publication is also the check on what a painting can supply. Only
 // metadata may be omitted from the physical account below.
 import assert from 'node:assert/strict';
-const metadata = ['id', 'name', 'poster', 'focus', 'description'];
+const metadata = ['id', 'name', 'poster', 'description'];
 const choices = {
   seat: ['landscape', 'view'],
   sun: ['latitude', 'elevation', 'bearing'],
@@ -27,14 +27,13 @@ export function particulars(p, note) {
   for (const key of ['id', 'name', 'poster', 'description', 'landscape']) words(p[key]);
   for (
     const n of [
-      p.focus,
       ...Object.values(v),
       ...Object.values(choices).flat().filter((k) => !['landscape', 'view'].includes(k)).map((k) => p[k]),
     ]
   ) {
     assert.ok(Number.isFinite(n), 'Expected a physical quantity');
   }
-  assert.ok(p.focus >= 0 && p.focus <= 100 && Number.isSafeInteger(p.seed));
+  assert.ok(Number.isSafeInteger(p.seed));
   assert.ok(v.eye > p.seaLevel && v.field > 0 && v.minWidth > 0 && v.horizon >= 0 && v.horizon <= 1);
   assert.ok(
     p.liquid >= 0 && p.fetch > 0 && p.wind >= 0 && Math.abs(p.latitude) + Math.abs(p.elevation) <= 90,
@@ -50,7 +49,7 @@ export function particulars(p, note) {
     [
       'seat',
       'Seat',
-      `${p.landscape} model. Eye ${v.eye} m above datum. At unit depth the nominal frame height is ${v.field} and the minimum width is ${v.minWidth}. The horizon is ${v.horizon} of the way up. Portrait shifts the centre by (${v.portraitShift}, ${v.portraitLift}) times the shortfall from a square, in frame fractions.`,
+      `${p.landscape} model. Eye ${v.eye} m above datum. The frame is 8∶5 on every screen. At unit depth its height is ${v.field}. The horizon is ${v.horizon} of the way up. For experiments with narrower frames the minimum width is ${v.minWidth}. In portrait experiments the centre shifts by (${v.portraitShift}, ${v.portraitLift}) times the shortfall from a square, in frame fractions.`,
     ],
     [
       'sun',
