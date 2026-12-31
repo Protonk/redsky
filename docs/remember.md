@@ -179,6 +179,62 @@ All three missed places are assigned to brush 618 as potential starts after the 
 
 In the archived run, service at look 66 gave the two earlier colours **zero** influence under the gallery rule. With a transfer reset on those same contacts and brush distance still in use, the three misses would have had equal weight. The red request would have been 155.58. The water proposals in the paper change the measure too.
 
+### Weigh the charge
+
+Use the same recording. Copy the gallery just before look 66 and let one request through in each copy. At the service of brush 618 read the volume before the wipe, the amount wiped, the amount drawn, the volume on leaving and the rose madder in that volume. All five entries are nanolitres.
+
+| Request | Arrived | Wiped | Drew | Left | Rose madder on leaving |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Gallery | 13.867059 | 13.381712 | 11.032888 | 11.518235 | 0.034171 |
+| Absolute net | 13.867059 | 13.381712 | 11.032888 | 11.518235 | 0.041537 |
+| Both directions | 13.867059 | 13.381712 | 11.032888 | 11.518235 | 0.034805 |
+
+We repeated this service on 31 December 2026. The [box](../site/box.js) wipes 96.5 per cent into well 121. The [material account](../site/paint.js) uses a coat of 50 nL as its unit. Let the replay finish to check both input receipts.
+
+```sh
+node --input-type=module - "$d/the-ledge" <<'JS'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { tape } from './tools/reunion-tape.mjs'
+import { oneOffer } from './experiments/paper/service.mjs'
+import { makeFilm } from './site/studio.js'
+import { paintStep } from './site/simulation.js'
+import { fork } from './site/fork.js'
+
+const read = name => JSON.parse(readFileSync('docs/stills/remember/the-ledge/' + name + '.json'))
+const { info, play } = tape(process.argv[2]), s = info.mark.settings
+const service = read('service'), target = service.gallery.water.largest
+assert.deepEqual(info, read('remember').info)
+assert.deepEqual(service.inputs, info.receipts.ordinary)
+assert.deepEqual([target.look, target.brush], [66, 618])
+const start = makeFilm(...info.grid, s.mode, s.budget, s.hand, s.studioTemperature, s.reach, s.prime)
+play('prep', (v, k) => start.apply(v, paintStep, k - 1))
+const gallery = fork(start)
+function watch(room, key) {
+  const b = room.brush, begin = b.begin
+  b.begin = function (h, volume) {
+    const before = h.volume, wiped = this.returnWell ? .965 * before : 0
+    begin.call(this, h, volume)
+    if (h.number === target.brush) {
+      const after = this.f.loaded
+      console.log(key, ...[before, wiped, after - (before - wiped), after, this.f.load[4]].map(x => 50 * x))
+    }
+  }
+}
+play('ordinary', (v, k) => {
+  if (k < target.look) return gallery.apply(v, paintStep)
+  if (k !== target.look) return
+  for (const key of ['flow', 'sweep']) {
+    const room = fork(gallery)
+    watch(room, key)
+    assert.deepEqual(oneOffer(room, v, target, key), service.single[key])
+  }
+  watch(gallery, 'gallery')
+  gallery.apply(v, paintStep)
+})
+JS
+```
+
 ### Repeat the location count
 
 The [service replay](../experiments/paper/service.mjs) above now performs the location count. It checks the list of pending sites against the actual register after every contact, verifies every same-site return met the eligibility condition and checks the gallery and transfer films against the original run. The [reader](#check-the-deal-from-the-archived-readings) prints `returns` for all three seats. For the passage in the paper compare `clears` with `same`, `awayPickup` and `possible` at The Ledge Below.

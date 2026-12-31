@@ -458,9 +458,11 @@ We took the two requests at each of those 330 services to the actual paint box, 
 
 Go back to brush 618 on look 66. This time **let just that one request through**. Give one copy of the studio the request from $F$, the other the request from $S$, using the three misses in each. From the next decision onwards both use the gallery rule.
 
-Both brushes still pay 63 milliseconds. Both wipe into well 121. With $F$ the brush draws three parts from well 124 to one from 125. With $S$ it draws one part from 124 to three from 125. They touch the canvas at $(338,103)$.
+Both brushes still pay 63 milliseconds. Both wipe into well 121. With $F$ the brush draws three parts from well 124 to one from 125. With $S$ it draws one part from 124 to three from 125.
 
-Both come away with a fourth miss. At that touch neither gives nor takes a drop.
+[Measure the charge](docs/remember.md#weigh-the-charge) before the first touch. In all three rooms, gallery included, the brush brings 13.867059 nL to the box, wipes off 13.381712, draws 11.032888 and leaves with 11.518235. Now count just the rose madder. The gallery brush has 0.034171 nL, $F$ has 0.041537 and $S$ has 0.034805.
+
+The two experimental brushes touch the canvas at $(338,103)$. Both come away with a fourth miss. At that touch neither gives nor takes a drop.
 
 Where would you look for the first difference? Follow the paint left behind in the box. Brush **734** wipes into 124 and draws from 125 with a little from 71.
 
@@ -604,7 +606,9 @@ $$
 d=\max\{c,0.35h(1-(p-0.08)/0.58)\}.
 $$
 
-Dido scores on $[\log(a/d)/k,\log(b/d)/k)$. At $0.10$ the ends are about 51.952115 and 111.952115 seconds. **Equality buys the first date.** The [machine](checks/workshop-press.mjs) finds a speck of about $1.5\times10^{-15}$ nL on the older card at the computed opening. Give it another millisecond and the slip says zero.
+Whose threshold have we reached? When $a e^{-ks}=d$, the **older** coat gives nothing. The younger still gives paint, since $b>a$. When $b e^{-ks}=d$ the second coat stops too.
+
+Dido scores on $[\log(a/d)/k,\log(b/d)/k)$. At $0.10$ the ends are about 51.952115 and 111.952115 seconds. **Equality buys the first date.** Computing that date and pressing there with [machine arithmetic](checks/workshop-press.mjs) leaves a rounding residue of about $1.5\times10^{-15}$ nL on the older card. Give it another millisecond and the slip says zero.
 
 Charge a second for each second of waiting. Starting at zero the least winning bill per room at this pressure is $0.016+\log(a/d)/k$. Arrive at sixty seconds and 0.016 will do.
 
@@ -616,6 +620,8 @@ $$
 $$
 
 At $l$ both thresholds still read $0.08$. At $r$ both coats have set. Arrive at $t$ with $w$ seconds to spare after paying for the card. The [best score](formal/Waiting.lean) is one exactly when $t+w>l$ and $t<r$. From zero the winning bills have infimum $0.016+l$ and no least member. Let waiting go free and an earlier arrival can repeat any later success.
+
+Take a fresh pair at 42 seconds. Drop the pressure to $0.08001$. Dido brings back 0.000543 nL on the second card alone. The hand reads $(182,179,175)$ on **both**. Would you give the point to someone who could see only those three numbers?
 
 In either interval there is **no last winning date**. Give me one and I’ll take halfway from there to the closing bell. In a [finite record](docs/waiting.md) we can point to the last success we saw. Who can certify from that film what every future stroke will bring away?
 

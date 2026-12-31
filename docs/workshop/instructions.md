@@ -139,6 +139,8 @@ At 0.10 pressure the opening counts and the closing misses. The first date is ab
 
 Try 0.0806 at 42 seconds. Read the older card first. The receipts say zero and 0.032609 nL to six places. The hand sees RGB `182 179 175` and `182 175 174`. Dido scores by the receipts. The last line makes waiting free. When can she win at 0.10 with just the price of the card?
 
+Change just the pressure in the loop to 0.08001. One receipt still shows a lift. Cover the receipts and hand the two RGB readings to a friend. Can they tell the cards apart?
+
 Run `node checks/workshop-offers.mjs`, `node checks/workshop-roll.mjs` and `node checks/workshop-press.mjs` to check the three accounts.
 
 ## Deals, letters and words
