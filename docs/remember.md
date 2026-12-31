@@ -129,7 +129,7 @@ JS
 
 ## Repeat the sitting
 
-Use the [experiment revision](https://github.com/Protonk/redsky/tree/dbce675627cecedff137055a38ccbc4f894b84e3) and [local dependencies](studio.md#headless-checks-and-stills). The first command needs only Node 24. The rest also need Playwright WebKit. Allow about 750 MB for the three recordings and films. The existing reunion recorder generates a held past and short future as well. The experiment consumes only `prep` and `ordinary`.
+Use the [local dependencies](studio.md#headless-checks-and-stills). The [first revision with the explicit frame](https://github.com/Protonk/redsky/tree/1e0352ecf64abac7586eb6594b55faff8d4812ad) includes the service replay and saved trials as well as the original experiment. The first command needs only Node 24. The rest also need Playwright WebKit. Allow about 750 MB for the three recordings and films. The existing reunion recorder generates a held past and short future as well. The experiment consumes only `prep` and `ordinary`.
 
 ```sh
 node experiments/windows.mjs
@@ -150,7 +150,7 @@ The duplicate gallery matched all four observed arrays at every exposure and the
 
 ### Check the public continuation
 
-We ran the private copy above on GitHub Pages in WebKit at each 640 × 420 seat. After 240 looks, closing the sounding restored the original opening PNG each time. We then advanced the ordinary gallery by the same interval. Each result matched a separate WebKit replay of the ordinary tape byte for byte.
+We ran the private copy above on GitHub Pages in WebKit at each 640 × 420 seat. The links request this experimental frame explicitly. The ordinary [gallery frame](common.md#which-canvas) has a different field of view and brush count. After 240 looks, closing the sounding restored the original opening PNG each time. We then advanced the ordinary gallery by the same interval. Each result matched a separate WebKit replay of the ordinary tape byte for byte.
 
 The Node-painted plates and the corresponding browser continuations differ slightly. We counted locations with any changed RGB byte on a 640 × 420 display. Both engines agreed on the number of services using memory in the transfer hand.
 

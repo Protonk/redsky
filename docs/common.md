@@ -56,7 +56,16 @@ At the change to three paintings we checked each full view against the [precedin
 
 The [profile](../site/profiles.js) describes a model, camera, seed, equinox Sun, wind, offshore fetch, sea level and atmospheric boundary conditions. Titles, descriptions and poster are for the host. Each [painting page](https://protonk.github.io/redsky/paintings/) gives the reasons and the numerical values under **Initial conditions and framing**. We chose these conditions for the composition.
 
-The public [frame](../site/frame.js) is 8∶5, with 384 × 240 sites of paint. On a tall phone the whole coast is visible at a smaller scale. In full view the spare space falls above and below the canvas. Rotation scales the existing film without taking another exposure or starting a fresh ground. Experiments can still request a [different frame](studio.md) with `?dev&viewport`.
+### Which canvas?
+
+| View | Instrument | Buffer in pixels | Sites of paint | Brushes |
+| --- | ---: | --- | --- | ---: |
+| Gallery | 11 | 8∶5 at any resolution | 384 × 240 | 1,440 |
+| Brush experiment | 11 | 640 × 420 | 384 × 252 | 1,536 |
+
+The [gallery](../site/frame.js) and [recorded experiment](remember.md) use the same rule for assigning one brush to each 8 × 8 block, including partial blocks. The extra twelve rows of sites in the experiment occupy two more rows of 48 brushes. At one fifteenth of a second per brush the additional 96 brushes have 6.4 seconds of work available between them per look. A brush number identifies a particular worker within a run. To repeat a purchase, keep the frame and the history that led to it.
+
+The public frame stays 8∶5. On a tall phone the whole coast is visible at a smaller scale. In full view the spare space falls above and below the canvas. Rotation scales the existing film without taking another exposure or starting a fresh ground. Experiments can still request a [different frame](studio.md) with `?dev&viewport`.
 
 At 640 × 400 in WebKit, one second after preparation, we compared all three seats at window sizes 1280 × 960 and 402 × 714, then turned the second window sideways. The linear light, displayed reference, painted image and pigment accounts matched exactly within each seat. The wide frame restores the left rim of the pool in Monkey’s birthday and more of the bluff in The Ledge Below. Individual marks in the surf have less room on an upright phone.
 
@@ -68,7 +77,7 @@ At 640 × 400 in WebKit, one second after preparation, we compared all three sea
 * The public choice remains the historical air with the sea clock at 0.35. I also tried `air=coupled` on all three with the same instant meter. More blue shows between clouds above the grove and in the upper part of Firline, where the pool becomes darker. A single opening does little to tell us how the stand and clouds will move together. Keep the [air trial](weather.md) separable from a change to the hand.
 * [Springs](../site/forest.js) use the parent attachment and tip displacements throughout. Absolute row sums bound the mass-normalised stiffness and damping, with a drag allowance. A conservative linear estimate chooses the number of substeps inside 1/30 s. All three models take one. Strong nonlinear gusts remain outside the estimate.
 * [Waves](../site/sea.js) supply height, slope and energy. The [wash](../site/wash.js) remembers foam and wetness on every near shelf, a 24 × 18 m patch. Crest height, local depth, slope and wave variance drive breaking. These are optical approximations and move no water into the pool.
-* The [bounded solver](../site/pool.js) and [generated modules](../site/vendor/) are unchanged. All three basins run the column and conservation checks. The [formal result](columns.md) concerns the isolated motion. It confers no proof on the surrounding water, weather, light or paint. In a [simulated hour](../experiments/hour.mjs) with Firline’s inlet enabled at seed 61 the pool admitted 75.94 mL. The maximum absolute volume discrepancy was 4.32 × 10⁻¹⁵ m³ or less.
+* The [bounded solver](../site/pool.js) uses the [generated coast](coasts.md) at each face’s own depth. All three basins run the column and conservation checks. The [formal result](columns.md) concerns the isolated motion. It confers no proof on the surrounding water, weather, light or paint. In a [simulated hour](../experiments/hour.mjs) with Firline’s inlet enabled at seed 61 the pool admitted 75.94 mL. The maximum absolute volume discrepancy was 4.32 × 10⁻¹⁵ m³ or less.
 
 ### Light
 
@@ -80,7 +89,7 @@ One shadow map follows the clearance of the eye over nearby ground. Another cove
 
 ### Oil
 
-[Instrument 10](../site/instrument.js) gives every public host B, the following hand with [Bundle bearings](thread.md#two-hands), overlapping brush territories, 171 wells, the oil film at 19 °C and 5 µm of set flake white with binder. A site occupies 1 mm². There are 384 along the long side, equivalent to 2.5 pixels per site at 960 pixels. The display can have more pixels without buying more paint. Rotation starts a new canvas at the current time.
+The [shared instrument](../site/instrument.js) gives every public host B, the following hand with [Bundle bearings](thread.md#two-hands), overlapping brush territories, 171 wells, the oil film at 19 °C and 5 µm of set flake white with binder. A site occupies 1 mm². There are 384 along the long side, equivalent to 2.5 pixels per site at 960 pixels. The display can have more pixels without buying more paint.
 
 Only the linear image, its dimensions, paint interval and preparation stage cross the easel. A second reading of the same linear image can turn a stroke. That angle governs the path through the oil. A site that receives paint keeps the angle of the depositing stroke for display. [Compare the three paintings in light, Point and Bundle](thread.md#a-minute-at-each-seat). The meter measures the geometric mean luminance M with a small floor and uses exposure `0.20 × (M / 0.001)^0.25 / M`. Four stops of input difference retain one stop before tone mapping. Adaptation is instant. The [preparation](../site/studio.js) includes rests of 344, 182 and 78 paint seconds. The oil’s drying, pickup, return and burial proceed through the same code everywhere. Old bookmarks are rejected. Historical brushes and clocks are explicit study choices. The original Clearing crop retains its [earlier source](https://github.com/Protonk/redsky/tree/19e4767) for pixel verification.
 
@@ -121,7 +130,7 @@ mkdir -p /tmp/redsky-three
 for id in firline monkeys-birthday the-ledge; do
   for view in oil raw; do
     file="/tmp/redsky-three/$id-$view"
-    W=640 H=420 SECONDS_RUN=.4 POSTER="$file.jpg" \
+    W=640 H=400 SECONDS_RUN=.4 POSTER="$file.jpg" \
       node experiments/browser.cjs "profile=$id&$view" "$file.png"
   done
 done

@@ -26,6 +26,8 @@ The defaults and numerical checks below describe firline. See [the island study]
 
 [A second sitting](https://protonk.github.io/redsky/studies/sitting.html) saves a studio on this device and allows two returns to the same moment. [The visit notes](second-sitting.md) cover storage, clocks and replay.
 
+[Studies VI through X](README.md) cover slow light, a submerged seam, a thread of blue, brush hours and a hidden ridge. Each entry in the [catalogue](https://protonk.github.io/redsky/studies/) leads to an interactive study.
+
 ## The third sitting
 
 The [third sitting](README.md#third-sitting) predates the common instrument. To try its earlier hand and clock with today’s light, use [Firline](https://protonk.github.io/redsky/firline/?studio&hand=looking&sea=1) or [the island](https://protonk.github.io/redsky/monkeys-birthday/?studio&hand=looking&sea=1). Exact comparisons require the source from the original sitting.
@@ -53,7 +55,7 @@ redsky.stats().pollen
 
 Deposits are indexed in brush sites from the **lower left**. The older `inspect` uses normalized coordinates from the **upper left**. Deposit volumes are nanolitres, height is micrometres, action times are seconds on the oil clock including preparation. Each ledger unit is 50 nL. The studio hands’ `serviceSeconds` sums service across heads, which can work concurrently. Pollen accounts use square metres. The raw view uses the same exposure key without advancing it.
 
-Bookmarks and optical recordings carry the instrument version, currently 11. Version 11 reconstructs ripple drift from [each face’s own depth](coasts.md). [A brush that remembers missing](compare.md#a-brush-that-remembers-missing) is now common to all three paintings. The [coastal air and returning light](cut.md) change the world behind a saved departure. All three paintings retain [Bundle](thread.md) from instrument 8. The historical and transfer hands keep Point. Stored studios from versions 7 through 9 in A second sitting retain their original hand. Version 7 resumes with Point. Version 10 resumes with its stored brush memory in the current world. New departures store the instrument’s memory with the hand. Bookmark replay requires the same version, initial settings and final dimensions. A separate optical tape can supply older light to a new painter of matching dimensions. That comparison has a different purpose. For an old result use a checkout of its source. Selecting `hand=historical` alone leaves the new light and metering intact.
+Bookmarks and optical recordings carry the [instrument version](common.md#which-canvas). Version 11 reconstructs ripple drift from [each face’s own depth](coasts.md). [A brush that remembers missing](compare.md#a-brush-that-remembers-missing) is now common to all three paintings. The [coastal air and returning light](cut.md) change the world behind a saved departure. All three paintings retain [Bundle](thread.md) from instrument 8. The historical and transfer hands keep Point. Stored studios from versions 7 through 9 in A second sitting retain their original hand. Version 7 resumes with Point. Version 10 resumes with its stored brush memory in the current world. New departures store the instrument’s memory with the hand. Bookmark replay requires the same version, initial settings and final dimensions. A separate optical tape can supply older light to a new painter of matching dimensions. That comparison has a different purpose. For an old result use a checkout of its source. Selecting `hand=historical` alone leaves the new light and metering intact.
 
 ## Time and light
 
@@ -167,7 +169,7 @@ At 960 × 600 the array has 1,092 heads. B and C each made 273,740 strokes cover
 
 ## JavaScript and Node
 
-Run `deno task style` from the root. The [Pages workflow](../.github/workflows/pages.yml) uses Deno 2.9.10 for this step. It checks formatting and lint for browser JavaScript, Node scripts and experiments. The two generated A pulso modules in `site/vendor/` retain their upstream form.
+Run `deno task style` from the root. The [Pages workflow](../.github/workflows/pages.yml) uses Deno 2.9.10 for this step. It checks formatting and lint for browser JavaScript, Node scripts and experiments. The three [Lean exports](#lean) in `site/vendor/` retain the form produced by the printer.
 
 Following [Idiomatic.js](https://github.com/rwaldron/idiomatic.js), use two spaces, consistent names, strict equality and clear control flow. Use braces on new control flow. [EditorConfig](../.editorconfig) and [Deno](../deno.json) cover whitespace, the existing 110-column single-quote format, naming, strict equality and the recommended lint rules. The checks currently allow single-statement bodies without braces. A separate formatting pass can enforce braces without obscuring changes to the calculations.
 

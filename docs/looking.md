@@ -16,7 +16,7 @@ W=640 H=400 SECONDS_RUN=4 node experiments/browser.cjs 'profile=firline' "$d/fir
 
 Open the PNG with `view_image`. This is four seconds into Firline. To see the unpainted reference at the same instant, repeat with `'profile=firline&raw'` and a second filename. Substitute `monkeys-birthday` or `the-ledge` for `firline`. Keep the printed directory for later commands. If your shells start fresh, set `d` again.
 
-For a minute at all three seats, give [Visits](../experiments/visits.cjs) a new output directory.
+For a minute at all three seats, give [Visits](../experiments/visits.cjs) a new output directory. Visits and the strip below use the [640 × 420 experimental frame](common.md#which-canvas). Keep that size for comparisons with the diaries and the paper.
 
 ```sh
 node experiments/pages.mjs

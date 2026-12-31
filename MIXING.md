@@ -8,11 +8,13 @@ Working paper · First section · 30 December 2026
 
 ## When does the brush forget?
 
-Four and two-fifths seconds into [The Ledge Below](https://protonk.github.io/redsky/the-ledge/), brush 618 can finally afford to start at $(338,103)$. Its present aim, in red, green and blue, is $(164,122,69)$. What else can enter the request?
+Four and two-fifths seconds into [a recording of The Ledge Below](docs/remember.md#the-plates), brush 618 can finally afford to start at $(338,103)$. Its present aim, in red, green and blue, is $(164,122,69)$. What else can enter the request?
 
 ![The Ledge Below at sixteen seconds under the gallery hand](docs/stills/remember/the-ledge/gallery.png)
 
 *The Ledge Below, sixteen seconds. The brush worked near the boundary of the ochre rock and the dark growth on the right. The pool lies well to its left.*
+
+For these experiments we used instrument 11 at 640 × 420 pixels. The studio has 1,536 brushes. The same painter works with 1,440 brushes in the wider [public frame](docs/common.md#which-canvas). All the encounters below belong to the recorded frame.
 
 The painter gets fifteen looks a second. Between them, the brushes can work, travel, have their loads attended to, or wait. When a brush tries to move paint and too little changes hands to register, it remembers the colour it was trying to apply. At its next service that memory has a quarter share in the request. With an empty memory the brush uses its present aim.
 
@@ -79,7 +81,7 @@ $$
 
 Two things must coincide for a nonzero share to matter here. The looks must disagree in colour and the measures must disagree in relative weight. A common positive multiplier disappears. In particular, if all the remembered misses come from **one look**, every positive reading of the water gives exactly the same request as counting the misses. This holds however long the brush waits before using the memory. [Offers.lean](formal/Offers.lean) proves these claims over the reals.
 
-We listened to every accepted service in the first sixteen seconds of each painting. The same gallery history went to three sets of registers. One cleared at service, one at the next detectable transfer by that brush, and one never cleared. At each service we compared the two proposals using $F$ and $S$. We counted a gap if any channel differed by at least half a colour count on a scale of 255.
+We listened to every accepted service in the first sixteen seconds of each recording. The same gallery history went to three sets of registers. One cleared at service, one at the next detectable transfer by that brush, and one never cleared. At each service we compared the two proposals using $F$ and $S$. We counted a gap if any channel differed by at least half a colour count on a scale of 255.
 
 | Clear the memory | Services with a reading | Of these, with multiple looks | Gaps of at least half a count |
 | --- | ---: | ---: | ---: |
