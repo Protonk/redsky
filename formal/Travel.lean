@@ -1,5 +1,4 @@
-import Water.Travel
-import Water.Fifth
+import SurfaceTrace
 
 /-! A time average at one fixed face. M, S, Q are discharges just after
 the kicks, with Q = h*q the coefficient retained by the release study.
@@ -7,17 +6,63 @@ The physical travel is the mean velocity times the physical duration. -/
 namespace RedSky.Travel
 open APulso Water Water.Travel Water.Surface Real
 open Toromi Toromi.GlobalControl Toromi.SuccessorProcedure Toromi.TorusSeries
+section Arithmetic
+variable {R : Type} [Add R] [Div R] [OfNat R 2]
+
+/-- The two positive resting face depths may differ. At a wall use
+zero for the missing normal discharge. -/
+def center (left hLeft right hRight : R) := middle (left/hLeft) (right/hRight)
+
+variable [Mul R] [OfNat R 3] [OfNat R 5]
+
+def mix (first third fifth a b q : R) :=
+  a * first + b * third + q * (3 * third + 5 * fifth)
+
+def topMean [Sub R] [OfNat R 1] [OfNat R 4] (pi root first third fifth M S Q : R) :=
+  let p := reconstruct pi root M S
+  mix first third fifth p.1 p.2 Q
+
+def polynomial (a b q y : R) := a + y * ((b + 3*q) + 5*q*y*y)
+end Arithmetic
+
 noncomputable section
 
+/-- Factor out the strictly positive slow mode before testing direction. -/
+theorem factored (a b q t : ℝ) (ht : 0 ≤ t) :
+    Fifth.surfaceAt (adjusted a b q) t = exp (-t) * polynomial a b q (exp (-8*t)) := by
+  rw [SurfaceTrace.observed a b q t ht]
+  unfold SurfaceTrace.reading polynomial
+  rw [show -9*t = -t + -8*t by ring, show -25*t = -t + -8*t + -8*t + -8*t by ring]
+  simp only [exp_add]
+  ring
+
+/-- The endpoint of an ordinary coast on depth-weighted readings. -/
+theorem endpoint (M S h rate dt : ℝ) (hh : 0 < h) (hr : 0 ≤ rate) (hd : 0 ≤ dt) :
+    let t := Water.clock rate dt h
+    let p := step t (M, S)
+    let u := Freeboard.state (M/h, S/h)
+    t ∈ (Toromi.Lifetime.flowPrefix u).attained ∧
+      (velocity (PeriodicIVP.flow.value u t).val 2 ![0,0,0]).re =
+        surfaceVelocity π (√2) p.1 p.2 / h := by
+  obtain ⟨live, _, _, top⟩ := Freeboard.coast (M/h, S/h) h rate dt hh hr hd
+  refine ⟨live, top.trans ?_⟩
+  simp only [surfaceVelocity, Water.step, meanStep, shearStep]
+  ring
+
+theorem center_surface (M S h N T k : ℝ) :
+    surfaceVelocity π (√2) (center M h N k) (center S h T k) =
+      center (surfaceVelocity π (√2) M S) h (surfaceVelocity π (√2) N T) k := by
+  simp only [surfaceVelocity, center, middle]
+  ring
+
 def weighted (M S Q t d : ℝ) :=
-  exp (-d) * (surfaceMean π (√2) (weight (t-d)) (weight (9*t-d)) M S +
-    Q * (3 * weight (9*t-d) + 5 * weight (25*t-d)))
+  exp (-d) * topMean π (√2) (weight (t-d)) (weight (9*t-d)) (weight (25*t-d)) M S Q
 
 def top (M S Q t : ℝ) := weighted M S Q t 0
 
 theorem ordinary (m s t : ℝ) (ht : 0 ≤ t) :
     top m s 0 t = ∫ r in (0:ℝ)..1, columnVelocity (t*r) ![0,0,0] m s := by
-  simpa [top, weighted, weights] using integrated m s t ht
+  simpa [top, weighted, topMean, mix, surfaceMean, weights] using integrated m s t ht
 
 /-- The three cosine amplitudes in the adjusted profile are a, b+3q, 5q.
 Integrate the same attained flow even when the fifth coordinate is nonzero. -/
@@ -39,10 +84,9 @@ theorem weighted_mean (m s q t d : ℝ) (ht : 0 ≤ t) :
     have atTop : (velocity (PeriodicIVP.flow.value u (t*r)).val 2 ![0,0,0]).re =
         (p.1 * exp (-t*r) + (p.2+3*q) * exp (-(9*t)*r)) + 5*q * exp (-(25*t)*r) := by
       rw [Set.uIcc_of_le zero_le_one] at hr
-      unfold u
-      rw [(Fifth.coast _ _ _ _ (mul_nonneg ht hr.1)).2, Surface.read, Column.read_profile]
-      simp [Fifth.decay, angle, Fin.sum_univ_three, neg_mul, mul_assoc]
-      ring
+      change Fifth.surfaceAt u (t*r) = _
+      rw [SurfaceTrace.observed _ _ _ _ (mul_nonneg ht hr.1)]
+      simp only [SurfaceTrace.reading, mul_assoc, neg_mul]
     rw [atTop]
     linear_combination p.1 * factor t r + (p.2 + 3*q) * factor (9*t) r + 5*q * factor (25*t) r
   rw [intervalIntegral.integral_congr read, intervalIntegral.integral_const_mul,
@@ -50,7 +94,7 @@ theorem weighted_mean (m s q t d : ℝ) (ht : 0 ≤ t) :
       (Continuous.intervalIntegrable (by fun_prop) _ _),
     intervalIntegral.integral_add (Continuous.intervalIntegrable (by fun_prop) _ _)
       (Continuous.intervalIntegrable (by fun_prop) _ _)]
-  simp only [intervalIntegral.integral_const_mul, ← weight_eq, weighted, surfaceMean, p, amplitudes]
+  simp only [intervalIntegral.integral_const_mul, ← weight_eq, weighted, topMean, mix, p, amplitudes]
   ring
 
 /-- Depth-weighted face data. For the memory equation d = Δt/T.
@@ -62,7 +106,7 @@ theorem fading_discharge (M S Q t h d : ℝ) (hh : 0 < h) (ht : 0 ≤ t) :
       (velocity (PeriodicIVP.flow.value u (t*r)).val 2 ![0,0,0]).re := by
   dsimp only
   rw [← weighted_mean (M/h) (S/h) (Q/h) t d ht]
-  simp only [weighted, surfaceMean, reconstruct]
+  simp only [weighted, topMean, mix, reconstruct]
   field_simp
 
 theorem discharge (M S Q t h : ℝ) (hh : 0 < h) (ht : 0 ≤ t) :

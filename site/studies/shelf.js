@@ -21,8 +21,10 @@ function check(ok) {
 function support(record, restore) {
   // The next sitting uses today's weather. Older hands remain plain.
   // No missed strokes are inferred for them when they return.
-  const legacy = instrument.version === 10 && [7, 8, 9].includes(record?.version);
-  check(record?.schema === schema && (record.version === instrument.version || legacy));
+  const legacy = [7, 8, 9].includes(record?.version);
+  // The pool changed in 11. Version 10 already kept the same hand and its memory.
+  const previous = record?.version === 10;
+  check(record?.schema === schema && (record.version === instrument.version || previous || legacy));
   const { id, frames, leftAt, studio: s } = record;
   check(typeof id === 'string' && Object.hasOwn(profiles, id));
   check(Number.isSafeInteger(leftAt) && leftAt >= 0 && Number.isSafeInteger(frames) && frames >= 0);

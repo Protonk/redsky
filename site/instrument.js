@@ -18,7 +18,7 @@ if (present.stroke !== 'exposure') throw Error('The gallery uses exposure stroke
 // A site is 1 mm² on the support. At 960 pixels a contact spans 2.5 px.
 // A smaller display samples the same canvas. A study can specify pixel pitch.
 export const instrument = Object.freeze({
-  version: 10,
+  version: 11,
   bearing: 'bundle',
   longSide: 384,
   mode: 'B',

@@ -53,7 +53,7 @@ redsky.stats().pollen
 
 Deposits are indexed in brush sites from the **lower left**. The older `inspect` uses normalized coordinates from the **upper left**. Deposit volumes are nanolitres, height is micrometres, action times are seconds on the oil clock including preparation. Each ledger unit is 50 nL. The studio hands’ `serviceSeconds` sums service across heads, which can work concurrently. Pollen accounts use square metres. The raw view uses the same exposure key without advancing it.
 
-Bookmarks and optical recordings carry the instrument version, currently 10. [A brush that remembers missing](compare.md#a-brush-that-remembers-missing) is now common to all three paintings. The [coastal air and returning light](cut.md) change the world behind a saved departure. All three paintings retain [Bundle](thread.md) from instrument 8. The historical and transfer hands keep Point. Stored studios from versions 7 through 9 in A second sitting retain their original hand. Version 7 resumes with Point. New departures store the instrument’s memory with the hand. Bookmark replay requires the same version, initial settings and final dimensions. A separate optical tape can supply older light to a new painter of matching dimensions. That comparison has a different purpose. For an old result use a checkout of its source. Selecting `hand=historical` alone leaves the new light and metering intact.
+Bookmarks and optical recordings carry the instrument version, currently 11. Version 11 reconstructs ripple drift from [each face’s own depth](coasts.md). [A brush that remembers missing](compare.md#a-brush-that-remembers-missing) is now common to all three paintings. The [coastal air and returning light](cut.md) change the world behind a saved departure. All three paintings retain [Bundle](thread.md) from instrument 8. The historical and transfer hands keep Point. Stored studios from versions 7 through 9 in A second sitting retain their original hand. Version 7 resumes with Point. Version 10 resumes with its stored brush memory in the current world. New departures store the instrument’s memory with the hand. Bookmark replay requires the same version, initial settings and final dimensions. A separate optical tape can supply older light to a new painter of matching dimensions. That comparison has a different purpose. For an old result use a checkout of its source. Selecting `hand=historical` alone leaves the new light and metering intact.
 
 ## Time and light
 
@@ -233,7 +233,9 @@ git -C ../redsky-pulso switch --detach "$(cat formal/a-pulso.rev)"
 sh formal/check.sh ../redsky-pulso
 ```
 
-[The check](../formal/check.sh) uses A pulso’s own Lean toolchain and Lake manifest. It builds Water and the proof dependencies, runs the emitter in comparison mode, compares both browser modules and the license byte for byte, then checks every local Lean file with warnings as errors. It leaves tracked files alone. [What changed in the water](coasts.md) includes the independent numerical checks.
+[The check](../formal/check.sh) uses A pulso’s own Lean toolchain and Lake manifest. It builds Freeboard and the proof dependencies, compiles A pulso’s expression printer and [our exporter](../formal/EmitCoast.lean), then compares three freshly generated browser modules and the license byte for byte. It checks the local Lean files with warnings as errors. No published Freeboard JavaScript is needed. The check leaves tracked files alone.
+
+To regenerate the modules in `site/vendor/`, run `sh formal/check.sh ../redsky-pulso --emit`. This only builds the export dependencies and writes the three modules. Inspect the diff and run the full check afterwards. [What changed in the water](coasts.md) includes the independent numerical checks.
 
 ## Browser measurements
 

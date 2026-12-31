@@ -8,7 +8,7 @@ import { notes } from './painting-notes.mjs';
 
 const root = new URL('../site/', import.meta.url);
 const library = {
-  base: ['math', 'fork', 'gl/screen', 'vendor/motion', 'vendor/reading'],
+  base: ['math', 'fork', 'gl/screen', 'vendor/motion', 'vendor/reading', 'vendor/coast'],
   policy: ['instrument', 'compare/forms'],
   transport: ['refraction', 'light-field', 'immersion'],
   material: ['survey'],

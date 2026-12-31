@@ -8,9 +8,9 @@ import {
   shearStep,
   slow,
   slowMean,
-  surfaceMean,
   surfaceVelocity,
 } from './vendor/motion.js';
+import { center, topMean } from './vendor/coast.js';
 import { fifthContrast, fifthCurrent, fifthDecay, fifthShift } from './vendor/reading.js';
 
 export const nx = 64, nz = 40, ds = 0.08, poolStep = 1 / 60;
@@ -25,8 +25,8 @@ const cells = () => new Float64Array(nx * nz);
 // Without that shift this is the ordinary signed mean (formal/Travel.lean).
 function topIntegral(M, S, Q, t, shift) {
   const third = slowMean(9 * t - shift);
-  const base = surfaceMean(slowMean(t - shift), third, M, S);
-  return Q ? base + Q * (3 * third + 5 * slowMean(25 * t - shift)) : base;
+  const fifth = Q ? slowMean(25 * t - shift) : 0;
+  return topMean(slowMean(t - shift), third, fifth, M, S, Q);
 }
 
 export function pressureKick(eta, i, j, h) {
@@ -130,22 +130,33 @@ export class Pool {
       range: [Math.min(...this.eta), Math.max(...this.eta)],
     };
   }
+  // Each face carries discharge at its own resting depth. A wall
+  // contributes zero normal velocity and still counts in the average.
+  velocity(i, offset, discharge) {
+    const h = this.depth[i], forward = this.depth[i + offset], back = this.depth[i - offset];
+    return center(
+      back ? discharge[i - offset] : 0,
+      middle(h, back),
+      forward ? discharge[i] : 0,
+      middle(h, forward),
+    );
+  }
   read(i) {
     const h = this.depth[i];
     if (!h) return null;
-    const x = (this.mx[i] + this.mx[i - 1]) / (2 * h), z = (this.mz[i] + this.mz[i - nx]) / (2 * h);
-    const a = (this.sx[i] + this.sx[i - 1]) / (2 * h), b = (this.sz[i] + this.sz[i - nx]) / (2 * h);
+    const x = this.velocity(i, 1, this.mx), z = this.velocity(i, nx, this.mz);
+    const a = this.velocity(i, 1, this.sx), b = this.velocity(i, nx, this.sz);
     return {
       height: h + this.eta[i],
       upper: [x + a, z + b],
       lower: [x - a, z - b],
       surface: [
-        fifthCurrent(surfaceVelocity(x, a), (this.qx[i] + this.qx[i - 1]) / (2 * h)),
-        fifthCurrent(surfaceVelocity(z, b), (this.qz[i] + this.qz[i - nx]) / (2 * h)),
+        fifthCurrent(surfaceVelocity(x, a), this.velocity(i, 1, this.qx)),
+        fifthCurrent(surfaceVelocity(z, b), this.velocity(i, nx, this.qz)),
       ],
       surfaceMean: this.time === 0 ? null : [
-        (this.topX[i] + this.topX[i - 1]) / (2 * h),
-        (this.topZ[i] + this.topZ[i - nx]) / (2 * h),
+        this.velocity(i, 1, this.topX),
+        this.velocity(i, nx, this.topZ),
       ],
       drift: [this.driftX[i], this.driftZ[i]],
     };
@@ -194,9 +205,8 @@ export class Pool {
     for (const i of this.wet) {
       this.eta[i] += poolStep / ds * (this.mx[i - 1] - this.mx[i] + this.mz[i - nx] - this.mz[i]);
       // D' = U - D / memory, with U reconstructed from the two faces.
-      const gain = poolStep / (2 * this.depth[i]);
-      this.driftX[i] = survival * this.driftX[i] + gain * (this.fadingX[i] + this.fadingX[i - 1]);
-      this.driftZ[i] = survival * this.driftZ[i] + gain * (this.fadingZ[i] + this.fadingZ[i - nx]);
+      this.driftX[i] = survival * this.driftX[i] + poolStep * this.velocity(i, 1, this.fadingX);
+      this.driftZ[i] = survival * this.driftZ[i] + poolStep * this.velocity(i, nx, this.fadingZ);
     }
     if (seaHead !== null) {
       const i = this.inlet;

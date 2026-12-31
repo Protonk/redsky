@@ -13,7 +13,7 @@ The input here is the **depth times the half-difference of layer velocities** in
 
 ## What can the receiver distinguish?
 
-For a single two-mode column, [A pulso](https://github.com/Protonk/a-pulso/blob/28cb2144f168d501e00901691b91caf44f3b2d79/examples/Water.lean) gives the viscous step and proves that any positive duration lets the later mean distinguish two contrasts at fixed initial mean. The [emitter](https://github.com/Protonk/a-pulso/blob/28cb2144f168d501e00901691b91caf44f3b2d79/examples/EmitWater.lean) supplies scalar operations to [the pool](../site/pool.js). Run `sh formal/check.sh /path/to/a-pulso` at the [pin](../formal/a-pulso.rev) to rebuild the library, check the generated files byte for byte and check the local Lean statements.
+For a single two-mode column, [A pulso](https://github.com/Protonk/a-pulso/blob/f1e2d3f00cea4cfe21f1516064a7610ccad00d84/examples/Water.lean) gives the viscous step and proves that any positive duration lets the later mean distinguish two contrasts at fixed initial mean. The [emitter](https://github.com/Protonk/a-pulso/blob/f1e2d3f00cea4cfe21f1516064a7610ccad00d84/examples/EmitWater.lean) supplies scalar operations to [the pool](../site/pool.js). Run `sh formal/check.sh /path/to/a-pulso` at the [pin](../formal/a-pulso.rev) to rebuild the library, check the generated files byte for byte and check the local Lean statements.
 
 Hold the mean discharge, depth, stress, pressure, original elevation and other three incoming or outgoing discharges fixed. Change the contrast from $s$ to $r$. With $t$ the dimensionless viscous clock and $k=Δt/Δx$ in seconds per metre, [`RedSky.signal`](../formal/Face.lean) gives the receiving-height difference in metres.
 
