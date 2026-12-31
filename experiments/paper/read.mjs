@@ -6,7 +6,11 @@ import { readFileSync } from 'node:fs';
 const read = (file) => readFileSync(new URL('../../' + file, import.meta.url), 'utf8');
 const archive = (id, name) => JSON.parse(read(`docs/stills/remember/${id}/${name}.json`));
 const names = { firline: 'Firline', 'monkeys-birthday': 'Monkey’s birthday', 'the-ledge': 'The Ledge Below' };
-const paper = read('MIXING.md');
+const manuscript = read('MIXING.md');
+const wet = manuscript.indexOf('\n## V · While the paint is wet\n');
+const deal = manuscript.indexOf('\n## VI · Leave one card face down\n');
+assert.ok(wet >= 0 && deal > wet, 'Check the order of Papers V and VI');
+const paper = manuscript.slice(wet, deal);
 const starts = read('docs/sittings/starts.md');
 const count = (n) => n.toLocaleString('en-US');
 const sum = (rows, f) => rows.reduce((n, row) => n + f(row), 0);
@@ -226,3 +230,33 @@ table(
   ]),
 );
 for (const r of rooms) console.log('Distance-weighted transfer rule', r.name, r.service.returns);
+
+// Two different questions about one sitting. Check the correction to the
+// letter against the original accounts and the route shares against the split.
+const page = read('docs/workshop/roll.md');
+const roll = JSON.parse(read('docs/workshop/roll.json'));
+const inch = JSON.parse(read('docs/workshop/inch.json'));
+const signed = (x) => (x < 0 ? '−' : '+') + Math.abs(x).toFixed(2);
+const nl = (v) => 50 * sum(v.slice(0, 9), (x) => x);
+table(
+  page,
+  'Impression | Drawn difference, nL',
+  inch.frames.map(({ frame, three, two }, i) => {
+    const delta = (key) => nl(three[key]) - nl(two[key]);
+    const entry = roll.threeLessTwoNL[i];
+    assert.equal(entry.frame, frame);
+    for (const key of ['draw', 'wipe', 'give', 'take', 'held']) close(entry[key], delta(key));
+    return [count(frame), signed(delta('draw')), signed(delta('held'))];
+  }),
+);
+table(
+  page,
+  'Impression | Via well, nL',
+  roll.readings.map(({ frame, wiped, stayed }) => [
+    count(frame),
+    wiped.filmNL.toFixed(6),
+    stayed.filmNL.toFixed(6),
+    (100 * wiped.filmNL / roll.wipedNL).toFixed(4) + '%',
+    (100 * stayed.filmNL / roll.stayedNL).toFixed(4) + '%',
+  ]),
+);
