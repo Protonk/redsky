@@ -78,18 +78,19 @@ vendored generated modules under `motion`, `coast`, and `reading`.
 The entry modules in this directory export the following implementations. Relative imports stay inside
 `site/lib/` and `site/vendor/`, the two source directories in the package.
 
-- [Water](water/) covers the sea, pool, inshore exchange, wash and pollen.
-- [Air](air/) contains the weather grid, circulation, gusts, marine layer and forest. The marine layer is
+- [Water](water.js) covers the sea, pool, inshore exchange, wash and pollen.
+- [Air](air.js) contains the weather grid, circulation, gusts, marine layer and forest. The marine layer is
   available through both `air.MarineLayer` and `water.MarineLayer`.
-- [Light](light/) includes the sun, atmospheric transmission, light field, refraction and immersion. For
+- [Light](light.js) includes the sun, atmospheric transmission, light field, refraction and immersion. For
   example, `light.soaked(0.4, light.scatteringRatio(1))` gives the fully saturated return for a dry
   reflectance of 0.4.
-- [Oil](oil/) holds the film, contact calculation and palette. Read `oil.pigments` for the available stock.
-- [Observation](observation/) includes the exposure meter and sampling card. Pass a geometric mean of incident
+- [Oil](oil.js) holds the film, contact calculation and palette. Read `oil.pigments` for the available stock.
+- [Observation](observation.js) includes the exposure meter and sampling card. Pass a geometric mean of incident
   light and the response mode to `observation.exposureAt`. A card sampled with
   `observation.testCard(workshop, { site: 0, pressure: 0.5, where: 'fork', view: 'sighted' })` uses a copy of
   the paint at the first site. Choosing `'live'` removes the sample from the painting.
-- [Hand](hand/) covers attention, following, brush motion and the paint box.
-- [Studio](studio/) contains the painting session, instruments and delayed attention.
+- [Hand](hand.js) covers attention, following, brush motion and the paint box.
+- [Studio](studio.js) contains the painting session, instruments and delayed attention.
 
-[World assembly](world.js) drives the [simulation](simulation.js). Both use [shared utilities](base/).
+[World assembly](world.js) drives the [simulation](simulation.js). Both use [shared math utilities](base/math.js)
+and [fork support](base/fork.js).

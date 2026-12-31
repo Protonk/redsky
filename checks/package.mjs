@@ -5,6 +5,21 @@ import { join, sep } from 'node:path';
 
 const root = process.cwd();
 const temporary = mkdtempSync(join(tmpdir(), 'redsky-package-'));
+const expectedExports = {
+  '.': 'createWorld',
+  './water': 'Sea',
+  './air': 'Weather',
+  './light': 'sun',
+  './oil': 'Oil',
+  './observation': 'exposureAt',
+  './hand': 'Attention',
+  './studio': 'Studio',
+  './generated': 'motion',
+  './generated/motion': 'clock',
+  './generated/reading': 'amplitudes',
+  './generated/coast': 'center',
+};
+const requiredNotices = ['LICENSE', 'site/vendor/LICENSE'];
 
 function run(command, args, cwd) {
   const result = spawnSync(command, args, { cwd, encoding: 'utf8' });
@@ -30,8 +45,13 @@ try {
     /^README(?:\..*)?$/.test(file) ||
     file.startsWith(`site${sep}lib${sep}`) ||
     file.startsWith(`site${sep}vendor${sep}`);
-  for (const required of ['LICENSE', 'site/vendor/LICENSE']) {
+  for (const required of requiredNotices) {
     if (!packed.files.some((f) => f.path === required)) throw Error('Missing notice ' + required);
+  }
+  for (const required of ['README.md', 'site/lib/README.md']) {
+    if (!packed.files.some((f) => f.path === required)) {
+      throw Error('Missing package documentation ' + required);
+    }
   }
   const unexpected = packed.files.map(({ path }) => path).filter((file) => !allowed(file));
   if (unexpected.length) throw new Error(`Unexpected package files: ${unexpected.join(', ')}`);
@@ -48,17 +68,42 @@ try {
   ], temporary);
 
   const publicEntries = Object.keys(manifest.exports ?? {});
-  if (!publicEntries.length) throw new Error('package.json has no public exports');
+  const requiredExports = Object.keys(expectedExports);
+  const missingExports = requiredExports.filter((entry) => !publicEntries.includes(entry));
+  const extraExports = publicEntries.filter((entry) => !requiredExports.includes(entry));
+  if (missingExports.length || extraExports.length) {
+    throw new Error(
+      `Public export set changed; missing: ${missingExports.join(', ') || 'none'}; unexpected: ${
+        extraExports.join(', ') || 'none'
+      }`,
+    );
+  }
+  for (const entry of requiredExports) {
+    const target = manifest.exports[entry];
+    const packedTarget = target?.replace(/^\.\//, '').replaceAll('/', sep);
+    if (!packedTarget || !packed.files.some((f) => f.path === packedTarget)) {
+      throw new Error(`Export ${entry} points to an unpackaged file: ${target ?? '(missing target)'}`);
+    }
+  }
+  const packageDocs = readFileSync(join(root, 'site/lib/README.md'), 'utf8');
+  const brokenDocLinks = [...packageDocs.matchAll(/\]\(([^)#]+)(?:#[^)]+)?\)/g)]
+    .map(([, target]) => target)
+    .filter((target) => !target.startsWith('http:') && !target.startsWith('https:'))
+    .filter((target) => !packed.files.some((f) => f.path === `site/lib/${target.replace(/\/$/, '')}`));
+  if (brokenDocLinks.length) {
+    throw new Error(`Package documentation links to missing files: ${brokenDocLinks.join(', ')}`);
+  }
   const importCheck = join(temporary, 'import-exports.mjs');
-  const specifiers = publicEntries.map((entry) =>
+  const specifiers = requiredExports.map((entry) =>
     entry === '.' ? manifest.name : `${manifest.name}${entry.slice(1)}`
   );
   writeFileSync(
     importCheck,
     `
-    for (const specifier of ${JSON.stringify(specifiers)}) {
+    const expected = ${JSON.stringify(Object.values(expectedExports))};
+    for (const [index, specifier] of ${JSON.stringify(specifiers)}.entries()) {
       const exports = await import(specifier);
-      if (!Object.keys(exports).length) throw new Error(specifier + ' has no exports');
+      if (!(expected[index] in exports)) throw new Error(specifier + ' is missing ' + expected[index]);
     }
   `,
   );
