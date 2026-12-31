@@ -37,6 +37,8 @@ The large errors in the last column matter. We rotated the light alone. Jitter, 
 
 ## Where the crossing fades
 
+The two strips and the table below belong to [instrument 8](https://github.com/Protonk/redsky/tree/afd12d7a71d7811f28f15b0c416a18fd3bc1d8c5). The [repeat](#repeat-the-rotation-and-crossing) uses the light and hand of the checkout you run it in.
+
 Watch a small rectangle of sea for 450 exposures. Stack the rows from far to near and let time run to the right. A light that passes towards us leaves a downward slant. A light that persists in one place leaves a horizontal line.
 
 Read each strip from top to bottom in the order of the table. The fifth band is the last colour the brush tried to put there, even if it failed to move any paint. By the sixth and seventh bands we are looking at the colour of the deposits.
@@ -69,6 +71,30 @@ At Firline I counted 131,686 occasions on which a site qualified for work, 16,91
 The observer alone knows the two rectangles. They start at (470, 395) and (110, 430) in display pixels and measure 160 × 40. Average four sites across per bin, giving 16 columns and 16 rows. Weight RGB by 0.27, 0.62 and 0.11. Remove each bin’s temporal mean and then the instantaneous change common to the rows of its column. RMS is the root mean square of what remains, in counts. Each strip shows just column nine, with neutral grey at 128 and five display counts per residual count, clipped. The table uses all columns.
 
 For travel, pair each residual with the one a row nearer nine exposures later. Divide the sum of products by the product of the two Euclidean norms. Subtract the same correlation with near and far exchanged. The difference ranges from −2 to 2. It can be high in a very faint signal. It measures neither speed nor the fraction of a wave retained. Nine exposures span 0.6 s of painting and 0.21 s on the unaltered sea clock. Reversing the strip reverses the sign. The experiment checks reversal, a stationary field and a synthetic moving stripe, and reports four other lags. These are two windows in one morning.
+
+### Which part of the wave?
+
+At Monkey’s birthday, the column shown in the strip came **last** of the sixteen for travel in the displayed light. Where did it come in the painting?
+
+I repeated the same thirty seconds in Study VIII on [instrument 8](https://github.com/Protonk/redsky/tree/afd12d7a71d7811f28f15b0c416a18fd3bc1d8c5) and [instrument 11](https://github.com/Protonk/redsky/tree/09c0b6a874913d6fec89da7a1627e62a9c0fef05). Each entry compares column nine with the other columns **within that stage of that run**. First place means the highest directional correlation difference at a lag of nine exposures.
+
+| Seat | Instrument | Rank in displayed light | Rank in displayed painting | Travel in painted column nine | Travel across the painted rectangle |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Firline | 8 | 1 | 3 | 0.105 | 0.087 |
+| Firline | 11 | 1 | 1 | 0.129 | 0.090 |
+| Monkey’s birthday | 8 | 16 | 3 | 0.259 | 0.152 |
+| Monkey’s birthday | 11 | 16 | 1 | 0.317 | 0.163 |
+
+On the island in instrument 11, travel in column nine actually **fell** from 1.008 in light to 0.317 in the painting. It rose in rank because the other columns lost more. A score can be high in a strip so faint that I can hardly follow it. These two editions also differ in the world supplying the light. This comparison cannot attribute the change to the brush alone.
+
+To repeat, use the [crossing command](#repeat-the-rotation-and-crossing) in each checkout. In [the observer](https://github.com/Protonk/redsky/blob/09c0b6a874913d6fec89da7a1627e62a9c0fef05/experiments/crossing.cjs#L127-L149), add this field inside `summary[name]` to run the same correlation on one column at a time. Keep the residuals in floating point. Measuring the clipped greys in the strip would change the question.
+
+```js
+columns: Array.from({ length: n }, (_, x) =>
+  travel(field.map(row => row.map((v, i) => i % n === x ? v : 0)), 9)),
+```
+
+Compare entry 8 of `light.columns` and `displayed.columns` with the other fifteen in their respective rows. The whole rectangle uses `displayed.travel[3]`. In Playwright 1.62.1 WebKit on macOS arm64 the earlier run reproduced both published strips byte for byte. Adding the observer left the later run's aggregate readings and visit counts unchanged.
 
 ## Give a wave a minute
 
