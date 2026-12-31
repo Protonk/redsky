@@ -1,6 +1,8 @@
 # When is a mixture mixed?
 
-[Read this at Paddlewheel](https://github.com/Protonk/paddlewheel/blob/main/MIXING.md). The [paper and workshop](https://github.com/Protonk/paddlewheel) moved together. [The interactive study](https://protonk.github.io/redsky/studies/mixing.html) remains at Red Sky.
+[Read the paper](https://github.com/Protonk/paddlewheel/blob/main/MIXING.md) or [join the workshop](https://github.com/Protonk/paddlewheel) at Paddlewheel. [The interactive study](https://protonk.github.io/redsky/studies/mixing.html) remains at Red Sky.
+
+The [experimental plan](https://github.com/Protonk/paddlewheel/blob/main/history/MIXING-PLAN.md) records how we chose the readings. The [workshop plan](https://github.com/Protonk/paddlewheel/blob/main/history/MIXING-WORKSHOP-PLAN.md) records how we set out to teach them. The painter and editor at Robo Ludens have the commission for [*A play of light*](https://github.com/Protonk/roboludens/blob/main/A-PLAY-OF-LIGHT-BRIEF.md).
 
 ## [I · Leave half behind](https://github.com/Protonk/paddlewheel/blob/main/MIXING.md#i--leave-half-behind)
 
