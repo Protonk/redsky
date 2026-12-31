@@ -3,6 +3,11 @@ node_modules/
 *.pyc
 __pycache__/
 redsky.png
+/before.png
+/light.png
+/film.png
+/small.png
+/protonk-redsky-*.tgz
 /dist/
 /.lake/
 _build/

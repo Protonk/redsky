@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { coastFace, pressureKick } from '@protonk/redsky/water';
-import { hemisphere, bedReturn } from '@protonk/redsky/light';
+import { bedReturn, hemisphere } from '@protonk/redsky/light';
 
 // Half a metre deep, a centimetre uphill over one cell. Initial
 // contrast in m²/s, zero stress and fifth mode. Head lowers the mean.

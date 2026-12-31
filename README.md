@@ -14,9 +14,9 @@ Use Red Sky in a painting of your own. Clone with `git clone https://github.com/
 
 | Start with | Try | Take into your project |
 | --- | --- | --- |
-| [Lean](lean/README.md) | `lake build` then `lake env lean examples/lean/Afterimage.lean` | [Import one result](examples/lean/README.md) about two films that look alike. |
+| [Lean](lean/README.md) | `lake exe cache get` then `lake build` | [Import one result](examples/lean/README.md) about two films that look alike with `lake env lean examples/lean/Afterimage.lean`. |
 | [OCaml](ocaml/README.md) | `dune build --root ocaml @install` | [Install the Dune libraries](examples/ocaml/README.md). Use water, light and oil calculations directly with `redsky`. |
-| [The working studio](ocaml/studio/README.md) | `node tools/studio.mjs` | Send light or touch the paint on a copy. Use `redsky.studio` from OCaml or the [line protocol](ocaml/studio/README.md#local-line-protocol-v1) from another language. |
+| [The working studio](ocaml/studio/README.md) | `node tools/studio.mjs` waits for input. Enter `1 early`, then `1 inspect 1 20`. | Send light or touch the paint on a copy. Use `redsky.studio` from OCaml or the [line protocol](ocaml/studio/README.md#local-line-protocol-v1) from another language. |
 | [JavaScript](site/lib/README.md) | `npm pack` | [Paint Last ferry](examples/javascript/README.md) using the same light and oil as the gallery. |
 
 Inside the npm archive, begin with the [JavaScript library guide](site/lib/README.md). The other links here describe the [full checkout](https://github.com/Protonk/redsky).
@@ -53,7 +53,7 @@ With Node 24, run `node checks/eighth.mjs` to [check the sixteen continuations](
 
 ## Lean
 
-The pool uses [A pulso](https://github.com/Protonk/a-pulso)'s column calculation, preserved with its [MIT license](site/vendor/LICENSE). [Our exporter](formal/EmitCoast.lean) generates browser arithmetic from both Lean libraries and [OCaml functions](ocaml/scalar.ml) from the same Red Sky expressions. The isolated coast, the surrounding fluid solver and the brush have different mathematical status. See the [Lean sources](lean/RedSky/) and [proof guide](formal/README.md), [one closed basin](docs/columns.md) and [the distinction](docs/model.md#what-is-proved).
+The pool uses [A pulso](https://github.com/Protonk/a-pulso)'s column calculation, preserved with its [MIT licence](site/vendor/LICENSE). [Our exporter](formal/EmitCoast.lean) generates browser arithmetic from both Lean libraries and [OCaml functions](ocaml/scalar.ml) from the same Red Sky expressions. The isolated coast, the surrounding fluid solver and the brush have different mathematical status. See the [Lean sources](lean/RedSky/) and [proof guide](formal/README.md), [one closed basin](docs/columns.md) and [the distinction](docs/model.md#what-is-proved).
 
 A moving column can give [two readings of still water](docs/coasts.md#two-readings-of-still-water). [Soundings](docs/soundings.md#did-it-turn-between-two-readings) can measure how far the surface ran each way. Measuring travel over a whole step also suggested a [question for A pulso](docs/work-window.md) about positive work just before a rapid rise.
 

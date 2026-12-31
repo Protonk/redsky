@@ -1,7 +1,7 @@
 # Redsky
 
 The native library takes ordinary OCaml values and returns fresh states.
-The build uses OCaml and Dune alone.
+The build uses OCaml and Dune alone. We test with OCaml 5.3 and Dune 3.
 
 From the checkout root, build and test with
 
