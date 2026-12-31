@@ -169,36 +169,21 @@ I want the last figure to leave room for a disappointing answer. The same wind m
 
 ## Check the historical arithmetic
 
-Run from the repository root with Node. The archived projections use dot products of differences of bytes. Each edge mean has four times the opening denominator. Check integer recovery before rounding. The last column gives the visitor's extra check with just the kits exchanged, ABA minus BAB. This reads the saved report alone.
+Run the [reader](experiments/paper/reunion-report.mjs) from the repository root with Node 24.
 
 ```sh
-node <<'JS'
-const assert = require('node:assert/strict');
-const r = require('./docs/stills/reunion/ledge-results.json');
-assert.equal(r.info.mark.version, 7);
-assert.deepEqual(r.window, [451, 167, 50, 30]);
-assert.deepEqual(r.history.map(f => f.frame), [0, 1, 15, 60, 150, 450, 900, 1800, 4500, 9000]);
-const integer = (x) => {
-  const i = Math.round(x);
-  assert.ok(Number.isSafeInteger(i) && Math.abs(x - i) < 1e-6);
-  return i;
-};
-function read(frame, key, sites) {
-  const n = integer(3 * sites * r.history[0][key].ordinary.rms ** 2);
-  const f = frame[key], d = integer(n * f.ordinary.projection);
-  const [c, k, h] = ['film', 'kit', 'mind'].map(id => integer(4 * n * f[id].projection));
-  const s = 4 * d - c - k - h;
-  return { n, d, s, observed: d / n, inferred: (d - s) / n, packet: s / (4 * n), swapKit: ((c + h) / 2 - d) / n };
-}
-console.log('seconds, AAA, inferred AAA, local packet gap, whole packet gap, local dot, whole dot, outside dot, kits exchanged');
-for (const frame of r.history) {
-  const a = read(frame, 'local', 540), b = read(frame, 'all', 384 * 252);
-  console.log(frame.frame / 15, a.observed, a.inferred, a.packet, b.packet, a.s, b.s, b.s - a.s, a.swapKit);
-  if (frame.frame === 1) assert.deepEqual([a.s, b.s], [-3686, 1722]);
-  if (frame.frame === 900) {
-    assert.deepEqual([a.n, a.d, a.s, b.n, b.s], [982614, 16327, 59643, 4904003, 58315]);
-    console.log(Math.abs(a.s) / (8 * a.n), Math.abs(a.s) / Math.sqrt(3 * 540 * a.n));
-  }
-}
-JS
+node experiments/paper/reunion-report.mjs --saved
+node experiments/paper/reunion-report.mjs --saved --omit ABA
 ```
+
+The first run compares AAA with BBB. The second exchanges just the kits and compares ABA with BAB. Try any of the eight labels. Each line gives the predicted and observed local projection, the two packet gaps and the alternating dot products inside the window, over the whole film and outside the window. At sixty seconds the local dot product is 59,643. Divide its magnitude by $8\times982614$ for the best worst scalar error and by $\sqrt{1620\times982614}$ for the projected RGB bound.
+
+Here is why the old averages suffice. In the difference between opposite corners all pair terms cancel. With signs $x,y,z$ for the chosen studio, that difference along the opening axis is
+
+$$
+x C + y K + z H + xyz S_n/4.
+$$
+
+Subtract $xyz S_n$ to get the prediction relative to the opposite corner. The calculation first recovers integer dot products from byte differences. The denominator for an edge mean is four times the opening squared length.
+
+This reconstructs a comparison from aggregates that already include the eighth observation. They cannot give us each of the eight individual pictures. For an actual omission, [record a new exchange](docs/reunion.md#repeat-the-sitting). The same reader can then form a signed prediction at every site before reading the held film at the test date.

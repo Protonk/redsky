@@ -7,6 +7,7 @@ on:
       - 'docs/common.md'
       - 'docs/sittings/starts.md'
       - 'docs/stills/remember/**/*.json'
+      - 'docs/stills/reunion/ledge-results.json'
       - 'experiments/paper/**'
       - '.github/workflows/readings.yml'
   workflow_dispatch:
@@ -25,4 +26,5 @@ jobs:
         with:
           node-version: 24
       - run: node experiments/paper/read.mjs
+      - run: node experiments/paper/reunion-report.mjs --saved
       - run: node checks/boundaries.mjs

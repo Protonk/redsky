@@ -4,7 +4,9 @@
 import assert from 'node:assert/strict';
 import { instrument } from '../../site/instrument.js';
 import { oil, stride } from '../../site/paint.js';
-import { makeFilm } from '../../site/studio.js';
+import { fork } from '../../site/fork.js';
+import { testCard } from '../../site/card.js';
+import { makeFilm, Studio } from '../../site/studio.js';
 
 const site = 20, next = site + 1;
 const unit = 50; // nL in a unit coat on 1 mm²
@@ -149,7 +151,50 @@ function paired(mode, pressure, wait = 0) {
   return [a, b];
 }
 
-if (import.meta.main) {
+// One pressure on two independent rose madder preparations. Each date
+// gets fresh copies, so lifting at one date cannot affect another.
+export function deposit(age) {
+  const studio = new Studio(2, 1, 'B', undefined, 19, 'overlap', 'following', 5);
+  const { surface: f, brush: { box } } = studio;
+  f.rest(60 - age);
+  box.draw(box.wells[31], 1); // Uncut rose madder.
+  f.contact(0, 128, 0, 1);
+  f.rest(age);
+  assert.ok(f.mass[4] > 0 && f.free[0] >= .35 * f.mobile[0]);
+  return studio;
+}
+
+export function probe(seconds, pressure) {
+  return [60, 0].map((age) => {
+    const studio = deposit(age);
+    studio.surface.rest(seconds);
+    // Control with the original two adjacent contacts on one support.
+    const f = fork(studio.surface);
+    f.contact(0, 128, pressure, 0);
+    f.contact(1, 128, pressure, f.loaded);
+    const { reading: nextRGB, receipt } = testCard(studio, {
+      site: 0,
+      pressure,
+      where: 'live',
+      view: 'sighted',
+    });
+    near(receipt.liftNL, unit * f.mobile[1]);
+    assert.deepEqual(nextRGB, [...f.color.slice(4, 7)]);
+    assert.deepEqual(f.inspect(0), studio.surface.inspect(0));
+    for (const row of studio.account().rows) near(row.error, 0);
+    return { liftNL: receipt.liftNL, nextRGB };
+  });
+}
+
+if (import.meta.main && process.argv[2] === '--wait') {
+  const waits = process.argv.slice(3).map(Number);
+  for (const seconds of waits.length ? waits : [0, 60, 1000]) {
+    assert.ok(Number.isFinite(seconds) && seconds >= 0, 'Choose nonnegative waits in seconds');
+    const pressure = .1;
+    const [older, younger] = probe(seconds, pressure);
+    console.log(JSON.stringify({ seconds, pressure, older, younger }));
+  }
+} else if (import.meta.main) {
   for (const mode of ['B', 'C']) {
     const pair = twins(mode);
     const before = pair.map((s) => ({ rgb: rgb(s, site), ...s.surface.inspect(site) }));

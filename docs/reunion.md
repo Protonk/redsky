@@ -83,6 +83,8 @@ How can we know this without the eight films? Take the signed projections in the
 
 Any sum of readings that each use at most two origins gives equal packet means. To predict AAA on those terms, fill its place so the two totals agree. The error in that prediction is four times the packet difference. At sixty seconds, relative to BBB at the foot of the rock, the prediction was **−0.044082** and the reading **+0.016616**. Over the whole film both signs were positive.
 
+Try `node experiments/paper/reunion-report.mjs --saved --omit ABA`. The comparison is always against the studio with all three letters reversed. Changing the omitted studio changes the two readings. Their signed error depends only on which packet contains that studio. The [derivation](../MIXING-PLAN.md#check-the-historical-arithmetic) explains how much the historical projections allow us to reconstruct.
+
 The visitor picked that minute after seeing all ten dates. This is arithmetic on recorded RGB bytes. Rounding and a succession of ordinary contacts could both contribute. We cannot tell from these sums whether someone looking at the paintings could detect the difference. [Repeat the arithmetic](../MIXING-PLAN.md#check-the-historical-arithmetic) for every saved date.
 
 ## One number under the paint
@@ -92,6 +94,8 @@ Setting and drying both worked during the minute away. To isolate a single cause
 At pressure 0.36 both brushes released 10 nL of white. One picked up nothing. The other lifted 3.13 nL of the red mixture and laid it down on the next square. At pressure 0.20 neither lifted anything. Waiting a further 1,000 seconds for both to set also extinguished the difference. With the ordinary hand choosing its own first pass across the prepared pair, even the resulting heights agreed, while the colour of the neighbouring square differed.
 
 [Yield.lean](../formal/Yield.lean) gives a limit to this experiment. At fixed positive mobile volume and fixed positive room on the brush after release, the response to all pressures determines exactly the clipped ratio of free oil to 35% of mobile volume. Above saturation, two distinct amounts can give the same pickup at every pressure. Below it a pressure strictly between two different yield points will separate them. This is a statement in real arithmetic about [one contact](../site/paint.js). The pressures, later brush decisions and displayed colours are experimental results.
+
+For a test that starts with **equal** responses, run `node experiments/paper/afterimage.mjs --wait`. On fresh copies of two deposits of rose madder, sixty seconds apart in age, use pressure 0.10. The first readings agree. Wait sixty seconds and just one deposit gives up paint. After 1,000 seconds both hold fast. Supply your own dates in seconds after `--wait`. [The card check](../checks/card.mjs) uses the same deposits to test the two ends of the [pressure window](../formal/Return.lean).
 
 ## Repeat the sitting
 
@@ -109,10 +113,13 @@ for part in none film kit mind rest; do
   node experiments/paper/reunion.mjs "$d/ledge" "$part"
 done
 node experiments/paper/reunion-report.mjs "$d/ledge" 451 167
+node experiments/paper/reunion-report.mjs "$d/ledge" 451 167 --omit AAA
 VERIFY=1 node tools/reunion-view.cjs "$d/ledge"
 node experiments/paper/afterimage.mjs
 node experiments/paper/exchange.mjs
 ```
+
+These paths use today’s checkout. The first report gives the ordinary and exchanged pairs. With `--omit` the reader predicts every colour channel from seven films, opens the eighth and checks its result against the signed projections. The opening pictures supply the common axis. An axis of length zero gives a null projection. The RGB error remains available.
 
 For a quick check set `PAST=1 FUTURE=2` on the recorder. With instrument 9 we ran this short check on the bluff through the exchanges and rendered sixteen saved surfaces in WebKit. The ten-minute observations above are from instrument 7. In the earlier sitting we also ran the short check on Firline and Monkey’s birthday. Set `ALL=1` on the viewer to render all the exchanges.
 

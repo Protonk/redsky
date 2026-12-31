@@ -1,5 +1,6 @@
 // A brush test of RedSky.Oil.window and the four ways of using a test card.
 import assert from 'node:assert/strict';
+import { deposit, probe } from '../experiments/paper/afterimage.mjs';
 import { testCard } from '../site/card.js';
 import { compare, studioDigest } from '../site/compare/compare.js';
 import { fork } from '../site/fork.js';
@@ -11,17 +12,6 @@ import { Studio } from '../site/studio.js';
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-10, a + ' vs ' + b);
 const card = { site: 0, pressure: .1, where: 'live', view: 'sighted' };
 
-function deposit(age) {
-  const studio = new Studio(2, 1, 'B', undefined, 19, 'overlap', 'following', 5);
-  const { surface: f, brush: { box } } = studio;
-  f.rest(60 - age);
-  box.draw(box.wells[31], 1); // Uncut rose madder.
-  f.contact(0, 128, 0, 1);
-  f.rest(age);
-  assert.ok(f.mass[4] > 0 && f.free[0] >= .35 * f.mobile[0]);
-  return studio;
-}
-
 const older = deposit(60).surface, younger = deposit(0).surface;
 for (const key of ['linear', 'height', 'mass', 'rate', 'color']) {
   assert.deepEqual(older[key], younger[key]);
@@ -31,23 +21,6 @@ const k = older.rate[0], h = older.mobile[0], cut = .05 * older.mass[oil];
 const opens = Math.log(older.free[0] / (.35 * h)) / k;
 const closes = Math.log(younger.free[0] / cut) / k;
 assert.ok(0 < opens && opens < closes);
-function probe(seconds, pressure) {
-  return [60, 0].map((age) => {
-    const studio = deposit(age);
-    studio.surface.rest(seconds);
-    // Control with the original two adjacent contacts on one support.
-    const f = fork(studio.surface);
-    f.contact(0, 128, pressure, 0);
-    f.contact(1, 128, pressure, f.loaded);
-    const { reading: nextRGB, receipt } = testCard(studio, { ...card, pressure });
-    near(receipt.liftNL, 50 * f.mobile[1]);
-    assert.deepEqual(nextRGB, [...f.color.slice(4, 7)]);
-    assert.deepEqual(f.inspect(0), studio.surface.inspect(0));
-    for (const row of studio.account().rows) near(row.error, 0);
-    return { liftNL: receipt.liftNL, nextRGB };
-  });
-}
-
 // Probe both sides of each analytic endpoint, away from roundoff.
 for (let i = 0; i <= 32; i++) {
   for (const wait of [0, opens - .01, closes + .01]) {
