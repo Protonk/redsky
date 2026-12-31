@@ -6,13 +6,13 @@ I wanted to know whether we could read the shape of a stone in the time it takes
 
 Take one vertical section through the pool at The Ledge Below. Hold the morning still. Admit fifty seconds of the same fog light along the upper edge, then close it to incoming light. Slow travel to 1.25 mm per second in air. At that speed it takes a little under three minutes to reach the water straight down.
 
-![A section through the pool five minutes after opening. A nearly submerged ridge separates two hollows.](../site/studies/plates/sluggish.png)
+| Five minutes in section | Twenty minutes at the waterline |
+| --- | --- |
+| ![A section through the pool five minutes after opening. A nearly submerged ridge separates two hollows.](../site/studies/plates/sluggish.png) | ![In a plot of twenty minutes at the same waterline a blue band runs above a warm double hollow at near vertical. Near grazing, the warm crest appears before the broad blue band. The faintest return sits low beneath the deeper hollow.](stills/sluggish.png) |
 
 In the study, rewind and press Play. At five minutes switch between **Before stone** and **After stone**. There is light coming up from the ridge while the other side of the hollow is still receiving the exposure. Try **Reflected from below** later. Everything in that selection has already been turned down by the underside of the surface at least once.
 
 ## Looking through two openings
-
-![In a plot of twenty minutes at the same waterline a blue band runs above a warm double hollow at near vertical. Near grazing, the warm crest appears before the broad blue band. The faintest return sits low beneath the deeper hollow.](stills/sluggish.png)
 
 Read **down** for time. Each column stays at one place on the waterline. The small profile above each panel shows the depth there. The first two panels collect both reflection on the air side and transmission out of the water. The last takes only the part that went back down before getting out, in all upward directions. Each sample records the transfer in one step. The three panels share one compressed scale.
 

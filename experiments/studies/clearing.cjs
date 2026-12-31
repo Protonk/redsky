@@ -10,6 +10,7 @@ const times = long ? [30, 60, 120, 450] : [1, 2];
 (async () => {
   const b = await webkit.launch();
   try {
+    const recordedAt = new Date().toISOString();
     for (const condition of long ? ['both', 'tree', 'sky'] : ['both']) {
       const p = await b.newPage(), root = path.resolve('site');
       p.on('pageerror', console.error);
@@ -58,6 +59,7 @@ const times = long ? [30, 60, 120, 450] : [1, 2];
         for (const [i, { image, data }] of shots.entries()) {
           const key = keys[i];
           assert.ok(Number.isInteger(data.version));
+          if (record) data.recordedAt = recordedAt;
           assert.equal(data.values.length, 441);
           assert.equal(data.frame, t * 15);
           assert.ok(image.length > 5000);

@@ -20,7 +20,7 @@ The full views have no controls or sound. Each visit begins with the same weathe
 
 ## Studies
 
-How far can a brush carry a little blue? What can we learn about a current by watching the height of the water? [The illustrated studies](https://protonk.github.io/redsky/studies/) lead to small, repeatable experiments. The [notes from the sittings](docs/README.md) keep a record of visits, stills and measurements.
+How far can a brush carry a little blue? What can we learn about a current by watching the height of the water? [The illustrated studies](https://protonk.github.io/redsky/studies/) lead to small, repeatable experiments. [Choose a question](experiments/README.md) to see the evidence and try it again. The [notes from the sittings](docs/README.md) keep a record of visits, stills and measurements.
 
 [When is a mixture mixed?](MIXING.md) is a working paper. Its first section follows three missed contacts at The Ledge Below. [Compare the paintings](docs/remember.md#the-plates) when a brush forgets at service and when it waits for paint to move.
 

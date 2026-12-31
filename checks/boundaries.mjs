@@ -1,10 +1,18 @@
 // Node 24 resolves the real ESM graph, including re-exports. Every edge
 // in the graph below must respect its own layer, even several imports in.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { globSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 import { particulars } from '../tools/particulars.mjs';
 import { notes } from '../tools/painting-notes.mjs';
+
+// Any experiment must have a way in from the questions a reader sees.
+// Check both directions so moving a file cannot leave a dead invitation.
+const experiments = new URL('../experiments/', import.meta.url);
+const index = readFileSync(new URL('README.md', experiments), 'utf8');
+const listed = Array.from(index.matchAll(/\]\(((?:studies|soundings|paper)\/[^)]+)\)/g), (m) => m[1]);
+const programs = globSync('**/*.{js,cjs,mjs,py}', { cwd: experiments }).map((f) => f.replaceAll('\\', '/'));
+assert.deepEqual(new Set(listed), new Set(programs), 'Update experiments/README.md with the experiment');
 
 const root = new URL('../site/', import.meta.url);
 const library = {
