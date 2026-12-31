@@ -1,6 +1,6 @@
 // A brush test of RedSky.Oil.window and the four ways of using a test card.
 import assert from 'node:assert/strict';
-import { deposit, probe } from '../experiments/paper/afterimage.mjs';
+import { deposit, probe } from '../tools/specimens.mjs';
 import { testCard } from '../site/card.js';
 import { compare, studioDigest } from '../site/compare/compare.js';
 import { fork } from '../site/fork.js';

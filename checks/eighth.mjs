@@ -5,8 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { join } from 'node:path';
-import { areaReader, inspect } from '../experiments/paper/deal.mjs';
-import { corners, hash } from '../experiments/paper/first-look.mjs';
+import { areaReader, corners, hash, inspect } from '../tools/eighth.mjs';
 import { dates, difference, passages, predict, sign, studios, unpack } from '../site/studies/deal.js';
 
 const dir = process.argv[2] || 'site/studies/records/eighth';

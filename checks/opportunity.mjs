@@ -1,7 +1,7 @@
 // The open pressure interval and a two-crossing depth mean. Each
 // destructive test receives a new pair. No normalisation or hand here.
 import assert from 'node:assert/strict';
-import { deposit, probe } from '../experiments/paper/afterimage.mjs';
+import { deposit, probe } from '../tools/specimens.mjs';
 import { oil } from '../site/paint.js';
 import { fast } from '../site/vendor/motion.js';
 import { amplitudes, fifthDecay, fifthReflect, fifthShift } from '../site/vendor/reading.js';
