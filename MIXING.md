@@ -542,9 +542,9 @@ The brush can forget a colour while the place still remembers the attempt. The p
 
 Give a brush three registers. At **every contact** enter the intended colour in each. Weight it once by millimetres travelled, once by paint delivered and once by paint picked up. Try keeping only the misses. What can the last two registers tell you then?
 
-On [three four-second strips](docs/compare.md#three-weights-for-a-colour) all three listened to the same hand, clearing at each service. We let none of them order paint and checked the film against the hand working alone after every look. At the ledge all three had a reading together 4,763 times. In 522 of those the requests would have spread by half a count or more in some channel. Give each register in turn a quarter of the request. At every seat each choice changed the film by the second look. Did any of the changes help?
+On [three four-second strips](docs/compare.md#three-weights-for-a-colour) of 192 × 128 sites all three listened to the same hand, clearing at each service. We let none of them order paint. After every look the film matched the hand working alone. At the ledge all three had a reading together 4,763 times. In 522 of those the requests would have spread by half a count or more in some channel. Give each register in turn a quarter of the request. At every seat each choice changed the film by the second look. Did any of the changes help?
 
-First make the box do the very same thing. At looks 15, 45 and so on through 225 take the first eligible paid service at each seat. Borrow a colour that changes a requested channel by at least two counts and buys the same wipe, wells, proportions and time. Substitute it just once. [All 24 pairs](docs/sittings/service.md#two-memories-one-service) agreed in colour, direction and height through the next fifteen looks.
+Return to our larger recordings. First make the box do the very same thing. At looks 15, 45 and so on through 225 take the first eligible paid service at each seat. Borrow a colour that changes a requested channel by at least two counts and buys the same wipe, wells, proportions and time. Substitute it just once. [All 24 pairs](docs/sittings/service.md#two-memories-one-service) agreed in colour, direction and height through the next fifteen looks.
 
 Try that test again on histories that clear at transfer. At Monkey’s birthday on look 195 brush 197 borrowed from 200. Both paid 43 milliseconds for well 147 with a quarter from 37. On look 199 the films parted. One pair in this second set of 24 broke the agreement. What could the next service still read?
 
@@ -554,11 +554,15 @@ Give each memory its quarter. One request buys half the draw from 105 and half f
 
 We chose [24 pairs](docs/sittings/stranger.md) on the gallery histories before scoring them. Require equal distance from the aim in the box’s measure, the same wipe and price and different recipes. **Seventeen pairs arrived with the same paint on the hairs.** Of the seven that differed, only two delivered a measurable amount on the stroke. At Firline on look 165 brush 49 did a little better with brush 145’s colour. That gives each side one win at the receiving places. At the missed places all twenty-four tied after one, five and fifteen looks.
 
-The brush has carried a colour away from a place where it left no paint. What can we learn from the paint that stayed?
+Watch brush 49 at the first touch. In one room it puts down 0.035618 nL of rose madder. With the stranger’s colour it puts down 0.035832. Both brushes lift the same 0.258868 nL of wet paint. The spot in the second room finishes with more madder. **Did it gain any?**
+
+[Two pupils](docs/workshop/wet-sittings.md) asked how much of that wet paint was madder. We went back for [one more reading](docs/workshop/madder.md). Each brush took 0.037128 nL of madder away. Both spots lost some. The second lost less.
+
+Put a mark against a brushful of paint before it comes to the box. How much of it will we find on the canvas four seconds later?
 
 ### How much did the well keep?
 
-Go back to [the extra inch](#give-the-meter-another-inch) at *Monkey’s birthday*. Twice the editors at Robo Ludens called the roll on the way to the well and again on the way back. All eight colours answered. Even the oil answered.
+Go back to [the extra inch](#give-the-meter-another-inch) at *Monkey’s birthday*. In each room the editors at Robo Ludens called the roll on the way to the well and again on the way back. All eight colours answered. Even the oil answered.
 
 > “The same paint?”
 >

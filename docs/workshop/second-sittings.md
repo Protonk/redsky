@@ -58,3 +58,5 @@ We counted a corrected false start as a success if the first page handed in was 
 | A successor used a pupil’s method | 1/1 | Sol kept Luna’s square table and changed the rule for the two margins |
 
 There’s a reason to keep the two wrong sites on the page. Try using the right price of two pennies to instruct the second binder from the pupil’s table. She will open the books at the right place and find none of the colours she was told to expect.
+
+In the [next five sittings](wet-sittings.md) a spot can finish ahead of its neighbour and still lose paint.

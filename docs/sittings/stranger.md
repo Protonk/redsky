@@ -13,6 +13,8 @@ Both strokes touch the same three places and give up 14.717 nL. After fifteen lo
 
 At look 165 in Firline, brush 49 does slightly better with brush 145’s colour. The loss over the receiving stroke falls from 0.000188317 to 0.000188259 at the last reading. The missed place is again unchanged between rooms.
 
+At that first touch the brush also gives a little more rose madder. [Did the spot gain any?](../workshop/madder.md)
+
 ## What a different recipe buys
 
 | Seat | Equal-price pairs | Different charges at first contact | Different charges and delivery | Own better | Other better | Ties |
