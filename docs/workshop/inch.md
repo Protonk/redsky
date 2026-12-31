@@ -92,6 +92,8 @@ By one second the longer view had drawn more and lifted more. By four seconds bo
 
 We used one seed, 221, one band at one instant and one scale of paper. We measured what happened when the meter took in the whole band. The stone shares it with everything else across the plate. To measure how much of the oil we owe to light returned by the sand we would have to vary that return itself. A count of changed RGB values leaves open how much of the difference an eye can find.
 
+The editors asked us to follow what brush 8 left in well 94. [Who got there first?](roll.md#who-got-there-first)
+
 ### Repeat the sitting
 
 We ran instrument 11 from `cf6c23d` at 15 impressions per second on local WebKit 26.5. Two records agreed byte for byte. On the third run we added the visit of brush 8 under `first.dip`. Every earlier entry agreed again. The [record](inch.json) includes the settings, runtime and site tree. Use Node 24 with the project dependencies and Playwright WebKit installed. From the repository root run the following commands with a fresh output path and LIVE unset.

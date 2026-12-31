@@ -41,6 +41,27 @@ Now [send the question back](../../MIXING.md#where-to-look). Write one on the ca
 
 Try sending two different finishing marks back through a press. If the hairs give a third, write two thirds of the brush’s mark plus one third of the site’s against the incoming brush. If the brush lifts a quarter, write three quarters of the site’s mark plus one quarter of the brush’s against the old film. Use a clean slip so both calculations use the finishing marks. At the setting of a site, every drop that was mobile there earns one point because it stays on the canvas.
 
+### Who got there first?
+
+Look at the very first impression. Brush 8 delivers some of its mark to site 63. Three hands call at well 94 and draw nothing. Brush 52 draws a little and touches site 2728. How much of our mark did it leave?
+
+Count the rows on [the tape](#repeat-the-sitting) from zero. Each row gives the impression, operation, brush, address and two fractions. Take the first fraction of the well for a draw, of the hairs for a deposit. The second fraction at a touch tells how much of the old mobile film came up.
+
+```sh
+node - /tmp/roll-tape-new.json <<'JS'
+const tape = JSON.parse(require('node:fs').readFileSync(process.argv[2]))
+const { wipedNL, stayedNL } = require('./docs/workshop/roll.json')
+const share = row => tape[row][4]
+console.log(stayedNL * share(3))
+console.log(wipedNL * share(111) * share(112))
+console.log(wipedNL * (1 - share(111)) * share(116) * share(118))
+JS
+```
+
+The first line gives 0.02880244 nL. The second gives about $1.01\times10^{-19}$ nL. Count that second gift and brush 52 gets there first from the well. It is a numerical trace far below [what the hand registers](../../MIXING.md#when-does-the-brush-forget).
+
+Keep the rest of the well for the third line. Brush 54 draws from 94 and then from 33, where our mark is zero. It gives site 2358 about 0.00001267 nL of the mark. There is a pickup too. Which amount on your slip should you reduce? The site had none of our mark before the touch.
+
 ### When the lead changed
 
 Count both mobile and set paint that remains on the canvas at the end of each impression. Read the shares as fractions of their respective lots just after the opening wipe, written as percentages. Both marks reached the canvas during impression 2,700. The mark that began on the hairs led through 2,719. The mark from well 94 took the lead at 2,720 and held it to the last count.
@@ -53,7 +74,7 @@ Count both mobile and set paint that remains on the canvas at the end of each im
 | 2,720 | 0.033121 | 0.032072 | 0.1759% | 4.6973% |
 | 2,760 | 0.085600 | 0.034734 | 0.4547% | 5.0872% |
 
-The well started with over 27 times as much of the old paint as the brush. At 2,760 less than one per cent of that larger lot was on the canvas. It still supplied almost two and a half times as much paint there as the smaller lot. Check the rest of each lot in [the accounts](roll.json). The figure for the canvas is what remains after pickup, so a drop counts even after repeated trips through a well and only at the place where it ends.
+The well started with over 27 times as much of the old paint as the brush. At 2,760 less than one per cent of that larger lot was on the canvas. It still supplied **71.14% of the original paint there**. Check the rest of each lot in [the accounts](roll.json). The figure for the canvas is what remains after pickup. Each drop counts once, wherever it finished.
 
 The marks follow one recorded sitting with the transfer fractions held fixed. They answer for the two parts of one old load. To see how the painter would work if brush 8 skipped the wipe, we would have to run the studio again and let the hand choose. The recorded figures also leave open what a visitor could see on the canvas.
 

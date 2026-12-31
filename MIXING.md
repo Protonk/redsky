@@ -353,9 +353,9 @@ The multiplier fell from 18.98 to 16.14. Brush zero asked for three quarters of 
 
 Cover the fresh blue on [Dido’s three orders](#keep-the-slip). Lay out three brushes. Each carries three sixteenths of the blue from four and has room for four sixteenths of paint. Write half, zero and lost on three scraps. How much fresh blue and how much clear medium will you set aside for each?
 
-The first hand buys two sixteenths of each. The second buys all four clear. The third goes back to seventeen for the proportion and buys one blue and three clear. The full brushes carry five, three and four sixteenths of blue.
+The first hand buys two sixteenths of each. The second buys all four clear. The third goes back to seventeen for the proportion and buys one blue and three clear. The full brushes carry five, three and four sixteenths of blue. Dido took no paint from seventeen when she wrote the zero. Lose it and the hand buys another sixteenth of blue.
 
-Someone hands you a full brush with four sixteenths of blue. Take out the three you can account for. What fraction of the purchase was blue? Can you tell which step Eve took first?
+Someone hands you a full brush with four sixteenths of blue. Subtract the three you can account for. What fraction of the purchase was blue? Can you tell which step Eve took first?
 
 **Give the zero a weight of one.** Ask for 164 counts of red and let a slip settle a quarter of the request. A slip saying zero brings the request down to 123. Give the same slip weight zero and the brush asks for all 164. Run [the three orders and the two zeros](experiments/paper/offers.mjs) with `node experiments/paper/offers.mjs`.
 
@@ -383,7 +383,7 @@ Here are the last three misses before the request. Each cost one millimetre of w
 
 Four times 135.75 less three times 164 leaves 51. Only the dark miss can give that mean. The light pair had already spent their turn. Their sums were $(340,256,147)$ over two millimetres. On look 64 they helped buy a start at the very place where the brush missed the dark.
 
-Read down [the bill](docs/stills/remember/the-ledge/contact.json). For the start at $(338,103)$ the brush asked for $(135.75,102.75,56.75)$ on looks 64, 65 and 66. Only the third price went on the account.
+Read down [the list of contacts and quotes](docs/stills/remember/the-ledge/contact.json). For the start at $(338,103)$ the brush asked for $(135.75,102.75,56.75)$ on looks 64, 65 and 66. Only the third price went on the account. For [63 milliseconds](docs/stills/remember/the-ledge/service.json) the gallery brush wiped into 121 and drew three parts from 124 to one from 102.
 
 Trade the dark miss for the pair across the payment. The red request rises to $(3\times164+170)/4=165.50$. Move the payment out of the way by letting the brush **forget only when it moves paint**. Either order now leaves $(391,301,167)$ over three millimetres. Red comes to 155.58. We have rearranged the slips on the desk. Reversing the strokes on wet paint could change the load.
 
@@ -421,7 +421,7 @@ Take the red channel at brush 618. Cross two ways of measuring the water with tw
 
 Give one reader the diagonal starting at the upper left and another reader the opposite diagonal. Each receives both ways of measuring the water and both occasions for forgetting, once each. They even get the same three misses. Yet the first packet asks for **4.60 counts more red** on average, calculated before rounding the entries.
 
-Only the pairing changed. This is the smallest version of [the deal with eight studios](MIXING-PLAN.md#deal-the-same-eight-pictures-again). Here we can see exactly where the choices met.
+Only the pairing changed. This is the smallest version of [the deal with eight studios](#vi--leave-one-card-face-down). Here we can see exactly where the choices met.
 
 ### What can a reading change?
 
@@ -431,7 +431,9 @@ $$
 R(A,B)=(1-\lambda)u+\lambda\frac{Ax+By}{A+B}.
 $$
 
-For a second measurement with $C+D>0$, subtraction gives
+Work backwards from 146.48. Strip off the present aim to get $4\times146.48-3\times164=93.92$. The light pair had to own about $(93.92-51)/(170-51)$ of the weight. Can you recover how far the water went?
+
+Any positive total will do if we keep that division. For a second measurement with $C+D>0$, subtraction gives
 
 $$
 R(A,B)-R(C,D)=
@@ -440,7 +442,7 @@ $$
 
 Two things must coincide for a nonzero share to matter here. The looks must disagree in colour and the measures must disagree in relative weight. A common positive multiplier disappears. In particular, if all the remembered misses come from **one look**, every positive reading of the water gives exactly the same request as counting the misses. This holds however long the brush waits before using the memory. [Offers.lean](formal/Offers.lean) proves these claims over the reals.
 
-We listened to every accepted service in the first sixteen seconds of each recording. The same gallery history went to three sets of registers. One cleared at service, one at the next detectable transfer by that brush, and one never cleared. At each service we compared the two proposals using $F$ and $S$. We counted a gap if any channel differed by at least half a colour count on a scale of 255.
+Keep the strokes and purchases fixed. We [listened](docs/remember.md#listen-first) to every accepted service in the first sixteen seconds of each recording. The same gallery history went to three sets of registers. One cleared at service, one at the next detectable transfer by that brush, and one never cleared. At each service we compared the two proposals using $F$ and $S$. We counted a gap if any channel differed by at least half a colour count on a scale of 255.
 
 | Clear the memory | Services with a reading | Of these, with multiple looks | Gaps of at least half a count |
 | --- | ---: | ---: | ---: |
@@ -448,27 +450,31 @@ We listened to every accepted service in the first sixteen seconds of each recor
 | At transfer | 123,993 | 44,020 | 330 |
 | Never | 473,941 | 453,098 | 42 |
 
-The middle rule made a distinction available at 330 services. Keeping the whole past gave it fewer opportunities to matter at that scale. Many services can consult the same memory. The rows describe three particular mornings, and the half count is a reporting choice. A smaller change could still send a brush to a different well.
+A transfer can rub out a miss before the stroke ends. It can also leave a miss alive through several visits to the box. On these histories the middle rule lost 3,573 readings at service and gained none. Yet it made a distinction available at 330 services. Keeping the whole past gave it fewer opportunities to matter at that scale. Many services can consult the same memory. The rows describe three particular mornings, and the half count is a reporting choice. A smaller change could still send a brush to a different well.
 
 ### What did the brush buy?
 
-We took the two requests at each of those 330 services to the actual paint box, just before the brush paid. At 228 of them the box offered exactly the same thing twice. At 56 it offered a different recipe for the same price. At the other 46 even the price changed. We are still listening to the gallery history. The brush might have had to wait for a more expensive service.
+We took the two requests at each of those 330 services to the actual paint box, just before the brush paid. At 228 of them the box offered exactly the same thing twice. At 56 it offered a different recipe for the same price. At the other 46 even the price changed. We are still listening to the gallery history. Both quotes would let the brush start in 318 cases. Four could afford only $F$, one only $S$ and seven would have to wait either way.
 
 Go back to brush 618 on look 66. This time **let just that one request through**. Give one copy of the studio the request from $F$, the other the request from $S$, using the three misses in each. From the next decision onwards both use the gallery rule.
 
-Both brushes pay 63 milliseconds. Both wipe into well 121. One draws three parts from well 124 to one from 125. The other draws one part from 124 to three from 125. They touch the canvas at $(338,103)$.
+Both brushes still pay 63 milliseconds. Both wipe into well 121. With $F$ the brush draws three parts from well 124 to one from 125. With $S$ it draws one part from 124 to three from 125. They touch the canvas at $(338,103)$.
 
-Neither gives up or takes up any paint.
+Both come away with a fourth miss. At that touch neither gives nor takes a drop.
 
-By the end of that look the two canvases already differ in the amount of mobile pigment or oil. The largest difference in a single constituent, about $4.47\times10^{-9}$ of a coat, is at $(120,121)$. Brush **734** worked there. It drew from the same box. Every stored colour still agrees.
+Where would you look for the first difference? Follow the paint left behind in the box. Brush **734** wipes into 124 and draws from 125 with a little from 71.
 
-On look 67 a single site differs in colour. Brush 618 has taken a little more paint without wiping. It leaves $(133,99,65)$ in one studio and $(136,102,67)$ in the other. That happened at $(343,96)$, **one millimetre from the dark miss**. The dark place itself is still $(48,48,45)$ in both.
+By the end of that look the two canvases already differ in the amount of mobile pigment or oil. The largest difference in a single constituent, about $4.47\times10^{-9}$ of a coat, is at $(120,121)$. Every stored colour still agrees.
 
-By look 240 we can distinguish 23,040 sites by diffuse RGB. We chose this request for its unusually large gap. Looking at the [two plates](docs/sittings/service.md#one-request) I would have trouble identifying which well supplied the larger share.
+On look 67 a single site differs in colour. Brush 618 has topped up without wiping. By now both the paint on its hairs and the common box have had a chance to carry the difference. It leaves $(133,99,65)$ in one studio and $(136,102,67)$ in the other. That happened at $(343,96)$, **one millimetre from the dark miss**. The dark place itself is still $(48,48,45)$ in both.
+
+By look 240 we can distinguish 23,040 sites by diffuse RGB. At [Firline](docs/sittings/service.md#one-request) the selected stroke only picked paint up. The first material difference came on look 157 and the first colour on 161. At Monkey’s birthday the brush gave and took paint and both differences came on look 16. Back at the ledge, looking at the [two plates](docs/sittings/service.md#one-request) I would have trouble identifying which well supplied the larger share.
 
 ### The price of a colour
 
 The brush can also buy the right to go on with the paint already on its hairs. A service of this kind costs eight milliseconds. Two different memories can both recommend it. The gallery brush spends either memory at that instant, without drawing a drop.
+
+On [30 December 2026](docs/sittings/service.md#the-sitting) a visitor gave us a way to arrange this. Aim 22 red counts above the rounded colour of a load from well 31. Try a miss 48 below the aim, then one 88 below it on a fresh copy. The requests fall 12 and 22 below the aim. Both keep the charge. Asking for the aim alone sends the brush to dip.
 
 Put the current aim at the origin. Write $L$ for the colour of the load relative to the aim and $M$ for the remembered colour relative to it. The box weights squared differences in red, green and blue by $0.9,1.2,1$. In that inner product the quarter share brings the request closer to the load exactly when
 
@@ -478,13 +484,15 @@ $$
 
 For a memory distinct from the aim, the load's projection along the line from aim to memory must lie beyond the midpoint between the two requests. [The calculation](formal/Offers.lean) concerns distance. To keep a load, the brush must have enough paint left and be close enough in absolute terms.
 
+A look earns $66\tfrac{2}{3}$ milliseconds. Spend 63 at the box and even the first millimetre at 250 mm a second takes you over the allowance. Brush 618 needed credit from earlier looks.
+
 Count the first request with a nonempty memory, including the requests the brush cannot afford. Hold its destination, paint and time fixed and price the start twice. On the gallery histories the quarter share made **4,506** starts affordable and put **1,804** out of reach. Keeping the load explains only 1,553 of those 4,506 gains. The brush could also save a wipe or dispense with a second well. We repeated the test on [histories made without the quarter share](docs/sittings/service.md#the-first-price). The imbalance held at all three seats.
 
 Does the extra start help? We tried [changing the share for one service](docs/sittings/starts.md) at a time. In 45 of the trials only the brush with the share could afford the first start. A second later, measured against the common aim across the whole film, it was closer in 14 cases and further away in 24. Seven were ties. The chance to paint and the chance to make a correction can come apart.
 
 ### A difficulty at zero
 
-An empty register leaves the request at $u$. That gives a zero reading powers an arbitrarily small positive reading lacks.
+Give the slip saying zero a weight of one millionth. Alone it still brings 164 down to 123. An empty register leaves the request at $u$. That gives a zero reading powers an arbitrarily small positive reading lacks.
 
 Take an unforced column of water at fixed depth. In the three-mode solution the normal surface velocity at dimensionless time $s$ is
 
@@ -518,7 +526,9 @@ We let each rule work from the same prepared studio on the same recorded light. 
 
 There is no reason to expect those thousands of differences to tell a visitor which way the current ran. Even the first change in the oil occurs before the service we reconstructed at the ledge. In this experiment the two studios are already different when look 66 comes around.
 
-We can take the gauge away. Restore the gallery's own measure, the distance each brush travels in contact. Compare clearing at service with clearing at transfer. [The paired plates](docs/remember.md#the-plates) show that comparison. At the ledge I can follow the pale band along the pool in both. I need to switch between the plates to see several small orange marks change in the dark growth.
+Take the gauge away. Restore the distance each brush travels in contact. Clear at both service and transfer for a third test. At the ledge, adding the second erasure to the gallery rule changes 41,895 sites. Then dropping the first changes 41,166. Compare the ends directly and we get 43,138. Each hand has picked its own way through the wet paint.
+
+Take just the two ends. [The paired plates](docs/remember.md#the-plates) show that comparison. At the ledge I can follow the pale band along the pool in both. I need to switch between the plates to see several small orange marks change in the dark growth.
 
 On the transfer rule at the ledge, **35,235 transfers** cleared a nonempty memory. Eight took place at any of the sites whose misses the brush still remembered. In 12,286 cases the brush only picked up paint, beyond the immediate neighbourhood of every one of those sites.
 
@@ -530,11 +540,82 @@ The brush can forget a colour while the place still remembers the attempt. The p
 
 ### Borrow a stranger’s colour
 
-In [three shorter passages](docs/compare.md#three-weights-for-a-colour) we let each brush count the millimetres it travelled, the paint it gave or the paint it took. The same three registers listened in silence before we let each influence a load. All three choices changed the film by the second look. Did any of the changes help?
+Give a brush three registers. At **every contact** enter the intended colour in each. Weight it once by millimetres travelled, once by paint delivered and once by paint picked up. Try keeping only the misses. What can the last two registers tell you then?
 
-On the ledge, brush 146 and brush 148 remember colours equally far from 146’s next aim, on opposite sides. Either request buys the same stroke for 43 milliseconds. The recipes differ. Using its own memory leaves brush 146 closer to the intended colours along the stroke. The place it missed gains nothing.
+On [three four-second strips](docs/compare.md#three-weights-for-a-colour) all three listened to the same hand, clearing at each service. We let none of them order paint and checked the film against the hand working alone after every look. At the ledge all three had a reading together 4,763 times. In 522 of those the requests would have spread by half a count or more in some channel. Give each register in turn a quarter of the request. At every seat each choice changed the film by the second look. Did any of the changes help?
 
-We found [twenty-four such matches in distance and price](docs/sittings/stranger.md). Seven changed the load. Only two of those seven also delivered a measurable amount on the stroke. One favoured the brush’s own memory at the receiving places, one the stranger’s. At the missed places all twenty-four tied at each of the three readings. That is as far as these visits take us.
+First make the box do the very same thing. At looks 15, 45 and so on through 225 take the first eligible paid service at each seat. Borrow a colour that changes a requested channel by at least two counts and buys the same wipe, wells, proportions and time. Substitute it just once. [All 24 pairs](docs/sittings/service.md#two-memories-one-service) agreed in colour, direction and height through the next fifteen looks.
+
+Try that test again on histories that clear at transfer. At Monkey’s birthday on look 195 brush 197 borrowed from 200. Both paid 43 milliseconds for well 147 with a quarter from 37. On look 199 the films parted. One pair in this second set of 24 broke the agreement. What could the next service still read?
+
+Now hold the price and change the recipe. At the ledge on look 15 brush **146** aims at $(202,162,102)$. Its own miss was $(212,174,113)$. Reflect that colour through the aim. Brush **148** happens to have just the answer, $(192,150,91)$.
+
+Give each memory its quarter. One request buys half the draw from 105 and half from 76. The other buys three quarters from 105 and a quarter from 16. Both cost 43 milliseconds. Hold the path, pressures and aims fixed for that stroke. Both give 14.717 nL to the same three places. Fifteen looks in, the mean squared error in linear reflectance there is 0.000481 with the brush’s own colour and 0.000672 with the stranger’s. At the missed place it is 0.002081 in both.
+
+We chose [24 pairs](docs/sittings/stranger.md) on the gallery histories before scoring them. Require equal distance from the aim in the box’s measure, the same wipe and price and different recipes. **Seventeen pairs arrived with the same paint on the hairs.** Of the seven that differed, only two delivered a measurable amount on the stroke. At Firline on look 165 brush 49 did a little better with brush 145’s colour. That gives each side one win at the receiving places. At the missed places all twenty-four tied after one, five and fifteen looks.
+
+The brush has carried a colour away from a place where it left no paint. What can we learn from the paint that stayed?
+
+### How much did the well keep?
+
+Go back to [the extra inch](#give-the-meter-another-inch) at *Monkey’s birthday*. Twice the editors at Robo Ludens called the roll on the way to the well and again on the way back. All eight colours answered. Even the oil answered.
+
+> “The same paint?”
+>
+> “The same names.”
+>
+> “How much of what we brought did the well keep?”
+
+They let us wait for the last word. With two inches showing, brush 2 paid 25 milliseconds at well 94. *None.* With three inches showing, brush 8 paid 63 milliseconds. Same address in the other studio. *Most.* It wiped 96.5 per cent of its load into 94, drew from 123 and 121 and went back to work with less paint and more ivory black.
+
+In [our letter](docs/workshop/no-more.md) we wrote “We came away from the box with”. The editors put us right. **We drew from the box** 301.73 nL less paint altogether. That counts every draw by every brush during impression 2,700, three inches less two. We finished the impression with 126.97 nL *more* on the hairs. Try keeping both books through the next fifteen impressions. Both differences change sign.
+
+In *Roll call* the editors ask us to mark the two parts of brush 8’s old charge just after the wipe.
+
+> Of our paint on the canvas at your last count, **did more get there by coming with us or by staying behind?**
+
+Give the well’s mark to 18.8249 nL and the hairs’ mark to 0.6828 nL. Let each draw take the same fraction of the mark as it takes of the paint. Do likewise at every wipe, deposit and pickup. Other hands can come for the paint in 94.
+
+At impression 2,719 the hairs led by a whisker. One impression later the well went ahead. At 2,760 we found 0.4547 per cent of the well’s lot on the canvas and 5.0872 per cent of the hairs’ lot. Which would you take for your share?
+
+**Take the smaller fraction.** Four seconds after the cut the canvas held 0.085600 nL by way of the well and 0.034734 nL by way of the hairs. A drop picked up again counts wherever it finished. [Check the marks](docs/workshop/roll.md) by sending the question backwards through the sitting.
+
+### How much time shall we buy?
+
+Put down 50 nL of rose madder from well 31 in one room. A minute later put down the same charge in the other. Start both clocks at the second deposit. Give Dido a clean brush in each room and a white card a millimetre away.
+
+Choose one date and one pressure for both rooms. Score one point if the younger coat alone gives up paint and zero otherwise. Dido can also pass for nothing. Charge each room 0.016 seconds for the sampler, two touches and two flights, even the trip home empty.
+
+Press straight away at $0.10$. Both cards take 1.086957 nL. No pressure can win her the point just yet. Try $0.10$ on fresh copies sixty seconds along. The hand sees $(182,179,175)$, the white of the ground, and $(175,87,142)$. Dido scores by the [lift on the slip](experiments/paper/press.mjs). The older coat gave nothing. Take 0.554570 nL of rose madder and 0.532387 nL of linseed oil off the younger canvas and enter both amounts on its card.
+
+Call the free oil at zero $a$ and $b$ in order of painting. After $s$ seconds multiply each by $e^{-ks}$ until the coat sets. Write $h$ for mobile volume, $c$ for a twentieth of the original oil and $f$ for free oil still there. In units of one coat, $h=1$, $b\approx0.489796$, $a=b e^{-60k}$ and $c=b/20$. The binding rate $k$ is about $0.00331523$ per second. The coat sets at $f\le c$. Until then the clean hairs [lift paint](formal/Yield.lean) at pressures
+
+$$
+p>0.08+0.58(1-\min(1,f/(0.35h))).
+$$
+
+Both coats start above $0.35h$. The same pressure on either gives the same lift. Fix $0.08<p\le 1$. Each coat yields just while $f>d$, where
+
+$$
+d=\max\{c,0.35h(1-(p-0.08)/0.58)\}.
+$$
+
+Dido scores on $[\log(a/d)/k,\log(b/d)/k)$. At $0.10$ the ends are about 51.952115 and 111.952115 seconds. **Equality buys the first date.** The [machine](checks/workshop-press.mjs) finds a speck of about $1.5\times10^{-15}$ nL on the older card at the computed opening. Give it another millisecond and the slip says zero.
+
+Charge a second for each second of waiting. Starting at zero the least winning bill per room at this pressure is $0.016+\log(a/d)/k$. Arrive at sixty seconds and 0.016 will do.
+
+**Give her 42.016 seconds from the start.** She can’t win at $0.10$. Let her choose the pressure too. At 42 seconds [try a pressure of 0.0806](docs/workshop/instructions.md#try-a-brush-and-a-clean-card). The younger coat gives 0.032609 nL and the older gives nothing. Dido can [press between the thresholds](formal/Return.lean) as soon as the older coat slips below saturation and until the younger sets. This gives
+
+$$
+(l,r)=(\log(a/(0.35h))/k,\log(b/c)/k)
+\approx(41.367231,903.627363).
+$$
+
+At $l$ both thresholds still read $0.08$. At $r$ both coats have set. Arrive at $t$ with $w$ seconds to spare after paying for the card. The [best score](formal/Waiting.lean) is one exactly when $t+w>l$ and $t<r$. From zero the winning bills have infimum $0.016+l$ and no least member. Let waiting go free and an earlier arrival can repeat any later success.
+
+In either interval there is **no last winning date**. Give me one and I’ll take halfway from there to the closing bell. In a [finite record](docs/waiting.md) we can point to the last success we saw. Who can certify from that film what every future stroke will bring away?
+
+Give Dido a clean card again. This time let the brush keep the charge if it likes.
 
 ## VI · Leave one card face down
 

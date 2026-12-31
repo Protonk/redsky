@@ -22,6 +22,8 @@ One successful test gives a lower bound on $D_B$. A last success in a finite rec
 
 ## Oil
 
+[Give Dido a fixed pressure](../MIXING.md#how-much-time-shall-we-buy) and try to win a point with 42.016 seconds. Then let her choose the pressure. The [sampler](../experiments/paper/press.mjs) keeps a separate receipt for each coat.
+
 Prepare two fresh one-coat [deposits](../experiments/paper/afterimage.mjs) for each press. One has rested for sixty seconds longer. At the common start both are saturated for pickup. For mobile volume $h$, binding rate $k$, setting cutoff $c$ and initial free oil $a<b$, [the pressure theorem](../formal/Return.lean) gives the open interval
 
 $$

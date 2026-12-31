@@ -14,6 +14,9 @@
 | I have the final picture. Where should I have looked earlier? | The adjoint of a move | [Dido’s stencil](../../MIXING.md#where-to-look), [the two slips](../../MIXING.md#keep-the-slip) and [a choice that changes the next move](../../MIXING.md#let-eve-look) |
 | Can I fill the order without knowing the history? | Common actions and the price of an observation | [Buy a look](../../MIXING.md#buy-a-look) |
 | Does that inch buy any paint? | Weighted geometric means and the exposure response | [Give the meter another inch](../../MIXING.md#give-the-meter-another-inch) and [follow the order](inch.md) |
+| When can we clear the brush’s book? | Weighted means and a change of weights | [When does the brush forget?](../../MIXING.md#when-does-the-brush-forget) and [a difficulty at zero](../../MIXING.md#a-difficulty-at-zero) |
+| Did more of the old load reach the canvas by way of the well or the hairs? | Marked amounts and fractions | [How much did the well keep?](../../MIXING.md#how-much-did-the-well-keep) and [Roll call](roll.md) |
+| Can I afford to wait for a useful press? | Open intervals and a budget | [How much time shall we buy?](../../MIXING.md#how-much-time-shall-we-buy) |
 | Can seven studios predict the eighth? | Alternating sums | [Leave one card face down](../../MIXING.md#vi--leave-one-card-face-down) |
 
 ## A first run
@@ -104,6 +107,39 @@ Stripe five lasts longest on the shorter list. It drops below half at pass 28. G
 Buy a look at nineteen halfway through and read zero or a half. A zero there tells us Dido wrote a half at seventeen. For the draw a single purchase of `1/16` fresh blue serves either history. Try making the look free and moving it to the end. Which job can you still do?
 
 Run `node checks/workshop-stripes.mjs`, `node checks/workshop-specks.mjs` and `node checks/workshop-stencil.mjs` to check all three examples against the wells.
+
+## Try a brush and a clean card
+
+In [While the paint is wet](../../MIXING.md#v--while-the-paint-is-wet) each hand carries three sixteenths from well four. Cover the fresh blue on [the first sheet](../../MIXING.md#keep-the-slip). How much blue and how much clear medium would you buy with a zero on the slip? Try losing the slip.
+
+```sh
+node experiments/paper/offers.mjs
+```
+
+Follow [brush 618](../../MIXING.md#when-does-the-brush-forget) down the page. Clear the book at the last service and both requests agree. Try the last two lines on paper. Go a quarter of the way from 164 towards a recorded zero. You get 123. Give the entry zero weight and the hand keeps 164.
+
+Try [brush 8](roll.md) next. At the last count would you take five per cent of the little lot or half a per cent of the big one?
+
+Give Dido 42.016 seconds in each room for [one press](../../MIXING.md#how-much-time-shall-we-buy). The card costs 0.016 seconds. Wait a second and pay a second. Can she get paint from the younger coat alone?
+
+```sh
+node --input-type=module <<'JS'
+import { best, press, windowFor } from './experiments/paper/press.mjs'
+const budget = 42.016
+console.log(windowFor(0.10), best(0, budget, 1, 0.10))
+console.log(windowFor(), best(0, budget))
+for (const { receipt, reading } of press(42, 0.0806)) {
+  console.log(receipt.liftNL, reading)
+}
+console.log(best(0, 0.016, 0, 0.10))
+JS
+```
+
+At 0.10 pressure the opening counts and the closing misses. The first date is about 51.952 seconds away. Let Dido choose the pressure and both ends drop out. The window opens about 41.367 seconds after the start. Use the formulas in the paper for equality, since these dates are rounded.
+
+Try 0.0806 at 42 seconds. Read the older card first. The receipts say zero and 0.032609 nL to six places. The hand sees RGB `182 179 175` and `182 175 174`. Dido scores by the receipts. The last line makes waiting free. When can she win at 0.10 with just the price of the card?
+
+Run `node checks/workshop-offers.mjs`, `node checks/workshop-roll.mjs` and `node checks/workshop-press.mjs` to check the three accounts.
 
 ## Deals, letters and words
 

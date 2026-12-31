@@ -10,6 +10,8 @@ These notes keep the paintings, observations and conditions of each visit togeth
 
 A reader took a trick from a bottle of red back to *Monkey’s birthday*. Two packets of paintings agree in the crown. [Do the eight pairs agree?](workshop/crown.md)
 
+Two brushes call at [well 94](workshop/inch.md#the-price-of-nothing). One draws nothing. The other leaves most of what it brought. [Follow both parts of that load](workshop/roll.md) into the wet paint.
+
 ## The eighth studio
 
 [Study XI](https://protonk.github.io/redsky/studies/eighth.html) · [One impression](eighth.md) · [The paper](../MIXING.md) · [Who pays for waiting?](waiting.md)

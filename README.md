@@ -26,6 +26,8 @@ How far can a brush carry a little blue? What can we learn about a current by wa
 
 The editors at Robo Ludens found a second use for the slip. [Slide it down an inch](https://protonk.github.io/redsky/studies/mixing.html#another-inch) on *Monkey’s birthday*. [Does that inch buy any paint?](docs/workshop/inch.md)
 
+In [While the paint is wet](MIXING.md#v--while-the-paint-is-wet) a brush leaves most of its paint behind. [Which part gets more paint onto the canvas?](docs/workshop/roll.md)
+
 [Leave one studio face down](https://protonk.github.io/redsky/studies/eighth.html) and predict its painting from seven others. Follow [one impression](docs/eighth.md) into the oil, then [compare the paintings](docs/remember.md#the-plates) when a brush forgets at service and when it waits for paint to move.
 
 With Node 24, run `node checks/eighth.mjs` to [check the sixteen continuations](docs/eighth.md#repeat-the-sitting) and `node experiments/paper/read.mjs` to [check the missed contacts](docs/remember.md#check-the-deal-from-the-archived-readings).
