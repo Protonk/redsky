@@ -1,0 +1,17 @@
+#words article + article{border-top:1px solid var(--line);margin-top:1.6em}
+#words h3{font:clamp(24px,3vw,31px)/1.2 Georgia,serif;letter-spacing:-.025em;margin-bottom:.5em}
+#words .passage{font:clamp(23px,3vw,30px)/1.65 Georgia,serif;max-width:28em}
+#words .passage button{
+  color:var(--umber);font:inherit;line-height:1.24;
+  border:none;border-bottom:1px solid currentColor;border-radius:0;padding:0 .08em
+}
+#words .passage button[aria-pressed=true]{color:white;background:var(--umber)}
+#words .ask{flex-wrap:wrap;font-size:15px}
+#words .ask select{white-space:normal;min-width:0}
+#words [role=status]{border-left:2px solid var(--umber);padding-left:1em;margin:1em 0}
+#words [role=status] strong{color:var(--umber);font-size:15px}
+#words [role=status] p{margin:.3em 0}
+#words [role=status] .grid{margin-top:.5em}
+#words ol{padding-left:1.2em;max-width:45em}
+#words li{margin:.7em 0}
+#words li span{display:block}

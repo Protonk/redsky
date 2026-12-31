@@ -1,0 +1,15 @@
+#deals .packets :is(td,th):nth-child(4){
+  border-left:1px solid var(--line);
+  padding-left:.65em;
+  text-align:left
+}
+#deals .packets th:nth-child(2)[colspan="3"]{
+  border-left:1px solid var(--line);
+  padding-left:.65em;
+  text-align:left
+}
+#deals .packets :is(td,th):nth-child(3){padding-right:.65em}
+#deals .packets :is(td,th):nth-child(3n){font-weight:650}
+#deals .packets tfoot th:nth-child(3){text-align:left;padding-left:.65em}
+#deals .guess .small{display:block;margin-top:.4em}
+#deals .guess span span{display:inline-block;margin-right:.4em}

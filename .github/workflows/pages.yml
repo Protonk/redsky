@@ -49,6 +49,8 @@ jobs:
       - if: matrix.suite == 'observers'
         run: node checks/eighth.cjs
       - if: matrix.suite == 'observers'
+        run: node checks/mixing.cjs
+      - if: matrix.suite == 'observers'
         run: node checks/hours.cjs
       - if: matrix.suite == 'observers'
         run: node checks/compare.cjs
@@ -79,6 +81,9 @@ jobs:
           deno-version: v2.9.10
       - run: deno task style
       - run: node checks/boundaries.mjs
+      - run: node checks/workshop-wells.mjs
+      - run: node checks/workshop-deals.mjs
+      - run: node checks/mixing-words.mjs
       - run: node checks/check.mjs
       - run: node checks/soundings.mjs
       - run: node experiments/soundings/precision.mjs

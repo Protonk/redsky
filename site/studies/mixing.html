@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A quantity of something with a history · Red Sky</title>
+<meta name="description" content="Follow four quarters of blue through two moves, a reading, a brush and a fresh order.">
+<link rel="icon" href="../favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180">
+<link rel="mask-icon" href="../pinned-tab.svg" color="#c93324">
+<link rel="stylesheet" href="./studio.css">
+<link rel="stylesheet" href="./mixing/sheet.css">
+<link rel="stylesheet" href="./mixing/deals.css">
+<link rel="stylesheet" href="./mixing/words.css">
+</head>
+<body>
+<header><a href="../">Red Sky</a> / <a href="./#mixing">Studies</a> / <a href="#sheet">First sheet</a></header>
+<main>
+  <div class="tag">Study XII &ensp; / &ensp; A quantity with a history</div>
+  <h1>Follow the blue</h1>
+  <p class="lede">Eve leaves half the paint behind. Dido reads one well between moves. A brush takes three quarters of a measure from the palette. What shall we buy for the last quarter?</p>
+  <noscript><p>To move the paint here, turn on JavaScript. You can also <a href="https://github.com/Protonk/redsky/blob/main/MIXING.md">work the first sheet on paper</a>.</p><style>.study-nav, main section, .return-links {display:none}</style></noscript>
+  <nav class="study-nav" aria-label="This study"><a href="#sheet">The wells</a><a href="#deals">The deals</a><a href="#words">The words</a></nav>
+
+  <section id="sheet" class="sheet">
+    <div class="section-head">
+      <div><div class="tag">I · Leave half behind</div><h2>Twenty-four wells</h2></div>
+      <p>Each well starts with one measure. Well 4 holds blue and the rest hold clear medium. Every well keeps half and sends half ahead, all at once. Count round from 23 to 0. Stir after each move.</p>
+    </div>
+    <div class="workbench">
+      <div class="controls well-controls" aria-label="Set the two moves">
+        <label>First move <span class="number-wrap"><input id="first" type="number" min="0" max="23" step="1" value="13" inputmode="numeric"><span>places</span></span></label>
+        <label>Second move <span class="number-wrap"><input id="second" type="number" min="0" max="23" step="1" value="15" inputmode="numeric"><span>places</span></span></label>
+        <button id="reverse" type="button">Reverse the moves</button>
+        <button id="compare" type="button" aria-pressed="false">Compare both orders</button>
+      </div>
+      <div class="bench-grid">
+        <figure class="palette-figure">
+          <div class="palette-title"><strong>The palette</strong><span id="phase">After both moves</span></div>
+          <div id="wells" class="wells" role="group" aria-label="24 wells. Each well shows remaining blue, separated by origin."></div>
+          <figcaption>Choose a well to follow its blue from well 4. The number below the well’s address is its fraction of blue before the draw.</figcaption>
+          <div class="key"><span><i class="swatch original"></i>Original blue from 4</span><span>Clear medium</span></div>
+        </figure>
+        <aside class="ledger" aria-live="polite">
+          <div class="ledger-title"><span>Well account</span><strong id="selected-name">Well 4</strong></div>
+          <div class="ledger-total"><b id="selected-blue">1</b><span>blue in <span id="selected-volume">1</span> measure</span></div>
+          <dl><div><dt>From the first blue</dt><dd id="selected-original">1</dd></div><div><dt>From fresh stock</dt><dd id="selected-fresh">0</dd></div><div><dt>Blue fraction</dt><dd id="selected-fraction">1</dd></div></dl>
+          <p id="selected-route" class="small">The original blue has stayed at 4 so far.</p>
+          <p id="parity" class="parity" role="status">Checking the two exact accounts…</p>
+        </aside>
+      </div>
+      <div class="controls read-controls">
+        <label>Halfway reading <select id="readWell"><option value="17">Well 17</option><option value="19">Well 19</option><option value="4">Well 4</option></select></label>
+        <label>What reached the hand? <select id="delivery"><option value="delivered">The slip arrived</option><option value="lost">The slip was lost</option><option value="unseen">No reading was available</option></select></label>
+        <label class="check"><input id="exchange" type="checkbox"> Exchange all of 17 and 19 between moves</label>
+      </div>
+      <p id="reading" class="reading" role="status"></p>
+      <div id="comparison-panel" class="comparison-panel" hidden>
+        <h3 id="comparison-title">Same ending, two walks</h3><p id="comparison-copy"></p><div id="comparison-cards" class="comparison-cards"></div>
+      </div>
+    </div>
+    <div class="journey">
+      <div class="journey-heading"><div class="tag">A portion with an address</div><h2>From well 4 to the brush</h2></div>
+      <ol class="steps">
+        <li><span class="step-no">01</span><strong>Move</strong><p id="move-story"></p></li>
+        <li><span class="step-no">02</span><strong>Read</strong><p id="read-story"></p></li>
+        <li><span class="step-no">03</span><strong>Draw</strong><p id="draw-story"></p></li>
+        <li><span class="step-no">04</span><strong>Order</strong><p id="order-story"></p></li>
+      </ol>
+      <div class="material-account">
+        <div><span class="account-label">Blue in the draw</span><b id="brush-value">3/16</b><span>from well 4</span></div>
+        <div><span class="account-label">Fresh stock volume</span><b id="stock-volume">1/4</b><span>to complete one measure</span></div>
+        <div><span class="account-label">Fresh blue ordered</span><b id="fresh-blue">0</b><span>from the blue stock</span></div>
+        <div><span class="account-label">Fresh clear ordered</span><b id="fresh-clear">1/4</b><span>from the clear stock</span></div>
+      </div>
+      <div class="finish-controls">
+        <label class="check"><input id="toCard" type="checkbox" checked> Empty the brush onto the card</label>
+        <p id="finish-story"></p>
+        <strong id="card-total"></strong>
+      </div>
+    </div>
+  </section>
+  <section class="note-section">
+    <h2>Which road did a quarter take?</h2>
+    <p id="route-note"></p>
+    <p>Try fourteen twice. Look in eighteen. Can you tell which quarter got there first? We kept the paths in a book. Eve has only the stirred paint.</p>
+  </section>
+  <section id="deals"></section>
+  <section id="words"></section>
+  <div class="return-links"><a href="#sheet">Back to the wells ↑</a><a href="#deals">Continue to the deals →</a><a href="#words">Continue to the words →</a></div>
+  <footer><a href="https://github.com/Protonk/redsky/blob/main/MIXING.md">When is a mixture mixed?</a> &ensp;·&ensp; <a href="./#mixing">Studies</a></footer>
+</main>
+<script type="module">
+  import { mountSheet } from './mixing/sheet.js';
+  import { mountDeals } from './mixing/deals-ui.js';
+  import { mountWords } from './mixing/words-ui.js';
+  mountSheet(mountDeals(document.getElementById('deals')));
+  mountWords(document.getElementById('words'));
+</script>
+</body>
+</html>
