@@ -36,7 +36,7 @@ In [Face.lean](Face.lean), `detects` concerns a change to the initial contrast a
 
 ## At the exchange
 
-[Packets.lean](Packets.lean) treats a scalar reading on finitely many binary choices. Reversing an ignored choice pairs equal readings with opposite weights. In `lower_order` each summand may ignore a different choice. With three choices this covers all sums of pair effects in [the eighth studio](../MIXING-PLAN.md). For any number of choices `least` and `attain` give the best uniform error among fits with zero alternating sum. The proof allows signed fits outside the display gamut.
+[Packets.lean](Packets.lean) treats a scalar reading on finitely many binary choices. Reversing an ignored choice pairs equal readings with opposite weights. In `lower_order` each summand may ignore a different choice. With three choices this covers all sums of pair effects in [the eighth studio](../docs/eighth.md#reading-the-archive). For any number of choices `least` and `attain` give the best uniform error among fits with zero alternating sum. The proof allows signed fits outside the display gamut.
 
 [Waiting.lean](Waiting.lean) compares [sets of attainable distances](../docs/waiting.md). If a later test can be prefixed by a common wait, `paid` charges for that wait and `free` gives monotonicity at fixed budget when waiting costs nothing. The observer, costs and ability to prefix a test must be justified for each use. `opportunity` intersects a closed waiting allowance with the open [pressure window](Return.lean). `clock` tests the first permitted tick strictly beyond the left endpoint.
 

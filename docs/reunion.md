@@ -4,6 +4,8 @@
 
 Two identical pictures can leave different possibilities for the next stroke. Conversely, two pictures can remain visibly different while losing almost every trace of the difference we started with. Here are two ways we tested this at The Ledge Below. The landscape observations below come from [an earlier sitting](https://github.com/Protonk/redsky/blob/13713a47876b8eeec84f505fe189aba436d3afec/docs/reunion.md) with instrument 7.
 
+In [The eighth studio](eighth.md) we return with instrument 11, repeat the sea intervention at all three seats and change the first impression after the exchange. [Try the prediction](https://protonk.github.io/redsky/studies/eighth.html) before opening the eighth film.
+
 ## The first touch
 
 After the first minute, we made two copies of the studio and stopped the world for sixty seconds. Both kits stayed sealed. On one canvas the oil continued to bind. On the other, an ideal seal suspended binding. The visible surfaces still matched. In the open room 71.71 µL of oil had bound and 1,799 sites had set. All the oil stayed on the canvas.

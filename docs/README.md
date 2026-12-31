@@ -4,9 +4,15 @@
 
 These notes keep the paintings, observations and conditions of each visit together. The instruments continue to change.
 
+## The eighth studio
+
+[Study XI](https://protonk.github.io/redsky/studies/eighth.html) · [One impression](eighth.md) · [The paper](../MIXING.md) · [Who pays for waiting?](waiting.md)
+
+Two painters exchange their canvases, kits and hands. How did a dark stroke in one studio make us expect a pale patch in another?
+
 ## When does the brush forget?
 
-[The paper](../MIXING.md) · [Plates and experiment](remember.md) · [What did the brush buy?](sittings/service.md) · [A common factor](../formal/Offers.lean)
+[The paper](../MIXING.md#when-does-the-brush-forget) · [Plates and experiment](remember.md) · [What did the brush buy?](sittings/service.md) · [Another brush’s colour](sittings/stranger.md) · [A common factor](../formal/Offers.lean)
 
 A brush fails to move paint twice on one look and once on another. When can the current in the pool influence its next mixture?
 

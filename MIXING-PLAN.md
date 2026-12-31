@@ -4,9 +4,11 @@
 
 Plan for a paper in Red Sky · 30 December 2026
 
+**31 December.** [The eighth studio](https://protonk.github.io/redsky/studies/eighth.html) now opens [the paper](MIXING.md). We recorded [all three seats](docs/eighth.md), tried [another brush’s colour](docs/sittings/stranger.md) at the same price and worked out [the cost of waiting](docs/waiting.md). The proposal below preserves the earlier questions and the instrument 7 calculation. One wind and the visitor sittings remain proposals.
+
 ## Draft in hand
 
-[When does the brush forget?](MIXING.md) is the first section written. It brings the water and the hand together on the clock of a single service. [Deal four requests](MIXING.md#deal-the-four-requests) and we have a two-choice instance of the eight-studio argument. [The replay](docs/remember.md) holds the actions fixed before allowing the measurements to influence later work. The eighth studio below remains the proposed opening of the full paper.
+[When does the brush forget?](MIXING.md#when-does-the-brush-forget) was the first section written. It brings the water and the hand together on the clock of a single service. [Deal four requests](MIXING.md#deal-the-four-requests) and we have a two-choice instance of the eight-studio argument. [The replay](docs/remember.md) holds the actions fixed before allowing the measurements to influence later work.
 
 The pin review is complete at [A pulso f1e2d3f](formal/a-pulso.rev). Two signed readings can miss a moving surface. A brush can also receive two very different positive measurements and have exactly the same use for either. At the gallery's current reset, every consultation we saw concerned one look. The missing distinction in the second case is a ratio across looks. [Offers.lean](formal/Offers.lean) gives the exact criterion for two.
 

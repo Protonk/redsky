@@ -2,9 +2,47 @@
 
 *Experiments with water, light and oil*
 
-Working paper · First section · 30 December 2026
+Working paper · 31 December 2026
 
-[Red Sky](README.md) · [Plan of the paper](MIXING-PLAN.md) · [Plates](docs/remember.md#the-plates) · [Check the readings](docs/remember.md#check-the-deal-from-the-archived-readings)
+[Red Sky](README.md) · [Plan of the paper](MIXING-PLAN.md) · [Deal the paintings](https://protonk.github.io/redsky/studies/eighth.html) · [Check the exchange](docs/eighth.md#repeat-the-sitting) · [Brush readings](docs/remember.md#check-the-deal-from-the-archived-readings)
+
+## The eighth studio
+
+Two painters have spent a minute at [The Ledge Below](https://protonk.github.io/redsky/the-ledge/). One saw the sea move. For the other we held the sea and wash still. Now give both the same morning.
+
+**What can happen in the first fifteenth of a second they spend together?**
+
+![The Ledge Below in oil at the end of the ordinary minute](site/studies/plates/eighth.png)
+
+Call the ordinary past A and the held past B. At the join take the canvas from one studio, the kit from either, and the hand from either. The kit includes the paint on the hairs. The hand includes what a brush still remembers of a stroke that failed. We have eight working studios. Give every one of them the same next impression.
+
+[Leave AAA face down.](https://protonk.github.io/redsky/studies/eighth.html) You can use anything you like about the canvas and kit together, the kit and hand together, the hand and canvas together. Add the three answers. If that is enough, the seven pictures in front of you force the eighth.
+
+$$
+\widehat Y_{AAA}=Y_{BAA}+Y_{ABA}+Y_{AAB}+Y_{BBB}-Y_{BBA}-Y_{BAB}-Y_{ABB}.
+$$
+
+Take any term that ignores the hand. In the error, observed minus predicted, every occurrence of that term has a twin with the last letter reversed and the opposite sign. The same [cancellation](formal/Packets.lean) works for either of the other letters. At the join we can predict every colour exactly. We started with only two different canvases.
+
+Uncover AAA. Choose **Largest difference here** at the foot of the rock. In the seven pictures there was enough evidence to predict a very pale place, $(236,237,241)$. What we find there is $(185,172,153)$.
+
+**Nobody touched that place in AAA.**
+
+In BBA, brush 852 put down 34.00 nL and picked up 6.31 nL. A patch of the held canvas darkened from $(204,198,189)$ to $(153,133,101)$. None of the other seven studios touched it on this look. We had to subtract BBA. Its darkening supplied precisely the light we expected to find in AAA.
+
+That place was chosen after opening the card. The rectangle was fixed before we began. Across its 540 sites the error is 6.486 RGB counts RMS. Across the whole film it is 0.932. Exchanging the missing card can reverse every sign while leaving both sizes alone. A large number at a single place tells us little about what a visitor could see.
+
+### Deal the first look too
+
+Sort the studios into two packets by counting the Bs. Each packet has every possible pairing of canvas and kit once. The same holds for the other two pairs. The difference of the mean pictures, even minus odd, is a quarter of the error we just made.
+
+Make two copies of each studio. We now have two first looks to offer. A is the next impression from the ordinary sea. B is the next impression from the held sea with its clock released. Append a fourth letter for the look and count the Bs again. This time each packet has **every working studio once**. Only the assignment of the first look differs. From the second look onward all sixteen receive the same ordinary light.
+
+The two means already differ after one impression. At the foot of the rock their separation is 0.703 counts RMS. At the fold it is zero. A minute later it is 2.885 at the foot and 0.274 at the fold. In the [field notes](docs/eighth.md) we follow the change through delivery, pickup and linear reflectance before any rounding. Giving each studio both possible looks with equal weight in each packet makes the distinction disappear exactly.
+
+The rock was where we first thought to look. Over the whole painting, [Monkey’s birthday](docs/eighth.md#three-seats) gives us the smallest separation on that first look. Ten minutes later it gives us the largest. After the first impression the rooms given B have had to cross back to the ordinary sea. The later differences include that crossing.
+
+This is a joint consequence of the choices we made. It could have arisen from a sequence of perfectly ordinary encounters. To ask how long a history can still be elicited we must say what we are allowed to do next, what we can read and [who pays for waiting](docs/waiting.md).
 
 ## When does the brush forget?
 
@@ -168,3 +206,11 @@ How often could it have gone back? The place has a memory too. It records the at
 The brush can forget a colour while the place still remembers the attempt. The place can refuse paint while the brush carries the consequence of its refusal a millimetre away.
 
 **What should count as finishing the work of a missed contact?**
+
+### Borrow a stranger’s colour
+
+In [three shorter passages](docs/compare.md#three-weights-for-a-colour) we let each brush count the millimetres it travelled, the paint it gave or the paint it took. The same three registers listened in silence before we let each influence a load. All three choices changed the film by the second look. Did any of the changes help?
+
+On the ledge, brush 146 and brush 148 remember colours equally far from 146’s next aim, on opposite sides. Either request buys the same stroke for 43 milliseconds. The recipes differ. Using its own memory leaves brush 146 closer to the intended colours along the stroke. The place it missed gains nothing.
+
+We found [twenty-four such matches in distance and price](docs/sittings/stranger.md). Seven changed the load. Only two of those seven also delivered a measurable amount on the stroke. One favoured the brush’s own memory at the receiving places, one the stranger’s. At the missed places all twenty-four tied at each of the three readings. That is as far as these visits take us.
