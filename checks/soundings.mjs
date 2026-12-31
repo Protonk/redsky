@@ -7,10 +7,35 @@ import { nx, poolStep } from '../site/pool.js';
 import { stride } from '../site/paint.js';
 import { slowMean, surfaceMean } from '../site/vendor/motion.js';
 import { face } from '../site/soundings/water.js';
+import { measure, travel } from '../site/soundings/crossing.js';
 import { open } from '../site/soundings/index.js';
 
 function near(a, b, tolerance = 1e-12) {
   assert.ok(Math.abs(a - b) < tolerance, a + ' vs ' + b);
+}
+
+// Equal waves travelling in opposite directions. Column nine is still.
+// A constant offset in a bin and a common flash cancel in the residuals.
+{
+  const rows = Array.from({ length: 450 }, (_, t) =>
+    Float64Array.from({ length: 256 }, (_, i) => {
+      const x = i % 16, y = Math.floor(i / 16);
+      const sign = x === 0 ? 1 : x === 15 ? -1 : 0;
+      const wave = sign ? Math.sin((y - sign * t / 9) * Math.PI / 2) : 0;
+      return wave + y + (t % 2);
+    }));
+  const { field, reading } = measure(rows);
+  const { columns, columnRms, rms } = reading;
+  assert.equal(columns.length, 16);
+  assert.ok(columns[0] > 1.99 && columns[15] < -1.99);
+  near(columnRms[8], 0);
+  near(reading.travel[3], 0);
+  near(rms ** 2, columnRms.reduce((sum, x) => sum + x * x, 0) / 16);
+  const back = field.toReversed();
+  for (const x of [0, 15]) near(travel(back, 9, x), -columns[x]);
+  const still = measure(Array(450).fill(new Float64Array(256))).reading;
+  assert.ok(still.columns.every((v) => v === 0));
+  assert.ok(still.travel.every((v) => v === 0));
 }
 
 const home = new World({ ...settingsFrom(), pollen: true });

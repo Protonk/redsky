@@ -2,7 +2,9 @@
 
 [Studio](studio.md) · [Source](../site/soundings/) · [Node checks](../checks/soundings.mjs) · [Browser checks](../checks/soundings.cjs)
 
-Open a painting and use its JavaScript console. These links pause the morning at the first prepared canvas. For the 640 × 420 measurements below, add `&viewport&resolution=640` and use a 640 × 420 browser window at device pixel ratio one. [The frame changes the number of brushes](common.md#which-canvas).
+[Follow a wave](https://protonk.github.io/redsky/soundings/crossing.html) in the browser. Pick a strip of water before the hand starts. Read the direction in the light, the last attempted mark and the oil beside the same readings for the whole rectangle. [How the strips work](bundle.md#how-to-read-the-numbers).
+
+For the other soundings, open a painting and use its JavaScript console. These links pause the morning at the first prepared canvas. For the 640 × 420 measurements below, add `&viewport&resolution=640` and use a 640 × 420 browser window at device pixel ratio one. [The frame changes the number of brushes](common.md#which-canvas).
 
 [Firline](https://protonk.github.io/redsky/firline/?dev&paused) · [Monkey’s birthday](https://protonk.github.io/redsky/monkeys-birthday/?dev&paused) · [The Ledge Below](https://protonk.github.io/redsky/the-ledge/?dev&paused)
 

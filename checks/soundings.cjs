@@ -36,6 +36,37 @@ async function check(browser, id, variant = false) {
       });
     });
   }
+  if (id === 'crossing') {
+    await p.goto(root + 'soundings/crossing.html');
+    await p.waitForSelector('#choices button');
+    assert.equal(await p.locator('#choices button').count(), 16);
+    assert.equal(await p.isVisible('#readings'), false);
+    await p.getByRole('button', { name: 'Column 9', exact: true }).click();
+    await p.waitForSelector('#readings', { timeout: 600000 });
+    const read = () =>
+      p.evaluate(() =>
+        Array.from(
+          document.querySelectorAll('#rows tr'),
+          (row) => [2, 3].map((i) => Number(row.cells[i].firstChild.textContent)),
+        )
+      );
+    const forward = await read();
+    assert.equal(forward.length, 8);
+    await p.click('#reverse');
+    const back = await read();
+    for (const [i, row] of forward.entries()) {
+      assert.ok(row.every((v, j) => Number.isFinite(v) && v === -back[i][j]));
+    }
+    await p.click('#reverse');
+    assert.deepEqual(await read(), forward);
+    await p.getByRole('button', { name: 'Column 1', exact: true }).click();
+    assert.equal(await p.textContent('#column'), 'No. 1');
+    assert.deepEqual((await read()).map((row) => row[1]), forward.map((row) => row[1]));
+    assert.deepEqual(errors, []);
+    await p.close();
+    console.log('Sixteen columns, eight stages, reversal and unchanged rectangle passed');
+    return;
+  }
   const params = variant ? '&studio&hand=looking&painter=C&pollen&exchange' : '';
   await p.goto(root + id + '/?dev&paused&viewport&resolution=640' + params);
   await p.waitForFunction(() => globalThis.redsky !== undefined || !!document.querySelector('body>img'));

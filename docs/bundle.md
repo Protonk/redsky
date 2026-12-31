@@ -37,6 +37,8 @@ The large errors in the last column matter. We rotated the light alone. Jitter, 
 
 ## Where the crossing fades
 
+[Choose one column](https://protonk.github.io/redsky/soundings/crossing.html) in Monkey’s birthday or [in Firline](https://protonk.github.io/redsky/soundings/crossing.html?scene=firline). The browser paints the passage once. Choose another column or reverse the reading of the same thirty seconds. The hand never receives the choice. The point brush is a parallel control. It appears last on the page and sixth in the original eight-band figures below.
+
 The two strips and the table below belong to [instrument 8](https://github.com/Protonk/redsky/tree/afd12d7a71d7811f28f15b0c416a18fd3bc1d8c5). The [repeat](#repeat-the-rotation-and-crossing) uses the light and hand of the checkout you run it in.
 
 Watch a small rectangle of sea for 450 exposures. Stack the rows from far to near and let time run to the right. A light that passes towards us leaves a downward slant. A light that persists in one place leaves a horizontal line.
@@ -87,7 +89,9 @@ I repeated the same thirty seconds in Study VIII on [instrument 8](https://githu
 
 On the island in instrument 11, travel in column nine actually **fell** from 1.008 in light to 0.317 in the painting. It rose in rank because the other columns lost more. A score can be high in a strip so faint that I can hardly follow it. These two editions also differ in the world supplying the light. This comparison cannot attribute the change to the brush alone.
 
-To repeat, use the [crossing command](#repeat-the-rotation-and-crossing) in each checkout. In [the observer](https://github.com/Protonk/redsky/blob/09c0b6a874913d6fec89da7a1627e62a9c0fef05/experiments/crossing.cjs#L127-L149), add this field inside `summary[name]` to run the same correlation on one column at a time. Keep the residuals in floating point. Measuring the clipped greys in the strip would change the question.
+The [crossing command](#repeat-the-rotation-and-crossing) now reports `columns` and `columnRms` for every stage. The browser and command line share [one observer](../site/soundings/crossing.js). Use `node checks/soundings.cjs crossing` for the browser check.
+
+For the two older revisions use `node experiments/pages.mjs` and `node experiments/crossing.cjs` in each checkout. In [the observer](https://github.com/Protonk/redsky/blob/09c0b6a874913d6fec89da7a1627e62a9c0fef05/experiments/crossing.cjs#L127-L149), add this field inside `summary[name]` to run the same correlation on one column at a time. Keep the residuals in floating point. Measuring the clipped greys in the strip would change the question.
 
 ```js
 columns: Array.from({ length: n }, (_, x) =>
