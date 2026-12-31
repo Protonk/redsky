@@ -241,6 +241,28 @@ Keep the first ticket and change its companion down the table. The second pair m
 
 [Try the coins, the strip and the pairs](experiments/paper/specks.mjs) with `node experiments/paper/specks.mjs`. In `shared` a 1 gives Eve the coin on that date. A 0 leaves half behind. [Check the counts](checks/workshop-specks.mjs) with `node checks/workshop-specks.mjs`.
 
+### How much blue at eighteen?
+
+Toss a fair coin once for the whole circle. Heads sends everything fourteen ahead. Tails leaves everything in place. Leave half behind on both later pours.
+
+Try fourteen, fourteen, two. Start a dab at four. Dido draws a random blue speck and finds it at eighteen at the end. Put it back. Draw again at random from all the original blue. What chance of another eighteen? How much if Eve starts afresh and tosses again?
+
+Try a ten instead of two. Change either wager?
+
+* * *
+
+Cut eight tickets. Write the words on them. Eve’s coin gives us the first digit. The two half pours give us the next two. Each ticket has one chance in eight of belonging to Dido’s first speck.
+
+Turn up just those finishing at eighteen. With the two we have 010 and 100. One vote apiece for tails and heads. Either way a quarter of the blue is there. Take a quarter on either wager.
+
+With the ten, 100 and 010 are still there. Walk 111 round the rim. $4+14+14+10=42$. Take off one turn and we’re at eighteen too.
+
+Deal the three tickets face down and pick one for Dido. Two tickets say heads. On heads half the dab is there. On tails a quarter. In this sitting take $(2\times1/2+1/4)/3=5/12$.
+
+Wash out the wells. Eve’s coin gives the two sides equal say again. Take $(1/2+1/4)/2=3/8$.
+
+Take Dido to the crown at *Monkey’s birthday*. She’s found a 57. Will you keep the print for [a second green](docs/workshop/second-green.md)?
+
 ### One late look
 
 Take away the coins. Have Eve choose the order of thirteen and fifteen in secret again. Stir after the first pour. On the last pour float the arriving half on top. Give Dido a sampler that reaches just through the top half of seventeen.
@@ -285,6 +307,8 @@ $$
 $$
 
 Put a plus one at every even well and a minus one at every odd well. Make a move of thirteen. Every spoonful earns zero. Try to get the stripe back by sending those zeros the other way.
+
+From [eighteen](#how-much-blue-at-eighteen) go back through the ten and the second fourteen. Where do two quarter marks coincide? Which marks can the dab reach on heads? Which on tails?
 
 ### Buy a look
 
@@ -556,9 +580,19 @@ Give each memory its quarter. One request buys half the draw from 105 and half f
 
 We chose [24 pairs](docs/sittings/stranger.md) on the gallery histories before scoring them. Require equal distance from the aim in the box’s measure, the same wipe and price and different recipes. **Seventeen pairs arrived with the same paint on the hairs.** Of the seven that differed, only two delivered a measurable amount on the stroke. At Firline on look 165 brush 49 did a little better with brush 145’s colour. That gives each side one win at the receiving places. At the missed places all twenty-four tied after one, five and fifteen looks.
 
-Watch brush 49 at the first touch. In one room it puts down 0.035618 nL of rose madder. With the stranger’s colour it puts down 0.035832. Both brushes lift the same 0.258868 nL of wet paint. The spot in the second room finishes with more madder. **Did it gain any?**
+Watch brush 49 at the first touch. The two rooms have copies of the same wet spot. In one room the brush puts down 0.035618 nL of rose madder. With the stranger’s colour it puts down 0.035832. Both brushes lift the same 0.258868 nL of wet paint. The spot in the second room finishes with more madder. **Did it gain any?**
 
 [Two pupils](docs/workshop/wet-sittings.md) asked how much of that wet paint was madder. We went back for [one more reading](docs/workshop/madder.md). Each brush took 0.037128 nL of madder away. Both spots lost some. The second lost less.
+
+“We borrowed a colour. The spot is [richer](docs/workshop/madder.md#is-the-wet-paint-richer-in-madder) in madder.”
+
+We offered that caption to [a new Luna](docs/workshop/friends.md). She took *richer* to mean a larger share of the wet paint. How much wet paint was at the spot to begin with?
+
+Try [the penny](docs/workshop/penny.md). Cover one room. Keep the same spot twice, before and after. It began with 0.478902 nL of madder in 3.339034 nL of wet paint. Give the 3.080166 nL that stayed put a line of its own.
+
+We left a figure off Luna’s slip. We gave her the madder coming down. How much paint came with it? On paper let the stranger put back exactly as much paint as the brush lifted, making up the difference with clear medium. The spot has lost madder and kept its size. Now try the recorded touch. Each brush put down just 0.243820 nL of paint in all.
+
+Lifting from a stirred mixture leaves the same proportion behind. The spot began at 14.34 per cent madder. The stranger’s paint was 14.70 per cent. On which side of 14.34 will the spot finish? Try the other room.
 
 Put a mark against a brushful of paint before it comes to the box. How much of it will we find on the canvas four seconds later?
 
@@ -655,6 +689,8 @@ So the packets should balance. Add BAA, ABA, AAB and BBB. Subtract BBA, BAB and 
 | BBB | 0 | 0 | 0 |
 
 ABA and BBA cancel. BAA alone supplies the prediction of $3/16$. Lift your thumb. AAA has $5/16$. The even packet has an extra $1/8$ between four cards, a difference of $1/32$ in the means.
+
+Take a hint from [the penny](docs/workshop/penny.md). The evens have $3/16$ of fresh blue and the odds $1/16$. I can get the difference right with just those two figures. How much old blue must I put back in each packet to get the totals right?
 
 Count only blue descended from four and the packets balance exactly. The entire difference came from fresh stock. In AAA the history of the blue in four reached the card twice, once in the paint and once in the instructions for buying paint.
 

@@ -4,6 +4,16 @@
 
 ## Two ways in
 
+**Can I win the penny and finish with less blue than I started with?** Make me [one of the two panels](penny.md). I’ll make you the other. Trade before lifting. If we disagree, draw a box round what stayed on each board. Give it a line of its own on the bill. Take the bill down to [one spot in Firline](madder.md#is-the-wet-paint-richer-in-madder). How wide a spot shall we stir?
+
+**Shall I keep this print for another glimpse of that green?** Send a friend [one number from the crown](second-green.md) and ask for advice. If you’re stuck, give each square that could have sent the message a slip of its own. Deal again with 36. Go back to [the two oils](../return.md). Show each other where the sand gets through.
+
+Try [the same wager at eighteen](../../MIXING.md#how-much-blue-at-eighteen). Lost a path? [Work back](../../MIXING.md#where-to-look) from eighteen.
+
+Can [a stripe](../../MIXING.md#turn-the-mark) tell whether the last pour carried the paint two places or ten? Draw eight spokes. Number the tips round and round from zero through twenty-three. That’s stripe three. Where do two and ten land? Try stripe one.
+
+[Two painters changed places](friends.md). Leave us a question of your own or take it away with you.
+
 | A difficulty | A calculation | Where to begin |
 | --- | --- | --- |
 | How do I cover the board? | Amounts and proportions | [The size of a recipe](../../MIXING.md#a-recipe-has-a-size) |
