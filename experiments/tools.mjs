@@ -157,6 +157,7 @@ for (
     '(instrument x (at contact) (remember light) (offer none (share 1)))',
     '(instrument x (at contact) (remember aim) (offer mean-colour (at next-mix) (share 2)))',
     '(instrument x (at contact) (remember aim (weighted-by flow))) (painter river plain (tools x))',
+    '(instrument x (at contact) (remember aim (weighted-by sweep))) (painter river plain (tools x))',
   ]
 ) {
   assert.throws(() =>

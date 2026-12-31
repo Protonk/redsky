@@ -79,7 +79,7 @@ The [declaration](../site/instrument.js) is what the gallery runs. Preparation u
 | `at contact` | Use the face and light from the latest look and the transfer receipt of the current press. |
 | `when` | `always` by default, or `miss`, `transfer`, `delivery`, `pickup`. One press can deliver and pick up. |
 | `remember` | `aim` is the intended colour at the touched site. `face` is the easel’s observation before work this look. `light` is the following hand’s integrated light. |
-| `weighted-by` | `count` by default, `distance` in mm of contact, `delivered` in nL, `elapsed` in seconds of this exposure, or `flow` in metres. Zero weight adds no reading. |
+| `weighted-by` | `count` by default, `distance` in mm of contact, `delivered` in nL, `elapsed` in seconds of this exposure, or the water readings `flow` and `sweep` in metres. Zero weight adds no reading. |
 | `scope` | `brush` by default. In `room` the next brush can use another’s reading. |
 | `offer` | Omit it or use `none` to observe. `mean-colour` requires `(at next-mix)`. Shares are 1 by default, 1/2, 1/4, 1/8 or 1/16. |
 | `forget` | `on-load` by default, `on-look`, `on-delivery`, `on-transfer` or `never`. A delivery or transfer clears before the current reading enters. |
@@ -88,7 +88,7 @@ A brush can price a mixture several times and walk away. Only accepting a servic
 
 Declare a tool before use. A painter inherits its parent’s tools. `(tools first second)` replaces them, with the second taking the result of the first as its aim. Use up to four distinct names, including at most one test card. `(tools none)` removes them all. The committed workshop has its own schedule. Start it from `plain` or `proposed`. The reader rejects an attempt to take exposure tools into it.
 
-The elapsed and flow increments are common to every eligible contact in a look. A busy look can contribute many times. A factor common to all readings cancels from their mean. To study an effect of varying flow, let the brush accumulate across looks. [Soundings](soundings.md) can supply the magnitude of net surface travel across one chosen pool face during the look. This is an explicit additional input on a parked copy. The gallery only receives its ordinary optical history. The comparison reader refuses to invent flow on a recorded strip.
+The elapsed, flow and sweep increments are common to every eligible contact in a look. A busy look can contribute many times. A factor common to all readings cancels from their mean. To study an effect of varying flow, let the brush accumulate across looks. [Soundings](soundings.md) can supply the magnitude of net surface travel (`flow`) or the sum of both directions (`sweep`) at one chosen pool face during the look. The sum includes turns within a solver step. This is an explicit additional input on a parked copy. The gallery only receives its ordinary optical history. The comparison reader refuses both weights on a recorded strip.
 
 ## Who pays for the next touch?
 

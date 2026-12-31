@@ -145,7 +145,8 @@ async function check(browser, id, variant = false) {
       if (s.current) throw Error('Failed advance parked the painting');
       const text = `(instrument tide (at contact)
         (remember aim (weighted-by flow)) (offer mean-colour (at next-mix)))
-      (painter mine plain (tools tide))`;
+      (instrument both (at contact) (remember aim (weighted-by sweep)))
+      (painter mine plain (tools tide both))`;
       try {
         s.equip(text);
       } catch (error) {
@@ -160,6 +161,10 @@ async function check(browser, id, variant = false) {
       const expected = (contacts - before) * Math.abs(water.latest().travel);
       if (!(expected > 0 && Math.abs(tools.instruments[0].weight - expected) < 1e-10)) {
         throw Error('Wrong flow clock');
+      }
+      const total = water.history().reduce((sum, r) => sum + r.forward + r.backward, 0);
+      if (!(Math.abs(tools.instruments[1].weight - (contacts - before) * total) < 1e-10)) {
+        throw Error('Wrong sweep clock');
       }
       s.close();
       const ray = s.watch.ray(.52, .81);

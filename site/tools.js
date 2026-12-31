@@ -1,6 +1,7 @@
 // These are memories of observations, never reserves of pigment. An entry
 // holds a weighted sum of three colour counts and the weight that earned it.
 import { testCard } from './card.js';
+import { usesWater } from './compare/forms.js';
 
 function enter(memory, p, values, q, weight) {
   for (let j = 0; j < 3; j++) memory[p + j] += weight * values[q + j];
@@ -72,8 +73,8 @@ export class Instruments {
     for (const slot of this.slots) {
       const { def, memory } = slot;
       if (def.forget === 'on-look') memory.fill(0);
-      if (def.weight === 'flow' && !(Number.isFinite(this.flow) && this.flow >= 0)) {
-        throw Error('Missing flow reading');
+      if (usesWater(def) && !(Number.isFinite(this[def.weight]) && this[def.weight] >= 0)) {
+        throw Error('Missing ' + def.weight + ' reading');
       }
       if (def.at !== 'card' || (this.frame !== 1 && (!def.every || (this.frame - 1) % def.every))) continue;
       const { reading, receipt } = testCard(studio, def);
@@ -135,8 +136,8 @@ export class Instruments {
         ? 50 * give
         : def.weight === 'elapsed'
         ? this.time
-        : def.weight === 'flow'
-        ? this.flow
+        : usesWater(def)
+        ? this[def.weight]
         : 1;
       if (w > 0) {
         const source = def.source === 'aim' ? this.aim : def.source === 'face' ? this.face : this.light;

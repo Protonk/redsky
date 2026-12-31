@@ -3,6 +3,13 @@ import { paintStep } from '../simulation.js';
 import { clock, surfaceVelocity } from '../vendor/motion.js';
 import { fifthCurrent } from '../vendor/reading.js';
 import { fork, framesFor, index, options } from './state.js';
+import { travelParts } from './turn.js';
+
+// The coast starts after both impulses, before the solver overwrites the face.
+function legs(m, s, q, wind, pressure, h) {
+  const t = clock(columnRate, poolStep, h);
+  return travelParts((m + wind + pressure) / h, (s + wind) / h, q / h, t, poolStep);
+}
 
 export function face(pool, x, z, axis) {
   if (!pool) throw Error('There is no pool at this seat');
@@ -14,7 +21,7 @@ export function face(pool, x, z, axis) {
   const [m, s, q, top, wind] = axis === 'x'
     ? [pool.mx, pool.sx, pool.qx, pool.topX, pool.windX]
     : [pool.mz, pool.sz, pool.qz, pool.topZ, pool.windZ];
-  let travel = 0, windKick, pressure, removedWindKick, leftBefore, rightBefore;
+  let travel = 0, windKick, pressure, removedWindKick, leftBefore, rightBefore, parts;
   return {
     initial: { m: m[i], s: s[i], q: q[i], h },
     before(omitted) {
@@ -25,6 +32,7 @@ export function face(pool, x, z, axis) {
         : null;
       windKick = wind[i] * poolStep;
       pressure = pressureKick(pool.eta, i, j, h);
+      parts = legs(m[i], s[i], q[i], windKick, pressure, h);
     },
     read() {
       const surfaceMean = top[i] / h;
@@ -45,6 +53,7 @@ export function face(pool, x, z, axis) {
         fifth: q[i] / h,
         surface: fifthCurrent(surfaceVelocity(m[i], s[i]), q[i]) / h,
         surfaceMean,
+        ...parts,
         travel,
         rise: pool.eta[j],
       };
@@ -76,6 +85,7 @@ function playback(initial) {
   const { h } = initial;
   let travel = 0;
   return (kick, pressure) => {
+    const parts = legs(m[0], s[0], q[0], kick, pressure, h);
     coastFace(m, s, q, top, fading, 0, h, kick, pressure);
     const surfaceMean = top[0] / h;
     travel += surfaceMean * poolStep;
@@ -83,6 +93,7 @@ function playback(initial) {
       windKick: kick,
       pressure,
       surfaceMean,
+      ...parts,
       travel,
       mean: m[0] / h,
       contrast: s[0] / h,

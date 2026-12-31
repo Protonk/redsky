@@ -39,19 +39,35 @@ $$
 D_1=e^{-d}D_0+\Delta t\int_0^1 e^{-d(1-r)} U(r)\,dr.
 $$
 
-Each modal factor $W(x)$ becomes $e^{-d} W(x-d)$, even when $x=d$ or $x<d$. We integrate each face on its own viscous clock, divide by its own resting depth, then average the two velocities. A wall counts as zero normal velocity. Earlier instruments averaged the two discharges and divided by the central cell depth. On a slope this could introduce a change of speed even for two equal velocities. This avoids holding either the endpoint or the mean constant. The same generated function evaluates all three weights.
+Each modal factor $W(x)$ becomes $e^{-d} W(x-d)$, even when $x=d$ or $x<d$. We integrate each face on its own viscous clock, divide by its own resting depth, then average the two velocities. A wall counts as zero normal velocity. Earlier instruments averaged the two discharges and divided by the central cell depth. On a slope this could introduce a change of speed even for two equal velocities. The same generated function evaluates all three weights.
 
 In [Travel.lean](../formal/Travel.lean), `fading_discharge` identifies the integral on a face, `discharge` specializes it to zero fade and `memory_step` checks the displacement law for a solution of the stated equation. [Column tests](../experiments/column.mjs) independently integrate the actual cosines with and without memory and exercise equal decay rates. The memory law, its time scale, spatial reconstruction, particle paths and the light that reaches the brush are modelling choices.
 
+## Finding a turn
+
+For a signed surface component at a fixed face consider
+
+$$
+v(z)=a e^{-z}+(b+3q)e^{-9z}+5q e^{-25z},\qquad 0\le z\le t.
+$$
+
+At launch the two columns in §2.3 have $(a,b)=(1/2,-1)$ and $q=0$ or $3/17$. Both half-layer means are positive. With $q=0$ the top runs backward until $z=(\log 2)/8$, then forward. With $q=3/17$ it runs forward throughout. [Turn](../formal/Turn.lean) proves that on a window spanning the turn the first column has strictly more total than absolute net travel. For the second these two readings agree.
+
+In a general coast the [exported polynomial](../site/vendor/coast.js) evaluates $e^z v(z) = a+(b+3q)y+5qy^3$ at $y=e^{-8z}$. The slow factor never changes the sign. For $q=0$ we can locate the turn directly. Otherwise, unless constant, this polynomial has at most one extremum on the positive axis. [The Sounding](../site/soundings/turn.js) splits there, bisects any sign changes and integrates each leg with the three exponential means, starting each mode at its value at the cut. A step can include **two** reversals even with both endpoint readings positive. Only controlled releases use the extra mode here.
+
+[The numerical test](../experiments/turn.mjs) compares both distances with separate quadratures of the positive and negative parts, including a double root and a two-turn coast. Root isolation and summation use floating point. Near a zero we can lose a very short leg. The [two brush weights](soundings.md#can-the-pool-keep-time-for-a-brush) give a way to ask if cancellation matters. The optional tracer still takes one signed transfer per step. Moving material twice would require choosing donors in time order and checking the outgoing inventory again.
+
 ## Two different tests
 
-[Direction](../experiments/direction.mjs) reconstructs both cosine amplitudes independently on each wet face and checks the integral from their losses. Over 120 s the last and mean currents occasionally disagree in sign. The largest net travel on any such step was under 0.29 µm. [Tracers](../experiments/tracers.mjs) holds the water and landings fixed, then follows markers with each reading. The last column includes all steps, even those with matching signs.
+[Direction](../experiments/direction.mjs) reconstructs both amplitudes independently from the layer integrals at each wet face. It checks the signed mean from the losses of those amplitudes. An endpoint can disagree with the mean. Counting every turn gives a second, larger number. We counted opposite launch and end signs with both speeds above $10^{-10}$ m/s and checked both legs and their signed difference for each such coast. The last column is the largest loss to cancellation $2\min(\text{forward},\text{backward})$ on one of those steps.
 
-| Pool | Opposite signs | Moving face updates | RMS marker separation after 600 s |
-| --- | ---: | ---: | ---: |
-| Firline | 12,841 | 13,039,200 | 2.64 mm |
-| Monkey’s birthday | 11,388 | 7,610,400 | 1.90 mm |
-| The Ledge Below | 5,937 | 5,745,600 | 1.02 mm |
+| Pool, 120 s | Moving face updates | End and mean disagree | Turn within step | Largest cancellation |
+| --- | ---: | ---: | ---: | ---: |
+| Firline | 13,039,200 | 13,444 | 26,923 | 72.64 nm |
+| Monkey’s birthday | 7,610,400 | 12,574 | 25,309 | 80.31 nm |
+| The Ledge Below | 5,745,600 | 6,389 | 12,580 | 34.47 nm |
+
+[Tracers](../experiments/tracers.mjs) holds the water and landings fixed, then follows markers with each reading. After 600 s the RMS separations in the earlier historical-weather run were 2.64, 1.90 and 1.02 mm respectively. This comparison includes all steps, even those with matching signs.
 
 Run both scripts with `--long`. Direction uses the default World and tracers uses its historical weather control. The latter also accepts `--coupled`. The separations measure sensitivity to sampling. They give no error estimate against real particles.
 

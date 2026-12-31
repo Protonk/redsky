@@ -2,6 +2,7 @@
 import { paintStep } from '../simulation.js';
 import { poolStep } from '../pool.js';
 import { compilePainter } from '../compare/program.js';
+import { usesWater } from '../compare/forms.js';
 import { validateChange } from '../settings.js';
 import { fork, framesFor, options, recorder } from './state.js';
 import { followers } from './follow.js';
@@ -34,7 +35,7 @@ export function open(source, input = {}) {
 // after the last in-flight exposure, even when a predicate calls close().
 function continuation(state, limit) {
   let last, exposing = false;
-  let meter, travel = 0;
+  let meter, travel = 0, sweep = 0;
   let active = true, busy = false, frame = 0, step = 0, hits = [], skip = null, omitted = null, restore;
   function ready() {
     if (!active) throw Error('Sounding closed');
@@ -91,14 +92,14 @@ function continuation(state, limit) {
       rule.reach !== film.reach || rule.room !== film.surface.temperature ||
       rule.ground !== film.surface.prime
     ) throw Error('Keep the current reach, room and ground');
-    const flow = rule.tools.some((t) => t.weight === 'flow');
-    if (flow && (!Array.isArray(site) || site.length !== 3)) {
-      throw Error('Flow needs a face [x, z, axis]');
+    const water = rule.tools.filter(usesWater);
+    if (water.length && (!Array.isArray(site) || site.length !== 3)) {
+      throw Error('Flow and sweep need a face [x, z, axis]');
     }
-    if (!flow && site !== undefined) throw Error('A face needs a flow instrument');
-    const probe = flow ? face(world.pool, ...site) : null;
+    if (!water.length && site !== undefined) throw Error('A face needs a flow or sweep instrument');
+    const probe = water.length ? face(world.pool, ...site) : null;
     film.equip(rule);
-    meter = probe;
+    meter = probe && { probe, weights: new Set(water.map((t) => t.weight)) };
     return rule.name;
   }
   const observer = {
@@ -111,12 +112,17 @@ function continuation(state, limit) {
         omitted = { ...date(), x, z, axis, windKick: removal.windKick };
         skip = null;
       }
+      meter?.probe.before(restore ? omitted : null);
       observers.beforePool(restore ? omitted : null);
     },
     afterPool() {
       restore?.();
       restore = null;
-      if (meter) travel += meter.read().surfaceMean * poolStep;
+      if (meter) {
+        const row = meter.probe.read();
+        travel += row.surfaceMean * poolStep;
+        sweep += row.forward + row.backward;
+      }
       observers.afterPool();
     },
   };
@@ -125,12 +131,12 @@ function continuation(state, limit) {
     try {
       frame++;
       const { world, film, display, samples } = state;
-      travel = 0;
+      travel = sweep = 0;
       const dt = world.exposure(observer);
       if (!active) return;
-      // Integrate signed surface motion first. Reversals within a look
-      // cancel. Only the magnitude in metres reaches the hand.
-      if (meter) film.tools.flow = Math.abs(travel);
+      // Only requested distances cross the boundary, once per look.
+      if (meter?.weights.has('flow')) film.tools.flow = Math.abs(travel);
+      if (meter?.weights.has('sweep')) film.tools.sweep = sweep;
       if (display) display.expose(dt);
       else if (film && dt > 0) film.apply(samples(frame, film.w, film.h), dt);
       labels.check();

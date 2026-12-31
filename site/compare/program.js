@@ -1,4 +1,4 @@
-import { declarations, forms, natural } from './forms.js';
+import { declarations, forms, natural, usesWater } from './forms.js';
 import { presentSource } from '../instrument.js';
 export const proposal = '(painter proposed plain (stroke committed) (rate 2) (places 1/2))';
 const library = declarations(forms(presentSource + '\n' + proposal));
@@ -84,7 +84,7 @@ export function compile(text) {
     }
   }
   for (const p of group) {
-    if (p.tools.some((t) => t.weight === 'flow')) throw Error('Flow needs a Sounding with a pool face');
+    if (p.tools.some(usesWater)) throw Error('Flow and sweep need a Sounding with a pool face');
   }
   return { group, source, through, checks, from };
 }

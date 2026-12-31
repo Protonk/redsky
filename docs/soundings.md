@@ -45,6 +45,21 @@ Reply builds its table synchronously, with limits of 9,000 exposures and 36,000 
 
 On the same face on step 25, try changing the initial layer contrast by one more representable step. The [paired trials](precision.md) compare the result in a whole pool with the real signal in Lean.
 
+## Did it turn between two readings?
+
+At the opening of [paused Firline](https://protonk.github.io/redsky/firline/?dev&paused), try the other axis. This face turns during step 221. The watch records all steps needed to finish the exposure, so take the triggering row.
+
+```js
+const water = redsky.soundings
+const xFace = water.watch.face(10, 17, 'x').until(r => r.step === 221)
+await water.advance(4)
+const { forward, backward } = water.stats().hit
+console.table({ forward, backward, net: forward - backward, total: forward + backward })
+water.close()
+```
+
+In instrument 11 I get **39.23 nm forward and 36.09 nm back** in 1/60 s. The net is 3.13 nm. The total is 75.32 nm. These are integrals of one normal velocity component at a fixed point. They tell us neither how far a particular particle went nor the volume passing the face. [How the two legs are measured](coasts.md#finding-a-turn) includes the controls and the precision limits.
+
 ## Can the pool keep time for a brush?
 
 In paused Firline, let each brush remember its intended colours across many looks. Give the colours more weight on looks when the water travels farther. At the next mix let this memory supply a quarter of the aim.
@@ -64,7 +79,9 @@ console.table(trial.account().tools.instruments)
 trial.close()
 ```
 
-For this sounding we let **one extra number** cross into the studio. Sum the signed surface displacement at the selected face over the accepted pool steps in one exposure, then take its absolute value in metres. A reversal can cancel much of the motion. A stopped pool contributes zero. Each contact on that exposure receives the same weight, wherever it falls. The instrument ledger sums weights over contacts. The face coordinates and the direction of travel stay outside.
+For this sounding we let **one extra number** cross into the studio. With `flow`, sum the signed surface displacement at the selected face over the accepted pool steps in one exposure, then take its absolute value in metres. A reversal can cancel much of the motion. A stopped pool contributes zero. Each contact on that exposure receives the same weight, wherever it falls. The instrument ledger sums weights over contacts. The face coordinates and the direction of travel stay outside.
+
+Try `(weighted-by sweep)` with the same face. It adds the forward and backward legs of every accepted step, including any reversal within the step. A single painter may declare both instruments. Each receives its own scalar in metres, reset for each look. The gallery requests neither.
 
 Try `(weighted-by count)` in place of `(weighted-by flow)` and omit the `{ face }` argument. Leaving the memory in place across looks matters here. A common factor cancels out of a mean taken over a single look.
 
@@ -154,7 +171,7 @@ In a studio with a [test card](../site/card.js), a live sample carries a share o
 
 - `s.open({ limit: 2048 })` explicitly opens a continuation and sets the number of recent rows kept **per instrument**. `s.current` gives the open run or `null`. Save the handle when taking several readings. A stopped or closed reading still has `.history()`, `.latest()` and a lifetime `.count`. `latest()` is `null` until the first new observation. Editing a returned row leaves the record alone.
 - `await s.advance(seconds)` rounds to the nearest 1/15 s exposure and yields between batches so Escape still works. Both forms take a single exposure when called without an interval. `advanceSync` blocks until done. Cancelling an asynchronous advance returns `false`. A hidden tab can take much longer. `stats()` reports relative exposure `frame`, absolute solver `tick`, relative accepted pool `step`, `poolSeconds` and the individual clocks. `s.controls()` and `s.controls(change)` inspect and edit the continuation using the [usual validation](studio.md). `s.raw()` shows light, `s.raw(false)` shows paint, and `s.png()` returns a data URL.
-- A face has an integer cell and a positive `'x'` or `'z'` neighbour. Both must be wet. A face records each 1/60 s pool step. `h` and `rise` are face depth and positive neighbour’s elevation above rest in metres. `pressure` and `windKick` are discharge increments in m²/s. `leftBefore` and `rightBefore` give both elevations used for the pressure kick, before either cell was updated. `rise` is measured after the step. `clock` is the dimensionless column decay exponent. `mean`, `contrast`, `fifth`, `surface` and `surfaceMean` are in m/s. `travel` starts at installation and integrates the signed surface velocity in metres.
+- A face has an integer cell and a positive `'x'` or `'z'` neighbour. Both must be wet. A face records each 1/60 s pool step. `h` and `rise` are face depth and positive neighbour’s elevation above rest in metres. `pressure` and `windKick` are discharge increments in m²/s. `leftBefore` and `rightBefore` give both elevations used for the pressure kick, before either cell was updated. `rise` is measured after the step. `clock` is the dimensionless column decay exponent. `mean`, `contrast`, `fifth`, `surface` and `surfaceMean` are in m/s. `forward` and `backward` are the two nonnegative normal distances for this step in metres. Their difference is `surfaceMean / 60` up to rounding. `travel` starts at installation and integrates the signed surface velocity in metres.
 - Ray and deposit watches record once per exposure. `s.watch.sample(w => w.local.wind(0, 3, .5))` records a custom value. Use a synchronous reader and treat the private world as read-only. `flow.until(r => r.surface < 0)` ends an advance at the first matching exposure. `stats().hit` retains the triggering row even if more pool steps were needed to finish the exposure. `stats().hits` lists every match in the final exposure, including simultaneous ones. Match each entry’s `observer` to the instrument’s `id` and inspect `row`. Each condition disarms after a match. `flow.stop()` disconnects just that observer.
 - Exceptions in a reader or condition, including results that cannot be cloned, end the run. Keep custom readings small. A resize that changes backing dimensions, loss of context or disposal closes a sounding. Usual resize rules still apply to the original. The browser needs a second WebGL 2 context and enough memory for a second morning. Compare runs in the same browser at the same dimensions. A different GPU can send a brush elsewhere.
 

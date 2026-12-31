@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { World } from '../site/world.js';
 import { columnRate, ds, nx, poolStep as dt } from '../site/pool.js';
 import { amplitudes } from '../site/vendor/reading.js';
+import { travelParts } from '../site/soundings/turn.js';
 
 function observation(fraction) {
   const end = Math.PI / 2, cut = fraction * end;
@@ -101,7 +102,7 @@ function inspect(profile, seconds) {
   const record = station(deepest);
   const step = pool.step.bind(pool);
   let observed = 0, rotatedFailures = 0, maxSignedError = 0, maxLayerDifference = 0;
-  let opposite = 0, maxOppositeTravelMm = 0;
+  let opposite = 0, maxOppositeTravelMm = 0, turns = 0, maxCancelledMm = 0;
   pool.step = (head) => {
     assert.equal(head, null);
     for (const f of faces) {
@@ -121,6 +122,15 @@ function inspect(profile, seconds) {
       if ((A + B) * top[i] < 0) {
         opposite++;
         maxOppositeTravelMm = Math.max(maxOppositeTravelMm, 1000 * dt * Math.abs(top[i]) / h);
+      }
+      // Opposite endpoints imply one interior turn for two modes.
+      // Keep both speeds clear of roundoff when checking the strict signs.
+      if ((a + b) * (A + B) < 0 && Math.min(Math.abs(a + b), Math.abs(A + B)) > h * 1e-10) {
+        const { forward, backward } = travelParts(U / h, V / h, 0, tau, dt);
+        assert.ok(forward > 0 && backward > 0);
+        assert.ok(Math.abs((forward - backward) * h - top[i] * dt) < tol * dt * Math.hypot(a, b));
+        maxCancelledMm = Math.max(maxCancelledMm, 2000 * Math.min(forward, backward));
+        turns++;
       }
       const energy = square(M[i], S[i]);
       if (!energy) continue;
@@ -144,6 +154,8 @@ function inspect(profile, seconds) {
       observed,
       opposite,
       maxOppositeTravelMm,
+      turns,
+      maxCancelledMm,
       rotatedFailures,
       maxLayerDifference,
       maxSignedError,

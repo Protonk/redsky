@@ -29,6 +29,11 @@ export function natural(word, lo, hi) {
   return n;
 }
 
+const waterWeights = ['flow', 'sweep'];
+export function usesWater(tool) {
+  return waterWeights.includes(tool.weight);
+}
+
 // Only earlier declarations and these words can be resolved.
 function word(name) {
   if (typeof name !== 'string' || !/^[a-z][a-z0-9-]*$/.test(name) || name === 'none') {
@@ -96,7 +101,7 @@ function tool([, id, ...args]) {
   const weight = value(
     options,
     'weighted-by',
-    ['distance', 'count', 'delivered', 'elapsed', 'flow'],
+    ['distance', 'count', 'delivered', 'elapsed', ...waterWeights],
     'count',
   );
   return Object.freeze({ ...common, when, weight });

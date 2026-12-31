@@ -129,6 +129,9 @@ function pair(x, z, axis, omit, options = {}) {
     }
     if (row.step <= omit) assert.equal(row.reply, 0);
     if (row.step < omit) assert.equal(row.replayDelta, 0);
+    for (const coast of [row.original, row.live, row.replay]) {
+      near(coast.forward - coast.backward, coast.surfaceMean * poolStep, 1e-18);
+    }
   }
   assert.equal(base[omit].windKick, actual[omit].windKick);
   // With the same pressure throughout, the difference evolves freely
@@ -154,13 +157,13 @@ assert.deepEqual(home.pool.inspect(), checkPoint);
 assert.equal(home.ticks, 12);
 assert.equal(home.rates.pool, 1);
 
-// A tool may count each contact by the net displacement of a wet face.
-// The watch integrates independently across all looks, including reversals.
+// Compare |∫v| with ∫|v|. The latter also counts a turn inside one step.
 {
   const text = `(instrument tide (at contact)
     (remember aim (weighted-by flow) (scope brush))
     (offer mean-colour (at next-mix)))
-  (painter mine plain (tools tide))`;
+  (instrument both (at contact) (remember aim (weighted-by sweep)))
+  (painter mine plain (tools tide both))`;
   const site = [13, 20, 'z'];
   const film = new Studio(16, 12, 'B', undefined, 19, 'overlap', 'following', 5);
   const samples = (i) => new Uint8Array(16 * 12 * 4).fill(i % 2 ? 220 : 50);
@@ -177,7 +180,7 @@ assert.equal(home.rates.pool, 1);
   assert.deepEqual(s.account(), initial);
   assert.equal(s.equip(text, { face: site }), 'mine');
   const watch = s.watch.face(...site);
-  let previous = s.account(), travel = 0, reversed = false;
+  let previous = s.account(), travel = 0, reversed = false, within = false;
   // An invalid replacement leaves the first tool and its clock connected.
   assert.throws(() => s.equip(text, { face: [10, 17, 'y'] }), /x or z/);
   for (let i = 1; i <= 8; i++) {
@@ -186,11 +189,20 @@ assert.equal(home.rates.pool, 1);
     const n = next.contacts - previous.contacts;
     const delta = next.tools.instruments[0].weight - previous.tools.instruments[0].weight;
     near(delta, n * Math.abs(current - travel), 1e-16);
-    if (n && watch.history().slice(-4).some((r) => r.surfaceMean * (current - travel) < 0)) reversed = true;
+    const steps = watch.history().slice(-4);
+    const sweep = steps.reduce((sum, r) => sum + r.forward + r.backward, 0);
+    const gross = next.tools.instruments[1].weight - previous.tools.instruments[1].weight;
+    near(gross, n * sweep, 1e-16);
+    if (n && steps.some((r) => r.surfaceMean * (current - travel) < 0)) reversed = true;
+    if (n && steps.some((r) => r.forward > 0 && r.backward > 0)) {
+      const wholeSteps = steps.reduce((sum, r) => sum + Math.abs(r.surfaceMean) * poolStep, 0);
+      assert.ok(gross > n * wholeSteps && gross > delta);
+      within = true;
+    }
     previous = next;
     travel = current;
   }
-  assert.ok(reversed && previous.tools.uses > 0);
+  assert.ok(reversed && within && previous.tools.uses > 0);
   // A parked pool supplies zero weight even when the hand keeps moving.
   s.controls({ rates: { pool: 0 } });
   s.advanceSync();
