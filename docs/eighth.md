@@ -56,7 +56,7 @@ Read each pair of rows across the fixed passages. The first gives the error of a
 | Monkey’s birthday · error | 0.319 | Crown 1.172 | Sea 0.815 | Sand 0.079 |
 | Monkey’s birthday · gap | 0.020 | 0 | 0.104 | 0 |
 
-The crown gives a substantial error when we withhold a studio. Redistributing the first look makes no change to the mean there. The sea below it answers both questions. Each rectangle covers 50 × 30 display pixels and contains 540 site centres. These are repeated readings of three mornings. We have no test of recognition by eye.
+The crown gives a substantial error when we withhold a studio. Redistributing the first look makes no change to the mean there. [Luna asked to see the pairs.](workshop/crown.md) The sea below it answers both questions. Each rectangle covers 50 × 30 display pixels and contains 540 site centres. These are repeated readings of three mornings. We have no test of recognition by eye.
 
 Over the whole film the smallest initial gap becomes the largest. Here we keep the four-letter deal and follow it for ten minutes.
 
