@@ -1,6 +1,6 @@
 # A thread of blue
 
-[Study VIII](https://protonk.github.io/redsky/studies/thread.html) · [The drained lip](https://protonk.github.io/redsky/studies/thread.html?scene=seam) · [The column in Lean](../formal/Bearing.lean)
+[Study VIII](https://protonk.github.io/redsky/studies/thread.html) · [The drained lip](https://protonk.github.io/redsky/studies/thread.html?scene=seam) · [The column in Lean](../lean/RedSky/Water/Bearing.lean)
 
 Both pictures show the same instant in the life of the dye. The first brush saw the bend five times in preparation. The second saw a straight line five times, then followed the water for 36 exposures. The light reaching it at the end is identical.
 
@@ -42,7 +42,7 @@ $
 X(z)=D [a W(t)\cos(kz)+b W(9t)\cos(3kz)].
 $
 
-[Water](../site/vendor/motion.js) supplies the clock, reconstruction and exponential means. [Bearing.lean](../formal/Bearing.lean) identifies the integral with the attained periodic Navier–Stokes column at any depth, differentiates it and gives the directional derivative of a profile $f(x-X(z))$. For parallel gradients the cost vanishes exactly along the tangent when some signal remains. This result is local. It gives no guarantee for different slopes under one brush, a superposed reflection, sampling, quantization or paint. Only the observer receives the analytic slope.
+[Water](../site/vendor/motion.js) supplies the clock, reconstruction and exponential means. [Bearing.lean](../lean/RedSky/Water/Bearing.lean) identifies the integral with the attained periodic Navier–Stokes column at any depth, differentiates it and gives the directional derivative of a profile $f(x-X(z))$. For parallel gradients the cost vanishes exactly along the tangent when some signal remains. This result is local. It gives no guarantee for different slopes under one brush, a superposed reflection, sampling, quantization or paint. Only the observer receives the analytic slope.
 
 ### Three things that can go differently
 

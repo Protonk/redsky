@@ -24,7 +24,7 @@ a local Node process and tests pressure on independent copies of a wet film.
 
 ## Following the calculation
 
-- [Water](water.mli) takes one signed face from [the pool](../site/pool.js).
+- [Water](water.mli) takes one signed face from [the pool](../site/lib/water/pool.js).
   The ordinary pool uses rate 0.0026, interval 1/60 s and memory 0.8 s.
   Divide top and fading by face depth for velocities. The mean and shear
   follow [motion](../site/vendor/motion.js), the fifth correction follows
@@ -32,16 +32,16 @@ a local Node process and tests pressure on independent copies of a wet film.
   [coast](../site/vendor/coast.js). Both center and weighted use the
   [OCaml formulas](scalar.ml) emitted from Lean. For long intervals the fading average
   factors out the slower exponential to keep the product finite.
-- [Light](light.mli) prepares [hemisphere](../site/immersion.js) once and
+- [Light](light.mli) prepares [hemisphere](../site/lib/light/immersion.js) once and
   accepts many optical paths. Iterate step from zero to count bounces or
-  use bed_return for the fixed point in [Immersion](../formal/Immersion.lean).
+  use bed_return for the fixed point in [Immersion](../lean/RedSky/Light/Immersion.lean).
 - [Oil](oil.mli) carries the nine material volumes and the free portion of
-  the last volume. [Film.contact](../site/paint.js) exchanges material
-  before the next [binding interval](../site/oil.js). The backing is an
+  the last volume. [Film.contact](../site/lib/oil/paint.js) exchanges material
+  before the next [binding interval](../site/lib/oil/oil.js). The backing is an
   ordered sequence of set layers with the newest directly under the
   mobile layer. The caller stores each set layer when it arrives.
-  [Yield](../formal/Yield.lean) expresses pickup on a positive layer and
-  [Binding](../formal/Binding.lean) treats its binding rate as given.
+  [Yield](../lean/RedSky/Oil/Yield.lean) expresses pickup on a positive layer and
+  [Binding](../lean/RedSky/Oil/Binding.lean) treats its binding rate as given.
 
 These local calculations use floating point. The Lean results concern
 the corresponding real formulas. The caller supplies neighbouring faces,

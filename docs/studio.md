@@ -109,7 +109,7 @@ The pool cell comes from the displaced entry point. Use `redsky.world.pool.read(
 | `weather`, `trees`, `pool`, `sun`, `paint` | 1 each | Relative clock rates, with 0 for a hold |
 | `speed` | 1 | Requested wall-clock multiplier for the whole sitting, limited by throughput |
 | `painter` | B | A, B or C |
-| `stock` | See [Film](../site/paint.js) | Eight comma-separated site-equivalent amounts per canvas site, in palette order |
+| `stock` | See [Film](../site/lib/oil/paint.js) | Eight comma-separated site-equivalent amounts per canvas site, in palette order |
 | `pitch`, `grain`, `gain` | automatic, 1, 1 | 384 sites on the long side or explicit spacing in buffer pixels, surface texture and exposure multiplier |
 | `raw`, `resolution` | absent, 1440 | Show the unpainted reference, longest buffer side in pixels |
 
@@ -177,7 +177,7 @@ Following [Idiomatic.js](https://github.com/rwaldron/idiomatic.js), use two spac
 
 [Common instrument checks](common.md#checks) cover the fields, the recorded histories and fifteen optical buffers.
 
-For a fresh checkout, start with `node experiments/paper/read.mjs` to check the [paper's arithmetic](remember.md#check-the-deal-from-the-archived-readings) without installing any packages. The [full replay](remember.md#repeat-the-sitting) also uses WebKit. A source download contains the readings. Use a Git clone with history to check the catalogue plates against their original revision.
+For a fresh checkout, start from the Paddlewheel checkout root with `node experiments/paper/read.mjs` to check the [paper's arithmetic](remember.md#check-the-deal-from-the-archived-readings) without installing any packages. The [full replay](remember.md#repeat-the-sitting) also uses WebKit. A source download contains the readings. Use a Git clone with history to check the catalogue plates against their original revision.
 
 Run from the repository root with Node 24. Deno also runs the first two files. The browser test needs Playwright only for the developer. It intercepts requests at a private origin and serves this checkout in memory.
 

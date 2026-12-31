@@ -1,6 +1,6 @@
 # How recently did this row do work?
 
-[A pulso, §§1.20.18–20](https://github.com/Protonk/a-pulso/blob/f1e2d3f00cea4cfe21f1516064a7610ccad00d84/paper/A-PULSO.md#12018-how-recently-did-the-same-row-do-positive-work) · [The Lean proof](../formal/WorkWindow.lean) · [Run it](studio.md#lean)
+[A pulso, §§1.20.18–20](https://github.com/Protonk/a-pulso/blob/f1e2d3f00cea4cfe21f1516064a7610ccad00d84/paper/A-PULSO.md#12018-how-recently-did-the-same-row-do-positive-work) · [The Lean proof](../lean/RedSky/Air/WorkWindow.lean) · [Run it](studio.md#lean)
 
 A surface current can travel left over a [pool step](coasts.md) and be moving right at its end. This led us to ask what a single Fourier row of the unforced periodic flow had done before an observation. The distinction between an instantaneous reading and a signed integral applies to both problems. The theorem here assumes a hypothetical finite stop of that periodic flow. It makes no prediction of a stop in our numerical pool.
 
@@ -18,7 +18,7 @@ Here $E$ is total energy and $Y$ the squared slope. The same tolerance works for
 
 ## Two readings on the same key
 
-[Our corollary](../formal/WorkWindow.lean) retains a signed integral on the very key selected by A pulso. Outside the list, the key has positive redistribution at $s$, amplitude greater than $\sqrt N$ times its amplitude at $r$, and work magnitude above the scaled tolerance. On that same key,
+[Our corollary](../lean/RedSky/Air/WorkWindow.lean) retains a signed integral on the very key selected by A pulso. Outside the list, the key has positive redistribution at $s$, amplitude greater than $\sqrt N$ times its amplitude at $r$, and work magnitude above the scaled tolerance. On that same key,
 
 $$
 2\int_b^s e^{-2\lambda_k(s-t)}w_k(t)\,dt>\tfrac12 E_k(s).

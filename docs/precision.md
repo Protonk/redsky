@@ -1,6 +1,6 @@
 # One more step at a wet face
 
-[Soundings](soundings.md) · [Lean](../formal/Face.lean) · [Sampler](../experiments/soundings/face-trials.mjs) · [Run the comparison](../experiments/soundings/precision.mjs)
+[Soundings](soundings.md) · [Lean](../lean/RedSky/Water/Face.lean) · [Sampler](../experiments/soundings/face-trials.mjs) · [Run the comparison](../experiments/soundings/precision.mjs)
 
 Take the Firline face (10, 17, z) just after 0.4 seconds. On the next pool step change the initial contrast discharge by 44,261 representable numbers towards positive infinity. In Node, both receiving cells finish at exactly the same height. Go one number farther and the two heights are neighbours.
 
@@ -15,9 +15,9 @@ For a different observation, [two readings of still water](coasts.md#two-reading
 
 ## What can the receiver distinguish?
 
-For a single two-mode column, [A pulso](https://github.com/Protonk/a-pulso/blob/f1e2d3f00cea4cfe21f1516064a7610ccad00d84/examples/Water.lean) gives the viscous step and proves that any positive duration lets the later mean distinguish two contrasts at fixed initial mean. The [emitter](https://github.com/Protonk/a-pulso/blob/f1e2d3f00cea4cfe21f1516064a7610ccad00d84/examples/EmitWater.lean) supplies scalar operations to [the pool](../site/pool.js). Run `sh formal/check.sh /path/to/a-pulso` at the [pin](../formal/a-pulso.rev) to rebuild the library, check the generated files byte for byte and check the local Lean statements.
+For a single two-mode column, [A pulso](https://github.com/Protonk/a-pulso/blob/f1e2d3f00cea4cfe21f1516064a7610ccad00d84/examples/Water.lean) gives the viscous step and proves that any positive duration lets the later mean distinguish two contrasts at fixed initial mean. The [emitter](https://github.com/Protonk/a-pulso/blob/f1e2d3f00cea4cfe21f1516064a7610ccad00d84/examples/EmitWater.lean) supplies scalar operations to [the pool](../site/lib/water/pool.js). Run `sh formal/check.sh /path/to/a-pulso` at the [pin](../formal/a-pulso.rev) to rebuild the library, check the generated files byte for byte and check the local Lean statements.
 
-Hold the mean discharge, depth, stress, pressure, original elevation and other three incoming or outgoing discharges fixed. Change the contrast from $s$ to $r$. With $t$ the dimensionless viscous clock and $k=Δt/Δx$ in seconds per metre, [`RedSky.signal`](../formal/Face.lean) gives the receiving-height difference in metres.
+Hold the mean discharge, depth, stress, pressure, original elevation and other three incoming or outgoing discharges fixed. Change the contrast from $s$ to $r$. With $t$ the dimensionless viscous clock and $k=Δt/Δx$ in seconds per metre, [`RedSky.signal`](../lean/RedSky/Water/Face.lean) gives the receiving-height difference in metres.
 
 $$
 H(r)-H(s) = k \frac{\sqrt{2}}{4} (e^{-t}-e^{-9t})(r-s).

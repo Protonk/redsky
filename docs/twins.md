@@ -10,7 +10,7 @@ Both persistent hands receive the **same array of samples** on every exposure fr
 
 ## The probe
 
-Take a copy of each mobile mixture, including its oil. Leave the canvas alone. Read its diffuse colour over its backing. Mix in 10 µm of white at the original test's 0.55 volumes of oil per volume of pigment. Read it again through [the ordinary layer calculation](../site/palette.js). This hypothetical dose is identical everywhere. It bypasses pickup, brush capacity, yield and the studio's own 0.44 oil ratio for fresh white. A film only a few microns thick may receive more than its own volume.
+Take a copy of each mobile mixture, including its oil. Leave the canvas alone. Read its diffuse colour over its backing. Mix in 10 µm of white at the original test's 0.55 volumes of oil per volume of pigment. Read it again through [the ordinary layer calculation](../site/lib/oil/palette.js). This hypothetical dose is identical everywhere. It bypasses pickup, brush capacity, yield and the studio's own 0.44 oil ratio for fresh white. A film only a few microns thick may receive more than its own volume.
 
 Group sites by their three **pre-dose** counts, each rounded to a tenth after applying 255 × reflectance^(1/2.1). Keep groups with at least two sites. This comparison precedes byte quantization, raking light and the mixing of neighbouring marks on screen.
 

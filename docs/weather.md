@@ -6,9 +6,9 @@ When the first visitor held the simulated atmosphere still, much of the original
 
 All three paintings now use the [following hand and one moisture profile](common.md). Use `?studio` for the coupled wind and slow meter together. Use `?air=coupled` to change only the weather model, or `?meter=slow` to keep the public atmosphere. The separate `weather` clock scales atmospheric time, including the local reconstruction. With `weather=0` a moving branch can still sample different parts of the frozen field.
 
-Pass `weatherModel: 'coupled'` with the forcing to [Weather](../site/weather.js). The two instruments share a seed, a starting humidity distribution, prevailing winds veering with height, the [phase calculation](../site/air-grid.js), and a grid of 44 × 44 × 20 cubic cells, 450 m on a side. Every four seconds the solver advances three velocities in m/s, temperature departure in K, water vapour and liquid in g/kg. The displayed volume interpolates the latest pair of states. A coupled run starts 480 seconds into its weather history. The solver has already advanced to 484 s so it can interpolate forward.
+Pass `weatherModel: 'coupled'` with the forcing to [Weather](../site/lib/air/weather.js). The two instruments share a seed, a starting humidity distribution, prevailing winds veering with height, the [phase calculation](../site/lib/air/air-grid.js), and a grid of 44 × 44 × 20 cubic cells, 450 m on a side. Every four seconds the solver advances three velocities in m/s, temperature departure in K, water vapour and liquid in g/kg. The displayed volume interpolates the latest pair of states. A coupled run starts 480 seconds into its weather history. The solver has already advanced to 484 s so it can interpolate forward.
 
-[Circulation](../site/circulation.js) makes four changes to the earlier calculation.
+[Circulation](../site/lib/air/circulation.js) makes four changes to the earlier calculation.
 
 * Momentum follows the trilinear backtrace. Horizontal wind relaxes toward the height profile over 1,050 s. A rising parcel cools by 0.0028 K/m relative to the surroundings, temperature anomalies relax over 1,200 s and condensation releases 2.48 K per g/kg. Vertical acceleration at the upper face averages the adjacent buoyancies, each equal to 9.81 times (T′/280 − 0.001 liquid). Vertical momentum decays over 480 s. The pressure solve uses 14 warm Jacobi sweeps with weight 0.8. Sides wrap, top and bottom have no normal flow.
 * A scalar flux through a face takes the upstream concentration times the projected normal velocity. The two adjacent cells receive opposite increments. Substeps keep the maximum fraction leaving any cell at or below 0.9. First-order transport blurs small structures. Vapour and liquid exchange as air crosses saturation. Liquid above 0.45 g/kg falls out on a 900 s timescale. This sink has no destination in the scene.
@@ -17,11 +17,11 @@ Pass `weatherModel: 'coupled'` with the forcing to [Weather](../site/weather.js)
 
 An earlier trial used just surface exchange and mean correction in the same periodic box. By 38 minutes the island volume had lost all its cloud and the wind was approaching uniform flow in each layer. The continuing exchange at the margins supplies incoming variability. It also makes the seams a possible source of spurious structure.
 
-The water account uses volume means and constant air density. For the newest solved state, `inventory(air.a)` in [circulation.js](../site/circulation.js) should equal `initial + surface + layers + boundary − rain` from `air.circulation.water`. Condensation and evaporation are internal transfers. The account includes spin-up. It excludes water in the ocean and forest. Momentum and heat have external sources and sinks. Neither the approximate projection nor its forcing has a Lean proof.
+The water account uses volume means and constant air density. For the newest solved state, `inventory(air.a)` in [circulation.js](../site/lib/air/circulation.js) should equal `initial + surface + layers + boundary − rain` from `air.circulation.water`. Condensation and evaporation are internal transfers. The account includes spin-up. It excludes water in the ocean and forest. Momentum and heat have external sources and sinks. Neither the approximate projection nor its forcing has a Lean proof.
 
 ## What reaches a branch
 
-The same [local wind](../site/gusts.js) reaches the stand, sea and tide pool. Center the horizontal face velocities at 225 m and extend them across the stand by their local gradients. Use a logarithmic wind profile with 8 cm roughness below this level. The seat samples the central cell. Its eight neighbours and the cell above help determine the horizontal fluctuation speed σ at 10 m.
+The same [local wind](../site/lib/air/gusts.js) reaches the stand, sea and tide pool. Center the horizontal face velocities at 225 m and extend them across the stand by their local gradients. Use a logarithmic wind profile with 8 cm roughness below this level. The seat samples the central cell. Its eight neighbours and the cell above help determine the horizontal fluctuation speed σ at 10 m.
 
 $$
 \sigma^2=(3.5u_*)^2+0.65 |U_{675}-U_{225}|^2+

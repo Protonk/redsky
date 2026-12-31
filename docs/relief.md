@@ -1,6 +1,6 @@
 # What the brush leaves
 
-[A second sitting](second-sitting.md) · [Try the brushes](https://protonk.github.io/redsky/studies/sitting.html?visit=firline&pair=ground) · [The contact law](../formal/Contact.lean)
+[A second sitting](second-sitting.md) · [Try the brushes](https://protonk.github.io/redsky/studies/sitting.html?visit=firline&pair=ground) · [The contact law](../lean/RedSky/Oil/Contact.lean)
 
 A dried stroke still occupies space. When the brush comes back it can measure the mobile paint, the distance above the primer or a rise from one deposit to the next. Which difference will another stroke leave behind?
 
@@ -8,9 +8,9 @@ The historical comparisons below use the receipts for the three landscapes from 
 
 ## Four ways to ask
 
-Let T be the requested thickness, including tooth, M the mobile layer, D the set paint above the primer and H the whole height. The [brush](../site/box.js) requests a **net change** at the instant of contact.
+Let T be the requested thickness, including tooth, M the mobile layer, D the set paint above the primer and H the whole height. The [brush](../site/lib/hand/box.js) requests a **net change** at the instant of contact.
 
-| [Rule](../site/relief.js) | Request |
+| [Rule](../site/lib/hand/relief.js) | Request |
 |---|---|
 | Mobile paint, the ordinary hand | T − M |
 | Above the primer | T − M − D |
@@ -21,7 +21,7 @@ The mean includes the four nearest sites, fewer at an edge. A previous contact i
 
 The hand still chooses its path, mixture and pressure. Potential pickup, capacity, actual exchange, drying and the charge carried onwards are the same calculations in each trial. An early change in a load can affect service time and the route before even the first impression ends. The copies share every exposure. Only their first touch is required to agree on position and pressure.
 
-[Contact.lean](../formal/Contact.lean) shows exactly which requested changes the exchange can realize. A single contact solves a constrained thickness problem. That leaves the much larger question of what the continuing hand and the paint together are searching for.
+[Contact.lean](../lean/RedSky/Oil/Contact.lean) shows exactly which requested changes the exchange can realize. A single contact solves a constrained thickness problem. That leaves the much larger question of what the continuing hand and the paint together are searching for.
 
 ## How much freshness survives?
 
@@ -82,7 +82,7 @@ In [Monkey’s birthday](https://protonk.github.io/redsky/studies/sitting.html?v
 
 On a [three by three support](../checks/contact.mjs) we raised every site by 10 µm with clear, set oil. In this model the clear oil has no absorption or scattering. The diffuse faces and initial slopes agreed. Across 90 impressions of changing light the ordinary hand made the same 128 touches, including the same pressures, deliveries and pickups. Both inventories balance, including the additional oil on the higher support. This is a finite test of the hand. The display can still use absolute height when spreading a mark.
 
-Raise only the middle site and the hand has a way to notice. In a second trial a 20 µm rise left the centred slope at that site unchanged. It altered the slope one site over enough to turn down a 14-count correction there. The [hand](../site/attention.js) uses a single oblique reading to decide whether to work and how long to wait. Colour and material can supply other evidence of thickness.
+Raise only the middle site and the hand has a way to notice. In a second trial a 20 µm rise left the centred slope at that site unchanged. It altered the slope one site over enough to turn down a 14-count correction there. The [hand](../site/lib/hand/attention.js) uses a single oblique reading to decide whether to work and how long to wait. Colour and material can supply other evidence of thickness.
 
 There is another way to miss a decision. We loaded two brushes to capacity with white and pressed them into separate samples of madder. One exchanged 19.57 nL, the other 39.57 nL. Both left exactly the original height. When we emptied the brushes on fresh squares, the colours were (229, 181, 206) and (222, 157, 192). A height measurement alone missed a difference that travelled.
 

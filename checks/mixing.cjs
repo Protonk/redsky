@@ -28,6 +28,8 @@ async function run() {
     await page.click('#mixing figure a');
     await page.waitForSelector('#wells .well');
     assert.deepEqual(errors, []);
+    const paper = 'https://github.com/Protonk/paddlewheel/blob/main/';
+    assert.equal(await page.locator(`footer a[href="${paper}MIXING.md"]`).count(), 1);
     const wells = page.locator('#wells .well');
     assert.equal(await wells.count(), 24);
     await wells.nth(17).click();
@@ -143,11 +145,17 @@ async function run() {
     await choose('anotherQuestion', 'stone');
     await choose('anotherReading', 'crop');
     assert.match(await read('#another-inch [role=status]'), /includes the stone and its shadow/);
-    assert.equal(await page.locator('#another-inch [role=status] a[href*="inch-plan.md"]').count(), 1);
+    assert.equal(
+      await page.locator(`#another-inch [role=status] a[href="${paper}docs/workshop/inch-plan.md"]`).count(),
+      1,
+    );
     await choose('anotherReading', 'meter');
     assert.match(await read('#another-inch [role=status]'), /full picture/);
     await choose('anotherQuestion', 'buyPaint');
-    assert.equal(await page.locator('#another-inch [role=status] a[href*="inch.md"]').count(), 1);
+    assert.equal(
+      await page.locator(`#another-inch [role=status] a[href="${paper}docs/workshop/inch.md"]`).count(),
+      1,
+    );
     assert.match(await read('#another-inch [role=status]'), /decrease of 301\.73 nL/);
     assert.match(await read('#another-inch [role=status]'), /Cobalt blue withdrawal rose 5\.59 nL/);
     await page.click('#another-inch [data-leaf=II]');

@@ -1,6 +1,6 @@
 # The division of the hours
 
-[Study IX](https://protonk.github.io/redsky/studies/hours.html) · [The accounts in Lean](../formal/Hours.lean) · [The oil in the workshop](materials.md)
+[Study IX](https://protonk.github.io/redsky/studies/hours.html) · [The accounts in Lean](../lean/RedSky/Workshop/Hours.lean) · [The oil in the workshop](materials.md)
 
 One minute of light reaches ten workshops. Would you give a painter twice as long, or twice as many hands?
 
@@ -66,9 +66,9 @@ Live workshops use the [comparison language](compare.md). For example, the 120-s
 
 The [workshop](../site/studies/workshop.js) shuffles the heads once with a fixed seed. The first head considered rotates each look. Earlier waiting requests have first claim. A free head proposes a site using the ordinary hand’s priorities. At admission it chooses a path, pressure and recipe in the current light. A reservation lasts through service, flight and every contact along the path. Dips draw from the actual wells at completion, so another brush can change a mixture after the choice. Simultaneous events use admission order. The brush can complete a stroke in light different from the light that prompted it.
 
-The [ordinary hand](../site/attention.js) can truncate a path at an exposure and carry unused credit for a pending start. The workshop instead pays for a committed path across exposures. A direct comparison with **Public** includes this difference, the ordering of contacts, sample timing and the division of hours. Compare the workshops to one another to hold the new rules fixed.
+The [ordinary hand](../site/lib/hand/attention.js) can truncate a path at an exposure and carry unused credit for a pending start. The workshop instead pays for a committed path across exposures. A direct comparison with **Public** includes this difference, the ordering of contacts, sample timing and the division of hours. Compare the workshops to one another to hold the new rules fixed.
 
-Binding runs up to the instant a site is touched and resumes on its new mixture for the remaining interval. Untouched paint ages through the whole interval. The [binding law](../formal/Binding.lean) explains why a rest in an unchanged mixture can be divided. The first recorded setting time can still be late by part of a look.
+Binding runs up to the instant a site is touched and resumes on its new mixture for the remaining interval. Untouched paint ages through the whole interval. The [binding law](../lean/RedSky/Oil/Binding.lean) explains why a rest in an unchanged mixture can be divided. The first recorded setting time can still be late by part of a look.
 
 ## The receipt
 
@@ -76,7 +76,7 @@ One tick is a third of a microsecond. A look occupies exactly 200,000 ticks. Rou
 
 **Available = service + flight + contact + idle.** Waiting counts brushes outside the occupied places. It can exceed the entire allowance. At the next inspection of a request, its site may have ceased to qualify or another stroke may have claimed it. The queue counts those outcomes separately.
 
-[Hours.lean](../formal/Hours.lean) proves the balance, additivity across a cut and the loss of idle time for any sequence of feasible occupations. The proof assumes those occupations fit. The [numerical test](../checks/hours.mjs) sums the individual durations independently, checks the capacity, and tests a contact that finishes just after a change of light.
+[Hours.lean](../lean/RedSky/Workshop/Hours.lean) proves the balance, additivity across a cut and the loss of idle time for any sequence of feasible occupations. The proof assumes those occupations fit. The [numerical test](../checks/hours.mjs) sums the individual durations independently, checks the capacity, and tests a contact that finishes just after a change of light.
 
 Each downloadable record includes the opening conditions, SHA-256 digests of the two tapes and accounts at every displayed date. Ledger durations use ticks. Rows in the raw inventory use units of 50 nL. The displayed volumes are µL. The oil bound in place stays on the support. The four-second accounts show cumulative work and the additional contacts since the cut. The stills are lossless WebP. A fresh browser run recomputes the light and the three workshops locally. Arithmetic can vary between graphics stacks and JavaScript engines.
 

@@ -1,6 +1,6 @@
 # When does the brush forget?
 
-[Working paper](../MIXING.md) · [Design sitting](sittings/service.md) · [The water calculation](coasts.md) · [The painter language](compare.md) · [Soundings](soundings.md#can-the-pool-keep-time-for-a-brush)
+[Working paper](https://github.com/Protonk/paddlewheel/blob/main/MIXING.md) · [Design sitting](sittings/service.md) · [The water calculation](coasts.md) · [The painter language](compare.md) · [Soundings](soundings.md#can-the-pool-keep-time-for-a-brush)
 
 ## The plates
 
@@ -14,7 +14,7 @@ The [second sitting](sittings/service.md#one-request) adds **Plain**, which leav
 | Monkey’s birthday | [I](stills/remember/monkeys-birthday/gallery.png) | [II](stills/remember/monkeys-birthday/until-transfer.png) | [View](stills/remember/monkeys-birthday/ordinary-light.png) | [JSON](stills/remember/monkeys-birthday/remember.json) |
 | The Ledge Below | [I](stills/remember/the-ledge/gallery.png) | [II](stills/remember/the-ledge/until-transfer.png) | [View](stills/remember/the-ledge/ordinary-light.png) | [JSON](stills/remember/the-ledge/remember.json) |
 
-Here are the nine [passages chosen in the plan](../MIXING-PLAN.md#fix-the-readings-before-running). In each group read down from light to service to transfer. Each block shows 50 × 30 display pixels at 4×, without smoothing. The coordinates below start at the upper left of the 640 × 420 display.
+Here are the nine [passages chosen in the plan](https://github.com/Protonk/paddlewheel/blob/main/MIXING-PLAN.md#fix-the-readings-before-running). In each group read down from light to service to transfer. Each block shows 50 × 30 display pixels at 4×, without smoothing. The coordinates below start at the upper left of the 640 × 420 display.
 
 ![Three groups of details showing the same passage in light and in each hand](stills/remember/passages.png)
 
@@ -50,7 +50,7 @@ The extra water weights come from a Node [sounding](../site/soundings/index.js) 
 
 ### Listen first
 
-On the gallery's actual sequence of contacts and accepted services, six silent instruments pair the weights `flow` and `sweep` under three clearing rules. The common present aim drops out of the difference, so the observer plans both offers with aim zero. A miss means neither delivery nor pickup exceeded the [hand's resolution](../site/paint.js) of $10^{-10}$ coats. The material calculation keeps the smaller quantities. We count an accepted service even if the existing brush load suffices. Abandoned plans do not count.
+On the gallery's actual sequence of contacts and accepted services, six silent instruments pair the weights `flow` and `sweep` under three clearing rules. The common present aim drops out of the difference, so the observer plans both offers with aim zero. A miss means neither delivery nor pickup exceeded the [hand's resolution](../site/lib/oil/paint.js) of $10^{-10}$ coats. The material calculation keeps the smaller quantities. We count an accepted service even if the existing brush load suffices. Abandoned plans do not count.
 
 | Seat | Clear at service, used | Clear at transfer, used | Of those, multiple looks | Largest channel gap at transfer | At least 0.5 | At least 0.5, never clear |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -80,7 +80,7 @@ We also changed only the reset rule of the gallery hand, keeping brush travel as
 | Monkey’s birthday | 26,359 | 26,537 | 26,505 |
 | The Ledge Below | 41,895 | 41,166 | 43,138 |
 
-Three further hands received just the first two weights from the [isolated release](../experiments/paper/windows.mjs) tuned to a painter's clock, then ones. These arms clear at service. The exact zeros (`zero`) were supplied by construction, without a numerical cutoff. The absolute computed net (`residue`) and total travel (`legs`) both agreed with unit weights in the four arrays checked at all 240 dates. Exact zeros first changed the film at look two. At that look the RGB differences occupied 13, 13 and 90 sites respectively. A water reading arbitrarily close to zero can be the whole weight of a register. This trial supplies no physical resolution for a water gauge.
+Three further hands received just the first two weights from the [isolated release](https://github.com/Protonk/paddlewheel/blob/main/experiments/paper/windows.mjs) tuned to a painter's clock, then ones. These arms clear at service. The exact zeros (`zero`) were supplied by construction, without a numerical cutoff. The absolute computed net (`residue`) and total travel (`legs`) both agreed with unit weights in the four arrays checked at all 240 dates. Exact zeros first changed the film at look two. At that look the RGB differences occupied 13, 13 and 90 sites respectively. A water reading arbitrarily close to zero can be the whole weight of a register. This trial supplies no physical resolution for a water gauge.
 
 ### Where did the brush move paint?
 
@@ -96,13 +96,13 @@ The second count is an **upper bound** on opportunities. At the beginning of thi
 
 ## Check the deal from the archived readings
 
-From the repository root, run
+From the Paddlewheel checkout root, run
 
 ```sh
 node experiments/paper/read.mjs
 ```
 
-The [reader](../experiments/paper/read.mjs) needs only Node 24 and the tracked files. It checks the instrument, light receipts and shared gallery film, recomputes the deal from unrounded values and compares the contact, weight, request, service and closing tables in the [paper](../MIXING.md) and the two [trial tables](sittings/starts.md) with the records. It prints intermediate readings for checking the prose. The slow replay below independently repeats the interventions.
+The [reader](https://github.com/Protonk/paddlewheel/blob/main/experiments/paper/read.mjs) needs only Node 24 and the tracked files. It checks the instrument, light receipts and shared gallery film, recomputes the deal from unrounded values and compares the contact, weight, request, service and closing tables in the [paper](https://github.com/Protonk/paddlewheel/blob/main/MIXING.md) and the two [trial tables](sittings/starts.md) with the records. It prints intermediate readings for checking the prose. The slow replay below independently repeats the interventions.
 
 ### Where to find a reading
 
@@ -110,30 +110,32 @@ The [records](stills/remember/) are grouped by painting. Each `remember.json` gi
 
 | In the paper | Read in the records | What to compare |
 | --- | --- | --- |
-| [Brush 618](../MIXING.md#when-does-the-brush-forget) | [contact.json](stills/remember/the-ledge/contact.json) · `events` | Follow the three misses. Which quotes actually drew on the memory? |
-| [The four requests](../MIXING.md#deal-the-four-requests) | [remember.json](stills/remember/the-ledge/remember.json) · `looks` and [service.json](stills/remember/the-ledge/service.json) · `gallery.water.largest` | Weight each miss by `flow`, `folded` or `sweep`. Clear at the last paid service or the last transfer. Check the offers against the box. |
-| [Every accepted service](../MIXING.md#what-can-a-reading-change) | `remember.listening.results` and `service.gallery.water.gaps` | Sum over seats by clearing rule. Split the 330 gaps by recipe and price. |
-| [One actual purchase](../MIXING.md#what-did-the-brush-buy) | `service.single` and `contact.following` | Check the site of the first mass difference, the first colour difference and the colour one millimetre away. |
-| [The extra start](../MIXING.md#the-price-of-a-colour) | `service.gallery` and `service.plain` · `starts`, `saving` and [the trial rows](sittings/starts.md#selection-and-readings) | Count affordable starts on a fixed history separately from the effect of intervening. |
-| [Zero](../MIXING.md#a-difficulty-at-zero) | `remember.opening` and `remember.comparisons` | The records hold the first two computed weights. Run `node experiments/paper/windows.mjs` for both isolated profiles and the third window. [Windows.lean](../formal/Windows.lean) gives the exact result. |
-| [The closing films](../MIXING.md#let-the-request-choose-the-next-contact) | `remember.comparisons` · `first.mass` and `dates[240].changed`, then `service.returns` | Compare the two measures under each rule. Restore brush distance for returns to the missed sites. |
+| [Brush 618](https://github.com/Protonk/paddlewheel/blob/main/MIXING.md#when-does-the-brush-forget) | [contact.json](stills/remember/the-ledge/contact.json) · `events` | Follow the three misses. Which quotes actually drew on the memory? |
+| [The four requests](https://github.com/Protonk/paddlewheel/blob/main/MIXING.md#deal-the-four-requests) | [remember.json](stills/remember/the-ledge/remember.json) · `looks` and [service.json](stills/remember/the-ledge/service.json) · `gallery.water.largest` | Weight each miss by `flow`, `folded` or `sweep`. Clear at the last paid service or the last transfer. Check the offers against the box. |
+| [Every accepted service](https://github.com/Protonk/paddlewheel/blob/main/MIXING.md#what-can-a-reading-change) | `remember.listening.results` and `service.gallery.water.gaps` | Sum over seats by clearing rule. Split the 330 gaps by recipe and price. |
+| [One actual purchase](https://github.com/Protonk/paddlewheel/blob/main/MIXING.md#what-did-the-brush-buy) | `service.single` and `contact.following` | Check the site of the first mass difference, the first colour difference and the colour one millimetre away. |
+| [The extra start](https://github.com/Protonk/paddlewheel/blob/main/MIXING.md#the-price-of-a-colour) | `service.gallery` and `service.plain` · `starts`, `saving` and [the trial rows](sittings/starts.md#selection-and-readings) | Count affordable starts on a fixed history separately from the effect of intervening. |
+| [Zero](https://github.com/Protonk/paddlewheel/blob/main/MIXING.md#a-difficulty-at-zero) | `remember.opening` and `remember.comparisons` | The records hold the first two computed weights. From the Paddlewheel checkout root, run `node experiments/paper/windows.mjs` for both isolated profiles and the third window. [Windows.lean](../lean/RedSky/Water/Windows.lean) gives the exact result. |
+| [The closing films](https://github.com/Protonk/paddlewheel/blob/main/MIXING.md#let-the-request-choose-the-next-contact) | `remember.comparisons` · `first.mass` and `dates[240].changed`, then `service.returns` | Compare the two measures under each rule. Restore brush distance for returns to the missed sites. |
 
 ## Repeat the sitting
+
+For each subshell command, replace `/path/to/paddlewheel` with your local Paddlewheel checkout path.
 
 Use the [local dependencies](studio.md#headless-checks-and-stills). [Revision 09c0b6a](https://github.com/Protonk/redsky/tree/09c0b6a874913d6fec89da7a1627e62a9c0fef05) contains the recorder, both readers and the original observations together. Use [the commands there](https://github.com/Protonk/redsky/blob/09c0b6a/docs/remember.md#repeat-the-sitting) in that checkout. The paths below are for this one. The first two commands need only Node 24. Recording and rendering need Playwright WebKit. Run the whole sequence in one shell from the root. Allow about 750 MB for the three recordings and films. The existing reunion recorder generates a held past and short future as well. The experiment consumes only `prep` and `ordinary`.
 
 ```sh
 set -e
-node experiments/paper/windows.mjs
+(cd /path/to/paddlewheel && node experiments/paper/windows.mjs)
 node tools/pages.mjs
 d=$(mktemp -d)
 echo "$d"
 for id in firline monkeys-birthday the-ledge; do
   PAST=16 FUTURE=1 node tools/reunion-record.cjs "$d/$id" "$id" sea
-  node experiments/paper/remember.mjs "$d/$id"
-  node experiments/paper/service.mjs "$d/$id"
+  (cd /path/to/paddlewheel && node experiments/paper/remember.mjs "$d/$id")
+  (cd /path/to/paddlewheel && node experiments/paper/service.mjs "$d/$id")
   ALL=1 VERIFY=1 node tools/reunion-view.cjs "$d/$id"
-  node experiments/paper/replay.mjs "$d/$id"
+  (cd /path/to/paddlewheel && node experiments/paper/replay.mjs "$d/$id")
 done
 ```
 
@@ -170,7 +172,7 @@ We did not isolate the source of the cross-engine differences. Keep the arms of 
 Inspect the [saved trace](stills/remember/the-ledge/contact.json) or reconstruct it from the Ledge recording in the same shell.
 
 ```sh
-node experiments/paper/replay.mjs --trace "$d/the-ledge"
+(cd /path/to/paddlewheel && node experiments/paper/replay.mjs --trace "$d/the-ledge")
 ```
 
 Each `quote` or `contact` gives the site as $x + 384 y$ from the lower left. `paid` records whether the brush accepted service. At the site numbered 39890 the request stays the same on looks 64, 65 and 66. Only the third quote is paid. `following` shows look 67 after the two single substitutions. The ordinary replay above also checks this trace against the saved one.
@@ -189,7 +191,7 @@ Use the same recording. Copy the gallery just before look 66 and let one request
 | Absolute net | 13.867059 | 13.381712 | 11.032888 | 11.518235 | 0.041537 |
 | Both directions | 13.867059 | 13.381712 | 11.032888 | 11.518235 | 0.034805 |
 
-We repeated this service on 31 December 2026. The [box](../site/box.js) wipes 96.5 per cent into well 121. The [material account](../site/paint.js) uses a coat of 50 nL as its unit. Let the replay finish to check both input receipts.
+We repeated this service on 31 December 2026. The [box](../site/lib/hand/box.js) wipes 96.5 per cent into well 121. The [material account](../site/lib/oil/paint.js) uses a coat of 50 nL as its unit. Let the replay finish to check both input receipts.
 
 ```sh
 node --input-type=module - "$d/the-ledge" <<'JS'
@@ -237,4 +239,4 @@ JS
 
 ### Repeat the location count
 
-The [service replay](../experiments/paper/service.mjs) above now performs the location count. It checks the list of pending sites against the actual register after every contact, verifies every same-site return met the eligibility condition and checks the gallery and transfer films against the original run. The [reader](#check-the-deal-from-the-archived-readings) prints `returns` for all three seats. For the passage in the paper compare `clears` with `same`, `awayPickup` and `possible` at The Ledge Below.
+The [service replay](https://github.com/Protonk/paddlewheel/blob/main/experiments/paper/service.mjs) above now performs the location count. It checks the list of pending sites against the actual register after every contact, verifies every same-site return met the eligibility condition and checks the gallery and transfer films against the original run. The [reader](#check-the-deal-from-the-archived-readings) prints `returns` for all three seats. For the passage in the paper compare `clears` with `same`, `awayPickup` and `possible` at The Ledge Below.

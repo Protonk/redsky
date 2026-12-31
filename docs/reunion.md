@@ -34,7 +34,7 @@ Let Δ be the difference between the two arrays of diffuse RGB counts, ordinary 
 
 At The Ledge Below the final separation was almost exactly as large as the first. It had almost no component along the first. There may be another way to recover which sea each hand saw.
 
-We also [exchanged parts of the two studios](../experiments/paper/exchange.mjs) at the join. We continued all eight combinations of three choices.
+We also [exchanged parts of the two studios](https://github.com/Protonk/paddlewheel/blob/main/experiments/paper/exchange.mjs) at the join. We continued all eight combinations of three choices.
 
 * The **canvas** carries its support, wet paint, set layers, free oil and local history.
 * The **kit** carries the paint on the brushes and in the box, including the state of the wells.
@@ -81,25 +81,27 @@ The table gives the mean of the even packet minus the mean of the odd packet, pr
 | 60 | +0.015175 | +0.002973 |
 | 600 | +0.002202 | +0.001974 |
 
-How can we know this without the eight films? Take the signed projections in the [saved report](stills/reunion/ledge-results.json). From the ordinary AAA minus BBB reading subtract the three mean changes for canvas, kit and hand. Each change is the average of four A minus B comparisons. Expanding the subtraction gives weight +¼ to each even studio and −¼ to each odd one. The [reporting code](../experiments/paper/reunion-report.mjs) also gives RMS distances, which lose the signs.
+How can we know this without the eight films? Take the signed projections in the [saved report](stills/reunion/ledge-results.json). From the ordinary AAA minus BBB reading subtract the three mean changes for canvas, kit and hand. Each change is the average of four A minus B comparisons. Expanding the subtraction gives weight +¼ to each even studio and −¼ to each odd one. The [reporting code](https://github.com/Protonk/paddlewheel/blob/main/experiments/paper/reunion-report.mjs) also gives RMS distances, which lose the signs.
 
 Any sum of readings that each use at most two origins gives equal packet means. To predict AAA on those terms, fill its place so the two totals agree. The error in that prediction is four times the packet difference. At sixty seconds, relative to BBB at the foot of the rock, the prediction was **−0.044082** and the reading **+0.016616**. Over the whole film both signs were positive.
 
-Try `node experiments/paper/reunion-report.mjs --saved --omit ABA`. The comparison is always against the studio with all three letters reversed. Changing the omitted studio changes the two readings. Their signed error depends only on which packet contains that studio. The [derivation](../MIXING-PLAN.md#check-the-historical-arithmetic) explains how much the historical projections allow us to reconstruct.
+From the Paddlewheel checkout root, run `node experiments/paper/reunion-report.mjs --saved --omit ABA`. The comparison is always against the studio with all three letters reversed. Changing the omitted studio changes the two readings. Their signed error depends only on which packet contains that studio. The [derivation](https://github.com/Protonk/paddlewheel/blob/main/MIXING-PLAN.md#check-the-historical-arithmetic) explains how much the historical projections allow us to reconstruct.
 
-The visitor picked that minute after seeing all ten dates. This is arithmetic on recorded RGB bytes. Rounding and a succession of ordinary contacts could both contribute. We cannot tell from these sums whether someone looking at the paintings could detect the difference. [Repeat the arithmetic](../MIXING-PLAN.md#check-the-historical-arithmetic) for every saved date.
+The visitor picked that minute after seeing all ten dates. This is arithmetic on recorded RGB bytes. Rounding and a succession of ordinary contacts could both contribute. We cannot tell from these sums whether someone looking at the paintings could detect the difference. [Repeat the arithmetic](https://github.com/Protonk/paddlewheel/blob/main/MIXING-PLAN.md#check-the-historical-arithmetic) for every saved date.
 
 ## One number under the paint
 
-Setting and drying both worked during the minute away. To isolate a single cause, [at the bench](../experiments/paper/afterimage.mjs) we laid down 16 nL of vermilion paint at second 1 or second 166, then another 5 nL at second 181 in both cases. At 182 we could check the entire pair of studios for equality. They agreed down to the unrounded reflectance and the last time of transfer. One number differed. A single square millimetre of the older deposit held 2.58 nL of free oil, the younger 5.63.
+Setting and drying both worked during the minute away. To isolate a single cause, [at the bench](https://github.com/Protonk/paddlewheel/blob/main/experiments/paper/afterimage.mjs) we laid down 16 nL of vermilion paint at second 1 or second 166, then another 5 nL at second 181 in both cases. At 182 we could check the entire pair of studios for equality. They agreed down to the unrounded reflectance and the last time of transfer. One number differed. A single square millimetre of the older deposit held 2.58 nL of free oil, the younger 5.63.
 
 At pressure 0.36 both brushes released 10 nL of white. One picked up nothing. The other lifted 3.13 nL of the red mixture and laid it down on the next square. At pressure 0.20 neither lifted anything. Waiting a further 1,000 seconds for both to set also extinguished the difference. With the ordinary hand choosing its own first pass across the prepared pair, even the resulting heights agreed, while the colour of the neighbouring square differed.
 
-[Yield.lean](../formal/Yield.lean) gives a limit to this experiment. At fixed positive mobile volume and fixed positive room on the brush after release, the response to all pressures determines exactly the clipped ratio of free oil to 35% of mobile volume. Above saturation, two distinct amounts can give the same pickup at every pressure. Below it a pressure strictly between two different yield points will separate them. This is a statement in real arithmetic about [one contact](../site/paint.js). The pressures, later brush decisions and displayed colours are experimental results.
+[Yield.lean](../lean/RedSky/Oil/Yield.lean) gives a limit to this experiment. At fixed positive mobile volume and fixed positive room on the brush after release, the response to all pressures determines exactly the clipped ratio of free oil to 35% of mobile volume. Above saturation, two distinct amounts can give the same pickup at every pressure. Below it a pressure strictly between two different yield points will separate them. This is a statement in real arithmetic about [one contact](../site/lib/oil/paint.js). The pressures, later brush decisions and displayed colours are experimental results.
 
-For a test that starts with **equal** responses, run `node experiments/paper/afterimage.mjs --wait`. On fresh copies of two deposits of rose madder, sixty seconds apart in age, use pressure 0.10. The first readings agree. Wait sixty seconds and just one deposit gives up paint. After 1,000 seconds both hold fast. Supply your own dates in seconds after `--wait`. [The card check](../checks/card.mjs) uses the same deposits to test the two ends of the [pressure window](../formal/Return.lean).
+For a test that starts with **equal** responses, run `node experiments/paper/afterimage.mjs --wait` from the Paddlewheel checkout root. On fresh copies of two deposits of rose madder, sixty seconds apart in age, use pressure 0.10. The first readings agree. Wait sixty seconds and just one deposit gives up paint. After 1,000 seconds both hold fast. Supply your own dates in seconds after `--wait`. [The card check](../checks/card.mjs) uses the same deposits to test the two ends of the [pressure window](../lean/RedSky/Oil/Return.lean).
 
 ## Repeat the sitting
+
+For each subshell command, replace `/path/to/paddlewheel` with your local Paddlewheel checkout path.
 
 [Code at the sitting](https://github.com/Protonk/redsky/tree/c28ed99) · [Browser setup](studio.md#headless-checks-and-stills) · [Lean setup](studio.md#lean)
 
@@ -112,17 +114,17 @@ node tools/pages.mjs
 d=$(mktemp -d)
 node tools/reunion-record.cjs "$d/ledge" the-ledge sea
 for part in none film kit mind rest; do
-  node experiments/paper/reunion.mjs "$d/ledge" "$part"
+  (cd /path/to/paddlewheel && node experiments/paper/reunion.mjs "$d/ledge" "$part")
 done
-node experiments/paper/reunion-report.mjs "$d/ledge" 451 167
-node experiments/paper/reunion-report.mjs "$d/ledge" 451 167 --omit AAA
+(cd /path/to/paddlewheel && node experiments/paper/reunion-report.mjs "$d/ledge" 451 167)
+(cd /path/to/paddlewheel && node experiments/paper/reunion-report.mjs "$d/ledge" 451 167 --omit AAA)
 VERIFY=1 node tools/reunion-view.cjs "$d/ledge"
-node experiments/paper/afterimage.mjs
-node experiments/paper/exchange.mjs
+(cd /path/to/paddlewheel && node experiments/paper/afterimage.mjs)
+(cd /path/to/paddlewheel && node experiments/paper/exchange.mjs)
 ```
 
 These paths use today’s checkout. The first report gives the ordinary and exchanged pairs. With `--omit` the reader predicts every colour channel from seven films, opens the eighth and checks its result against the signed projections. The opening pictures supply the common axis. An axis of length zero gives a null projection. The RGB error remains available.
 
 For a quick check set `PAST=1 FUTURE=2` on the recorder. With instrument 9 we ran this short check on the bluff through the exchanges and rendered sixteen saved surfaces in WebKit. The ten-minute observations above are from instrument 7. In the earlier sitting we also ran the short check on Firline and Monkey’s birthday. Set `ALL=1` on the viewer to render all the exchanges.
 
-We [continued each hand](../experiments/paper/reunion.mjs) in Node, [measured](../experiments/paper/reunion-report.mjs) the saved surfaces there and used [WebKit for display](../tools/reunion-view.cjs). With instrument 7, switching the hand to Node made small differences at the join, with a displayed RGB RMS of 0.034 counts at The Ledge Below. We kept the same engine on both sides of every comparison. A different runtime or GPU can give a different morning.
+We [continued each hand](https://github.com/Protonk/paddlewheel/blob/main/experiments/paper/reunion.mjs) in Node, [measured](https://github.com/Protonk/paddlewheel/blob/main/experiments/paper/reunion-report.mjs) the saved surfaces there and used [WebKit for display](../tools/reunion-view.cjs). With instrument 7, switching the hand to Node made small differences at the join, with a displayed RGB RMS of 0.034 counts at The Ledge Below. We kept the same engine on both sides of every comparison. A different runtime or GPU can give a different morning.

@@ -32,14 +32,14 @@ The sample favours early brushes, overrepresents changes of affordability and re
 
 ## Count from the saved trials
 
-From the root, run `node experiments/paper/read.mjs` with Node 24. The [reader](../../experiments/paper/read.mjs) checks both tables against `trials.json` at all three seats, then reports the whole-film outcomes for each selection group on the fifteenth look. Each triple gives wins, losses and ties. It needs only the checkout.
+From the Paddlewheel checkout root, run `node experiments/paper/read.mjs` with Node 24. The [reader](https://github.com/Protonk/paddlewheel/blob/main/experiments/paper/read.mjs) checks both tables against `trials.json` at all three seats, then reports the whole-film outcomes for each selection group on the fifteenth look. Each triple gives wins, losses and ties. It needs only the checkout.
 
 ## Repeat the interventions
 
 The [recording instructions](../remember.md#repeat-the-sitting) include this step. If the recordings are still in `$d`, run just
 
 ```sh
-node experiments/paper/replay.mjs "$d/firline" "$d/monkeys-birthday" "$d/the-ledge"
+(cd /path/to/paddlewheel && node experiments/paper/replay.mjs "$d/firline" "$d/monkeys-birthday" "$d/the-ledge")
 ```
 
-The [replay](../../experiments/paper/replay.mjs) uses the saved sample. It checks the recording against the original inputs, forks the room at each selected look, and checks the time of payment, equality of aims, all four differences at all three dates (absolute tolerance $10^{-12}$) and the material balance. It does not select a fresh sample or measure how often the five groups occur. A changed light history is a different experiment.
+The [replay](https://github.com/Protonk/paddlewheel/blob/main/experiments/paper/replay.mjs) uses the saved sample. It checks the recording against the original inputs, forks the room at each selected look, and checks the time of payment, equality of aims, all four differences at all three dates (absolute tolerance $10^{-12}$) and the material balance. It does not select a fresh sample or measure how often the five groups occur. A changed light history is a different experiment.

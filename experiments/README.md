@@ -42,59 +42,7 @@ Run `node experiments/soundings/precision.mjs` with Python 3.9 or newer installe
 
 ## Paper
 
-### What if I change one move?
-
-Start with [the loose instruction sheet](../docs/workshop/instructions.md) for exact amounts, slips, unequal wells, prefixes and the two calculation checks. Then try the [mixing workshop](https://protonk.github.io/redsky/studies/mixing.html).
-
-### Which pattern lasts?
-
-Use [the stripes](paper/stripes.mjs) with `node experiments/paper/stripes.mjs` to put the twenty-four amounts back together, then compare six and twelve stripes on the circle. Try letting the meter read just one more stripe.
-
-### Were the specks in the same room?
-
-Run [the two draws](paper/specks.mjs) with `node experiments/paper/specks.mjs`. Let a coin move the whole palette on just the first turn. Keep the destinations of single specks and count how often pairs arrive together.
-
-### Where should I have put Dido?
-
-Try [the backwards calculation](paper/stencil.mjs) with `node experiments/paper/stencil.mjs`. Cover the slip, price the next look or choose an exchange before Eve starts. [Which orders can we still fill?](../MIXING.md#iv--send-the-colour-back)
-
-### Does that inch buy any paint?
-
-See [where to put the slip](../docs/workshop/inch-plan.md). Follow [brush 8 at three minutes](../docs/workshop/inch.md) and run `node checks/workshop-inch.mjs` to check the accounts. Build the local site with `node tools/pages.mjs`. Use WebKit and `node experiments/paper/inch.cjs NEW.json` to [repeat the sitting](paper/inch.cjs) at the three-minute impression. Choose a fresh filename.
-
-### How much did the well keep?
-
-Run `node checks/workshop-roll.mjs` for the [two marks](../docs/workshop/roll.md). To follow the paint yourself, add a second fresh filename to the sitting above. Run `node experiments/paper/inch.cjs NEW.json TAPE.json`, then `node checks/workshop-roll.mjs TAPE.json NEW.json`. [Count forwards and backwards](paper/roll.mjs) with `node experiments/paper/roll.mjs TAPE.json NEW.json`. Which mark reaches the canvas first? Try answering from the end of the first impression alone.
-
-### Shall I keep the zero?
-
-Run `node experiments/paper/offers.mjs` for [three orders and three misses](paper/offers.mjs). Keep the contacts fixed. Change when the register clears. At which service can the brush tell the two instruments apart? Check the orders and the two-look calculation with `node checks/workshop-offers.mjs`.
-
-### Can a missed contact matter later?
-
-Run `node experiments/paper/read.mjs`. Find [three misses and two abandoned quotes](../docs/remember.md#where-to-find-a-reading) and follow the first change in colour. [Read the saved records](paper/read.mjs) or [replay new ones](paper/replay.mjs). The measurements follow [the clock](paper/windows.mjs), [the brush](paper/remember.mjs) and [one offer](paper/service.mjs).
-
-### Can a stranger’s memory help?
-
-Give the brush [two requests at equal distance and price](../docs/sittings/stranger.md). Run `node experiments/paper/stranger.mjs --saved` to [compare the missed and receiving places](paper/stranger.mjs).
-
-### What should a brush count?
-
-Run `node experiments/paper/weights.mjs` to [compare travel, delivery and pickup](paper/weights.mjs) at the very same services, then give each a vote in the next request. Try the three weights in [Compare painters](https://protonk.github.io/redsky/compare/).
-
-### Can seven studios predict the eighth?
-
-Run `node experiments/paper/reunion-report.mjs --saved --omit AAA`. At sixty seconds, compare the sign at the foot of the rock with the sign over the whole film. The saved averages support [a reconstruction](../MIXING-PLAN.md#check-the-historical-arithmetic). To withhold an actual film, [record a new passage](../docs/reunion.md#repeat-the-sitting), [exchange the parts](paper/exchange.mjs), [continue the eight studios](paper/reunion.mjs) and [read the result](paper/reunion-report.mjs).
-
-### What can one impression change?
-
-[Leave a studio face down](https://protonk.github.io/redsky/studies/eighth.html). Check [the first exposure](paper/first-look.mjs), then [continue each pair](paper/continue.mjs) and [compare the packets](paper/deal.mjs). The [field notes](../docs/eighth.md) give the readings and the commands to repeat the exchange.
-
-### Can waiting make two equal readings disagree?
-
-Run `node experiments/paper/afterimage.mjs --wait`. Compare the lift from two deposits of rose madder immediately, a minute later and after both have set. [Change the dates](paper/afterimage.mjs) on fresh copies. [What a pressure test can tell us](../docs/reunion.md#one-number-under-the-paint).
-
-Try `node experiments/paper/press.mjs 0.10 60 42.016`. Give [the sampler](paper/press.mjs) a pressure, a second test date in seconds and a budget for a visit starting now. Read the bill for the card and the amount taken from each coat. Could you afford the same distinction at a different pressure? Run `node checks/workshop-press.mjs` to check both accounts and the available dates.
+Paper experiments and their records now live in [Paddlewheel](https://github.com/Protonk/paddlewheel/tree/main/experiments/paper). Follow the run instructions there from the Paddlewheel checkout root.
 
 ---
 

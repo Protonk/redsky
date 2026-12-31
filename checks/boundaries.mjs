@@ -10,7 +10,7 @@ import { notes } from '../tools/painting-notes.mjs';
 // Check both directions so moving a file cannot leave a dead invitation.
 const experiments = new URL('../experiments/', import.meta.url);
 const index = readFileSync(new URL('README.md', experiments), 'utf8');
-const listed = Array.from(index.matchAll(/\]\(((?:studies|soundings|paper)\/[^)]+)\)/g), (m) => m[1]);
+const listed = Array.from(index.matchAll(/\]\(((?:studies|soundings)\/[^)]+)\)/g), (m) => m[1]);
 const programs = globSync('**/*.{js,cjs,mjs,py}', { cwd: experiments }).map((f) => f.replaceAll('\\', '/'));
 assert.deepEqual(new Set(listed), new Set(programs), 'Update experiments/README.md with the experiment');
 

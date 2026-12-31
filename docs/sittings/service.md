@@ -1,6 +1,6 @@
 # What did the brush buy?
 
-[The paper](../../MIXING.md) · [The plates](../stills/remember/index.html) · [First experiment](../remember.md) · [Replay](../../experiments/paper/service.mjs)
+[The paper](https://github.com/Protonk/paddlewheel/blob/main/MIXING.md) · [The plates](../stills/remember/index.html) · [First experiment](../remember.md) · [Replay](https://github.com/Protonk/paddlewheel/blob/main/experiments/paper/service.mjs)
 
 ## The sitting
 
@@ -84,7 +84,7 @@ A harder test would keep price fixed, require **different** recipes and match an
 The [recording instructions](../remember.md#repeat-the-sitting) include this experiment. For someone with the original three directories already prepared by `remember.mjs`, the [service replay](https://github.com/Protonk/redsky/tree/dbce675627cecedff137055a38ccbc4f894b84e3) requires just these two commands. Use the same Node version for both replays.
 
 ```sh
-node experiments/paper/service.mjs "$d/firline" "$d/monkeys-birthday" "$d/the-ledge"
+(cd /path/to/paddlewheel && node experiments/paper/service.mjs "$d/firline" "$d/monkeys-birthday" "$d/the-ledge")
 ALL=1 node tools/reunion-view.cjs "$d/firline" "$d/monkeys-birthday" "$d/the-ledge"
 ```
 

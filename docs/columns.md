@@ -2,7 +2,7 @@
 
 ## What work reaches the assembled basin?
 
-[Work.lean](../formal/Work.lean) defines a finite graph of wet cells joined by oriented faces. A reflecting wall is an absent edge. Each face carries its own resting depth $h>0$, mean discharge $m$ and half-difference discharge $s$, both in m²/s. All cells have the same area. Write $r=Δt/Δx$, gravitational acceleration $g$ and surface displacement $η$. A pressure kick is negative in the uphill direction.
+[Work.lean](../lean/RedSky/Water/Work.lean) defines a finite graph of wet cells joined by oriented faces. A reflecting wall is an absent edge. Each face carries its own resting depth $h>0$, mean discharge $m$ and half-difference discharge $s$, both in m²/s. All cells have the same area. Write $r=Δt/Δx$, gravitational acceleration $g$ and surface displacement $η$. A pressure kick is negative in the uphill direction.
 
 $$
 J=Δt \, \text{wind stress per unit density},\quad
@@ -40,7 +40,7 @@ For the Lean check follow [the build instructions](studio.md#lean) using [A puls
 
 ## Does the water go the right way?
 
-In [Direction.lean](../formal/Direction.lean) a proposed output passes two quadratic readings and two sign tests. Each reading is for the fitted two-mode column. For input coefficients $(a,b)$ and clock $τ$, let $A=a e^{-τ}$ and $B=b e^{-9τ}$. An output with coefficients $(x,y)$ must satisfy
+In [Direction.lean](../lean/RedSky/Water/Direction.lean) a proposed output passes two quadratic readings and two sign tests. Each reading is for the fitted two-mode column. For input coefficients $(a,b)$ and clock $τ$, let $A=a e^{-τ}$ and $B=b e^{-9τ}$. An output with coefficients $(x,y)$ must satisfy
 
 $$
 x^2+y^2=A^2+B^2,\qquad x^2+9y^2=A^2+9B^2,\qquad xa\ge0,\quad yb\ge0.

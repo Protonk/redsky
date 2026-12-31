@@ -6,6 +6,19 @@
 
 **Figure 1.** Firline. [Visit Red Sky](https://protonk.github.io/redsky/) · [Full view](https://protonk.github.io/redsky/firline/)
 
+## [Borrow](examples/README.md)
+
+Use Red Sky in a painting of your own. Clone with `git clone https://github.com/Protonk/redsky.git` and work from the checkout root. Record `git rev-parse HEAD` with a study so you can come back to the same painter.
+
+| Start with | Try | Take into your project |
+| --- | --- | --- |
+| [Lean](lean/README.md) | `lake build` then `lake env lean examples/lean/Afterimage.lean` | [Import one result](examples/lean/README.md) about two films that look alike. |
+| [OCaml](ocaml/README.md) | `dune build --root ocaml @install` | [Install the Dune libraries](examples/ocaml/README.md). Use water, light and oil calculations directly with `redsky`. |
+| [The working studio](ocaml/studio/README.md) | `node tools/studio.mjs` | Send light or touch the paint on a copy. Use `redsky.studio` from OCaml or the [line protocol](ocaml/studio/README.md#local-line-protocol-v1) from another language. |
+| [JavaScript](site/lib/README.md) | `npm pack` | [Paint Last ferry](examples/javascript/README.md) using the same light and oil as the gallery. |
+
+The gallery lives in [site](site/). Its shared calculation is in [site/lib](site/lib/). [Experiments](experiments/README.md) are repeatable sittings. [Notes](docs/README.md) keep what we saw. [Checks](checks/) test the results and [tools](tools/) record and publish them.
+
 ## Paintings
 
 The [code is MIT licensed](LICENSE). [Credits and terms for the paintings](ARTWORK.md) travel with each view.
@@ -24,19 +37,19 @@ The full views are silent. The arrow beside each painting returns to its page. E
 
 How far can a brush carry a little blue? What can we learn about a current by watching the height of the water? [The illustrated studies](https://protonk.github.io/redsky/studies/) lead to small, repeatable experiments. [Choose a question](experiments/README.md) to see the evidence and try it again. The [notes from the sittings](docs/README.md) keep a record of visits, stills and measurements.
 
-[When is a mixture mixed?](MIXING.md) is a working paper. [Follow the blue](https://protonk.github.io/redsky/studies/mixing.html) from one well through a brush to eight cards. Lose a slip that says zero. [What will the hand buy now?](docs/workshop/instructions.md)
+[When is a mixture mixed?](https://github.com/Protonk/paddlewheel/blob/main/MIXING.md) is a working paper and teaching workshop at [Paddlewheel](https://github.com/Protonk/paddlewheel). [Follow the blue](https://protonk.github.io/redsky/studies/mixing.html) from one well through a brush to eight cards. Lose a slip that says zero. [What will the hand buy now?](https://github.com/Protonk/paddlewheel/blob/main/docs/workshop/instructions.md)
 
-The editors at Robo Ludens found a second use for the slip. [Slide it down an inch](https://protonk.github.io/redsky/studies/mixing.html#another-inch) on *Monkey’s birthday*. [Does that inch buy any paint?](docs/workshop/inch.md)
+The editors at Robo Ludens found a second use for the slip. [Slide it down an inch](https://protonk.github.io/redsky/studies/mixing.html#another-inch) on *Monkey’s birthday*. [Does that inch buy any paint?](https://github.com/Protonk/paddlewheel/blob/main/docs/workshop/inch.md)
 
-In [While the paint is wet](MIXING.md#v--while-the-paint-is-wet) a brush leaves most of its paint behind. [Which part gets more paint onto the canvas?](docs/workshop/roll.md)
+In [While the paint is wet](https://github.com/Protonk/paddlewheel/blob/main/MIXING.md#v--while-the-paint-is-wet) a brush leaves most of its paint behind. [Which part gets more paint onto the canvas?](https://github.com/Protonk/paddlewheel/blob/main/docs/workshop/roll.md)
 
 [Leave one studio face down](https://protonk.github.io/redsky/studies/eighth.html) and predict its painting from seven others. Follow [one impression](docs/eighth.md) into the oil, then [compare the paintings](docs/remember.md#the-plates) when a brush forgets at service and when it waits for paint to move.
 
-With Node 24, run `node checks/eighth.mjs` to [check the sixteen continuations](docs/eighth.md#repeat-the-sitting) and `node experiments/paper/read.mjs` to [check the missed contacts](docs/remember.md#check-the-deal-from-the-archived-readings).
+With Node 24, run `node checks/eighth.mjs` to [check the sixteen continuations](docs/eighth.md#repeat-the-sitting) and, from the [Paddlewheel checkout](https://github.com/Protonk/paddlewheel#repeat-a-sitting), `node experiments/paper/read.mjs` to [check the missed contacts](docs/remember.md#check-the-deal-from-the-archived-readings).
 
 ## Lean
 
-The pool uses [A pulso](https://github.com/Protonk/a-pulso)'s column calculation, preserved with its [MIT license](site/vendor/LICENSE). [Our exporter](formal/EmitCoast.lean) generates browser arithmetic from both Lean libraries. The isolated coast, the surrounding fluid solver and the brush have different mathematical status. See the [Lean sources](formal/), [one closed basin](docs/columns.md) and [the distinction](docs/model.md#what-is-proved).
+The pool uses [A pulso](https://github.com/Protonk/a-pulso)'s column calculation, preserved with its [MIT license](site/vendor/LICENSE). [Our exporter](formal/EmitCoast.lean) generates browser arithmetic from both Lean libraries and [OCaml functions](ocaml/scalar.ml) from the same Red Sky expressions. The isolated coast, the surrounding fluid solver and the brush have different mathematical status. See the [Lean sources](lean/RedSky/) and [proof guide](formal/README.md), [one closed basin](docs/columns.md) and [the distinction](docs/model.md#what-is-proved).
 
 A moving column can give [two readings of still water](docs/coasts.md#two-readings-of-still-water). [Soundings](docs/soundings.md#did-it-turn-between-two-readings) can measure how far the surface ran each way. Measuring travel over a whole step also suggested a [question for A pulso](docs/work-window.md) about positive work just before a rapid rise.
 

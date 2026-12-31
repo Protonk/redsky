@@ -1,6 +1,6 @@
 # When can we still ask?
 
-[When is a mixture mixed?](../MIXING.md) · [The argument in Lean](../formal/Waiting.lean) · [Repeat the two window tests](../checks/opportunity.mjs)
+[When is a mixture mixed?](https://github.com/Protonk/paddlewheel/blob/main/MIXING.md) · [The argument in Lean](../lean/RedSky/Observation/Waiting.lean) · [Repeat the two window tests](../checks/opportunity.mjs)
 
 At the start, a clean brush pressed down at any pressure gives the same answer on two deposits of rose madder. Wait a minute and try a pressure of 0.10. Only one gives up paint.
 
@@ -16,15 +16,15 @@ $$
 S(t+s,B)\subseteq S(t,B+c(s)),\qquad D_B(t+s)\le D_{B+c(s)}(t).
 $$
 
-With a free wait, arriving earlier is always at least as good. A particular immediate test can still improve. The [proof](../formal/Waiting.lean) assumes the inclusion. A deadline, a change of instrument or a rule that forgets an earlier reading may make it fail.
+With a free wait, arriving earlier is always at least as good. A particular immediate test can still improve. The [proof](../lean/RedSky/Observation/Waiting.lean) assumes the inclusion. A deadline, a change of instrument or a rule that forgets an earlier reading may make it fail.
 
 One successful test gives a lower bound on $D_B$. A last success in a finite recording cannot establish a time after which **every** permitted reading stays below a threshold. We would need control of the entire future for that.
 
 ## Oil
 
-[Give Dido a fixed pressure](../MIXING.md#how-much-time-shall-we-buy) and try to win a point with 42.016 seconds. Then let her choose the pressure. The [sampler](../experiments/paper/press.mjs) keeps a separate receipt for each coat.
+[Give Dido a fixed pressure](https://github.com/Protonk/paddlewheel/blob/main/MIXING.md#how-much-time-shall-we-buy) and try to win a point with 42.016 seconds. Then let her choose the pressure. The [sampler](https://github.com/Protonk/paddlewheel/blob/main/experiments/paper/press.mjs) keeps a separate receipt for each coat.
 
-Prepare two fresh one-coat [deposits](../experiments/paper/afterimage.mjs) for each press. One has rested for sixty seconds longer. At the common start both are saturated for pickup. For mobile volume $h$, binding rate $k$, setting cutoff $c$ and initial free oil $a<b$, [the pressure theorem](../formal/Return.lean) gives the open interval
+Prepare two fresh one-coat [deposits](https://github.com/Protonk/paddlewheel/blob/main/experiments/paper/afterimage.mjs) for each press. One has rested for sixty seconds longer. At the common start both are saturated for pickup. For mobile volume $h$, binding rate $k$, setting cutoff $c$ and initial free oil $a<b$, [the pressure theorem](../lean/RedSky/Oil/Return.lean) gives the open interval
 
 $$
 l=\log(a/(0.35h))/k,\qquad r=\log(b/c)/k.
@@ -32,7 +32,7 @@ $$
 
 A pressure lifting paint from just the younger specimen exists between **41.367231** and **903.627363** seconds, excluding both ends. These are rounded figures. The threshold at the left still agrees and at the right both have set. The pressure may depend on the test date.
 
-Reserve a clean sampler and the [0.016 seconds](../site/card.js) each card costs in its room. Allow up to $w$ more seconds to wait. A single test remains possible precisely when $t+w>l$ and $t<r$. On a clock of step $p$ starting now, take the first nonnegative integer $j$ with $t+jp>l$. Check $jp\le w$ and $t+jp<r$. Starting at zero and testing on fifteenths of a second gives tick 621, at 41.4 seconds. A window lying entirely between ticks can be missed.
+Reserve a clean sampler and the [0.016 seconds](../site/lib/observation/card.js) each card costs in its room. Allow up to $w$ more seconds to wait. A single test remains possible precisely when $t+w>l$ and $t<r$. On a clock of step $p$ starting now, take the first nonnegative integer $j$ with $t+jp>l$. Check $jp\le w$ and $t+jp<r$. Starting at zero and testing on fifteenths of a second gives tick 621, at 41.4 seconds. A window lying entirely between ticks can be missed.
 
 ## Water
 
@@ -44,7 +44,7 @@ $$
 
 The derivative has the sign of $25-9e^{16\tau}$. The mean starts at zero, reaches its sole maximum at $\log(25/9)/16$ and tends back to zero. For any positive threshold below that peak there is one crossing on either side. Equivalently solve $z^9(1-z^{16})=\pi\varepsilon/(2|q|)$ on either side of the maximum, with $z=e^{-\tau}$.
 
-Take a gauge that registers a difference strictly above 0.001 m/s. Bisection gives dimensionless times **0.00292415** and **0.34530980**. At intervals of 0.01 we get readings 1 through 34. At intervals of 0.5 we get none. This is a depth mean. The [signed surface averages](../formal/Windows.lean) use another observer. These numbers concern neither an evolving basin nor a gallery run, which starts without the fifth mode. No reading has been passed into a brush memory.
+Take a gauge that registers a difference strictly above 0.001 m/s. Bisection gives dimensionless times **0.00292415** and **0.34530980**. At intervals of 0.01 we get readings 1 through 34. At intervals of 0.5 we get none. This is a depth mean. The [signed surface averages](../lean/RedSky/Water/Windows.lean) use another observer. These numbers concern neither an evolving basin nor a gallery run, which starts without the fifth mode. No reading has been passed into a brush memory.
 
 ## Light
 

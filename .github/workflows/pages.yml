@@ -5,6 +5,8 @@ on:
     paths:
       - 'site/**'
       - 'deno.json'
+      - 'package.json'
+      - 'examples/javascript/**'
       - 'docs/compare.lisp'
       - '.editorconfig'
       - 'lean/RedSky/Water/Face.lean'
@@ -81,14 +83,9 @@ jobs:
           deno-version: v2.9.10
       - run: deno task style
       - run: node checks/boundaries.mjs
-      - run: node checks/workshop-wells.mjs
-      - run: node checks/workshop-stripes.mjs
-      - run: node checks/workshop-specks.mjs
-      - run: node checks/workshop-stencil.mjs
-      - run: node checks/workshop-deals.mjs
-      - run: node checks/mixing-words.mjs
-      - run: node checks/another-inch.mjs
-      - run: node checks/workshop-binding.mjs
+      - run: node checks/library.mjs
+      - run: node checks/package.mjs
+      - run: node checks/studio.mjs
       - run: node checks/check.mjs
       - run: node checks/soundings.mjs
       - run: node experiments/soundings/precision.mjs
@@ -104,7 +101,6 @@ jobs:
       - run: node checks/film.mjs
       - run: node checks/historical.mjs
       - run: node checks/oil.mjs
-      - run: node experiments/paper/afterimage.mjs
       - run: node checks/absence.mjs
       - run: node checks/shelf.mjs
       - run: node checks/card.mjs
@@ -112,7 +108,6 @@ jobs:
       - run: node checks/deal.mjs
       - run: node checks/eighth.mjs
       - run: node checks/contact.mjs
-      - run: node experiments/paper/exchange.mjs
       - run: node checks/attention.mjs
       - run: node checks/hours.mjs
       - run: node checks/compare-check.mjs
@@ -120,7 +115,6 @@ jobs:
       - run: node checks/relay.mjs
       - run: node checks/column.mjs
       - run: node checks/turn.mjs
-      - run: node experiments/paper/windows.mjs
       - run: node checks/work.mjs
       - run: node checks/direction.mjs
       - run: node checks/shear.mjs

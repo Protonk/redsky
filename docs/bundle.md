@@ -64,7 +64,7 @@ Read each strip from top to bottom in the order of the table. The fifth band is 
 | Bundle oil | 2.876 | 0.086 | 0.758 | 0.119 |
 | Display of Bundle | 2.507 | 0.087 | 0.606 | 0.152 |
 
-The short integration and the [longer memory](../site/attention.js) dim the signal. Its direction is still easy to recover. Much of it disappears between wanting a colour and attempting it, then between attempting it and seeing the colour in oil. During the second half of the island visit, travel goes from 1.058 at aim to 0.435 at last attempt to 0.006 in Bundle oil.
+The short integration and the [longer memory](../site/lib/hand/attention.js) dim the signal. Its direction is still easy to recover. Much of it disappears between wanting a colour and attempting it, then between attempting it and seeing the colour in oil. During the second half of the island visit, travel goes from 1.058 at aim to 0.435 at last attempt to 0.006 in Bundle oil.
 
 At Firline I counted 131,686 occasions on which a site qualified for work, 16,914 contacts and 12,797 transfers in either direction. At the island the counts were 22,697, 8,068 and 5,283. An unattended site may qualify repeatedly. A contact may move very little, and a brush may pick up as well as lay down. These observations cannot separate the effects of scheduling, pressure, mixing and coverage.
 

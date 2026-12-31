@@ -33,7 +33,7 @@ const crop = {
   relation: 'The frame excludes the open beach and retains the upper crown.',
   conditions:
     'Copy a rectangle from the finished plate pixel for pixel, before rescaling or further processing.',
-  source: 'https://github.com/Protonk/redsky/blob/main/MIXING-WORKSHOP-PLAN.md#leaving-the-beach-out',
+  source: 'https://github.com/Protonk/paddlewheel/blob/main/MIXING-WORKSHOP-PLAN.md#leaving-the-beach-out',
 };
 const sand = {
   relation: 'Light returns from the sand to the upper crown.',

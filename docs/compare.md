@@ -31,7 +31,7 @@ That's where we'd like to break the machine. Keep the part of the account we car
 
 ## Describe a painter
 
-`plain` is the previous gallery hand. `present` equips it with a memory called `unfinished`. `proposed` is the committed hand from Study IX with twice the time and half the places. Their names come from the [gallery declaration](../site/instrument.js) and [proposal](../site/compare/program.js). The editor displays their source. Run `deno task compare --painters` to read it locally. Give a new painter a short lowercase name, a parent and just the rules that change. A new painter can in turn be a parent.
+`plain` is the previous gallery hand. `present` equips it with a memory called `unfinished`. `proposed` is the committed hand from Study IX with twice the time and half the places. Their names come from the [gallery declaration](../site/lib/observation/instrument.js) and [proposal](../site/compare/program.js). The editor displays their source. Run `deno task compare --painters` to read it locally. Give a new painter a short lowercase name, a parent and just the rules that change. A new painter can in turn be a parent.
 
 | Rule | Choices | Meaning |
 | --- | --- | --- |
@@ -42,7 +42,7 @@ That's where we'd like to break the machine. Keep the part of the account we car
 | `room` | 0 through 40 | Oil temperature in °C |
 | `ground` | 0 through 50 | Set white in µm |
 
-The [exposure hand](../site/studio.js) sees each new impression at the end of its interval. A stroke can be shortened to fit. This hand needs rate 1 and all places. The [committed hand](../site/studies/workshop.js) takes its looks with the impression available at the start of the interval. A brush keeps its place from service through the last contact. At rate 2 the oil ages twice as far and the hand sees the held light twice.
+The [exposure hand](../site/lib/studio/studio.js) sees each new impression at the end of its interval. A stroke can be shortened to fit. This hand needs rate 1 and all places. The [committed hand](../site/studies/workshop.js) takes its looks with the impression available at the start of the interval. A brush keeps its place from service through the last contact. At rate 2 the oil ages twice as far and the hand sees the held light twice.
 
 At half rate, a committed hand looks once at the start of each pair. At an odd cut it has already spent the look for that pair. **The Ledge Below · three clocks** gives three workshops 768 brush seconds apiece across 60 exposures. Try 59 exposures and check the allowances again. [Study IX](hours.md) uses the same clock on a larger canvas.
 
@@ -72,7 +72,7 @@ Try replacing the text in the editor with this.
 
 Each time a brush touches the canvas without transferring paint, `witness` remembers the colour it was trying to put there. Its motion and oil must agree with `plain`. Change `(offer none)` to `(offer mean-colour (at next-mix) (share 1/4))` and `never` to `on-load`. This gives the brush the rule used in all [three paintings](common.md#what-a-miss-leaves). The reading now has a consequence. It can change a choice of wells, whether to keep the existing charge, even the time at which a stroke becomes affordable.
 
-The [declaration](../site/instrument.js) is what the gallery runs. Preparation uses five common impressions. The instruments begin empty at the opening. Each keeps three weighted sums and a weight per brush or per room. With observation $c$ and increment $w$ it adds $wc$ to each corresponding sum and $w$ to the weight. When weight is positive a share $s$ changes the requested colour $a$ to $a+s(\mathrm{sum}/\mathrm{weight}-a)$. These are colour counts on the hand’s side of the meter. Actual paint still has to come from the [box](../site/box.js).
+The [declaration](../site/lib/observation/instrument.js) is what the gallery runs. Preparation uses five common impressions. The instruments begin empty at the opening. Each keeps three weighted sums and a weight per brush or per room. With observation $c$ and increment $w$ it adds $wc$ to each corresponding sum and $w$ to the weight. When weight is positive a share $s$ changes the requested colour $a$ to $a+s(\mathrm{sum}/\mathrm{weight}-a)$. These are colour counts on the hand’s side of the meter. Actual paint still has to come from the [box](../site/lib/hand/box.js).
 
 | Clause | Choices and timing |
 | --- | --- |
@@ -112,11 +112,11 @@ In all twelve comparisons with `plain`, the first RGB difference came on **look 
 | Monkey’s birthday | (139, 5) · 7,889 | (139, 5) · 7,624 | (78, 65) · 7,162 | (104, 10) · 6,819 |
 | The Ledge Below | (44, 0) · 9,268 | (44, 0) · 9,008 | (49, 42) · 8,229 | (164, 5) · 8,408 |
 
-Run [the comparison](../experiments/paper/weights.mjs) with `node experiments/paper/weights.mjs`. These counts tell us where the films parted. For a test of improvement at a particular place, see [another brush’s colour](sittings/stranger.md).
+Run [the comparison](https://github.com/Protonk/paddlewheel/blob/main/experiments/paper/weights.mjs) with `node experiments/paper/weights.mjs` from the Paddlewheel checkout root. These counts tell us where the films parted. For a test of improvement at a particular place, see [another brush’s colour](sittings/stranger.md).
 
 ## Who pays for the next touch?
 
-A brush may have time, wet paint and a place to go. How tightly are these three coupled? The [exposure hand](../site/motion.js) offers the following choices. The first in each list gives the usual motion.
+A brush may have time, wet paint and a place to go. How tightly are these three coupled? The [exposure hand](../site/lib/hand/motion.js) offers the following choices. The first in each list gives the usual motion.
 
 | Rule | Choices |
 | --- | --- |
@@ -142,7 +142,7 @@ At 17 the three hands make **4, 0 and 4 contacts**. What would waiting for a *vi
   (ask (more card-nl)) (ask (same rgb)))
 ```
 
-**One site · four test cards** crosses two decisions. Does the [clean sampler](../site/card.js) touch the live painting or a disposable copy (`fork`)? Does the hand get the resulting colour (`sighted`) or work `blind`? The observer can always read the card. A live lift can also change what a blind hand sees on the canvas.
+**One site · four test cards** crosses two decisions. Does the [clean sampler](../site/lib/observation/card.js) touch the live painting or a disposable copy (`fork`)? Does the hand get the resulting colour (`sighted`) or work `blind`? The observer can always read the card. A live lift can also change what a blind hand sees on the canvas.
 
 Site numbers run from zero at the bottom left, across each row. Pressure runs from 0 to 1000 in thousandths. After the oil rests, before the hand observes its first measured exposure, the sampler touches the chosen site and empties onto a fresh card primed with 5 µm of set white. Add `(every 3)` inside `at card` to repeat at exposures 1, 4, 7 and so on. A card contributes one reading to the room when sighted, including the colour of a blank card if it lifted nothing.
 
@@ -185,7 +185,7 @@ A useful trap for an audit is `(when miss)` with `(weighted-by delivered)`. With
 
 The physical exchange still uses the unrounded quantities. Any positive delivery can set the bearing of a deposit. At exposure 55 of `once` in [the example](compare.lisp), site (133, 24) received 2⁻⁵⁶ coats in Node 24.22.1 and zero in Deno 2.9.10. The direction byte changed from 6 to 180 in Node and remained 6 in Deno. Both recorded a miss. This is one reason to keep the runtime with a receipt.
 
-Try `(compare present proposed (on pulse) (ask (same budget)) (require (same rgb)) (ask (same free-oil)))`. The light at one site goes from green to black to green. The colours agree throughout while the oil differs. Half a working place rounds up to one. [Lean](../formal/Hours.lean) shows exactly when multiplying time by an integer and dividing places by it preserves the allowance.
+Try `(compare present proposed (on pulse) (ask (same budget)) (require (same rgb)) (ask (same free-oil)))`. The light at one site goes from green to black to green. The colours agree throughout while the oil differs. Half a working place rounds up to one. [Lean](../lean/RedSky/Workshop/Hours.lean) shows exactly when multiplying time by an integer and dividing places by it preserves the allowance.
 
 ## Keep a reading
 

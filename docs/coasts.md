@@ -8,8 +8,8 @@ At the end of a viscous step the surface can be moving right even though its net
 
 [Revision f1e2d3f](https://github.com/Protonk/a-pulso/compare/28cb2144f168d501e00901691b91caf44f3b2d79...f1e2d3f00cea4cfe21f1516064a7610ccad00d84) keeps the toolchain, Toromi and the two earlier arithmetic exports. The paper now extends to §1.42. Three changes bear directly on the readings here.
 
-* [Freeboard](https://github.com/Protonk/a-pulso/blob/f1e2d3f00cea4cfe21f1516064a7610ccad00d84/examples/Freeboard.lean) exposes the isolated station. Its `coast` takes a pair of velocities, one depth, a rate and seconds. It identifies the attained endpoint, both measured moments and the signed surface reading. [Our endpoint](../formal/Travel.lean) starts instead with discharges.
-* [The pair in §2.3](https://github.com/Protonk/a-pulso/blob/f1e2d3f00cea4cfe21f1516064a7610ccad00d84/examples/Water/Fifth.lean) has equal layer readings and kinetic energy at release. [Turn](../formal/Turn.lean) integrates both legs of the reversal. [SurfaceTrace](../formal/SurfaceTrace.lean) uses [HeatMoments](https://github.com/Protonk/a-pulso/blob/f1e2d3f00cea4cfe21f1516064a7610ccad00d84/APulso/HeatMoments.lean) to answer the converse question. Exact signed readings throughout any open interval on the same local clock identify all three coefficients of this isolated profile. Distinct rates matter. Contributions at equal rates are summed before testing and can cancel. A finite, rounded tape of a forced basin is outside the result.
+* [Freeboard](https://github.com/Protonk/a-pulso/blob/f1e2d3f00cea4cfe21f1516064a7610ccad00d84/examples/Freeboard.lean) exposes the isolated station. Its `coast` takes a pair of velocities, one depth, a rate and seconds. It identifies the attained endpoint, both measured moments and the signed surface reading. [Our endpoint](../lean/RedSky/Water/Travel.lean) starts instead with discharges.
+* [The pair in §2.3](https://github.com/Protonk/a-pulso/blob/f1e2d3f00cea4cfe21f1516064a7610ccad00d84/examples/Water/Fifth.lean) has equal layer readings and kinetic energy at release. [Turn](../lean/RedSky/Water/Turn.lean) integrates both legs of the reversal. [SurfaceTrace](../lean/RedSky/Water/SurfaceTrace.lean) uses [HeatMoments](https://github.com/Protonk/a-pulso/blob/f1e2d3f00cea4cfe21f1516064a7610ccad00d84/APulso/HeatMoments.lean) to answer the converse question. Exact signed readings throughout any open interval on the same local clock identify all three coefficients of this isolated profile. Distinct rates matter. Contributions at equal rates are summed before testing and can cancel. A finite, rounded tape of a forced basin is outside the result.
 * [How recently did this row do work?](work-window.md) now uses A pulso’s stronger earlier-date estimate and final-interval guarantee. These results concern the unforced periodic flow. A choice of observation time carries over to our problem. A stop hypothesis and estimates for a Fourier lattice do not carry over to the wet graph.
 
 [Red Sky’s exporter](../formal/EmitCoast.lean) compiles the upstream Lean printer and gives it our own arithmetic for depth conversion, three weighted cosines and the sign polynomial. [The check](studio.md#lean) regenerates all three browser modules directly from the pinned sources. The location of a zero in binary64 and the choice to average two velocities are still our responsibility.
@@ -24,13 +24,13 @@ Freeboard uses a horizontal momentum sweep. Red Sky has a [staggered linear wave
 
 ## What enters the painting
 
-[Travel.integrated](https://github.com/Protonk/a-pulso/blob/f1e2d3f00cea4cfe21f1516064a7610ccad00d84/examples/Water/Travel.lean) integrates the signed surface current on the actual isolated coast. Put $W(x)=(1-e^{-x})/x$, with $W(0)=1$. Let $a,b$ be the two amplitudes reconstructed from the moments **after** wind and pressure. [Travel.lean](../formal/Travel.lean) also checks the [extra cosine](studies.md#initial-data-and-observation) and the conversion from depth-weighted moments. With hidden velocity $q$, zero in the paintings, the mean velocity is
+[Travel.integrated](https://github.com/Protonk/a-pulso/blob/f1e2d3f00cea4cfe21f1516064a7610ccad00d84/examples/Water/Travel.lean) integrates the signed surface current on the actual isolated coast. Put $W(x)=(1-e^{-x})/x$, with $W(0)=1$. Let $a,b$ be the two amplitudes reconstructed from the moments **after** wind and pressure. [Travel.lean](../lean/RedSky/Water/Travel.lean) also checks the [extra cosine](studies.md#initial-data-and-observation) and the conversion from depth-weighted moments. With hidden velocity $q$, zero in the paintings, the mean velocity is
 
 $$
 \bar U = aW(t)+(b+3q)W(9t)+5qW(25t).
 $$
 
-[Pool](../site/pool.js) stores $h\bar U$ in m²/s at each wet face. The signed travel at the face is $\Delta t\,\bar U$ in metres, with $\Delta t=1/60$ s and $t=0.0026\,\Delta t/h^2$. The height step still uses the final **depth mean** discharge. The study gives the surface reading now and its mean over the preceding interval. The latter is absent at release.
+[Pool](../site/lib/water/pool.js) stores $h\bar U$ in m²/s at each wet face. The signed travel at the face is $\Delta t\,\bar U$ in metres, with $\Delta t=1/60$ s and $t=0.0026\,\Delta t/h^2$. The height step still uses the final **depth mean** discharge. The study gives the surface reading now and its mean over the preceding interval. The latter is absent at release.
 
 The [optional tracer](pollen.md) divides by face depth. A sign reversal within the step is reduced to one net transfer for this donor scheme.
 
@@ -42,7 +42,7 @@ $$
 
 Each modal factor $W(x)$ becomes $e^{-d} W(x-d)$, even when $x=d$ or $x<d$. We integrate each face on its own viscous clock, divide by its own resting depth, then average the two velocities. A wall counts as zero normal velocity. Earlier instruments averaged the two discharges and divided by the central cell depth. On a slope this could introduce a change of speed even for two equal velocities. The same generated function evaluates all three weights.
 
-In [Travel.lean](../formal/Travel.lean), `fading_discharge` identifies the integral on a face, `discharge` specializes it to zero fade and `memory_step` checks the displacement law for a solution of the stated equation. [Column tests](../checks/column.mjs) independently integrate the actual cosines with and without memory and exercise equal decay rates. The memory law, its time scale, spatial reconstruction, particle paths and the light that reaches the brush are modelling choices.
+In [Travel.lean](../lean/RedSky/Water/Travel.lean), `fading_discharge` identifies the integral on a face, `discharge` specializes it to zero fade and `memory_step` checks the displacement law for a solution of the stated equation. [Column tests](../checks/column.mjs) independently integrate the actual cosines with and without memory and exercise equal decay rates. The memory law, its time scale, spatial reconstruction, particle paths and the light that reaches the brush are modelling choices.
 
 ## Finding a turn
 
@@ -52,7 +52,7 @@ $$
 v(z)=a e^{-z}+(b+3q)e^{-9z}+5q e^{-25z},\qquad 0\le z\le t.
 $$
 
-At launch the two columns in §2.3 have $(a,b)=(1/2,-1)$ and $q=0$ or $3/17$. Both half-layer means are positive. With $q=0$ the top runs backward until $z=(\log 2)/8$, then forward. With $q=3/17$ it runs forward throughout. [Turn](../formal/Turn.lean) proves that on a window spanning the turn the first column has strictly more total than absolute net travel. For the second these two readings agree.
+At launch the two columns in §2.3 have $(a,b)=(1/2,-1)$ and $q=0$ or $3/17$. Both half-layer means are positive. With $q=0$ the top runs backward until $z=(\log 2)/8$, then forward. With $q=3/17$ it runs forward throughout. [Turn](../lean/RedSky/Water/Turn.lean) proves that on a window spanning the turn the first column has strictly more total than absolute net travel. For the second these two readings agree.
 
 In a general coast the [exported polynomial](../site/vendor/coast.js) evaluates $e^z v(z) = a+(b+3q)y+5qy^3$ at $y=e^{-8z}$. The slow factor never changes the sign. For $q=0$ we can locate the turn directly. Otherwise, unless constant, this polynomial has at most one extremum on the positive axis. [The Sounding](../site/soundings/turn.js) splits there, bisects any sign changes and integrates each leg with the three exponential means, starting each mode at its value at the cut. A step can include **two** reversals even with both endpoint readings positive. Only controlled releases use the extra mode here.
 
@@ -62,12 +62,12 @@ In a general coast the [exported polynomial](../site/vendor/coast.js) evaluates 
 
 How many signed **averages** of one isolated coast suffice? Fix its clock and the width of the reading. You can choose the starts. The windows can overlap. At width zero read the instantaneous velocity.
 
-[Windows.lean](../formal/Windows.lean) gives a sharp answer for our three cosines.
+[Windows.lean](../lean/RedSky/Water/Windows.lean) gives a sharp answer for our three cosines.
 
 * `two_can_miss` constructs a moving column that agrees with rest at any two proposed starts. The column depends on those dates.
 * `identifies` proves that three distinct starts identify $a,b,q$ exactly. This assumes exact signed surface readings from the same component, with no intervening impulses. A brush given only magnitudes loses the sign. Even a complete unsigned record cannot separate a profile from its negative.
 
-For a start $s$ and width $w$, [`Travel.segment`](../formal/Travel.lean) gives the average on the attained flow. Divide out $e^{-s}$ and put $y=e^{-8s}$. What remains is
+For a start $s$ and width $w$, [`Travel.segment`](../lean/RedSky/Water/Travel.lean) gives the average on the attained flow. Divide out $e^{-s}$ and put $y=e^{-8s}$. What remains is
 
 $$
 a W(w) + (b+3q) W(9w)y + 5q W(25w)y^3 .
@@ -109,7 +109,7 @@ JS
 
 The first two residuals were below $3\times10^{-20}$ m on Node 24.22.1, macOS arm64. The proof uses reals. It gives no minimum gap for rounded observations. For example, late windows lose the fifth contribution as $e^{-25s}$, and three closely spaced readings can be nearly redundant. [The receiver trials](precision.md) study finite precision separately.
 
-[Repeat this on the painter’s clock](../MIXING.md#a-difficulty-at-zero). One look takes four steps. A second release cancels over two whole looks. Its very small numerical remainder has a measurable effect on a brush.
+[Repeat this on the painter’s clock](https://github.com/Protonk/paddlewheel/blob/main/MIXING.md#a-difficulty-at-zero). One look takes four steps. A second release cancels over two whole looks. Its very small numerical remainder has a measurable effect on a brush.
 
 ## Two different tests
 

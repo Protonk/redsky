@@ -25,7 +25,7 @@ Both studios got another 25.6 brush seconds in exposure two. The gallery booked 
 
 The first passes. The second fails. Open **During exposure 2** and move the slider back one place. The figures are studio totals. Within a studio, one brush can spend saved credit while another sits idle.
 
-[Hours.lean](../../formal/Hours.lean) survived the challenge. Its workshop balances occupied and idle places between events. The gallery's booking in this interval cannot be an occupation of those places. The [reader check](../../checks/compare-hours.mjs) now puts that very reading to Lean. It checks both the impossibility under the workshop rule and the draw on credit under the gallery rule.
+[Hours.lean](../../lean/RedSky/Workshop/Hours.lean) survived the challenge. Its workshop balances occupied and idle places between events. The gallery's booking in this interval cannot be an occupation of those places. The [reader check](../../checks/compare-hours.mjs) now puts that very reading to Lean. It checks both the impossibility under the workshop rule and the draw on credit under the gallery rule.
 
 ## Warming the studio
 

@@ -1,10 +1,10 @@
 # The eighth studio
 
-[Study XI](https://protonk.github.io/redsky/studies/eighth.html) · [The paper](../MIXING.md#the-eighth-studio) · [The plan](../MIXING-PLAN.md) · [A minute away](reunion.md)
+[Study XI](https://protonk.github.io/redsky/studies/eighth.html) · [The paper](https://github.com/Protonk/paddlewheel/blob/main/MIXING.md#the-eighth-studio) · [The plan](https://github.com/Protonk/paddlewheel/blob/main/MIXING-PLAN.md) · [A minute away](reunion.md)
 
 Leave AAA face down at The Ledge Below. Choose the first fifteenth of a second. Add the four pictures marked **+** and subtract the other three. A pale patch this arithmetic promises at the foot of the rock owes its light to a dark stroke in another studio.
 
-Uncover the card and choose **Largest difference here**. The mark is at (290, 114), in millimetres from the top left, counting from zero. We chose the place after seeing the error. We fixed the rectangle [before the sitting](../MIXING-PLAN.md#fix-the-readings-before-running).
+Uncover the card and choose **Largest difference here**. The mark is at (290, 114), in millimetres from the top left, counting from zero. We chose the place after seeing the error. We fixed the rectangle [before the sitting](https://github.com/Protonk/paddlewheel/blob/main/MIXING-PLAN.md#fix-the-readings-before-running).
 
 | Canvas | Kit | Hand | At the join | After one ordinary look |
 | --- | --- | --- | --- | --- |
@@ -19,13 +19,13 @@ Now deal the first look as well. In BBA the brush makes the same exchange of vol
 
 ## One exposure
 
-We used instrument 11 at 640 × 420, with 1,536 brushes and 96,768 sites of one square millimetre. The [public frame](common.md#which-canvas) has a different aspect ratio and 1,440 brushes. The three seats keep their own geometry, forcing and materials. The same [recorder](../tools/reunion-record.cjs) and [exchange](../experiments/paper/exchange.mjs) serve all three.
+We used instrument 11 at 640 × 420, with 1,536 brushes and 96,768 sites of one square millimetre. The [public frame](common.md#which-canvas) has a different aspect ratio and 1,440 brushes. The three seats keep their own geometry, forcing and materials. The same [recorder](../tools/reunion-record.cjs) and [exchange](https://github.com/Protonk/paddlewheel/blob/main/experiments/paper/exchange.mjs) serve all three.
 
 Give both painters five preparatory looks. For 900 more looks A gets the ordinary morning. B has the sea and wash held still. At the boundary check the other clocks. Make one impression from A and one from B with its clock released. The two impressions differ at every seat. From the second look through the 9,000th every room gets the same ordinary tape for that seat.
 
-The canvas takes the mobile and set films. The kit takes the wells, reserves and actual loads. The hand takes attention, the time and position of each head, and its distance-weighted memory of missed colours. A quarter of the next request goes to that memory. It clears at service. The [declaration](../site/instrument.js) is saved with the experiment. The painter gets the exposed colours and directions. Only the observer knows the letters and windows.
+The canvas takes the mobile and set films. The kit takes the wells, reserves and actual loads. The hand takes attention, the time and position of each head, and its distance-weighted memory of missed colours. A quarter of the next request goes to that memory. It clears at service. The [declaration](../site/lib/observation/instrument.js) is saved with the experiment. The painter gets the exposed colours and directions. Only the observer knows the letters and windows.
 
-**Stop after one look.** Check the [single-exposure trial](../experiments/paper/first-look.mjs) before going on. Reassembling the untouched studios gives the same complete state as going straight on. An exchange from two copies of A gives equal results. Repeating the ordinary look on both copies of every studio gives identical states. The exchange checks for shared mutable storage and accounts separately for each pigment and the oil, including what travelled across the room. The tolerance is 0.001 nL per constituent.
+**Stop after one look.** Check the [single-exposure trial](https://github.com/Protonk/paddlewheel/blob/main/experiments/paper/first-look.mjs) before going on. Reassembling the untouched studios gives the same complete state as going straight on. An exchange from two copies of A gives equal results. Repeating the ordinary look on both copies of every studio gives identical states. The exchange checks for shared mutable storage and accounts separately for each pigment and the oil, including what travelled across the room. The tolerance is 0.001 nL per constituent.
 
 At the ledge AAA made 1,360 contacts, with 681 misses. Eleven misses still had a small physical transfer. We keep those amounts. Here are lengths of the alternating vectors over the entire film on that look. Each row uses its own units. The last column takes the difference of the vectors **before** taking a length.
 
@@ -56,7 +56,7 @@ Read each pair of rows across the fixed passages. The first gives the error of a
 | Monkey’s birthday · error | 0.319 | Crown 1.172 | Sea 0.815 | Sand 0.079 |
 | Monkey’s birthday · gap | 0.020 | 0 | 0.104 | 0 |
 
-The crown gives a substantial error when we withhold a studio. Redistributing the first look makes no change to the mean there. [Luna asked to see the pairs.](workshop/crown.md) The sea below it answers both questions. Each rectangle covers 50 × 30 display pixels and contains 540 site centres. These are repeated readings of three mornings. We have no test of recognition by eye.
+The crown gives a substantial error when we withhold a studio. Redistributing the first look makes no change to the mean there. [Luna asked to see the pairs.](https://github.com/Protonk/paddlewheel/blob/main/docs/workshop/crown.md) The sea below it answers both questions. Each rectangle covers 50 × 30 display pixels and contains 540 site centres. These are repeated readings of three mornings. We have no test of recognition by eye.
 
 Over the whole film the smallest initial gap becomes the largest. Here we keep the four-letter deal and follow it for ten minutes.
 
@@ -104,9 +104,9 @@ The rooms given B first cross back to A on the second look. Later gaps include t
 
 [The Ledge Below](../site/studies/records/eighth/the-ledge/readings.json) · [Firline](../site/studies/records/eighth/firline/readings.json) · [Monkey’s birthday](../site/studies/records/eighth/monkeys-birthday/readings.json)
 
-Each file has the instrument, runtime, input digests, first-look controls and ten dates. At each date `A` and `B` give the alternating vectors $R^A$ and $R^B$ as readings. `change` measures $R^A-R^B$. The error of an omitted studio is $R$ times its sign, positive for an even number of Bs. The gap between the two packet means is $R/4$ for three letters and $(R^A-R^B)/8$ for four. See [the cancellation and sharp scalar bound](../formal/Packets.lean).
+Each file has the instrument, runtime, input digests, first-look controls and ten dates. At each date `A` and `B` give the alternating vectors $R^A$ and $R^B$ as readings. `change` measures $R^A-R^B$. The error of an omitted studio is $R$ times its sign, positive for an even number of Bs. The gap between the two packet means is $R/4$ for three letters and $(R^A-R^B)/8$ for four. See [the cancellation and sharp scalar bound](../lean/RedSky/Observation/Packets.lean).
 
-The [reader](../experiments/paper/deal.mjs) forms the means directly and checks the identities on every channel. `individual` compares A first with B first for AAA, BAA, ABA, BBA, AAB, BAB, ABB and BBB in that order. `pairable` tests whether the two packets contain the same multiset of pictures in the ordinary, released and four-letter deals respectively. This checks multiplicities even when the means agree. Drawing either first look independently with equal weight for each studio in each packet gives the very same sixteen pictures on both sides.
+The [reader](https://github.com/Protonk/paddlewheel/blob/main/experiments/paper/deal.mjs) forms the means directly and checks the identities on every channel. `individual` compares A first with B first for AAA, BAA, ABA, BBA, AAB, BAB, ABB and BBB in that order. `pairable` tests whether the two packets contain the same multiset of pictures in the ordinary, released and four-letter deals respectively. This checks multiplicities even when the means agree. Drawing either first look independently with equal weight for each studio in each packet gives the very same sixteen pictures on both sides.
 
 Each list of seven readings starts with the whole film. The three passages follow, each immediately followed by its complement. For vector $r$ over $N$ sites, `square`, `dot` and `norm` are $r\cdot r$, $r\cdot d$ and $d\cdot d$. Divide the lengths of $r$ and $d$ by $\sqrt{3N}$ to get `rms` and `axis`. The signed component `parallel` is $r\cdot d/(\sqrt{3N}\,\lVert d\rVert)$. The RMS of the orthogonal remainder is `perpendicular`. The dimensionless `projection` divides the dot by the squared opening length. When the axis vanishes the three directional fields are null. The RGB pictures remain available.
 
@@ -125,13 +125,15 @@ We wrote the signed channel increments independently for each studio before comb
 
 ## Repeat the sitting
 
-From the repository root with Node 24, check the synthetic reader, the earlier aggregates and the published plates without starting a browser.
+For each subshell command, replace `/path/to/paddlewheel` with your local Paddlewheel checkout path.
+
+From the Red Sky checkout root, check the synthetic reader and the earlier aggregates and the published plates without starting a browser.
 
 ```sh
 node checks/deal.mjs
-node experiments/paper/reunion-report.mjs --saved
+(cd /path/to/paddlewheel && node experiments/paper/reunion-report.mjs --saved)
 node checks/eighth.mjs
-node experiments/paper/stranger.mjs --saved
+(cd /path/to/paddlewheel && node experiments/paper/stranger.mjs --saved)
 ```
 
 For a fresh sitting allow about 5 GB per seat and install Playwright with WebKit. We used Node 24.22.1, Playwright 1.62.1 and WebKit 26.5 on macOS arm64. The gallery code came from the [site tree at 0a45c01](https://github.com/Protonk/redsky/tree/0a45c01/site). The saved revision is the Git tree identifier for that directory. New renderings can differ between machines. Compare input receipts before comparing the paint.
@@ -144,7 +146,7 @@ work=$(mktemp -d)
 id=the-ledge
 rec="$work/$id"
 node tools/reunion-record.cjs "$rec" "$id" sea --deal
-node experiments/paper/first-look.mjs "$rec"
+(cd /path/to/paddlewheel && node experiments/paper/first-look.mjs "$rec")
 ```
 
 Inspect `first-look.json` and the contact receipts. The painter has had one look since the join. The recorder has already made the remaining light. Continue only after checking the first change.
@@ -152,12 +154,12 @@ Inspect `first-look.json` and the contact receipts. The painter has had one look
 ```sh
 for part in none film kit mind
 do
-  node experiments/paper/continue.mjs "$rec" "$part"
+  (cd /path/to/paddlewheel && node experiments/paper/continue.mjs "$rec" "$part")
 done
-node experiments/paper/deal.mjs "$rec" "$work/output"
+(cd /path/to/paddlewheel && node experiments/paper/deal.mjs "$rec" "$work/output")
 node checks/eighth.mjs "$work/output" "$id"
-node experiments/paper/stranger.mjs "$rec"
-node experiments/paper/stranger.mjs "$rec" --check
+(cd /path/to/paddlewheel && node experiments/paper/stranger.mjs "$rec")
+(cd /path/to/paddlewheel && node experiments/paper/stranger.mjs "$rec" --check)
 ```
 
-Repeat with `id=firline` and `id=monkeys-birthday`, using fresh recording directories. The four complementary pairs can run independently. The [continuation](../experiments/paper/continue.mjs) checks the opening, the first-look receipt and the whole input digest before closing its ledger.
+Repeat with `id=firline` and `id=monkeys-birthday`, using fresh recording directories. The four complementary pairs can run independently. The [continuation](https://github.com/Protonk/paddlewheel/blob/main/experiments/paper/continue.mjs) checks the opening, the first-look receipt and the whole input digest before closing its ledger.

@@ -38,7 +38,7 @@ Opus reported that losing the brush loads, forgetting where the brushes were, or
 
 ## Repeat the reading
 
-The receipts for [cool throughout](cool-throughout.json) and [cool at the opening](cool-at-opening.json) came from [00b5480](https://github.com/Protonk/redsky/tree/00b5480) on Node 24.22.1, macOS arm64. They use format 1 and instrument 9. The second records digests of both studios immediately after the handover. Neither records a closing studio. The current [instrument](../../site/instrument.js) and format 3 reader refuse these files.
+The receipts for [cool throughout](cool-throughout.json) and [cool at the opening](cool-at-opening.json) came from [00b5480](https://github.com/Protonk/redsky/tree/00b5480) on Node 24.22.1, macOS arm64. They use format 1 and instrument 9. The second records digests of both studios immediately after the handover. Neither records a closing studio. The current [instrument](../../site/lib/observation/instrument.js) and format 3 reader refuse these files.
 
 Extract the original reader and the [last comparison runner](https://github.com/Protonk/redsky/blob/69da3aefad37b8ec71a4984b4b07232f23a17b17/experiments/cooling.mjs) separately. The runner brings the diagnostic and the receipts. It loads the original instrument from the first directory.
 

@@ -36,7 +36,7 @@ The strip is 37 × 10 pixels from (214, 289). The pool window is 261 × 40 from 
 
 At departure we keep the studio intact. I is left open at 19 °C. In II an ideal seal suspends binding. The hand rests in both rooms, the brushes and wells stay sealed, and the morning waits. The hand's deadlines can expire. It earns no travel credit for time away and receives no extra light. The same next sample goes to both hands.
 
-In I the [binding calculation](../site/oil.js) runs once for the whole absence. When the free share falls to five percent of the oil, the top layer sets. It becomes part of the backing at its current colour. All the constituents stay on the support. The colour, thickness and direction sent to the display still agree with II. In the eight-hour trials every mobile layer had set in I. The drying coefficients describe our studio model. Eight hours here says little about an actual tube of oil paint.
+In I the [binding calculation](../site/lib/oil/oil.js) runs once for the whole absence. When the free share falls to five percent of the oil, the top layer sets. It becomes part of the backing at its current colour. All the constituents stay on the support. The colour, thickness and direction sent to the display still agree with II. In the eight-hour trials every mobile layer had set in I. The drying coefficients describe our studio model. Eight hours here says little about an actual tube of oil paint.
 
 ### Why so much happens at once
 
@@ -48,7 +48,7 @@ The account under the picture sums transfers during the first fifteenth of a sec
 
 Zero pickup was easy to anticipate. The size of the fresh delivery surprised us.
 
-In [the brush](../site/box.js), the target thickness refers to **mobile paint**. When the hand decides to touch a site, the brush offers enough to fill the gap between that target and what will remain mobile after lifting, limited by its load. Where the whole top layer has set, the brush can offer a full charge over the old mark. The mark still contributes to the colour and relief the hand sees. It no longer counts towards the mobile target.
+In [the brush](../site/lib/hand/box.js), the target thickness refers to **mobile paint**. When the hand decides to touch a site, the brush offers enough to fill the gap between that target and what will remain mobile after lifting, limited by its load. Where the whole top layer has set, the brush can offer a full charge over the old mark. The mark still contributes to the colour and relief the hand sees. It no longer counts towards the mobile target.
 
 That choice matters to the look of a return. It leaves a question for another sitting. How much of the sudden freshness would survive if the hand cared more about the total thickness it was leaving behind?
 
@@ -64,7 +64,7 @@ At The Ledge Below the open return brought out rusty bands across the bluff at s
 
 The save contains the studio including its pigment, loaded brushes and attention, the painting, the count of world exposures and the device time. The wall clock measures the interval to **Return**. The browser reconstructs the independent world from the original seed and that count while the saved film is visible. A long sitting can take time to recover. No canvas is uploaded. The shelf checks the painting, instrument and storage versions. If a saved canvas cannot be read, the study leaves it untouched and runs in memory. Use the same browser and device. A changed graphics stack can affect display or the next light sample.
 
-Instrument 10 also stores each brush’s memory of missed strokes. On return we check the stored policy against the [gallery declaration](../site/instrument.js) and reconnect each memory to its own brush and observations. Saves from instruments 7, 8 and 9 keep the plain hand that made them. They acquire no invented history of misses.
+Instrument 10 also stores each brush’s memory of missed strokes. On return we check the stored policy against the [gallery declaration](../site/lib/observation/instrument.js) and reconnect each memory to its own brush and observations. Saves from instruments 7, 8 and 9 keep the plain hand that made them. They acquire no invented history of misses.
 
 The study uses a fixed 640 × 420 view and the common 384 × 252 support, even on a phone. The world takes two steps per impression. The sea runs at 0.35 and the other clocks at 1. Slow devices can take longer to show a second. No strokes are skipped to catch up.
 
