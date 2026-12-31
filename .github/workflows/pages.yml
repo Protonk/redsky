@@ -103,6 +103,7 @@ jobs:
       - run: node experiments/relay.mjs
       - run: node experiments/column.mjs
       - run: node experiments/turn.mjs
+      - run: node experiments/windows.mjs
       - run: node experiments/work.mjs
       - run: node experiments/direction.mjs
       - run: node experiments/shear.mjs
