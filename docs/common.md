@@ -54,7 +54,7 @@ At the change to three paintings we checked each full view against the [precedin
 
 ## Where the differences end
 
-The [profile](../site/profiles.js) describes a model, camera, seed, equinox Sun, wind, offshore fetch, sea level and atmospheric boundary conditions. Titles, descriptions and poster are for the host. Each [painting page](https://protonk.github.io/redsky/paintings/) gives the reasons and the numerical values under **Initial conditions and framing**. We chose these conditions for the composition.
+The [profile](../site/profiles.js) describes a model, camera, seed, equinox Sun, wind, offshore fetch, sea level and atmospheric boundary conditions. Titles, descriptions and poster are for the host. Each [painting page](https://protonk.github.io/redsky/paintings/) gives the reasons under **What differs here** and the numerical values under **Initial conditions and framing**. We chose these conditions for the composition.
 
 ### Which canvas?
 
@@ -130,7 +130,7 @@ mkdir -p /tmp/redsky-three
 for id in firline monkeys-birthday the-ledge; do
   for view in oil raw; do
     file="/tmp/redsky-three/$id-$view"
-    W=640 H=400 SECONDS_RUN=.4 POSTER="$file.jpg" \
+    W=640 H=420 SECONDS_RUN=.4 POSTER="$file.jpg" \
       node tools/browser.cjs "profile=$id&$view" "$file.png"
   done
 done

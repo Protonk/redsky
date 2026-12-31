@@ -36,11 +36,13 @@ The [reference readings](stills/borrowing.json) come from Playwright 1.62.1 with
 
 All 24 local files matched across the move. So did the frame counts, sun angles, water balance errors, strokes, studio times and counts of material rows. These comparisons use the same browser and machine. [Compare both paths in one engine](common.md#checks) when repeating them elsewhere.
 
-| Seat | Strokes at one minute | Oil PNG digest prefix |
-| --- | ---: | --- |
-| [Firline](https://protonk.github.io/redsky/firline/) | 782,367 | `6849958797a4` |
-| [Monkey’s birthday](https://protonk.github.io/redsky/monkeys-birthday/) | 976,632 | `7473b7ff2fda` |
-| [The Ledge Below](https://protonk.github.io/redsky/the-ledge/) | 1,192,110 | `de90cf192cee` |
+These are the first twelve digits of each [one-minute PNG digest](#after-the-binding-change).
+
+| Seat | Strokes at one minute | Oil PNG before the binding change | Oil PNG after the binding change |
+| --- | ---: | --- | --- |
+| [Firline](https://protonk.github.io/redsky/firline/) | 782,367 | `6849958797a4` | `3b0396fbbc94` |
+| [Monkey’s birthday](https://protonk.github.io/redsky/monkeys-birthday/) | 976,632 | `7473b7ff2fda` | `245d7f4ee27c` |
+| [The Ledge Below](https://protonk.github.io/redsky/the-ledge/) | 1,192,110 | `de90cf192cee` | `806c7ba472d6` |
 
 A fresh [move of the slip](https://protonk.github.io/redsky/studies/mixing.html#another-inch) from [Paddlewheel](https://github.com/Protonk/paddlewheel/tree/535b3df1298abeafab1853ad807cd54b926a4b64) reproduced every field in the saved reading except the source revision. At impression 2,700 the longer look drew 301.7327 nL less paint. The replay of the [two marks](https://github.com/Protonk/paddlewheel/blob/main/docs/workshop/roll.md) passed on the fresh tape.
 

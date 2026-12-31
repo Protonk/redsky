@@ -18,7 +18,7 @@ Three Opus accounts described much the same [sequence](stills/minute/the-ledge/)
 
 We ran [a second sounding](https://github.com/Protonk/redsky/blob/c0c1d35d6b38dacad1efddf8007142d2d8d47100/experiments/notch.cjs) at the foot. We asked which surface was in front at 126 places on the seven dates. A spot of white on the sea could come from foam, reflected light, mist or the brush. We used the renderer's ray trace to distinguish solid from water before paint. The painter has no access to that answer.
 
-| Seconds | 1/15 | 1 | 4 | 10 | 20 | 40 | 60 |
+| Seconds | [1/15](stills/minute/the-ledge/1.png) | [1](stills/minute/the-ledge/2.png) | [4](stills/minute/the-ledge/3.png) | [10](stills/minute/the-ledge/4.png) | [20](stills/minute/the-ledge/5.png) | [40](stills/minute/the-ledge/6.png) | [60](stills/minute/the-ledge/7.png) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Rays reaching rock first | 57 | 47 | 67 | 95 | 98 | 69 | 112 |
 | Same count with the sea held still | 59 | 59 | 59 | 59 | 59 | 59 | 59 |

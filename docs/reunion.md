@@ -12,7 +12,7 @@ After the first minute, we made two copies of the studio and stopped the world f
 
 At site (2, 4) the pressure on the first touch lay between the two yield pressures. The brush moved 0.369 nL each way on the sealed canvas. On the open one nothing moved. The brush can carry the consequence to another square or back to a well. We can test this with [two deposits on a small support](#one-number-under-the-paint).
 
-## What could we recognize ten minutes later?
+## What could we recognise ten minutes later?
 
 For a separate comparison both hands received the same five preparation impressions. One saw the ordinary first minute. For the other we held the sea and wash still during that minute. Both then received exactly the same 9,000 impressions from the uninterrupted morning.
 
@@ -48,7 +48,7 @@ For each change we compared the four pairs agreeing on the other two choices. Th
 | 1 | 3.51 | 0.91 | 1.58 | 1.56 |
 | 600 | 4.10 | 4.09 | 4.09 | 4.27 |
 
-Changing just the box and brush loads leaves the picture untouched at the join. By ten minutes it can matter as much by this measure as starting with the other painting. All these numbers precede the final lighting and filtering of the film. They give no threshold for recognizing a difference by eye.
+Changing just the box and brush loads leaves the picture untouched at the join. By ten minutes it can matter as much by this measure as starting with the other painting. All these numbers precede the final lighting and filtering of the film. They give no threshold for recognising a difference by eye.
 
 The [readings](stills/reunion/ledge-results.json) include ten dates, the whole field and a 50 × 30 image window at (451, 167) measured from the top left, covering 540 site centres. Only the reader gets this window. The painter gets the whole field of exposed RGB and local orientation at every step.
 

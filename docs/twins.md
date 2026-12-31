@@ -30,8 +30,8 @@ These observations use the hands at [68146b5](https://github.com/Protonk/redsky/
 |---|---:|---:|---:|---:|---:|---:|
 | Firline, historical | 68,724 | 16,640 | 6.14 | 0.07 | 0.07 | 0.07 |
 | Firline, looking | 54,173 | 3,883 | 15.81 | 0.07 | 0.03 | 0.02 |
-| Monkey's birthday, historical | 96,040 | 39,951 | 2.63 | 0.09 | 0.10 | 0.10 |
-| Monkey's birthday, looking | 90,943 | 9,854 | 0.82 | 0.99 | 0.15 | 0.15 |
+| Monkey’s birthday, historical | 96,040 | 39,951 | 2.63 | 0.09 | 0.10 | 0.10 |
+| Monkey’s birthday, looking | 90,943 | 9,854 | 0.82 | 0.99 | 0.15 | 0.15 |
 
 In Firline the largest studio split in place was 214.69. One deposit was 39.83 µm deep and the other 2.75 µm. Both were largely ivory black and Prussian blue. On the island levelling even **increased** the median of the original groups. Before dosing, their median spread had already gone from 0.15 to 1.09. The maximum after white in those groups was 35.63. Requiring the levelled samples to match before dosing brought that maximum to 0.81. The result depends on measuring the starting colour again.
 
@@ -61,8 +61,8 @@ At 120 seconds, with the same historical air and instantaneous meter as above, w
 
 | Seat | Horizontal neighbours | Vertical neighbours |
 |---|---:|---:|
-| firline | 7.83 / 7.47 | 9.50 / 8.26 |
-| monkey’s birthday | 7.11 / 6.92 | 9.58 / 8.69 |
+| Firline | 7.83 / 7.47 | 9.50 / 8.26 |
+| Monkey’s birthday | 7.11 / 6.92 | 9.58 / 8.69 |
 
 The boundary is less conspicuous. Other neighbours disagree more. Some regularity survives, particularly in the vertical direction. The strict double match still yielded two sites with a partner at least three counts away in firline and none on the island. The maximum spread in those groups was 3.69 and 0.25 counts respectively. The locations and the recipes of exceptional pairs depend on how the work is divided.
 

@@ -2,7 +2,7 @@
 
 ## First measurements
 
-The [Hyperspectral Oil Paint and Painting Dataset](https://doi.org/10.17605/OSF.IO/PGN28) by Ruben Wiersma (2025) includes paintouts made by Wiersma and Mane van Veldhuizen, captured by Wiersma and Matthias Alfeld. The [preparation notes](https://github.com/rubenwiersma/painting_tools#frequently-asked-questions) describe cooked linseed oil, a 200 μm draw bar, two grounds and tints with titanium white. The dataset carries [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Keep the source measurements separate from the browser application. The numerical summary below is derived from that dataset under the same license.
+The [Hyperspectral Oil Paint and Painting Dataset](https://doi.org/10.17605/OSF.IO/PGN28) by Ruben Wiersma (2025) includes paintouts made by Wiersma and Mane van Veldhuizen, captured by Wiersma and Matthias Alfeld. The [preparation notes](https://github.com/rubenwiersma/painting_tools#frequently-asked-questions) describe cooked linseed oil, a 200 μm draw bar, two grounds and tints with titanium white. The dataset carries [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Keep the source measurements separate from the browser application. The numerical summary below is derived from that dataset under the same licence.
 
 Download [the reflectance CSV](https://files.osf.io/v1/resources/pgn28/providers/osfstorage/684a92d0dd46e7ce31a4dc69) locally and run `node checks/paintouts.mjs /path/to/paintouts_reflectance.csv`. The program checks the source digest. It uses the wavelength headings directly.
 
@@ -69,7 +69,7 @@ How often does a large change appear alone? Can a change still be followed towar
 
 In a 960 × 600 view, count changes across sites x = 162–265 and y = 65–79 from the lower left of the 332 × 207 brush grid. These sit between the headland and the right rocks. Take 900 transitions from second 5 to second 65. A large change is at least 12 summed absolute RGB counts. An isolated change has no such change at any of its eight neighbours on the same, preceding or following exposure. Keep a margin for this test on all sides and in time. The threshold is an investigative choice.
 
-For travel, compare how well brightness predicts the adjacent row toward shore with how well it predicts the adjacent row toward the horizon. Wait about 0.2 **sea** seconds, three exposures at 1× or nine at 0.35×. Average groups of four sites horizontally. In each 20 s window remove the time mean of each bin and the change common to its entire column at each exposure. Subtract the two normalized correlations, shoreward minus seaward. A positive value favours travel toward us. Each row gives the three windows in order. This measures one direction at one lag. It cannot measure how fast a particular crest appears to a visitor.
+For travel, compare how well brightness predicts the adjacent row toward shore with how well it predicts the adjacent row toward the horizon. Wait about 0.2 **sea** seconds, three exposures at 1× or nine at 0.35×. Average groups of four sites horizontally. In each 20 s window remove the time mean of each bin and the change common to its entire column at each exposure. Subtract the two normalised correlations, shoreward minus seaward. A positive value favours travel toward us. Each row gives the three windows in order. This measures one direction at one lag. It cannot measure how fast a particular crest appears to a visitor.
 
 | Seed | Sea | Brush | Large | Isolated | Travel in light | Travel in paint |
 |---|---:|---|---:|---:|---|---|

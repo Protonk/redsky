@@ -17,7 +17,7 @@ Give a committed brush the same clock and working places as the gallery. How oft
 
 Press **Compare**. Slide back to the opening. Switch names to put the films in the same place. The answers cover the whole run. Open **During exposure** for the work between the preceding picture and the one in view. Shorten the run with `(on the-ledge 15)` to ask about the first second alone.
 
-The first name is the reference. Here we ask whether each of the other two moves paint more often than `once`. On Node 24 with instrument 10 all three had 1,536 brush seconds. I counted 15,396 contacts with transfer for `once`, 16,718 for `present` and 21,023 for `proposed`. Both alternatives passed that question. A brush can touch the same site many times.
+The first name is the reference. Here we ask whether each of the other two moves paint more often than `once`. On Node 24 with instrument 11 all three had 1,536 brush seconds. I counted 15,396 contacts with transfer for `once`, 16,718 for `present` and 21,023 for `proposed`. Both alternatives passed that question. A brush can touch the same site many times.
 
 ## Which motions do we keep?
 
@@ -213,7 +213,7 @@ Format 3 records include the expanded instruments, their activity per exposure, 
 
 On a failed replay with matching inputs and painters, the browser and command line distinguish readings and verdicts, material accounts, final film digests, and studio digests at handover and closing where recorded. The film report identifies the painter and the differing colour, direction or height layer. Agreement within any one group cannot pass verification. [The four rooms](sittings/cooling.md#repeat-the-reading) show how to replay a historical receipt and what differed between two runtimes.
 
-The [memory checks](../checks/tools.mjs) compare passive, ordinary and active hands on all three passages. They also try to change a second studio through a shared memory. [Lean](../formal/README.md#on-the-brush) checks sampled colour offers, signed balances and the difference between sending a target and lending time. Run `sh formal/check.sh /path/to/a-pulso --painters` at the pinned revision. The proofs cover arithmetic under explicit assumptions. The parser, scheduling decisions, optical history and browser floating point still need independent examination.
+The [memory checks](../checks/tools.mjs) compare passive, ordinary and active hands on all three passages. They also try to change a second studio through a shared memory. [Lean](../formal/README.md#on-the-brush) checks sampled colour offers, signed balances and the difference between sending a target and lending time. Run `sh formal/check.sh --painters` from the Red Sky root for the three reader interfaces. The proofs cover arithmetic under explicit assumptions. The parser, scheduling decisions, optical history and browser floating point still need independent examination.
 
 The [executable checks](../checks/compare-check.mjs) compare the reader with a gallery film and a Study IX workshop at every exposure on the Ledge passage. They also reverse the comparison, copy a painter, change its ground, test rounding and reject altered readings. The language leaves the oil calculation, attention, optics and new kinds of stroke to the underlying implementations.
 

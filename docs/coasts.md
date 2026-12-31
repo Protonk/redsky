@@ -14,7 +14,7 @@ At the end of a viscous step the surface can be moving right even though its net
 
 [Red Sky’s exporter](../formal/EmitCoast.lean) compiles the upstream Lean printer and gives it our own arithmetic for depth conversion, three weighted cosines and the sign polynomial. [The check](studio.md#lean) regenerates all three browser modules directly from the pinned sources. The location of a zero in binary64 and the choice to average two velocities are still our responsibility.
 
-Two further results have useful limits here. [RateAverage.isolate](https://github.com/Protonk/a-pulso/blob/f1e2d3f00cea4cfe21f1516064a7610ccad00d84/APulso/RateAverage.lean) bounds the error of recovering one rate when we can bound both leakage from other rates and the sum of coefficient norms. We would have to establish those bounds for a particular sampler. [HeatOverlap.square](https://github.com/Protonk/a-pulso/blob/f1e2d3f00cea4cfe21f1516064a7610ccad00d84/APulso/HeatOverlap.lean) bounds the time integral of the squared sum of normalized exponential responses. It assumes continuous nonnegative inputs and zero initial responses. Opposed currents and a prepared ripple history violate those assumptions.
+Two further results have useful limits here. [RateAverage.isolate](https://github.com/Protonk/a-pulso/blob/f1e2d3f00cea4cfe21f1516064a7610ccad00d84/APulso/RateAverage.lean) bounds the error of recovering one rate when we can bound both leakage from other rates and the sum of coefficient norms. We would have to establish those bounds for a particular sampler. [HeatOverlap.square](https://github.com/Protonk/a-pulso/blob/f1e2d3f00cea4cfe21f1516064a7610ccad00d84/APulso/HeatOverlap.lean) bounds the time integral of the squared sum of normalised exponential responses. It assumes continuous nonnegative inputs and zero initial responses. Opposed currents and a prepared ripple history violate those assumptions.
 
 ## The earlier pin
 
@@ -34,7 +34,7 @@ $$
 
 The [optional tracer](pollen.md) divides by face depth. A sign reversal within the step is reduced to one net transfer for this donor scheme.
 
-The short waves have a different use for the very same velocity. Their local displacement $D$ obeys $D'=U-D/T$ with $T=0.8$ s. Late motion has more influence than early motion. For $d=\Delta t/T$ and normalized time $r$,
+The short waves have a different use for the very same velocity. Their local displacement $D$ obeys $D'=U-D/T$ with $T=0.8$ s. Late motion has more influence than early motion. For $d=\Delta t/T$ and normalised time $r$,
 
 $$
 D_1=e^{-d}D_0+\Delta t\int_0^1 e^{-d(1-r)} U(r)\,dr.

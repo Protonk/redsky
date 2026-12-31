@@ -2,7 +2,7 @@
 
 [Red Sky](../README.md) · [Paintings](https://protonk.github.io/redsky/paintings/) · [Studies](https://protonk.github.io/redsky/studies/)
 
-These notes keep the paintings, observations and conditions of each visit together. The instruments continue to change.
+These notes keep the paintings, observations and conditions of each visit together. The instruments continue to change. Start with [Looking at Red Sky](looking.md) for a way into the paintings and a guide to following motion.
 
 ## Follow the blue
 
@@ -19,6 +19,8 @@ Two brushes call at [well 94](https://github.com/Protonk/paddlewheel/blob/main/d
 Two painters exchange their canvases, kits and hands. How did a dark stroke in one studio make us expect a pale patch in another?
 
 ## When does the brush forget?
+
+[Can the extra start help?](sittings/starts.md) Follow a missed colour to the next stroke and count what the brush gained.
 
 [The paper](https://github.com/Protonk/paddlewheel/blob/main/MIXING.md#when-does-the-brush-forget) · [Plates and experiment](remember.md) · [What did the brush buy?](sittings/service.md) · [Another brush’s colour](sittings/stranger.md) · [A common factor](../lean/RedSky/Workshop/Offers.lean)
 
@@ -68,7 +70,8 @@ At a low seat the pool lets us see a patch of rock that the empty basin hides. W
 
 At The Ledge Below, admit fifty seconds of fog light and let it travel very slowly. Can we read the shape of the bed in the time it takes to come back?
 
-## A second sitting
+<a id="a-second-sitting"></a>
+## Study V · A second sitting at Firline
 
 [Study V](https://protonk.github.io/redsky/studies/sitting.html) · [The return to Firline](second-sitting.md) · [Between sittings in Lean](../formal/README.md#between-sittings)
 
@@ -86,7 +89,8 @@ Leave a painting in the browser and come back to it. Two canvases look exactly a
 
 What becomes of a change in the light by the time it reaches the paint? For a second look we held the fog still and let the brush keep working.
 
-## Third sitting
+<a id="third-sitting"></a>
+## Third sitting · The studio painter
 
 A brush returns with traces of its previous work, judges the painting under oblique light and chooses from a box that changes with use. Near the ground, gusts travel and renew with the air that carries the clouds.
 
@@ -105,13 +109,15 @@ The [field notes and stills](sittings/morning.md) record the first visit with th
 
 Compare a disappearing cloud with the paint it leaves behind. Inspect a square millimetre of the archived canvas or run the whole calculation in the browser.
 
-## Second sitting
+<a id="second-sitting"></a>
+## Studies I–IV · Earlier studio painters
 
 [Swatch](https://protonk.github.io/redsky/studies/swatch.html) · [Column](https://protonk.github.io/redsky/studies/column.html) · [Dark pool](https://protonk.github.io/redsky/studies/light.html) · [The three painters](studio.md#second-sitting) · [Methods and limits](studies.md)
 
 Watch a finite brush run out, follow two equally energetic columns into different marks, or add water and follow a refracted ray. These studies use the historical film and draw their pool and light examples from Firline and Monkey’s birthday.
 
-## First sitting
+<a id="first-sitting"></a>
+## First sitting · The archived painters
 
 [Field notes, choices and open problems](sitting.md) · [Model and proof notes](model.md)
 
@@ -128,3 +134,7 @@ These archived first-sitting painters saw the same nineteen exposures through an
 [What travels with a painting?](borrowing.md) follows a water calculation into Grainstacks and compares all three seats before and after the move.
 
 [Controls, replay and browser measurements](studio.md) · [Soundings](soundings.md) · [Working with the three views](views.md) · [Checking Lean statements](studio.md#lean) · [Serving the site locally](../README.md#local-viewing)
+
+## Water and wind
+
+[How far the surface travelled](coasts.md) follows each signed coast reading into the painting. [When a row last did positive work](work-window.md) carries the question into Lean.

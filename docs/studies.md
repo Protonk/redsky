@@ -2,7 +2,9 @@
 
 [Red Sky](../README.md) · [Sittings](README.md)
 
-The [illustrated catalogue](https://protonk.github.io/redsky/studies/) opens each study on its own page. [IV · The clearing](sittings/clearing.md), [V · A second sitting](second-sitting.md), [VI · Sluggish light](sluggish.md), [VII · One seam](seam.md), [VIII · A thread of blue](thread.md), [IX · The division of the hours](hours.md), [X · The unseen ridge](ridge.md) and [XI · The eighth studio](eighth.md) have their own field notes. The studies use the painting’s modules and leave the visitor’s canvas alone. The interface changes the conditions of a repeatable trial. It never sends object identities to the painter.
+The first three entries in the [illustrated catalogue](https://protonk.github.io/redsky/studies/) are **Swatch**, **Column** and **Dark pool**. Their field notes follow here in order.
+
+[IV · The clearing](sittings/clearing.md), [V · A second sitting](second-sitting.md), [VI · Sluggish light](sluggish.md), [VII · One seam](seam.md), [VIII · A thread of blue](thread.md), [IX · The division of the hours](hours.md), [X · The unseen ridge](ridge.md), [XI · The eighth studio](eighth.md) and [XII · Follow the blue](README.md#follow-the-blue) have their own field notes. The studies use the painting’s modules and leave the visitor’s canvas alone. The interface changes the conditions of a repeatable trial. It never sends object identities to the painter.
 
 ## I · [A brush on ochre](https://protonk.github.io/redsky/studies/swatch.html)
 
@@ -14,17 +16,17 @@ Run `node checks/film.mjs`. In the browser the pass selector stops the experimen
 
 ### Film shared by the studies and the three paintings
 
-A site is a nominal 1 mm². A volume unit is a 50 µm coat there, or 0.05 µL. The image dimensions and brush pitch therefore determine the virtual canvas size. Eight pigment volumes and total oil travel together. Free oil is part of total oil. It binds in place with a 140 s exponential time constant. When 5% or less remains free, the entire local film sets. The diffuse backing records the optical order of set coats. Their cumulative volumes are retained separately. A clean brush can uncover the last set surface. It cannot excavate older dry layers.
+A site is a nominal 1 mm². A volume unit is a 50 µm coat there, or 0.05 µL. The image dimensions and brush pitch therefore determine the virtual canvas size. Eight pigment volumes and total oil travel together. Free oil is part of total oil. In the historical `Film`, it binds with a 140 s exponential time constant. The current `Oil` film varies the rate with pigment mix, temperature, film volume and binder fraction, using 140 s as a reference factor. When 5% or less remains free, the entire local film sets. The diffuse backing records the optical order of set coats. Their cumulative volumes are retained separately. A clean brush can uncover the last set surface. It cannot excavate older dry layers.
 
 Let h be mobile volume and f free oil. Define u = min(1, f/(0.35 h)) and yield pressure y = 0.08 + 0.58(1−u). Pressure p can remove the fraction max(0, (p−y)/(1−y)) (0.18 + 0.82u). Capacity limits pickup. At each contact the brush releases a share of its old load and receives a share of the original mobile film. Material leaving each carries its own composition and free fraction. The brush holds at most 0.4 µL. Its remainder returns to a sealed well at lift-off. Sealed mixtures retain their binding state.
 
-The landscape painter follows a sampled tangent for up to six adjacent sites. A gap, sharp color change or exhausted travel budget ends the stroke. A new dip takes one recipe for the whole stroke. The painter tolerates a summed RGB change below three counts and never renews paint on a timer. Display reads the angle actually deposited, pigment-derived color and height. Try erasing the entire optical sampling texture and redrawing the film. The image must be unchanged.
+The landscape painter follows a sampled tangent for up to six adjacent sites. A gap, sharp colour change or exhausted travel budget ends the stroke. A new dip takes one recipe for the whole stroke. The painter tolerates a summed RGB change below three counts and never renews paint on a timer. Display reads the angle actually deposited, pigment-derived colour and height. Try erasing the entire optical sampling texture and redrawing the film. The image must be unchanged.
 
 One brush head starts strokes in each 8 × 8 mm territory. Strokes can extend over the boundary. The heads share a palette and work in a fixed order within each exposure, with at most one visit to a site. Each head pays for the distance from its previous endpoint, 25 ms to lift and reload, a millimetre for the initial impression and the full distance between subsequent impressions. Both air and surface travel use a speed of 250 mm/s. These are design choices for an array of applicators. Each has its own clock. A pending stroke can accrue time. A resting head cannot stockpile it. The account reports travel, flight and the longest active time of any head.
 
 The first ground is prepared separately. Its time is reported as `longestPreparation`. A gets this allowance on every fresh canvas. The preparation omits curing while the ground is being laid down. The model charges for flight and service but has no collision test between heads. The manually prepared laboratory swatches control their own intervals and bypass the autonomous schedule.
 
-Painter A starts a fresh ledger for each ground. B draws from tubes. C begins with a fixed stock and oil equal to 0.55 times total pigment volume. It can withdraw proportional mixtures from 512 wells addressed by the original dip color. Recovered material can be contaminated. The accounting identity for each of nine constituents is
+Painter A starts a fresh ledger for each ground. B draws from tubes. C begins with a fixed stock and oil equal to 0.55 times total pigment volume. The historical `Film` stores recovered paint in 512 bins addressed by the original dip colour. The [current box](../site/lib/hand/box.js) chooses among 171 wells by comparing their swatches with the requested colour. Recovered material can be contaminated. The accounting identity for each of nine constituents is
 
     initial + added = remaining stock + on brush + in cup + mobile film + set film
 
@@ -39,7 +41,7 @@ These are computational drawdowns. The coefficients, length scale and accelerate
 
 ## II · [An extra cosine](https://protonk.github.io/redsky/studies/column.html)
 
-Run `node checks/column.mjs` for the analytic comparison. Run `node checks/work.mjs --long` for two minutes of wind work in both basins. With Playwright and its WebKit installed, run `node tools/pages.mjs` then `node checks/studies.cjs`. Use `ENGINE=chromium` for the second browser.
+Run `node checks/column.mjs` for the analytic comparison. Run `node checks/work.mjs --long` for two minutes of wind work at all three seats. With Playwright and its WebKit installed, run `node tools/pages.mjs` then `node checks/studies.cjs`. Use `ENGINE=chromium` for the second browser.
 
 ### Initial data and observation
 
@@ -51,7 +53,7 @@ The first solution uses a cos(x) + b cos(3x). The alternative adds q (3 cos(3x) 
 
     δ = 2q (exp(−25τ) − exp(−9τ)) / π
 
-[Pool.faces](../site/lib/water/pool.js) carries the hidden coordinate hq. It adds hδ to the mean discharge, subtracts (1 + √2)hδ from the contrast discharge and multiplies hq by exp(−25τ). These terms come from [reading.js](../site/vendor/reading.js), a byte-for-byte copy of the A pulso emitter output at [f1e2d3f](https://github.com/Protonk/a-pulso/tree/f1e2d3f), with its [MIT license](../site/vendor/LICENSE). They use linearity to act on depth-weighted moments. No extra component is injected by the horizontal pressure step or the wind. The ordinary public pools start with q = 0. In the second experimental copy the hidden mode survives the first step and continues to affect the subsequent divergence.
+[Pool.faces](../site/lib/water/pool.js) carries the hidden coordinate hq. It adds hδ to the mean discharge, subtracts (1 + √2)hδ from the contrast discharge and multiplies hq by exp(−25τ). These terms come from [reading.js](../site/vendor/reading.js), a byte-for-byte copy of the A pulso emitter output at [f1e2d3f](https://github.com/Protonk/a-pulso/tree/f1e2d3f), with its [MIT licence](../site/vendor/LICENSE). They use linearity to act on depth-weighted moments. No extra component is injected by the horizontal pressure step or the wind. The ordinary public pools start with q = 0. In the second experimental copy the hidden mode survives the first step and continues to affect the subsequent divergence.
 
 The first observed rise difference is (dt/dx)hδ. With the default release it is approximately 20.141 µm. The surrounding pressure solve soon responds. Lean makes no prediction about the full later water surface, WebGL arithmetic or mark visibility.
 

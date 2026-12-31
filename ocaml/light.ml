@@ -1,6 +1,6 @@
 type cavity = { sky : float; back : float }
 
-(* site/refraction.js passage from water into air *)
+(* site/lib/light/refraction.js passage from water into air *)
 let passage n p =
   if n = 1. then 1.
   else if p >= 1. then 0.

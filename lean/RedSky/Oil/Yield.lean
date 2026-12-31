@@ -1,7 +1,7 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
 
-/-! One contact in Film.movable and Film.contact (site/paint.js).
+/-! One contact in Film.movable and Film.contact (site/lib/oil/paint.js).
     Compare two indistinguishable colours at fixed mobile volume h.
     The free part of the oil is absent from the diffuse optical reading.
     Room is the spare capacity *after* the incoming paint is released.

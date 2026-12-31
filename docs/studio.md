@@ -26,11 +26,11 @@ The defaults and numerical checks below describe firline. See [the island study]
 
 [A second sitting](https://protonk.github.io/redsky/studies/sitting.html) saves a studio on this device and allows two returns to the same moment. [The visit notes](second-sitting.md) cover storage, clocks and replay.
 
-[Studies VI through X](README.md) cover slow light, a submerged seam, a thread of blue, brush hours and a hidden ridge. Each entry in the [catalogue](https://protonk.github.io/redsky/studies/) leads to an interactive study.
+[Studies VI through XII](README.md) cover slow light, a submerged seam, a thread of blue, brush hours, a hidden ridge, the eighth studio and the return of a bottle’s red to Monkey’s birthday. Each entry in the [catalogue](https://protonk.github.io/redsky/studies/) leads to an interactive study.
 
 ## The third sitting
 
-The [third sitting](README.md#third-sitting) predates the common instrument. To try its earlier hand and clock with today’s light, use [Firline](https://protonk.github.io/redsky/firline/?studio&hand=looking&sea=1) or [the island](https://protonk.github.io/redsky/monkeys-birthday/?studio&hand=looking&sea=1). Exact comparisons require the source from the original sitting.
+The [third sitting](README.md#third-sitting) predates the common instrument. It was a live experiment with `hand=looking`, a working palette and its own clock. The archive records that visit. These links run the looking hand on today’s light and current film: [Firline](https://protonk.github.io/redsky/firline/?studio&hand=looking&sea=1) or [the island](https://protonk.github.io/redsky/monkeys-birthday/?studio&hand=looking&sea=1). Exact comparisons require the source from the original sitting.
 
 All public views use the [same instrument](common.md). B keeps its oil film. The following hand works in overlapping territories on a ground of 5 µm of set white. `prime=0` exposes the original support. The `studio` flag changes the air and the meter speed.
 
@@ -53,7 +53,7 @@ redsky.stats().exposure
 redsky.stats().pollen
 ```
 
-Deposits are indexed in brush sites from the **lower left**. The older `inspect` uses normalized coordinates from the **upper left**. Deposit volumes are nanolitres, height is micrometres, action times are seconds on the oil clock including preparation. Each ledger unit is 50 nL. The studio hands’ `serviceSeconds` sums service across heads, which can work concurrently. Pollen accounts use square metres. The raw view uses the same exposure key without advancing it.
+Deposits are indexed in brush sites from the **lower left**. The older `inspect` uses normalised coordinates from the **upper left**. Deposit volumes are nanolitres, height is micrometres, action times are seconds on the oil clock including preparation. Each ledger unit is 50 nL. The studio hands’ `serviceSeconds` sums service across heads, which can work concurrently. Pollen accounts use square metres. The raw view uses the same exposure key without advancing it.
 
 Bookmarks and optical recordings carry the [instrument version](common.md#which-canvas). Version 11 reconstructs ripple drift from [each face’s own depth](coasts.md). [A brush that remembers missing](compare.md#a-brush-that-remembers-missing) is now common to all three paintings. The [coastal air and returning light](cut.md) change the world behind a saved departure. All three paintings retain [Bundle](thread.md) from instrument 8. The historical and transfer hands keep Point. Stored studios from versions 7 through 9 in A second sitting retain their original hand. Version 7 resumes with Point. Version 10 resumes with its stored brush memory in the current world. New departures store the instrument’s memory with the hand. Bookmark replay requires the same version, initial settings and final dimensions. A separate optical tape can supply older light to a new painter of matching dimensions. That comparison has a different purpose. For an old result use a checkout of its source. Selecting `hand=historical` alone leaves the new light and metering intact.
 
@@ -177,9 +177,7 @@ Following [Idiomatic.js](https://github.com/rwaldron/idiomatic.js), use two spac
 
 [Common instrument checks](common.md#checks) cover the fields, the recorded histories and fifteen optical buffers.
 
-For a fresh checkout, start from the Paddlewheel checkout root with `node experiments/paper/read.mjs` to check the [paper's arithmetic](remember.md#check-the-deal-from-the-archived-readings) without installing any packages. The [full replay](remember.md#repeat-the-sitting) also uses WebKit. A source download contains the readings. Use a Git clone with history to check the catalogue plates against their original revision.
-
-Run from the repository root with Node 24. Deno also runs the first two files. The browser test needs Playwright only for the developer. It intercepts requests at a private origin and serves this checkout in memory.
+Run from the Red Sky root with Node 24. Deno also runs the first two files. The browser test needs Playwright only for the developer. It intercepts requests at a private origin and serves this checkout in memory.
 
 ```sh
 node checks/check.mjs
@@ -195,6 +193,8 @@ W=960 H=600 TAPE=19,20 node tools/browser.cjs 'sun=130&weather=4&sea=1' film.png
 ENGINE=chromium W=480 H=300 CHECK=1 node tools/browser.cjs '' small.png
 ```
 
+Alongside the automatic checks, allow time for the hour of simulated water above and the two browser visits below. The [paint samples](materials.md#first-measurements) need a separate reflectance file. The [handover check](../checks/handover.mjs) runs as part of `checks/compare-check.mjs`. [The two-stream calculation](../checks/cut.mjs) is a helper for the instrument checks.
+
 The [route walkthrough](../checks/entrance.cjs) uses WebKit by default. With `ENGINE=chromium` it requests Metal on macOS. Set `SOFTWARE=1` to request SwiftShader there. The strict Chromium replay uses SwiftShader for consistency with CI.
 
 The headless script accepts `profile=monkeys-birthday` to choose the corresponding page. `SECONDS_RUN` advances the live painter before the still. `INDEX` selects a zero-based tape exposure. `CHECK=1` runs a short intervention, exercises two canvases, tests replay across resizes and checks public links with and without scripting. The intervention changes the rates, so run the still experiment separately. To test the packaged site, run `node tools/pages.mjs` first and set `PAGES=1` to verify that all modules use one release key. The optional `POSTER` path exports the fallback JPEG.
@@ -203,7 +203,11 @@ The one-hour run tests the solvers with the inlet enabled, independently of disp
 
 The public frame stays 8∶5 through rotation. The headless script uses `?dev&paused&viewport` to honour the requested `W` and `H`, including the 640 × 420 recordings. For a phone layout check use the [entrance walk](../checks/entrance.cjs). It checks the frame on desktop with Reduce Motion, on a phone in both orientations and with scripting disabled. `LIVE=1` walks the published pages.
 
+For the [paper’s arithmetic](remember.md#check-the-deal-from-the-archived-readings), change to the [Paddlewheel checkout](https://github.com/Protonk/paddlewheel) and run `node experiments/paper/read.mjs` there. A source download contains the readings. The [full replay](remember.md#repeat-the-sitting) also uses WebKit.
+
 ### Which morning is in the catalogue?
+
+Use a Red Sky Git clone with history to check the catalogue plates against their original revision.
 
 The [catalogue](https://protonk.github.io/redsky/studies/) shows stills. After packaging, run `node checks/studies.cjs` in WebKit to exercise the studies. Adding `--plates` writes to the source tree. Use a disposable clone for comparison. The rectangles on the page come from the observation windows and never enter the calculations.
 
@@ -254,15 +258,16 @@ node experiments/soundings/visits.cjs "$d/views"
 
 ## Lean
 
-From the Red Sky root, with Git, elan and either Deno 2 or Node 24 installed, run
+From the Red Sky root, with Git, Elan and either Deno 2 or Node 24 installed, run
 
 ```sh
+lake exe cache get
 lake build
 lake env lean examples/lean/Afterimage.lean
 sh formal/check.sh
 ```
 
-The [Lake package](../lean/README.md) declares the [pinned A pulso dependency](../lakefile.toml). The first build fetches dependencies. Use `lake exe cache get` to request precompiled Mathlib files. [The check](../formal/check.sh) builds the proofs, checks readings and compares three generated browser modules, the upstream MIT licence and [the OCaml kernels](../ocaml/scalar.ml) byte for byte. A clean checkout of A pulso at [the same revision](../formal/a-pulso.rev) can also provide the build environment with `sh formal/check.sh ../redsky-pulso`.
+The [Lake package](../lean/README.md) declares the [pinned A pulso dependency](../lakefile.toml). The first two commands fetch dependencies and request precompiled Mathlib files before building. [The check](../formal/check.sh) builds the proofs, checks readings and compares three generated browser modules, the upstream MIT licence and [the OCaml kernels](../ocaml/scalar.ml) byte for byte. A clean checkout of A pulso at [the same revision](../formal/a-pulso.rev) can also provide the build environment with `sh formal/check.sh ../redsky-pulso`.
 
 To regenerate the code in [site/vendor](../site/vendor/) and [ocaml](../ocaml/), run `sh formal/check.sh --emit`. Inspect the diff and run the full check afterwards. [What changed in the water](coasts.md) includes the independent numerical checks.
 

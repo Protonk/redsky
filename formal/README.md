@@ -36,7 +36,7 @@ In [Face.lean](../lean/RedSky/Water/Face.lean), `detects` concerns a change to t
 
 [Lip.lean](../lean/RedSky/Light/Lip.lean) compares two paths in the same vertical section from a point on a bed to an eye. One goes straight. The other obeys Snell's law at a flat surface, with the larger index below. Given the crossing, `Crossing.gain` gives the triangular difference in height between the paths. `Crossing.preserves` says that any intervening height field cleared by the straight path is also cleared by the bent path. Visibility here means geometric clearance. The result says nothing about how much of the light reaches the eye. It assumes a crossing and leaves its numerical construction, the terrain and the moving surface to [Study VII](../docs/seam.md).
 
-[Cut.lean](../lean/RedSky/Light/Cut.lean) composes two-sided boundary relations. `Cut.move` proves associativity, `Cut.insert` the empty interface law and `Cut.interface` uniqueness of the two diffuse streams given a nonzero denominator. `Cut.subdivide` covers a segment with fixed source. [Scattering.lean](../lean/RedSky/Light/Scattering.lean) gives positivity, conservation and bounds for a reciprocal normalized redistribution in equal solid angles. The [coastal light calculation](../docs/cut.md#move-the-cut) tests the choice of discretization separately.
+[Cut.lean](../lean/RedSky/Light/Cut.lean) composes two-sided boundary relations. `Cut.move` proves associativity, `Cut.insert` the empty interface law and `Cut.interface` uniqueness of the two diffuse streams given a nonzero denominator. `Cut.subdivide` covers a segment with fixed source. [Scattering.lean](../lean/RedSky/Light/Scattering.lean) gives positivity, conservation and bounds for a reciprocal normalised redistribution in equal solid angles. The [coastal light calculation](../docs/cut.md#move-the-cut) tests the choice of discretization separately.
 
 ## At the exchange
 
@@ -46,7 +46,7 @@ In [Face.lean](../lean/RedSky/Water/Face.lean), `detects` concerns a change to t
 
 ## On the brush
 
-Run `sh formal/check.sh --painters` to check the three interfaces below without rebuilding the water calculation.
+Run `sh formal/check.sh --painters` to check the Hours, Credit and Reading reader examples without rebuilding the water calculation. This mode does not check Offers.lean.
 
 [Reading.lean](../lean/RedSky/Workshop/Reading.lean) models one colour channel between resets. Splitting a reading into two of the same value preserves sum and weight. An empty memory gives the original aim. For bounded values and aim, the new offer has positive denominator and stays in bounds. [Reading the gallery](../checks/reading-lean.mjs) takes actual decisions from each of the three recordings. It checks all three channels at accepted services after zero, one and two unit-length misses. These 27 cases have exact binary representations. The proof concerns natural weights. Diagonal travel, floating-point accumulation, the choice of wells and any judgement of the resulting colour remain outside it.
 
@@ -106,6 +106,6 @@ The [painter comparison check](../checks/compare-hours.mjs) runs a one-brush pul
 
 For the [second Ledge exposure](../docs/sittings/credit.md) the comparison check rescales actual fractional tick readings by 2⁵². `draws_credit` proves that spending beyond the new allowance by at least the balance tolerance consumes credit. `outside_capacity` excludes a schedule of workshop spans at the reported capacity.
 
-[instrument-lean.mjs](../checks/instrument-lean.mjs) replays the four rose exposures. It reads each brush's spent time and signed credit at every cut, checks the per-brush accounts against the reader's aggregate interval readings, and checks the first stroke's debt and the target grant to its neighbor. The recipient pays for its own journey. No brush receives time from another. The examples scale fractional ticks by 2⁵² and allow the reader's one-tick closure tolerance. They do not prove that a site was physically reachable or certify the JavaScript counter implementation.
+[instrument-lean.mjs](../checks/instrument-lean.mjs) replays the four rose exposures. It reads each brush's spent time and signed credit at every cut, checks the per-brush accounts against the reader's aggregate interval readings, and checks the first stroke's debt and the target grant to its neighbour. The recipient pays for its own journey. No brush receives time from another. The examples scale fractional ticks by 2⁵² and allow the reader's one-tick closure tolerance. They do not prove that a site was physically reachable or certify the JavaScript counter implementation.
 
 [Check the statements and compare the generated JavaScript](../docs/studio.md#lean) with the pinned A pulso sources.

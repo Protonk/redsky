@@ -1,6 +1,6 @@
 # Afterimage
 
-When do two films of equal mobile volume yield differently to the same pressure? [Afterimage.lean](Afterimage.lean) begins with an ideal model. It takes a volume of 10, spare brush capacity of 2, drying rate of 1 and a cutoff of 1. The films start with 4 and 6 units of free oil. Both exceed the saturation threshold of 3.5.
+When do two films of equal mobile volume yield differently to the same pressure? [Afterimage.lean](Afterimage.lean) begins with an ideal model. It takes a volume of 10, spare brush capacity of 2, binding rate of 1 and a cutoff of 1. The films start with 4 and 6 units of free oil. Both exceed the saturation threshold of 3.5.
 
 At time $\log(4 / 3.5)$ the first film is still saturated. At $\log 6$ the second has reached the cutoff. A pressure that lifts paint from the second alone exists exactly between these times. The example uses [the window theorem](../../lean/RedSky/Oil/Return.lean) to prove the equivalence for arbitrary real time.
 

@@ -4,13 +4,13 @@
 
 At The Ledge Below, follow the two small points of rock in the surf. After a minute the foot of the left one is hard to find. The birds on the bluff stay quite distinct. In the foreground I can still trace part of a seam out under the water.
 
-| Opening | Ten seconds | Thirty seconds | One minute | 138 seconds |
-|---|---|---|---|---|
-| ![The Ledge Below in oil at 0 s](stills/cut/the-ledge-0-oil.jpg) | ![The Ledge Below in oil at 10 s](stills/cut/the-ledge-10-oil.jpg) | ![The Ledge Below in oil at 30 s](stills/cut/the-ledge-30-oil.jpg) | ![The Ledge Below in oil at 60 s](stills/cut/the-ledge-60-oil.jpg) | ![The Ledge Below in oil at 138 s](stills/cut/the-ledge-138-oil.jpg) |
-| 0.170 | 0.411 | 1.433 | 1.478 | 1.399 |
-| 99.60% | 99.97% | 97.87% | 93.43% | 93.13% |
+| Reading | Opening | Ten seconds | Thirty seconds | One minute | 138 seconds |
+|---|---:|---:|---:|---:|---:|
+| | ![The Ledge Below in oil at 0 s](stills/cut/the-ledge-0-oil.jpg) | ![The Ledge Below in oil at 10 s](stills/cut/the-ledge-10-oil.jpg) | ![The Ledge Below in oil at 30 s](stills/cut/the-ledge-30-oil.jpg) | ![The Ledge Below in oil at 60 s](stills/cut/the-ledge-60-oil.jpg) | ![The Ledge Below in oil at 138 s](stills/cut/the-ledge-138-oil.jpg) |
+| Optical depth | 0.170 | 0.411 | 1.433 | 1.478 | 1.399 |
+| Direct transmission | 99.60% | 99.97% | 97.87% | 93.43% | 93.13% |
 
-The first row of numbers is the optical depth of the vertical column at the seat, from the floor of the air grid to its top. The second is direct transmission through the air between the eye and a point on the pool. In the first ten seconds the column more than doubles in optical depth as the short path clears. By the minute mark both have thickened. There is one history of droplets. There is no prescribed interval between these events.
+We measure optical depth in the vertical column at the seat, from the floor of the air grid to its top. Direct transmission follows a shorter path between the eye and a point on the pool. In the first ten seconds the column more than doubles in optical depth as the short path clears. By the minute mark both have thickened. There is one history of droplets. There is no prescribed interval between these events.
 
 To repeat this, open [the paused painting](https://protonk.github.io/redsky/the-ledge/?dev&paused&viewport) at 640 × 420 CSS pixels and a device pixel ratio of one. In the console, advance in **increments** of 0, 10, 20, 30 and 78 seconds. Each exposure applies paint. Long steps can take time.
 
@@ -25,7 +25,7 @@ function look(seconds) {
 look(0)
 ```
 
-Cell 112 is the central bottom cell. Its two values are extinction per metre and optical depth above its centre, four metres up. The normalized image coordinate stays fixed. The submerged point seen there can move.
+Cell 112 is the central bottom cell. Its two values are extinction per metre and optical depth above its centre, four metres up. The normalised image coordinate stays fixed. The submerged point seen there can move.
 
 ## All three at the same age
 

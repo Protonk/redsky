@@ -14,7 +14,7 @@ echo "$d"
 W=640 H=400 SECONDS_RUN=4 node tools/browser.cjs 'profile=firline' "$d/first.png"
 ```
 
-Open the PNG with `view_image`. This is four seconds into Firline. To see the unpainted reference at the same instant, repeat with `'profile=firline&raw'` and a second filename. Substitute `monkeys-birthday` or `the-ledge` for `firline`. Keep the printed directory for later commands. If your shells start fresh, set `d` again.
+Open the PNG in an image viewer. This is four seconds into Firline. To see the unpainted reference at the same instant, repeat with `'profile=firline&raw'` and a second filename. Substitute `monkeys-birthday` or `the-ledge` for `firline`. Keep the printed directory for later commands. If your shells start fresh, set `d` again.
 
 For a minute at all three seats, give [Visits](../experiments/soundings/visits.cjs) a new output directory. Visits and the strip below use the [640 × 420 experimental frame](common.md#which-canvas). Keep that size for comparisons with the diaries and the paper.
 
@@ -81,7 +81,7 @@ const { writeFileSync } = require('node:fs');
 JS
 ```
 
-Open `detail.png`. In my WebKit run with instrument 10, a pale rim on the longer of two stones in Firline’s pool broke up in the lower row while I could still follow it in the upper row. I went back to exposures 31–45 to ask what changed first.
+Open `detail.png`. In my WebKit run with instrument 11, a pale rim on the longer of two stones in Firline’s pool broke up in the lower row while I could still follow it in the upper row. I went back to exposures 31–45 to ask what changed first.
 
 ## Check your explanation
 

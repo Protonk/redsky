@@ -22,7 +22,7 @@ const cells = () => new Float64Array(nx * nz);
 // Each cosine decays over the step by its own exponent x. The ripple
 // memory weights its contribution at fraction r by exp(-fade*(1-r)).
 // Factor out survival and use the same integral with x shifted by fade.
-// Without that shift this is the ordinary signed mean (formal/Travel.lean).
+// Without that shift this is the ordinary signed mean (lean/RedSky/Water/Travel.lean).
 function topIntegral(M, S, Q, t, shift) {
   const third = slowMean(9 * t - shift);
   const fifth = Q ? slowMean(25 * t - shift) : 0;
