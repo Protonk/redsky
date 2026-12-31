@@ -143,7 +143,21 @@ done
 
 Each record keeps the settings, input digests, weights per look, passive results, first differences, diffuse RGB counts at looks 1, 2, 15, 60, 120 and 240 and a material check per hand. The saved film hash covers colour, direction and height in that order. In `first`, `mass` compares all nine constituents of the mobile coat. A missing key means no difference through the last exposure. The `listening` witness gives the service look, brush number and first and last represented looks. No raw tapes are committed.
 
-The duplicate gallery matched all four observed arrays at every exposure and the complete [studio digest](../site/compare/compare.js) at closing after disconnecting the listeners. The largest absolute ledger residual was under $6\times10^{-7}$ nL. A second Node replay reproduced the common arms and their receipts. Replaying the same ordinary samples through the WebKit hand instead of Node changed 44, 41 and 66 displayed pixels respectively by at most three counts per channel. Keep the arms of a comparison on one engine.
+The duplicate gallery matched all four observed arrays at every exposure and the complete [studio digest](../site/compare/compare.js) at closing after disconnecting the listeners. The largest absolute ledger residual was under $6\times10^{-7}$ nL. A second Node replay reproduced the common arms and their receipts.
+
+### Check the public continuation
+
+We ran the private copy above on GitHub Pages in WebKit at each 640 × 420 seat. After 240 looks, closing the sounding restored the original opening PNG each time. We then advanced the ordinary gallery by the same interval. Each result matched a separate WebKit replay of the ordinary tape byte for byte.
+
+The Node-painted plates and the corresponding browser continuations differ slightly. We counted locations with any changed RGB byte on a 640 × 420 display. Both engines agreed on the number of services using memory in the transfer hand.
+
+| Seat | Gallery pixels changed | Transfer pixels changed | Largest transfer channel gap | Transfer uses |
+| --- | ---: | ---: | ---: | ---: |
+| Firline | 44 | 105 | 2 | 41,353 |
+| Monkey’s birthday | 41 | 65 | 16 | 24,988 |
+| The Ledge Below | 66 | 53 | 6 | 57,550 |
+
+We did not isolate the source of the cross-engine differences. Keep the arms of a comparison on one engine.
 
 ### Inspect the service in the paper
 
