@@ -121,7 +121,7 @@ ${
 const front = readFileSync('site/index.html', 'utf8');
 const excerpt = front.match(/<pre><code>(.*?)<\/code><\/pre>/s)[1].replaceAll('&lt;', '<');
 assert.ok(
-  readFileSync('formal/Face.lean', 'utf8').includes(excerpt),
+  readFileSync('lean/RedSky/Water/Face.lean', 'utf8').includes(excerpt),
   'The front page example must match Face.lean',
 );
 assert.ok(

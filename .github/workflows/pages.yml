@@ -7,7 +7,7 @@ on:
       - 'deno.json'
       - 'docs/compare.lisp'
       - '.editorconfig'
-      - 'formal/Face.lean'
+      - 'lean/RedSky/Water/Face.lean'
       - 'experiments/**'
       - 'tools/**'
       - 'checks/**'

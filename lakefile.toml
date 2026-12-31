@@ -1,0 +1,13 @@
+name = "redsky"
+version = "0.1.0"
+defaultTargets = ["RedSky"]
+leanOptions = { warningAsError = true }
+
+[[require]]
+name = "a_pulso"
+git = "https://github.com/Protonk/a-pulso.git"
+rev = "f1e2d3f00cea4cfe21f1516064a7610ccad00d84"
+
+[[lean_lib]]
+name = "RedSky"
+srcDir = "lean"

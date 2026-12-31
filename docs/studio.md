@@ -254,19 +254,17 @@ node experiments/soundings/visits.cjs "$d/views"
 
 ## Lean
 
-From the Red Sky root, with Git, elan and either Deno 2 or Node 24 installed, give the check its own clean checkout. For an existing checkout at the [pinned commit](../formal/a-pulso.rev), only the last command is needed.
+From the Red Sky root, with Git, elan and either Deno 2 or Node 24 installed, run
 
 ```sh
-git clone --no-checkout https://github.com/Protonk/a-pulso.git ../redsky-pulso
-git -C ../redsky-pulso switch --detach "$(cat formal/a-pulso.rev)"
-sh formal/check.sh ../redsky-pulso
+lake build
+lake env lean examples/lean/Afterimage.lean
+sh formal/check.sh
 ```
 
-[The check](../formal/check.sh) uses A pulso’s own Lean toolchain and Lake manifest. It builds Freeboard and the proof dependencies, compiles A pulso’s expression printer and [our exporter](../formal/EmitCoast.lean), then compares three freshly generated browser modules and the license byte for byte. It checks the local Lean files with warnings as errors. No published Freeboard JavaScript is needed. The check leaves tracked files alone.
+The [Lake package](../lean/README.md) declares the [pinned A pulso dependency](../lakefile.toml). The first build fetches dependencies. Use `lake exe cache get` to request precompiled Mathlib files. [The check](../formal/check.sh) builds the proofs, checks readings and compares three generated browser modules, the upstream MIT licence and [the OCaml kernels](../ocaml/scalar.ml) byte for byte. A clean checkout of A pulso at [the same revision](../formal/a-pulso.rev) can also provide the build environment with `sh formal/check.sh ../redsky-pulso`.
 
-The first build needs the upstream dependencies. To use precompiled Mathlib files, run `lake exe cache get` from the pinned A pulso checkout before the check. Use a clean Red Sky checkout too when testing a release. The check also sees any local drafts under `formal/*.lean`.
-
-To regenerate the modules in `site/vendor/`, run `sh formal/check.sh ../redsky-pulso --emit`. This only builds the export dependencies and writes the three modules. Inspect the diff and run the full check afterwards. [What changed in the water](coasts.md) includes the independent numerical checks.
+To regenerate the code in [site/vendor](../site/vendor/) and [ocaml](../ocaml/), run `sh formal/check.sh --emit`. Inspect the diff and run the full check afterwards. [What changed in the water](coasts.md) includes the independent numerical checks.
 
 ## Browser measurements
 
