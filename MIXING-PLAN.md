@@ -4,6 +4,8 @@
 
 Plan for a paper in Red Sky · 30 December 2026
 
+The [workshop plan](MIXING-WORKSHOP-PLAN.md) now guides the rewrite of the paper. The plan below records how we chose the experiments and readings.
+
 **31 December.** [The eighth studio](https://protonk.github.io/redsky/studies/eighth.html) now opens [the paper](MIXING.md). We recorded [all three seats](docs/eighth.md), tried [another brush’s colour](docs/sittings/stranger.md) at the same price and worked out [the cost of waiting](docs/waiting.md). The proposal below preserves the earlier questions and the instrument 7 calculation. One wind and the visitor sittings remain proposals.
 
 ## Draft in hand
