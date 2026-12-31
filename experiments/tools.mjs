@@ -8,7 +8,44 @@ import { compile, compilePainter } from '../site/compare/program.js';
 import { passage, strips } from '../site/compare/light.js';
 import { fork } from '../site/fork.js';
 import { present } from '../site/instrument.js';
+import { liftSeconds } from '../site/box.js';
 import { Studio } from '../site/studio.js';
+
+// Two different missed colours can buy exactly the same service. A keep
+// consumes the gallery reading even though the box and charge stay put.
+function purchase(shift) {
+  const studio = new Studio(1, 1, 'B', undefined, 19, 'overlap', 'following', 5);
+  studio.equip(present);
+  const { surface, brush, tools } = studio, [head] = surface.heads;
+  const well = brush.box.wells[31], aim = Array.from(well.rgb, Math.round);
+  aim[0] += 22;
+  brush.resume(head);
+  brush.box.draw(well, 1);
+  brush.end(head);
+  brush.tools = tools;
+  if (shift) {
+    tools.aim.set([aim[0] + shift, aim[1], aim[2]]);
+    tools.contact(0, false, 0, 0, 1);
+  }
+  const before = head.mass.slice(), tray = surface.tray.slice();
+  const price = brush.plan(head, ...aim), request = tools.colour.slice();
+  assert.equal(tools.uses, 0);
+  brush.begin(head, 2);
+  brush.end(head);
+  assert.equal(tools.uses, shift ? 1 : 0);
+  assert.ok(tools.slots[0].memory.every((x) => x === 0));
+  if (shift) {
+    assert.equal(price, liftSeconds);
+    assert.deepEqual(head.mass, before);
+    assert.deepEqual(surface.tray, tray);
+  }
+  return { price, request, mass: head.mass };
+}
+const unaided = purchase(0), near = purchase(-48), far = purchase(-88);
+assert.notDeepEqual(near.request, far.request);
+assert.deepEqual(near.mass, far.mass);
+assert.ok(unaided.price > near.price);
+assert.notDeepEqual(unaided.mass, near.mass);
 
 // A delivery below the resolution still moves real mass. The hand gets
 // zero weight from that channel, even on a simultaneous positive pickup.
