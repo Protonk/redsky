@@ -62,6 +62,14 @@ Try [the backwards calculation](paper/stencil.mjs) with `node experiments/paper/
 
 See [where to put the slip](../docs/workshop/inch-plan.md). Follow [brush 8 at three minutes](../docs/workshop/inch.md) and run `node checks/workshop-inch.mjs` to check the accounts. Build the local site with `node tools/pages.mjs`. Use WebKit and `node experiments/paper/inch.cjs NEW.json` to [repeat the sitting](paper/inch.cjs) at the three-minute impression. Choose a fresh filename.
 
+### How much did the well keep?
+
+Run `node checks/workshop-roll.mjs` for the [two marks](../docs/workshop/roll.md). To follow the paint yourself, add a second fresh filename to the sitting above. Run `node experiments/paper/inch.cjs NEW.json TAPE.json`, then `node checks/workshop-roll.mjs TAPE.json NEW.json`. [Count forwards and backwards](paper/roll.mjs) with `node experiments/paper/roll.mjs TAPE.json NEW.json`. Which mark reaches the canvas first? Try answering from the end of the first impression alone.
+
+### Shall I keep the zero?
+
+Run `node experiments/paper/offers.mjs` for [three orders and three misses](paper/offers.mjs). Keep the contacts fixed. Change when the register clears. At which service can the brush tell the two instruments apart? Check the orders and the two-look calculation with `node checks/workshop-offers.mjs`.
+
 ### Can a missed contact matter later?
 
 Run `node experiments/paper/read.mjs`. Find [three misses and two abandoned quotes](../docs/remember.md#where-to-find-a-reading) and follow the first change in colour. [Read the saved records](paper/read.mjs) or [replay new ones](paper/replay.mjs). The measurements follow [the clock](paper/windows.mjs), [the brush](paper/remember.mjs) and [one offer](paper/service.mjs).
@@ -85,6 +93,8 @@ Run `node experiments/paper/reunion-report.mjs --saved --omit AAA`. At sixty sec
 ### Can waiting make two equal readings disagree?
 
 Run `node experiments/paper/afterimage.mjs --wait`. Compare the lift from two deposits of rose madder immediately, a minute later and after both have set. [Change the dates](paper/afterimage.mjs) on fresh copies. [What a pressure test can tell us](../docs/reunion.md#one-number-under-the-paint).
+
+Try `node experiments/paper/press.mjs 0.10 60 42.016`. Give [the sampler](paper/press.mjs) a pressure, a second test date in seconds and a budget for a visit starting now. Read the bill for the card and the amount taken from each coat. Could you afford the same distinction at a different pressure? Run `node checks/workshop-press.mjs` to check both accounts and the available dates.
 
 ---
 

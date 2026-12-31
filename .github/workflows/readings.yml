@@ -5,7 +5,12 @@ on:
     paths:
       - 'MIXING.md'
       - 'docs/workshop/inch.json'
+      - 'docs/workshop/roll.json'
+      - 'docs/workshop/roll.md'
       - 'checks/workshop-inch.mjs'
+      - 'checks/workshop-roll.mjs'
+      - 'checks/workshop-offers.mjs'
+      - 'checks/workshop-press.mjs'
       - 'docs/common.md'
       - 'docs/sittings/starts.md'
       - 'docs/stills/remember/**/*.json'
@@ -29,6 +34,9 @@ jobs:
           node-version: 24
       - run: node experiments/paper/read.mjs
       - run: node checks/workshop-inch.mjs
+      - run: node checks/workshop-roll.mjs
+      - run: node checks/workshop-offers.mjs
+      - run: node checks/workshop-press.mjs
       - run: node experiments/paper/reunion-report.mjs --saved
       - run: node experiments/paper/stranger.mjs --saved
       - run: node experiments/paper/weights.mjs
