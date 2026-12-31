@@ -24,9 +24,9 @@ How far can a brush carry a little blue? What can we learn about a current by wa
 
 ## Lean
 
-The pool uses [A pulso](https://github.com/Protonk/a-pulso)'s generated column calculation, preserved with its [MIT license](site/vendor/LICENSE). The isolated coast, the surrounding fluid solver and the brush have different mathematical status. See the [Lean sources](formal/), [one closed basin](docs/columns.md) and [the distinction](docs/model.md#what-is-proved).
+The pool uses [A pulso](https://github.com/Protonk/a-pulso)'s column calculation, preserved with its [MIT license](site/vendor/LICENSE). [Our exporter](formal/EmitCoast.lean) generates browser arithmetic from both Lean libraries. The isolated coast, the surrounding fluid solver and the brush have different mathematical status. See the [Lean sources](formal/), [one closed basin](docs/columns.md) and [the distinction](docs/model.md#what-is-proved).
 
-Measuring [surface travel over a whole step](docs/coasts.md) suggested a [question for A pulso](docs/work-window.md) about positive work just before a rapid rise.
+A moving column can give [two readings of still water](docs/coasts.md#two-readings-of-still-water). [Soundings](docs/soundings.md#did-it-turn-between-two-readings) can measure how far the surface ran each way. Measuring travel over a whole step also suggested a [question for A pulso](docs/work-window.md) about positive work just before a rapid rise.
 
 ## Local viewing
 

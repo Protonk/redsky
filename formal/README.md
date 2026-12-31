@@ -13,6 +13,7 @@ In [Face.lean](Face.lean), `detects` concerns a change to the initial contrast a
 * [Work.lean](Work.lean) accounts for [wind, mixing and pressure](../docs/columns.md) on the closed graph of wet cells.
 * [Direction.lean](Direction.lean) asks [which way the water moves](../docs/columns.md#does-the-water-go-the-right-way) when measurements of energy alone are ambiguous.
 * [SurfaceTrace.lean](SurfaceTrace.lean) uses `APulso.HeatMoments.unique` to recover the three amplitudes from exact signed surface velocity on any open interval of a single coast.
+* [Windows.lean](Windows.lean) proves that [three signed averages suffice](../docs/coasts.md#two-readings-of-still-water) on a single three-mode coast at fixed window width. Any two can miss a moving column.
 * [Turn.lean](Turn.lean) integrates both directions for the two profiles in A pulso §2.3. Their initial layer readings and energy agree. Only one travels both ways.
 * [Travel.lean](Travel.lean) connects the depth-weighted endpoint to `Freeboard.coast`, factors the velocity for sign tests and integrates the signed surface reading over [one coast](../docs/coasts.md) including the hidden fifth mode. [EmitCoast.lean](EmitCoast.lean) interprets the same arithmetic as JavaScript for the pool and Soundings.
 * [Transport.lean](Transport.lean) follows [a passive tracer](../docs/pollen.md) through successive exchanges.

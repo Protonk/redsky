@@ -64,6 +64,37 @@ theorem ordinary (m s t : ℝ) (ht : 0 ≤ t) :
     top m s 0 t = ∫ r in (0:ℝ)..1, columnVelocity (t*r) ![0,0,0] m s := by
   simpa [top, weighted, topMean, mix, surfaceMean, weights] using integrated m s t ht
 
+/-- An arbitrary leg of the same coast, starting at local time l.
+d = 0 gives the three weights used to measure travel between turns.
+A zero width gives a point reading when d = 0. -/
+theorem segment (a b q l t d : ℝ) (hl : 0 ≤ l) (ht : 0 ≤ t) :
+    exp (-d) * mix (exp (-l) * weight (t-d)) (exp (-9*l) * weight (9*t-d))
+      (exp (-25*l) * weight (25*t-d)) a b q =
+    ∫ r in (0:ℝ)..1, exp (-d*(1-r)) * Fifth.surfaceAt (adjusted a b q) (l+t*r) := by
+  have factor (n r : ℝ) :
+      exp (-d*(1-r)) * exp (-n*(l+t*r)) =
+        exp (-d) * (exp (-n*l) * exp (-(n*t-d)*r)) := by
+    simp only [← exp_add]
+    congr 1
+    ring
+  have read (r : ℝ) (hr : r ∈ Set.uIcc (0:ℝ) 1) :
+      exp (-d*(1-r)) * Fifth.surfaceAt (adjusted a b q) (l+t*r) =
+        exp (-d) * ((a * exp (-l) * exp (-(t-d)*r) +
+          (b+3*q) * exp (-9*l) * exp (-(9*t-d)*r)) +
+          5*q * exp (-25*l) * exp (-(25*t-d)*r)) := by
+    rw [Set.uIcc_of_le zero_le_one] at hr
+    rw [SurfaceTrace.observed _ _ _ _ (add_nonneg hl (mul_nonneg ht hr.1)), SurfaceTrace.reading]
+    have first := factor 1 r
+    simp only [neg_one_mul, one_mul] at first
+    linear_combination a * first + (b + 3*q) * factor 9 r + 5*q * factor 25 r
+  rw [intervalIntegral.integral_congr read, intervalIntegral.integral_const_mul,
+    intervalIntegral.integral_add (Continuous.intervalIntegrable (by fun_prop) _ _)
+      (Continuous.intervalIntegrable (by fun_prop) _ _),
+    intervalIntegral.integral_add (Continuous.intervalIntegrable (by fun_prop) _ _)
+      (Continuous.intervalIntegrable (by fun_prop) _ _)]
+  simp only [intervalIntegral.integral_const_mul, ← weight_eq, mix]
+  ring
+
 /-- The three cosine amplitudes in the adjusted profile are a, b+3q, 5q.
 Integrate the same attained flow even when the fifth coordinate is nonzero. -/
 theorem weighted_mean (m s q t d : ℝ) (ht : 0 ≤ t) :
@@ -71,31 +102,9 @@ theorem weighted_mean (m s q t d : ℝ) (ht : 0 ≤ t) :
     let u := adjusted p.1 p.2 q
     weighted m s q t d = ∫ r in (0:ℝ)..1, exp (-d*(1-r)) *
       (velocity (PeriodicIVP.flow.value u (t*r)).val 2 ![0,0,0]).re := by
-  intro p u
-  have factor (x r : ℝ) :
-      exp (-d*(1-r)) * exp (-x*r) = exp (-d) * exp (-(x-d)*r) := by
-    rw [← exp_add, ← exp_add]
-    congr 1
-    ring
-  have read (r : ℝ) (hr : r ∈ Set.uIcc (0:ℝ) 1) :
-      exp (-d*(1-r)) * (velocity (PeriodicIVP.flow.value u (t*r)).val 2 ![0,0,0]).re =
-        exp (-d) * ((p.1 * exp (-(t-d)*r) + (p.2+3*q) * exp (-(9*t-d)*r)) +
-          5*q * exp (-(25*t-d)*r)) := by
-    have atTop : (velocity (PeriodicIVP.flow.value u (t*r)).val 2 ![0,0,0]).re =
-        (p.1 * exp (-t*r) + (p.2+3*q) * exp (-(9*t)*r)) + 5*q * exp (-(25*t)*r) := by
-      rw [Set.uIcc_of_le zero_le_one] at hr
-      change Fifth.surfaceAt u (t*r) = _
-      rw [SurfaceTrace.observed _ _ _ _ (mul_nonneg ht hr.1)]
-      simp only [SurfaceTrace.reading, mul_assoc, neg_mul]
-    rw [atTop]
-    linear_combination p.1 * factor t r + (p.2 + 3*q) * factor (9*t) r + 5*q * factor (25*t) r
-  rw [intervalIntegral.integral_congr read, intervalIntegral.integral_const_mul,
-    intervalIntegral.integral_add (Continuous.intervalIntegrable (by fun_prop) _ _)
-      (Continuous.intervalIntegrable (by fun_prop) _ _),
-    intervalIntegral.integral_add (Continuous.intervalIntegrable (by fun_prop) _ _)
-      (Continuous.intervalIntegrable (by fun_prop) _ _)]
-  simp only [intervalIntegral.integral_const_mul, ← weight_eq, weighted, topMean, mix, p, amplitudes]
-  ring
+  let p := amplitudes m s
+  simpa [Fifth.surfaceAt, weighted, topMean, p, amplitudes] using
+    segment p.1 p.2 q 0 t d le_rfl ht
 
 /-- Depth-weighted face data. For the memory equation d = Δt/T.
 Multiply the integral by Δt and add the surviving old displacement. -/

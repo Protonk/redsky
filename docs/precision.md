@@ -11,6 +11,8 @@ Take the Firline face (10, 17, z) just after 0.4 seconds. On the next pool step 
 
 The input here is the **depth times the half-difference of layer velocities** in m²/s. The step between representable numbers depends on that input. This pair illustrates a crossing on one run. It would be a poor constant to put into a regression test.
 
+For a different observation, [two readings of still water](coasts.md#two-readings-of-still-water) compares exact signed surface averages with the distances lost to cancellation in JavaScript.
+
 ## What can the receiver distinguish?
 
 For a single two-mode column, [A pulso](https://github.com/Protonk/a-pulso/blob/f1e2d3f00cea4cfe21f1516064a7610ccad00d84/examples/Water.lean) gives the viscous step and proves that any positive duration lets the later mean distinguish two contrasts at fixed initial mean. The [emitter](https://github.com/Protonk/a-pulso/blob/f1e2d3f00cea4cfe21f1516064a7610ccad00d84/examples/EmitWater.lean) supplies scalar operations to [the pool](../site/pool.js). Run `sh formal/check.sh /path/to/a-pulso` at the [pin](../formal/a-pulso.rev) to rebuild the library, check the generated files byte for byte and check the local Lean statements.
