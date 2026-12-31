@@ -5,10 +5,14 @@ const { webkit, chromium } = require('playwright'),
   assert = require('node:assert/strict');
 const stills = process.env.STILLS;
 async function run() {
+  const { getProfile, profiles } = await import('../site/profiles.js');
+  const { settingsFrom } = await import('../site/settings.js');
+  const params = new URLSearchParams(process.env.PARAM);
   const engine = process.env.ENGINE === 'chromium' ? chromium : webkit;
   const b = await engine.launch(engine === webkit ? {} : { args: ['--enable-unsafe-swiftshader'] });
   try {
-    for (const id of process.env.SEAT ? [process.env.SEAT] : ['firline', 'monkeys-birthday']) {
+    for (const id of process.env.SEAT ? [getProfile(process.env.SEAT).id] : Object.keys(profiles)) {
+      const expected = settingsFrom(profiles[id], params);
       const p = await b.newPage({ viewport: { width: 960, height: 600 } });
       const errors = [];
       p.on('pageerror', (e) => errors.push(e.message));
@@ -24,9 +28,10 @@ async function run() {
         });
       }
       const url = (process.env.LIVE ? 'https://protonk.github.io/redsky/' : 'https://redsky.test/') + id +
-        '/?dev&paused&studio&' + (process.env.PARAM || '');
+        '/?dev&paused&' + params;
       await p.goto(url);
       await p.waitForFunction(() => globalThis.redsky, null, { timeout: 10000 });
+      assert.deepEqual(await p.evaluate(() => redsky.bookmark().settings), expected);
       const save = async (t) => {
         const data = await p.evaluate(() => {
           const { painter, world, optics } = redsky;
@@ -93,9 +98,8 @@ async function run() {
         };
       });
       console.log(sample);
-      const expected = new URL(url).searchParams.get('hand') || 'following';
       assert.ok(
-        sample.hand === expected && sample.match && sample.ledger && sample.deposit > 0 &&
+        sample.hand === expected.hand && sample.match && sample.ledger && sample.deposit > 0 &&
           sample.undisturbed && sample.limited && sample.gl === 0,
       );
       for (const t of (process.env.TIMES || '1').split(',').map(Number)) {
