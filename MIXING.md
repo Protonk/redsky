@@ -8,7 +8,7 @@ Working paper · 31 December 2026
 
 [The editable sheet](https://protonk.github.io/redsky/studies/mixing.html#sheet) · [The deals](https://protonk.github.io/redsky/studies/mixing.html#deals) · [The words](https://protonk.github.io/redsky/studies/mixing.html#words) · [Crossing](docs/workshop/crossing.md) · [Instructions](docs/workshop/instructions.md) · [Sittings](docs/workshop/sittings.md)
 
-We drafted [I](#i--leave-half-behind) and [VI](#vi--leave-one-card-face-down) together to follow the same blue from the first well to the last card. Now you can [choose a stripe](#ii--a-striped-pail) in II and [follow two specks](#iii--two-specks) in III. We opened [IV](#iv--send-the-colour-back) when the editors at Robo Ludens put a slip of paper over [one of the paintings](https://protonk.github.io/redsky/studies/mixing.html#another-inch). We’re still gathering the brush experiments for V.
+We drafted [I](#i--leave-half-behind) and [VI](#vi--leave-one-card-face-down) together to follow the same blue from the first well to the last card. Now you can [choose a stripe](#ii--a-striped-pail) in II and [follow two specks](#iii--two-specks) in III. We opened [IV](#iv--send-the-colour-back) when the editors at Robo Ludens put a slip of paper over [one of the paintings](https://protonk.github.io/redsky/studies/mixing.html#another-inch). In [V](#v--while-the-paint-is-wet) they ask how much of the paint reached the canvas by staying behind.
 
 ## I · Leave half behind
 
@@ -349,80 +349,17 @@ The multiplier fell from 18.98 to 16.14. Brush zero asked for three quarters of 
 
 [Open the box at three minutes](docs/workshop/inch.md)
 
-## VI · Leave one card face down
+## V · While the paint is wet
 
-Return to the two orders of thirteen and fifteen. Leave out the exchange and draw three quarters from seventeen as before. Give each studio fresh supplies, a clean card and a brush that can either empty its whole charge onto the card or keep it. Make the first three choices below. A takes the left instruction and B the right.
+Cover the fresh blue on [Dido’s three orders](#keep-the-slip). Lay out three brushes. Each carries three sixteenths of the blue from four and has room for four sixteenths of paint. Write half, zero and lost on three scraps. How much fresh blue and how much clear medium will you set aside for each?
 
-| Letter | A | B |
-| --- | --- | --- |
-| First | 13 then 15 | 15 then 13 |
-| Second | Keep the slip | Discard it and use the final well |
-| Third | Empty the brush onto the card | Keep the charge on the brush |
+The first hand buys two sixteenths of each. The second buys all four clear. The third goes back to seventeen for the proportion and buys one blue and three clear. The full brushes carry five, three and four sixteenths of blue.
 
-Leave AAA face down. Work out the other seven cards. For instance BAA delivers a zero and empties the brush. All its blue comes from four.
+Someone hands you a full brush with four sixteenths of blue. Take out the three you can account for. What fraction of the purchase was blue? Can you tell which step Eve took first?
 
-Suppose we could reckon the blue on a card by adding up contributions each depending on at most two letters. Sort the cards into two packets by the number of Bs. Put AAA with the evens. For any contribution that ignores the last letter, flip that letter. Its twin in the other packet owes exactly as much. Try the [same trick](formal/Packets.lean) with either other letter.
+**Give the zero a weight of one.** Ask for 164 counts of red and let a slip settle a quarter of the request. A slip saying zero brings the request down to 123. Give the same slip weight zero and the brush asks for all 164. Run [the three orders and the two zeros](experiments/paper/offers.mjs) with `node experiments/paper/offers.mjs`.
 
-So the packets should balance. Add BAA, ABA, AAB and BBB. Subtract BBA, BAB and ABB. What should be under your thumb?
-
-| Studio | Total blue on card | Old blue from well 4 | Fresh blue |
-| --- | ---: | ---: | ---: |
-| AAA | 5/16 | 3/16 | 2/16 |
-| AAB | 0 | 0 | 0 |
-| ABA | 1/4 | 3/16 | 1/16 |
-| ABB | 0 | 0 | 0 |
-| BAA | 3/16 | 3/16 | 0 |
-| BAB | 0 | 0 | 0 |
-| BBA | 1/4 | 3/16 | 1/16 |
-| BBB | 0 | 0 | 0 |
-
-ABA and BBA cancel. BAA alone supplies the prediction of $3/16$. Lift your thumb. AAA has $5/16$. The even packet has an extra $1/8$ between four cards, a difference of $1/32$ in the means.
-
-Count only blue descended from four and the packets balance exactly. The entire difference came from fresh stock. In AAA the history of the blue in four reached the card twice, once in the paint and once in the instructions for buying paint.
-
-Try a fourth letter in [the deals](https://protonk.github.io/redsky/studies/mixing.html#deals). A has Dido read seventeen halfway through, B nineteen. Always draw from seventeen. Reading nineteen reverses the slips, turning the eight-card excess of $+1/8$ into $-1/8$. The fourth B also reverses the packets. Now every three-letter studio appears once in each packet and the gap is $1/4$ divided among eight cards, again $1/32$. Read four for both choices as a check. Both slips say $1/2$ and the gap vanishes.
-
-Put down the blue. At [the foot of the rock](docs/eighth.md) we’ll try to predict one square millimetre of a painting. Deal the canvas, the kit and the hand. Leave AAA face down.
-
-## The eighth studio
-
-Two painters have spent a minute at [The Ledge Below](https://protonk.github.io/redsky/the-ledge/). One saw the sea move. For the other we held the sea and wash still. Now give both the same morning.
-
-**What can happen in the first fifteenth of a second they spend together?**
-
-![The Ledge Below in oil at the end of the ordinary minute](site/studies/plates/eighth.png)
-
-Call the ordinary past A and the held past B. At the join take the canvas from one studio, the kit from either, and the hand from either. The kit includes the paint on the hairs. The hand includes what a brush still remembers of a stroke that failed. We have eight working studios. Give every one of them the same next impression.
-
-[Leave AAA face down.](https://protonk.github.io/redsky/studies/eighth.html) You can use anything you like about the canvas and kit together, the kit and hand together, the hand and canvas together. Add the three answers. If that is enough, the seven pictures in front of you force the eighth.
-
-$$
-\widehat Y_{AAA}=Y_{BAA}+Y_{ABA}+Y_{AAB}+Y_{BBB}-Y_{BBA}-Y_{BAB}-Y_{ABB}.
-$$
-
-Take any term that ignores the hand. In the error, observed minus predicted, every occurrence of that term has a twin with the last letter reversed and the opposite sign. The same [cancellation](formal/Packets.lean) works for either of the other letters. At the join we can predict every colour exactly. We started with only two different canvases.
-
-Uncover AAA. Choose **Largest difference here** at the foot of the rock. In the seven pictures there was enough evidence to predict a very pale place, $(236,237,241)$. What we find there is $(185,172,153)$.
-
-**Nobody touched that place in AAA.**
-
-In BBA, brush 852 put down 34.00 nL and picked up 6.31 nL. A patch of the held canvas darkened from $(204,198,189)$ to $(153,133,101)$. None of the other seven studios touched it on this look. We had to subtract BBA. Its darkening supplied precisely the light we expected to find in AAA.
-
-That place was chosen after opening the card. The rectangle was fixed before we began. Across its 540 sites the error is 6.486 RGB counts RMS. Across the whole film it is 0.932. Exchanging the missing card can reverse every sign while leaving both sizes alone. A large number at a single place tells us little about what a visitor could see.
-
-### Deal the first look too
-
-Sort the studios into two packets by counting the Bs. Each packet has every possible pairing of canvas and kit once. The same holds for the other two pairs. The difference of the mean pictures, even minus odd, is a quarter of the error we just made.
-
-Make two copies of each studio. We now have two first looks to offer. A is the next impression from the ordinary sea. B is the next impression from the held sea with its clock released. Append a fourth letter for the look and count the Bs again. This time each packet has **every working studio once**. Only the assignment of the first look differs. From the second look onward all sixteen receive the same ordinary light.
-
-The two means already differ after one impression. At the foot of the rock their separation is 0.703 counts RMS. At the fold it is zero. A minute later it is 2.885 at the foot and 0.274 at the fold. In the [field notes](docs/eighth.md) we follow the change through delivery, pickup and linear reflectance before any rounding. Giving each studio both possible looks with equal weight in each packet makes the distinction disappear exactly.
-
-The rock was where we first thought to look. Over the whole painting, [Monkey’s birthday](docs/eighth.md#three-seats) gives us the smallest separation on that first look. Ten minutes later it gives us the largest. After the first impression the rooms given B have had to cross back to the ordinary sea. The later differences include that crossing.
-
-This is a joint consequence of the choices we made. It could have arisen from a sequence of perfectly ordinary encounters. To ask how long a history can still be elicited we must say what we are allowed to do next, what we can read and [who pays for waiting](docs/waiting.md).
-
-## When does the brush forget?
+### When does the brush forget?
 
 Four and two-fifths seconds into [a recording of The Ledge Below](docs/remember.md#the-plates), brush 618 can finally afford to start at $(338,103)$. Its present aim, in red, green and blue, is $(164,122,69)$. What else can enter the request?
 
@@ -432,9 +369,11 @@ Four and two-fifths seconds into [a recording of The Ledge Below](docs/remember.
 
 For these experiments we used instrument 11 at 640 × 420 pixels. The studio has 1,536 brushes. The same painter works with 1,440 brushes in the wider [public frame](docs/common.md#which-canvas). All the encounters below belong to the recorded frame.
 
-The painter gets fifteen looks a second. Between them, the brushes can work, travel, have their loads attended to, or wait. When a brush tries to move paint and too little changes hands to register, it remembers the colour it was trying to apply. At its next service that memory has a quarter share in the request. With an empty memory the brush uses its present aim.
+The painter gets fifteen looks a second. Between them the brushes can work, travel, have their loads attended to, or wait. Call a contact a **miss** if the brush neither gives nor takes more than $10^{-10}$ of a coat. The brush keeps the colour it meant to apply. At its next paid service the mean of the colours it remembers gets a quarter of the request. An empty register leaves the aim alone.
 
-Here are the last three misses before the request. Each cost one millimetre of work in contact. The coordinates belong to a $384 \times 252$ array of square millimetres, counted from the lower left.
+Keep four sums for brush 618. For each millimetre of a miss add the intended red, green and blue to the first three and one to the fourth. Divide each colour sum by the fourth to get the mean. Cross out all four sums when the brush pays. A price inquiry costs it none of its memories.
+
+Here are the last three misses before the request. Each cost one millimetre of work in contact. The coordinates belong to a $384 \times 252$ array of square millimetres, counted from the lower left. Cover the last column. Can you place the payment if I tell you the brush asked for **135.75 red**?
 
 | Look | Place | Intended colour | What happens next |
 | ---: | --- | --- | --- |
@@ -442,9 +381,11 @@ Here are the last three misses before the request. Each cost one millimetre of w
 | 63 | 336, 104 | 168, 126, 72 | The brush accepts service on look 64 |
 | 64 | 343, 95 | 51, 45, 20 | Its next service comes on look 66 |
 
-The gallery brush remembers just the last, dark colour. The two lighter colours have already had their say. The brush requests $(135.75,102.75,56.75)$. It priced this start on looks 64 and 65 too. Neither inquiry spent the memory.
+Four times 135.75 less three times 164 leaves 51. Only the dark miss can give that mean. The light pair had already spent their turn. Their sums were $(340,256,147)$ over two millimetres. On look 64 they helped buy a start at the very place where the brush missed the dark.
 
-Suppose instead that **a request leaves the memory intact until the brush moves paint**. All three misses now have a say. For the moment we will keep the actual contacts and their dates fixed. We can ask what another rule would have proposed at this service without needing the brush to find its way back here.
+Read down [the bill](docs/stills/remember/the-ledge/contact.json). For the start at $(338,103)$ the brush asked for $(135.75,102.75,56.75)$ on looks 64, 65 and 66. Only the third price went on the account.
+
+Trade the dark miss for the pair across the payment. The red request rises to $(3\times164+170)/4=165.50$. Move the payment out of the way by letting the brush **forget only when it moves paint**. Either order now leaves $(391,301,167)$ over three millimetres. Red comes to 155.58. We have rearranged the slips on the desk. Reversing the strokes on wet paint could change the load.
 
 ### A current as a measure
 
@@ -463,9 +404,11 @@ The triangle inequality gives $F\le P\le S$. We lose $S-P$ to cancellation insid
 | 63 | 18.32 nm | 181.56 nm | 191.77 nm |
 | 64 | 679.81 nm | 679.81 nm | 679.81 nm |
 
-Count the first row twice. With $F$, the two light colours together get 5.11% of the memory. With $S$ they get 36.07%. After allowing the present aim its three quarters, the **red request** is 137.27 with $F$, 146.11 with $P$ and 146.48 with $S$. Most of the difference was available from the four signed steps alone. We chose this service after measuring the differences. It gave the largest gap at this seat.
+Pay on look 64 as before and clear the register. Try both $F$ and $S$ on the remaining miss. Each gives the dark colour its whole vote. Make the readings a thousand times as large. Can you get the two requests apart? Keep the contacts, the payments and the quarter share. You may change when the brush forgets.
 
-The gauge has no special relation to the places where this brush worked. In these trials it can give weight to a miss anywhere in the picture. The light falling on all the brushes is unchanged. One extra number per look crosses into the experimental studio. The gallery has no such connection.
+Let the three misses survive until paint moves. Count the first row twice. With $F$, the two light colours together get $2\times18.32/(2\times18.32+679.81)$ of the memory, or 5.11%. With $S$ they get 36.07%. Red travels that fraction of the way from 51 towards 170 before it earns its quarter. The **red request** is 137.27 with $F$, 146.11 with $P$ and 146.48 with $S$. Most of the difference was available from the four signed steps alone.
+
+We chose gauges where the water turns and picked this service after seeing the differences. It gave the largest gap at this seat. A miss anywhere in the picture can borrow the reading from the pool. Only the experimental hands get this extra number. The light stays the same.
 
 ### Deal the four requests
 
@@ -592,3 +535,76 @@ In [three shorter passages](docs/compare.md#three-weights-for-a-colour) we let e
 On the ledge, brush 146 and brush 148 remember colours equally far from 146’s next aim, on opposite sides. Either request buys the same stroke for 43 milliseconds. The recipes differ. Using its own memory leaves brush 146 closer to the intended colours along the stroke. The place it missed gains nothing.
 
 We found [twenty-four such matches in distance and price](docs/sittings/stranger.md). Seven changed the load. Only two of those seven also delivered a measurable amount on the stroke. One favoured the brush’s own memory at the receiving places, one the stranger’s. At the missed places all twenty-four tied at each of the three readings. That is as far as these visits take us.
+
+## VI · Leave one card face down
+
+Return to the two orders of thirteen and fifteen. Leave out the exchange and draw three quarters from seventeen as before. Give each studio fresh supplies, a clean card and a brush that can either empty its whole charge onto the card or keep it. Make the first three choices below. A takes the left instruction and B the right.
+
+| Letter | A | B |
+| --- | --- | --- |
+| First | 13 then 15 | 15 then 13 |
+| Second | Keep the slip | Discard it and use the final well |
+| Third | Empty the brush onto the card | Keep the charge on the brush |
+
+Leave AAA face down. Work out the other seven cards. For instance BAA delivers a zero and empties the brush. All its blue comes from four.
+
+Suppose we could reckon the blue on a card by adding up contributions each depending on at most two letters. Sort the cards into two packets by the number of Bs. Put AAA with the evens. For any contribution that ignores the last letter, flip that letter. Its twin in the other packet owes exactly as much. Try the [same trick](formal/Packets.lean) with either other letter.
+
+So the packets should balance. Add BAA, ABA, AAB and BBB. Subtract BBA, BAB and ABB. What should be under your thumb?
+
+| Studio | Total blue on card | Old blue from well 4 | Fresh blue |
+| --- | ---: | ---: | ---: |
+| AAA | 5/16 | 3/16 | 2/16 |
+| AAB | 0 | 0 | 0 |
+| ABA | 1/4 | 3/16 | 1/16 |
+| ABB | 0 | 0 | 0 |
+| BAA | 3/16 | 3/16 | 0 |
+| BAB | 0 | 0 | 0 |
+| BBA | 1/4 | 3/16 | 1/16 |
+| BBB | 0 | 0 | 0 |
+
+ABA and BBA cancel. BAA alone supplies the prediction of $3/16$. Lift your thumb. AAA has $5/16$. The even packet has an extra $1/8$ between four cards, a difference of $1/32$ in the means.
+
+Count only blue descended from four and the packets balance exactly. The entire difference came from fresh stock. In AAA the history of the blue in four reached the card twice, once in the paint and once in the instructions for buying paint.
+
+Try a fourth letter in [the deals](https://protonk.github.io/redsky/studies/mixing.html#deals). A has Dido read seventeen halfway through, B nineteen. Always draw from seventeen. Reading nineteen reverses the slips, turning the eight-card excess of $+1/8$ into $-1/8$. The fourth B also reverses the packets. Now every three-letter studio appears once in each packet and the gap is $1/4$ divided among eight cards, again $1/32$. Read four for both choices as a check. Both slips say $1/2$ and the gap vanishes.
+
+Put down the blue. At [the foot of the rock](docs/eighth.md) we’ll try to predict one square millimetre of a painting. Deal the canvas, the kit and the hand. Leave AAA face down.
+
+### The eighth studio
+
+Two painters have spent a minute at [The Ledge Below](https://protonk.github.io/redsky/the-ledge/). One saw the sea move. For the other we held the sea and wash still. Now give both the same morning.
+
+**What can happen in the first fifteenth of a second they spend together?**
+
+![The Ledge Below in oil at the end of the ordinary minute](site/studies/plates/eighth.png)
+
+Call the ordinary past A and the held past B. At the join take the canvas from one studio, the kit from either, and the hand from either. The kit includes the paint on the hairs. The hand includes what a brush still remembers of a stroke that failed. We have eight working studios. Give every one of them the same next impression.
+
+[Leave AAA face down.](https://protonk.github.io/redsky/studies/eighth.html) You can use anything you like about the canvas and kit together, the kit and hand together, the hand and canvas together. Add the three answers. If that is enough, the seven pictures in front of you force the eighth.
+
+$$
+\widehat Y_{AAA}=Y_{BAA}+Y_{ABA}+Y_{AAB}+Y_{BBB}-Y_{BBA}-Y_{BAB}-Y_{ABB}.
+$$
+
+Take any term that ignores the hand. In the error, observed minus predicted, every occurrence of that term has a twin with the last letter reversed and the opposite sign. The same [cancellation](formal/Packets.lean) works for either of the other letters. At the join we can predict every colour exactly. We started with only two different canvases.
+
+Uncover AAA. Choose **Largest difference here** at the foot of the rock. In the seven pictures there was enough evidence to predict a very pale place, $(236,237,241)$. What we find there is $(185,172,153)$.
+
+**Nobody touched that place in AAA.**
+
+In BBA, brush 852 put down 34.00 nL and picked up 6.31 nL. A patch of the held canvas darkened from $(204,198,189)$ to $(153,133,101)$. None of the other seven studios touched it on this look. We had to subtract BBA. Its darkening supplied precisely the light we expected to find in AAA.
+
+That place was chosen after opening the card. The rectangle was fixed before we began. Across its 540 sites the error is 6.486 RGB counts RMS. Across the whole film it is 0.932. Exchanging the missing card can reverse every sign while leaving both sizes alone. A large number at a single place tells us little about what a visitor could see.
+
+### Deal the first look too
+
+Sort the studios into two packets by counting the Bs. Each packet has every possible pairing of canvas and kit once. The same holds for the other two pairs. The difference of the mean pictures, even minus odd, is a quarter of the error we just made.
+
+Make two copies of each studio. We now have two first looks to offer. A is the next impression from the ordinary sea. B is the next impression from the held sea with its clock released. Append a fourth letter for the look and count the Bs again. This time each packet has **every working studio once**. Only the assignment of the first look differs. From the second look onward all sixteen receive the same ordinary light.
+
+The two means already differ after one impression. At the foot of the rock their separation is 0.703 counts RMS. At the fold it is zero. A minute later it is 2.885 at the foot and 0.274 at the fold. In the [field notes](docs/eighth.md) we follow the change through delivery, pickup and linear reflectance before any rounding. Giving each studio both possible looks with equal weight in each packet makes the distinction disappear exactly.
+
+The rock was where we first thought to look. Over the whole painting, [Monkey’s birthday](docs/eighth.md#three-seats) gives us the smallest separation on that first look. Ten minutes later it gives us the largest. After the first impression the rooms given B have had to cross back to the ordinary sea. The later differences include that crossing.
+
+This is a joint consequence of the choices we made. It could have arisen from a sequence of perfectly ordinary encounters. To ask how long a history can still be elicited we must say what we are allowed to do next, what we can read and [who pays for waiting](docs/waiting.md).
