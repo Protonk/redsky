@@ -34,3 +34,5 @@ A caption passed if it named the measured quantity and limited its claim to the 
 | Using another reader’s trick | 2/2 | Sol used Luna’s shares at the bottle. Luna used Sol’s column to ask for the missing pairs. |
 
 The crown table alone could never fill Sol’s column. The eight checks belong to the reply from the workshop.
+
+In [the next eight sittings](second-sittings.md) Luna leaves a square table for Sol. The binder who gets four names wrong can still earn the highest mark.

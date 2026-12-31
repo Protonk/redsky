@@ -33,4 +33,4 @@ Look along ABB. We could take 516 points in place of 511. Who gives up the colum
 
 Sol found a second way to reach it by exchanging the released AAA and ABA. They agree at 539 sites. At the remaining site the exchange costs neither row a point. Try BAB and BBB as well. Their released colours agree at all 540 sites. Run `node checks/workshop-binding.mjs` from the repository root. The [check](../../checks/workshop-binding.mjs) tries all 40,320 bindings. These two exchanges, singly, together or left undone, give all four winners. **Four of eight labels can be wrong at the best score.**
 
-If the binder has to pay to [read one site](work/names.md), where should she spend her money?
+If the binder has to pay to [read one site](work/names.md), where should she spend her money? [Put the names back](names.md) · [Read the pupils’ first attempts](second-sittings.md)

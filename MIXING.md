@@ -8,7 +8,7 @@ Working paper · 31 December 2026
 
 [The editable sheet](https://protonk.github.io/redsky/studies/mixing.html#sheet) · [The deals](https://protonk.github.io/redsky/studies/mixing.html#deals) · [The words](https://protonk.github.io/redsky/studies/mixing.html#words) · [Crossing](docs/workshop/crossing.md) · [Instructions](docs/workshop/instructions.md) · [Sittings](docs/workshop/sittings.md)
 
-We’re writing from both ends. We drafted I and VI together to follow the same blue from the first well to the last card. We opened [IV](#iv--send-the-colour-back) when a request came back from the editors at Robo Ludens. Between them you can now [choose a stripe](#ii--a-striped-pail) or [follow two specks](#iii--two-specks). We’re still gathering the brush experiments for V.
+We drafted [I](#i--leave-half-behind) and [VI](#vi--leave-one-card-face-down) together to follow the same blue from the first well to the last card. Now you can [choose a stripe](#ii--a-striped-pail) in II and [follow two specks](#iii--two-specks) in III. We opened [IV](#iv--send-the-colour-back) when the editors at Robo Ludens put a slip of paper over [one of the paintings](https://protonk.github.io/redsky/studies/mixing.html#another-inch). We’re still gathering the brush experiments for V.
 
 ## I · Leave half behind
 
@@ -224,6 +224,8 @@ Call the share at a place in a sitting $p$ and its average over sittings $m$. Ex
 
 Lay down the strip again. Each sitting puts half the blue under it. What has become of the two sixteenths we charged to seventeen and nineteen?
 
+Give one speck to each of two printers. One prints on Monday, the other on Tuesday. Can we still square a share if the two days give us different shares? [A reader took her table to the foot of the rock.](docs/workshop/binding.md)
+
 ### Keep the dates
 
 Take two fourteens and a two. Write 100 on one speck’s ticket and give a neighbour 010. Start both at four. Put a ring round each date they agree, including the start. Pay one counter for each ring after the start. Put a star by a ring whenever the previous date was bare. The counters measure time together in equal intervals ending at the marked dates. The stars count returns.
@@ -320,6 +322,8 @@ Keep the stencil from the sitting with four alone. Lay it over the filling with 
 The stencil answers for a given list of moves. On the other side of Eve’s decision we need another sheet. [Put the slip in front of just the meter](docs/workshop/inch-plan.md) and we shall have to let the hand choose again too.
 
 [Try another filling](experiments/paper/stencil.mjs) · [Check the three sittings](checks/workshop-stencil.mjs)
+
+For another appointment give Dido a purse and [four plates with their names missing](docs/workshop/work/names.md). Two readers bought a look on the fifteenth frame. [Here’s where their answers parted.](docs/workshop/second-sittings.md)
 
 ### Give the meter another inch
 
