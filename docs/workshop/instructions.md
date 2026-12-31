@@ -4,8 +4,16 @@
 
 ## Two ways in
 
-- *My final wells match. How can I tell which move came first?* [Try the exchange](#try-the-operations).
-- *Do the moves commute?* [Try the exchange](#try-the-operations).
+| A difficulty | A calculation | Where to begin |
+| --- | --- | --- |
+| How do I cover the board? | Amounts and proportions | [The size of a recipe](../../MIXING.md#a-recipe-has-a-size) |
+| My final wells match. How can I tell which move came first? | Commuting moves and an exchange | [Try the operations](#try-the-operations) |
+| I want a pattern that will last. | Continued fractions | [A striped pail](../../MIXING.md#i-want-a-pattern-that-will-last) |
+| Can I get the wells back from the stripes? | Finite Fourier inversion | [Put seventeen back](../../MIXING.md#put-seventeen-back) |
+| Did the two portions travel together? | Joint distributions and variance | [Two specks](../../MIXING.md#iii--two-specks) |
+| I have the final picture. Where should I have looked earlier? | The adjoint of a move | [Dido’s stencil](../../MIXING.md#where-to-look), [the two slips](../../MIXING.md#keep-the-slip) and [a choice that changes the next move](../../MIXING.md#let-eve-look) |
+| Can I fill the order without knowing the history? | Common actions and the price of an observation | [Buy a look](../../MIXING.md#buy-a-look) |
+| Can seven studios predict the eighth? | Alternating sums | [Leave one card face down](../../MIXING.md#vi--leave-one-card-face-down) |
 
 ## A first run
 
@@ -69,6 +77,32 @@ node checks/workshop-wells.mjs
 node checks/workshop-deals.mjs
 node checks/mixing-words.mjs
 ```
+
+## Try another stripe, another toss and a cheaper look
+
+Run these three trials together. Allow one more stripe by changing 11 to 12. Move the coin from the first pour to the second by changing `10` to `01`. Then give the hand the job of matching the draw by changing `slip` to `dip`.
+
+```sh
+node --input-type=module <<'JS'
+import { survivor } from './experiments/paper/stripes.mjs'
+import { specks } from './experiments/paper/specks.mjs'
+import { mark, purchase } from './experiments/paper/stencil.mjs'
+const stripes = Array.from({ length: 11 }, (_, i) => i + 1)
+const { k, belowHalf } = survivor(Math.SQRT2 - 1, stripes)
+console.log(k, belowHalf)
+const pair = specks([13, 15], { shared: '10' })
+console.log(String(pair.same), String(pair.independent), pair.sittings.get('0').map(String).join(' '))
+const look = { after: 1, question: mark(19), cost: 1 }
+const { common, cheapest } = purchase([[13, 15], [15, 13]], 'slip', [look])
+console.log(common ? String(common.fresh) : cheapest?.answers.map(String))
+JS
+```
+
+Stripe five lasts longest on the shorter list. It drops below half at pass 28. Give us twelve and we can wait until 162. Move the coin and the printed chances stay at `1/2` and `1/4`. Look along the row for tails to find the change. The other half of the blue has moved from nineteen to seventeen.
+
+Buy a look at nineteen halfway through and read zero or a half. A zero there tells us Dido wrote a half at seventeen. For the draw a single purchase of `1/16` fresh blue serves either history. Try making the look free and moving it to the end. Which job can you still do?
+
+Run `node checks/workshop-stripes.mjs`, `node checks/workshop-specks.mjs` and `node checks/workshop-stencil.mjs` to check all three examples against the wells.
 
 ## Deals, letters and words
 

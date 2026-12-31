@@ -8,7 +8,7 @@ Working paper · 31 December 2026
 
 [The editable sheet](https://protonk.github.io/redsky/studies/mixing.html#sheet) · [The deals](https://protonk.github.io/redsky/studies/mixing.html#deals) · [The words](https://protonk.github.io/redsky/studies/mixing.html#words) · [Crossing](docs/workshop/crossing.md) · [Instructions](docs/workshop/instructions.md) · [Sittings](docs/workshop/sittings.md)
 
-We’re writing from both ends. We drafted I and VI together to follow the same blue from the first well to the last card. We opened [IV](#iv--send-the-colour-back) when a request came back from the editors at Robo Ludens. II, III and V are still to come.
+We’re writing from both ends. We drafted I and VI together to follow the same blue from the first well to the last card. We opened [IV](#iv--send-the-colour-back) when a request came back from the editors at Robo Ludens. Between them you can now [choose a stripe](#ii--a-striped-pail) or [follow two specks](#iii--two-specks). We’re still gathering the brush experiments for V.
 
 ## I · Leave half behind
 
@@ -86,6 +86,167 @@ Now draw $5/8$ of a measure from well one onto an empty brush that holds one mea
 
 The draw carries $5/32$ of blue. The whole $5/8$ takes up room on the brush, leaving $3/8$ to buy. Keep a column for volume beside the one for blue.
 
+## II · A striped pail
+
+Paint the even wells white and the odd wells black. Count blue on white less blue on black. Start at one. Take fourteen and take fourteen again. You can call out the answer without finding out where any of the paint went.
+
+Try thirteen. Each portion keeps half its vote and sends the other half to vote the other way. The answer falls to zero. Give Eve any starting colours you like and try again.
+
+### Turn the mark
+
+Draw a little compass. Put $1$ on the right, $i$ at the top, $-1$ on the left and $-i$ at the bottom. Write these marks in order round the wells, beginning at zero. You’ll go round the compass six times. Call this stripe six.
+
+A quarter of blue at eighteen earns $-1/4$. Add the four quarters after the two fourteens. Four and eight point right and the two quarters at eighteen point left. Try thirteen and fifteen. Seventeen points up and nineteen points down. We have half a measure pointing right.
+
+Do it again with one counter. Thirteen advances its mark a quarter turn. Half stays. Half turns. The new reading is the old one times $(1+i)/2$. Fifteen gives $(1-i)/2$. Start with the one at four and multiply in either order.
+
+Now move the wells onto a circle of circumference one. At $x$ turns along the circle write $e^{2\pi i kx}$. This tells us to go round the compass $k$ times on our way round the circle. The black and white wells gave us stripe twelve. Stripe zero weighs all the blue.
+
+Multiply each mark by the amount of blue there and add. A move of $\alpha$ turns multiplies the sum by
+
+$$
+\frac{1+e^{2\pi i k\alpha}}{2}.
+$$
+
+Draw the chord from one to the turned mark. Its midpoint gives the multiplier. Drop a perpendicular from the centre to see how much length we keep, $|\cos(\pi k\alpha)|$.
+
+Two multipliers commute. Every stripe gives the same answer in either order. How much have we proved about the wells?
+
+### Put seventeen back
+
+Take the twenty-four readings from zero through twenty-three. Turn reading $k$ backwards by $17k/24$ turns. Add the horizontal parts and divide by twenty-four.
+
+A measure at seventeen now gives twenty-four ones. A measure two places further on gives a walk round a twelve-sided figure twice. Its arrows cancel. Try a measure at any other well. The arrows go round a regular polygon some whole number of times, including the trip back and forth between two opposite marks.
+
+After thirteen and fifteen our quarters are displaced from seventeen by $-13,0,2,-9$. Only the zero survives. We get our quarter back. Change seventeen to any address you please. This finishes the proof for every starting filling.
+
+### Cover the compass
+
+Exchange seventeen and nineteen between moves. They are both black. Stripe twelve can sleep through the exchange.
+
+On stripe six put one measure at one. Now put it at seventeen instead. Either gives $i$. Make the exchange. One answer stays at $i$ and the other goes to $-i$. To mend the reading, take blue at seventeen less blue at nineteen just before the exchange. Multiply by the mark at nineteen less the mark at seventeen and add the result to the old reading.
+
+Go back to the blue at four. After thirteen the exchange changes $(1+i)/2$ to $(1-i)/2$. Fifteen multiplies by $(1-i)/2$ once more.
+
+| Moves | Leave the wells alone | Exchange them halfway |
+| --- | ---: | ---: |
+| 13 then 15 | $1/2$ | $-i/2$ |
+| 15 then 13 | $1/2$ | $i/2$ |
+
+Give Dido just the length. Which of these four sittings can she strike out? Let her read up less down instead. What can she settle for the price of that one reading?
+
+### I want a pattern that will last
+
+Let Eve pour on a continuous circle. On every pass send half of each portion $\alpha=\sqrt2-1$ turns ahead. Give her a measure at zero. Choose a stripe to keep for twenty passes. Which would you put on a plate with room for only eleven repetitions?
+
+Try six. Six times the turn comes to $2.48528$ turns. The two tips almost oppose one another. We keep a little over four per cent on the first pass. Try stripe twelve. Twelve times the turn comes to $4.97056$. We keep nearly ninety-two per cent **after twenty passes**.
+
+Look for a whole number of turns. Turn the fraction $1/(\sqrt2+1)$ upside down and you have $2+\alpha$. Take off the two and the same job presents itself again. Stop at a two and work back up. Each extra two gives us another fraction by taking the reciprocal of two plus the previous fraction.
+
+$$
+\frac12,\quad \frac25,\quad \frac5{12},\quad \frac{12}{29}.
+$$
+
+These are the first four positive convergents of the continued fraction. Try their denominators. For each candidate $k$ write down the distance from $k\alpha$ to the nearest integer. The smallest distance wins. Check every stripe the instrument offers.
+
+| Stripes on offer | Winner | Length left at twenty | First pass strictly below half |
+| --- | ---: | ---: | ---: |
+| 1 through 11 | 5 | 60.49% | 28 |
+| 1 through 12 | 12 | 91.79% | 162 |
+| 1 through 29 | 29 | 98.54% | 945 |
+
+Take twelve off the second instrument. How much earlier can we send Dido home?
+
+### A date for every stripe
+
+Keep any irrational turn fixed. Pick one positive integer $k$. Its distance $d$ from a return, measured from $k\alpha$ to the nearest integer, lies strictly between zero and a half. Each pass keeps a fraction $r=\cos(\pi d)$ of the length. For any nonzero starting reading the first pass strictly below half its starting length is
+
+$$
+1+\left\lfloor\frac{\log(1/2)}{\log r}\right\rfloor.
+$$
+
+On a finite list of stripes take the latest date. We can make the appointment as soon as we know the list.
+
+Now let Eve name the date $n$ first. Cut the circle into $Q$ equal arcs, each including its left end only. Choose $Q$ so large that $\cos(\pi/Q)^n>1/2$. Mark zero and the first $Q$ multiples of her turn. Two marks share an arc. Subtract their indices. We have a positive stripe with distance at most $1/Q$ from a return. The measure at zero starts every stripe at one. This one still has more than half its length on Eve’s date.
+
+Give Dido a real brush. How much of stripe twelve can she pick up on the first day? Try the brush on each stripe before deciding which ones to put on her list.
+
+Run [the striped pail](experiments/paper/stripes.mjs) with `node experiments/paper/stripes.mjs`. Change the turn or leave a hole in the list. [Check the readings](checks/workshop-stripes.mjs) with `node checks/workshop-stripes.mjs`. The circle calculations use rounded numbers.
+
+## III · Two specks
+
+Cut a second square of blue. Give it the same four words. Put the quarters of one square along the top of a sheet and the quarters of the other down the side. Write the finishing address on each quarter. Ring a cell wherever the two addresses agree.
+
+We’re drawing twice from the original blue. Put the first speck back before drawing the second. Each of the sixteen cells has one chance in sixteen.
+
+Try the two fourteens. Eighteen gets a little square of four rings all to itself. Four and eight get one apiece. Try thirteen and fifteen. Now lay the strip over seventeen through nineteen and give everything under it one address.
+
+| Eve’s moves | Rings at four | Rings at eight | Rings inside the joined strip | Rings with separate wells | Rings with the strip |
+| --- | --- | --- | --- | --- | --- |
+| 14 then 14 | 1 | 1 | 4 | 6 | 6 |
+| 13 then 15 | 1 | 1 | 4 | 4 | 6 |
+| 15 then 13 | 1 | 1 | 4 | 4 | 6 |
+
+A place with a share $p$ of the blue takes up $p$ of the top edge and $p$ of the side. Its square takes up $p^2$ of the sheet. Add the squares. With separate wells we get $(1/4)^2+(1/2)^2+(1/4)^2=3/8$ for the two fourteens and $4(1/4)^2=1/4$ for either of the other walks. Find the two extra rings the strip buys us. Read the words aloud in pairs.
+
+### Give Eve a coin
+
+Keep thirteen and fifteen. On the first move have Eve toss once for the whole circle. Tails leaves everything in place. Heads sends the entire contents of every well thirteen ahead. On the second move leave half behind as usual.
+
+Dido gets to see one word from a sitting. Can she tell we’ve changed the rules? Tails gives her 00 or 01 with equal chances. Heads gives her 10 or 11. Each word still comes up a quarter of the time.
+
+Give her two draws from the same sitting. Cover the last column and do the squares.
+
+| First toss | Four | Seventeen | Nineteen | Eight | Chance of finishing together |
+| --- | --- | --- | --- | --- | --- |
+| Tails | 1/2 | 0 | 1/2 | 0 | 1/2 |
+| Heads | 0 | 1/2 | 0 | 1/2 | 1/2 |
+
+Square along the tails row and add. We get $1/4+0+1/4+0=1/2$. Along the heads row we get $0+1/4+0+1/4=1/2$. Average the two answers and we have $1/2$.
+
+Now let Eve start afresh and toss again for the second speck. Average down each column. Four gets $(1/2+0)/2=1/4$, seventeen gets $(0+1/2)/2=1/4$ and the other two get the same. Square these four averages and add. We have $1/16+1/16+1/16+1/16=1/4$.
+
+Move Eve’s coin to the second date. Leave half behind on the first. Which well now keeps four company on tails? Cover the toss and let Dido find one speck at four. Ask her where else to look in that sitting to find the other half of the blue.
+
+### How far apart can we get the answers?
+
+Keep every word equally likely for a single speck. Make the two answers as far apart as you can. Try giving Eve two coins.
+
+With a fresh toss for the whole circle on each date the four possible sittings put all the blue at four, nineteen, seventeen or eight. Two draws in one sitting agree for certain. Draw across independent sittings and we still get $1/4$. We’ve spent the whole $3/4$ available between a quarter and certainty.
+
+We can account for the difference well by well. Go back to one coin on the first date. At four the average square is $(1/4+0)/2=1/8$. The square of the average is $1/16$. The extra sixteenth is just what we get by measuring each entry’s departure from the column average, squaring and averaging again.
+
+$$
+\frac{(1/2-1/4)^2+(0-1/4)^2}{2}=\frac1{16}.
+$$
+
+Call the share at a place in a sitting $p$ and its average over sittings $m$. Expand the square and average. The middle term gives $-2m^2$. So $\operatorname{average}((p-m)^2)=\operatorname{average}(p^2)-m^2$. Add these variances over the places. In our table four sixteenths pay for the whole gap.
+
+Lay down the strip again. Each sitting puts half the blue under it. What has become of the two sixteenths we charged to seventeen and nineteen?
+
+### Keep the dates
+
+Take two fourteens and a two. Write 100 on one speck’s ticket and give a neighbour 010. Start both at four. Put a ring round each date they agree, including the start. Pay one counter for each ring after the start. Put a star by a ring whenever the previous date was bare. The counters measure time together in equal intervals ending at the marked dates. The stars count returns.
+
+| Word | Start | First | Second | Third | Counters | Stars |
+| --- | --- | --- | --- | --- | --- | --- |
+| 100 | 4 | 18 | 18 | 18 | | |
+| 010 | 4 | 4 | 18 | 18 | 2 | 1 |
+| 011 | 4 | 4 | 18 | 20 | 1 | 1 |
+| 100 | 4 | 18 | 18 | 18 | 3 | 0 |
+
+Keep the first ticket and change its companion down the table. The second pair met again and parted. The last pair earned three counters without a single return. Try to recover the number of counters from just the two finishing addresses.
+
+[Try the coins, the strip and the pairs](experiments/paper/specks.mjs) with `node experiments/paper/specks.mjs`. In `shared` a 1 gives Eve the coin on that date. A 0 leaves half behind. [Check the counts](checks/workshop-specks.mjs) with `node checks/workshop-specks.mjs`.
+
+### One late look
+
+Take away the coins. Have Eve choose the order of thirteen and fifteen in secret again. Stir after the first pour. On the last pour float the arriving half on top. Give Dido a sampler that reaches just through the top half of seventeen.
+
+Try thirteen first. Seventeen keeps half a measure of half-blue paint. The top comes fifteen places from two and is clear. Try fifteen first. Seventeen keeps clear medium. The top comes thirteen places from four and is half blue. A sample straight down through both layers reads a quarter in either sitting.
+
+Dido has missed her appointment between pours. She can still write the order on her slip. How late can she come if Eve has a spoon in her hand?
+
 ## IV · Send the colour back
 
 > More of the same, please.
@@ -117,9 +278,9 @@ Lay either stencil over the starting wells. Multiply each mark by the amount of 
 
 Write $m$ for the amounts, $f$ for the marks and $\langle f,m\rangle$ for the sum of those products. Call Eve’s move $T$ and Dido’s pass back through it $T^*$. We counted the earnings of the same spoonful at its two destinations and at its departure.
 
-$
+$$
 \langle f,Tm\rangle=\langle T^*f,m\rangle.
-$
+$$
 
 Put a plus one at every even well and a minus one at every odd well. Make a move of thirteen. Every spoonful earns zero. Try to get the stripe back by sending those zeros the other way.
 
