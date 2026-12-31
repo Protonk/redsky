@@ -1,5 +1,5 @@
 // Common seat for visits, passages and paired readings.
-// Build dist using node experiments/pages.mjs before recording.
+// Build dist using node tools/pages.mjs before recording.
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const frames = [1, 15, 60, 150, 300, 600, 900];

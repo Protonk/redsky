@@ -4,7 +4,7 @@
 
 The [Hyperspectral Oil Paint and Painting Dataset](https://doi.org/10.17605/OSF.IO/PGN28) by Ruben Wiersma (2025) includes paintouts made by Wiersma and Mane van Veldhuizen, captured by Wiersma and Matthias Alfeld. The [preparation notes](https://github.com/rubenwiersma/painting_tools#frequently-asked-questions) describe cooked linseed oil, a 200 μm draw bar, two grounds and tints with titanium white. The dataset carries [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Keep the source measurements separate from the browser application. The numerical summary below is derived from that dataset under the same license.
 
-Download [the reflectance CSV](https://files.osf.io/v1/resources/pgn28/providers/osfstorage/684a92d0dd46e7ce31a4dc69) locally and run `node experiments/paintouts.mjs /path/to/paintouts_reflectance.csv`. The program checks the source digest. It uses the wavelength headings directly.
+Download [the reflectance CSV](https://files.osf.io/v1/resources/pgn28/providers/osfstorage/684a92d0dd46e7ce31a4dc69) locally and run `node checks/paintouts.mjs /path/to/paintouts_reflectance.csv`. The program checks the source digest. It uses the wavelength headings directly.
 
 At each of 92 wavelengths from 420 to 690 nm take the pure paint and titanium white reflectances as opaque limits, converting each to $K/S=(1-R)^2/(2R)$. Use the near-equal mixture to estimate the ratio of the two scattering strengths. Predict the reserved tint at file fraction 0.33. Use the file fractions as paint weights. The two grounds are fitted separately. The test is sensitive to finite opacity and errors in the stated concentrations.
 
@@ -31,7 +31,7 @@ $$
 140\,2^{(20-T)/12}\,d\,(0.5+0.5\sqrt h)\,(0.64+b).
 $$
 
-Here $d$ is the pigment-volume-weighted drying coefficient. Free oil decays exponentially and becomes bound oil. At 5% free the remaining mixture sets in place and becomes the next diffuse backing. Drying, oil demand and temperature coefficients are assumptions. This model transports paint by contact. It omits spontaneous flow, skin cracking and shrinkage. Run `node experiments/oil.mjs` to check the two equal greys under white, thin paint over different grounds, height beyond one coat, timing and inventory.
+Here $d$ is the pigment-volume-weighted drying coefficient. Free oil decays exponentially and becomes bound oil. At 5% free the remaining mixture sets in place and becomes the next diffuse backing. Drying, oil demand and temperature coefficients are assumptions. This model transports paint by contact. It omits spontaneous flow, skin cracking and shrinkage. Run `node checks/oil.mjs` to check the two equal greys under white, thin paint over different grounds, height beyond one coat, timing and inventory.
 
 ## Looking again
 
@@ -49,7 +49,7 @@ The instant, locked and slow meters use the same spatial log-average. The locked
 
 With the agent interface open, `redsky.deposit(x,y)` examines a site in brush coordinates from the lower left. The readings include volumes, time of setting, observed colour at last attempt, intended colour, recent light and distinct attempt and transfer times. These diagnostics go to the investigator alone. Use `redsky.painter.film.account()` for charges, elapsed time, service and inventory. The counter for consecutive misses saturates at six.
 
-Run `node experiments/attention.mjs` for a controlled defacement. In steady grey light the undamaged canvas received zero further visits in six seconds. The defaced one received six contacts. Its first channel at the damaged site went from 45 to 119. The historical policy never came back. This test asks whether the mark changes subsequent work. Run `node experiments/pages.mjs` and `node experiments/sitting.cjs` with Playwright WebKit for a paired replay, ledger and A/B/C check. Set `STILLS` to an output directory and `TIMES=5,120` for longer observation. Use `ENGINE=chromium` for the alternate engine.
+Run `node checks/attention.mjs` for a controlled defacement. In steady grey light the undamaged canvas received zero further visits in six seconds. The defaced one received six contacts. Its first channel at the damaged site went from 45 to 119. The historical policy never came back. This test asks whether the mark changes subsequent work. Run `node tools/pages.mjs` and `node experiments/sitting.cjs` with Playwright WebKit for a paired replay, ledger and A/B/C check. Set `STILLS` to an output directory and `TIMES=5,120` for longer observation. Use `ENGINE=chromium` for the alternate engine.
 
 ## Following light
 
@@ -68,7 +68,7 @@ How often does a large change appear alone? Can a change still be followed towar
 Run with Playwright WebKit from the repository root.
 
 ```sh
-node experiments/pages.mjs
+node tools/pages.mjs
 node experiments/sea.cjs
 SEA=1 node experiments/sea.cjs
 ```

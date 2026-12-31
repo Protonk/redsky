@@ -51,7 +51,7 @@ In the same thirty seconds the sea in Firline gave 21.43 at the brush and 0.84 i
 Use Node 24 with [Playwright WebKit](studio.md#headless-checks-and-stills). The commands read from the packaged application. Use a fresh output directory for the seven exposures. The second visit command separates readings from the keys. Keep both away from the pictures during a blind sitting.
 
 ```sh
-node experiments/pages.mjs
+node tools/pages.mjs
 d=$(mktemp -d)
 node experiments/visits.cjs "$d/views"
 node experiments/visits.cjs "$d/views" --readings

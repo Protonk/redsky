@@ -20,8 +20,8 @@ const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').repla
 const page = (title, css, body, { id, article } = {}) =>
   `<!doctype html>
 <!-- Generated from site/profiles.js${
-    article ? ' and experiments/painting-notes.mjs' : ''
-  } by node experiments/pages.mjs --write -->
+    article ? ' and tools/painting-notes.mjs' : ''
+  } by node tools/pages.mjs --write -->
 <html lang="en"${article ? ' data-entrance' : ''}${id ? ' data-profile="' + id + '"' : ''}>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -39,7 +39,7 @@ function emit(path, html) {
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, html);
   } else if (readFileSync(path, 'utf8') !== html) {
-    throw Error('Stale ' + path + '. Run node experiments/pages.mjs --write');
+    throw Error('Stale ' + path + '. Run node tools/pages.mjs --write');
   }
 }
 for (const [id, p] of Object.entries(profiles)) {

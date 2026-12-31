@@ -99,21 +99,21 @@ At pressure 0.36 both brushes released 10 nL of white. One picked up nothing. Th
 
 We used instrument 7, 640 × 420 on Apple Silicon, Playwright 1.62.1 WebKit and Node 24.22.1. The hand is the continuing B painter throughout. In file names the three letters refer to the origins of canvas, kit and hand, with A for the ordinary past and B for the held one.
 
-The [recorder](../experiments/reunion-record.cjs) takes the five preparation impressions, two sets of 900 past impressions and one sequence of 9,000 future impressions at 15 Hz. The future comes from the uninterrupted ordinary world. In ten minutes its sea advances 210 seconds. The [reader](../experiments/reunion-tape.mjs) checks lengths and hashes of the 384 × 252 four-byte samples. We keep the receipts and stills here. Allow about 4.4 GB of temporary space per full run. Use a new directory for each recording.
+The [recorder](../tools/reunion-record.cjs) takes the five preparation impressions, two sets of 900 past impressions and one sequence of 9,000 future impressions at 15 Hz. The future comes from the uninterrupted ordinary world. In ten minutes its sea advances 210 seconds. The [reader](../tools/reunion-tape.mjs) checks lengths and hashes of the 384 × 252 four-byte samples. We keep the receipts and stills here. Allow about 4.4 GB of temporary space per full run. Use a new directory for each recording.
 
 ```sh
-node experiments/pages.mjs
+node tools/pages.mjs
 d=$(mktemp -d)
-node experiments/reunion-record.cjs "$d/ledge" the-ledge sea
+node tools/reunion-record.cjs "$d/ledge" the-ledge sea
 for part in none film kit mind rest; do
   node experiments/reunion.mjs "$d/ledge" "$part"
 done
 node experiments/reunion-report.mjs "$d/ledge" 451 167
-VERIFY=1 node experiments/reunion-view.cjs "$d/ledge"
+VERIFY=1 node tools/reunion-view.cjs "$d/ledge"
 node experiments/afterimage.mjs
 node experiments/exchange.mjs
 ```
 
 For a quick check set `PAST=1 FUTURE=2` on the recorder. With instrument 9 we ran this short check on the bluff through the exchanges and rendered sixteen saved surfaces in WebKit. The ten-minute observations above are from instrument 7. In the earlier sitting we also ran the short check on Firline and Monkey’s birthday. Set `ALL=1` on the viewer to render all the exchanges.
 
-We [continued each hand](../experiments/reunion.mjs) in Node, [measured](../experiments/reunion-report.mjs) the saved surfaces there and used [WebKit for display](../experiments/reunion-view.cjs). With instrument 7, switching the hand to Node made small differences at the join, with a displayed RGB RMS of 0.034 counts at The Ledge Below. We kept the same engine on both sides of every comparison. A different runtime or GPU can give a different morning.
+We [continued each hand](../experiments/reunion.mjs) in Node, [measured](../experiments/reunion-report.mjs) the saved surfaces there and used [WebKit for display](../tools/reunion-view.cjs). With instrument 7, switching the hand to Node made small differences at the join, with a displayed RGB RMS of 0.034 counts at The Ledge Below. We kept the same engine on both sides of every comparison. A different runtime or GPU can give a different morning.

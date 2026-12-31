@@ -2,7 +2,7 @@
 
 [Red Sky](../README.md) · [Sittings](README.md)
 
-[Open a paused painting](https://protonk.github.io/redsky/firline/?dev&paused) and use the JavaScript console. The ordinary URL exposes no instrument panel. The source uses ES modules with relative paths. After the headless checks pass, `node experiments/pages.mjs` checks the static entry pages, copies the site to `dist/` and verifies an import map on every painting. Each module URL carries a release key to keep the browser from mixing an old simulation with a new page.
+[Open a paused painting](https://protonk.github.io/redsky/firline/?dev&paused) and use the JavaScript console. The ordinary URL exposes no instrument panel. The source uses ES modules with relative paths. After the headless checks pass, `node tools/pages.mjs` checks the static entry pages, copies the site to `dist/` and verifies an import map on every painting. Each module URL carries a release key to keep the browser from mixing an old simulation with a new page.
 
 [Soundings](soundings.md) lets you watch a private continuation, omit a wind impulse or follow a measure of wet paint. Escape returns you to the original morning.
 
@@ -182,30 +182,30 @@ For a fresh checkout, start with `node experiments/paper/read.mjs` to check the 
 Run from the repository root with Node 24. Deno also runs the first two files. The browser test needs Playwright only for the developer. It intercepts requests at a private origin and serves this checkout in memory.
 
 ```sh
-node experiments/check.mjs
-node experiments/hour.mjs
+node checks/check.mjs
+node checks/hour.mjs
 npm install --no-save --package-lock=false playwright@1.62.1
 npx playwright install webkit chromium
-node experiments/boundaries.mjs
-node experiments/instruments.cjs --strict
-ENGINE=chromium node experiments/instruments.cjs --strict
-node experiments/browser.cjs '' before.png
-node experiments/browser.cjs raw light.png
-W=960 H=600 TAPE=19,20 node experiments/browser.cjs 'sun=130&weather=4&sea=1' film.png
-ENGINE=chromium W=480 H=300 CHECK=1 node experiments/browser.cjs '' small.png
+node checks/boundaries.mjs
+node checks/instruments.cjs --strict
+ENGINE=chromium node checks/instruments.cjs --strict
+node tools/browser.cjs '' before.png
+node tools/browser.cjs raw light.png
+W=960 H=600 TAPE=19,20 node tools/browser.cjs 'sun=130&weather=4&sea=1' film.png
+ENGINE=chromium W=480 H=300 CHECK=1 node tools/browser.cjs '' small.png
 ```
 
-The [route walkthrough](../experiments/entrance.cjs) uses WebKit by default. With `ENGINE=chromium` it requests Metal on macOS. Set `SOFTWARE=1` to request SwiftShader there. The strict Chromium replay uses SwiftShader for consistency with CI.
+The [route walkthrough](../checks/entrance.cjs) uses WebKit by default. With `ENGINE=chromium` it requests Metal on macOS. Set `SOFTWARE=1` to request SwiftShader there. The strict Chromium replay uses SwiftShader for consistency with CI.
 
-The headless script accepts `profile=monkeys-birthday` to choose the corresponding page. `SECONDS_RUN` advances the live painter before the still. `INDEX` selects a zero-based tape exposure. `CHECK=1` runs a short intervention, exercises two canvases, tests replay across resizes and checks public links with and without scripting. The intervention changes the rates, so run the still experiment separately. To test the packaged site, run `node experiments/pages.mjs` first and set `PAGES=1` to verify that all modules use one release key. The optional `POSTER` path exports the fallback JPEG.
+The headless script accepts `profile=monkeys-birthday` to choose the corresponding page. `SECONDS_RUN` advances the live painter before the still. `INDEX` selects a zero-based tape exposure. `CHECK=1` runs a short intervention, exercises two canvases, tests replay across resizes and checks public links with and without scripting. The intervention changes the rates, so run the still experiment separately. To test the packaged site, run `node tools/pages.mjs` first and set `PAGES=1` to verify that all modules use one release key. The optional `POSTER` path exports the fallback JPEG.
 
 The one-hour run tests the solvers with the inlet enabled, independently of display and painting. At seed 61 it started at 1.07642794774 m³ and admitted 0.00007593947 m³. There was no outflow in this run. The maximum absolute inventory error at one-second observations was 4.32 × 10⁻¹⁵ m³ or less. The shorter test explicitly exercises both discharge signs. These figures concern this grid and these initial conditions.
 
-The public frame stays 8∶5 through rotation. The headless script uses `?dev&paused&viewport` to honour the requested `W` and `H`, including the 640 × 420 recordings. For a phone layout check use the [entrance walk](../experiments/entrance.cjs). It checks the frame on desktop with Reduce Motion, on a phone in both orientations and with scripting disabled. `LIVE=1` walks the published pages.
+The public frame stays 8∶5 through rotation. The headless script uses `?dev&paused&viewport` to honour the requested `W` and `H`, including the 640 × 420 recordings. For a phone layout check use the [entrance walk](../checks/entrance.cjs). It checks the frame on desktop with Reduce Motion, on a phone in both orientations and with scripting disabled. `LIVE=1` walks the published pages.
 
 ### Which morning is in the catalogue?
 
-The [catalogue](https://protonk.github.io/redsky/studies/) shows stills. After packaging, run `node experiments/studies.cjs` in WebKit to exercise the studies. Adding `--plates` writes to the source tree. Use a disposable clone for comparison. The rectangles on the page come from the observation windows and never enter the calculations.
+The [catalogue](https://protonk.github.io/redsky/studies/) shows stills. After packaging, run `node checks/studies.cjs` in WebKit to exercise the studies. Adding `--plates` writes to the source tree. Use a disposable clone for comparison. The rectangles on the page come from the observation windows and never enter the calculations.
 
 * **III.** The full pool and its two details reproduce at [87f438b](https://github.com/Protonk/redsky/tree/87f438b75507e020021e46e12eb4025e9557bd18). Running the writer today uses the current light. On WebKit we got the same addition of 62.208 litres and the same 160 × 70 rectangle at (259, 412), with different colours in all three pictures.
 * **IV.** The present writer takes the island from local Git at [19e4767](https://github.com/Protonk/redsky/tree/19e4767c4a89c1bae9f2b96f1c5ca48f0f82be36). It reconstructs the full view at 120 seconds and checks every pixel of the selected area against the archived detail.
@@ -238,16 +238,16 @@ The short Node checks are listed in the [Pages workflow](../.github/workflows/pa
 `sitting.cjs` runs all three paintings with the gallery settings. Set `SEAT` to choose one. It reads the packaged site by default or the deployed pages with `LIVE=1`. `TIMES` lists times to save. It still computes every exposure along the way. `PARAM` takes additional URL parameters. Include `studio` explicitly for the coupled air and slow meter used by earlier runs of this script.
 
 ```sh
-node experiments/pages.mjs
-node experiments/entrance.cjs
-node experiments/studies.cjs
-node experiments/thread.cjs --all
+node tools/pages.mjs
+node checks/entrance.cjs
+node checks/studies.cjs
+node checks/thread.cjs --all
 STILLS=/tmp/redsky-crossing node experiments/crossing.cjs
-node experiments/atmosphere.mjs --long
-node experiments/work.mjs --long
-node experiments/direction.mjs --long
+node checks/atmosphere.mjs --long
+node checks/work.mjs --long
+node checks/direction.mjs --long
 node experiments/tracers.mjs --long
-node experiments/pollen-grid.mjs --long
+node checks/pollen-grid.mjs --long
 node experiments/pollen-light.cjs --long
 node experiments/reflection.cjs --paint
 node experiments/twins.cjs --overlap --times=120
@@ -272,7 +272,7 @@ To regenerate the modules in `site/vendor/`, run `sh formal/check.sh ../redsky-p
 
 ## Browser measurements
 
-Run `python3 experiments/benchmark.py` and open the printed loopback URL in the browser being tested. Keep the page visible for twelve seconds. The test posts frame counts, dimensions, solver readings and WebGL status to that one-shot local process. The public site sends no benchmark data. A separate `experiments/safari.py` is available on machines already configured for Safari WebDriver.
+Run `python3 tools/benchmark.py` and open the printed loopback URL in the browser being tested. Keep the page visible for twelve seconds. The test posts frame counts, dimensions, solver readings and WebGL status to that one-shot local process. The public site sends no benchmark data. A separate `tools/safari.py` is available on machines already configured for Safari WebDriver.
 
 An early build on Apple M5, Safari 27.2, 1440 × 743, delivered 180 new canvases in 12.034 visible seconds, with zero WebGL errors. A later measurement ended in a hidden tab and is unsuitable for a throughput estimate. WebKit and Chromium reproduced short edited histories within each browser. A WebKit phone viewport is a layout test. Physical iPhone and sustained thermal performance are still unmeasured.
 

@@ -79,7 +79,7 @@ For a first search over seats I would keep the skyline and the slant through the
 Use Node 24, Playwright with WebKit and the WebP command-line tools. The last two commands replace the published plates and rebuild the static site.
 
 ```sh
-node experiments/ridge.mjs
+node checks/ridge.mjs
 node experiments/ridge-sun.mjs
 node experiments/ridge-browser.cjs
 node experiments/ridge-sweep.cjs --wind
@@ -88,7 +88,7 @@ RECORD="$d" node experiments/ridge-browser.cjs
 node experiments/ridge-sweep.cjs > "$d/sweep.json"
 node experiments/ridge-start.cjs > "$d/start.json"
 node experiments/ridge-pack.mjs "$d"
-node experiments/pages.mjs
+node tools/pages.mjs
 ```
 
 These are numerical experiments with one morning, seed 137. The ridge adds no Lean theorem. A flat obstacle reproduced the unobstructed coastal fields. In WebKit all three gallery paintings reproduced their [earlier](https://github.com/Protonk/redsky/tree/3af3710) 640 × 420 light and oil PNGs exactly at the opening and six seconds in.

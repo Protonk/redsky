@@ -80,7 +80,7 @@ In [Monkey’s birthday](https://protonk.github.io/redsky/studies/sitting.html?v
 
 ## When can the brush ignore height?
 
-On a [three by three support](../experiments/contact.mjs) we raised every site by 10 µm with clear, set oil. In this model the clear oil has no absorption or scattering. The diffuse faces and initial slopes agreed. Across 90 impressions of changing light the ordinary hand made the same 128 touches, including the same pressures, deliveries and pickups. Both inventories balance, including the additional oil on the higher support. This is a finite test of the hand. The display can still use absolute height when spreading a mark.
+On a [three by three support](../checks/contact.mjs) we raised every site by 10 µm with clear, set oil. In this model the clear oil has no absorption or scattering. The diffuse faces and initial slopes agreed. Across 90 impressions of changing light the ordinary hand made the same 128 touches, including the same pressures, deliveries and pickups. Both inventories balance, including the additional oil on the higher support. This is a finite test of the hand. The display can still use absolute height when spreading a mark.
 
 Raise only the middle site and the hand has a way to notice. In a second trial a 20 µm rise left the centred slope at that site unchanged. It altered the slope one site over enough to turn down a 14-count correction there. The [hand](../site/attention.js) uses a single oblique reading to decide whether to work and how long to wait. Colour and material can supply other evidence of thickness.
 
@@ -114,16 +114,16 @@ The hand chooses a place to work from a colour discrepancy, the relief and its o
 Use the [browser setup](studio.md#headless-checks-and-stills). Both runs used WebKit on Apple Silicon at 640 × 420 and the ordinary 384 × 252 support. The five preparatory impressions and first 900 exposures use the ordinary hand. We then compare four pairs for up to another 900 exposures at 15 per second.
 
 ```sh
-node experiments/pages.mjs
-node experiments/contact.mjs
+node tools/pages.mjs
+node checks/contact.mjs
 d=$(mktemp -d)
 STEPS=900 node experiments/relief.cjs "$d/views"
-RELIEF="$d/views" node experiments/sitting-return.cjs
+RELIEF="$d/views" node checks/sitting-return.cjs
 STEPS=60 node experiments/relief.cjs "$d/short"
 STEPS=900 WATCH=214,289,37,10 node experiments/relief.cjs "$d/cove" firline
 ```
 
-The [recorder](../experiments/relief.cjs) saves the paintings, light and measurements. WATCH selects a half-open screen rectangle by left, top, width and height. If it contains exactly one nominal contact centre, the record includes its individual touches. [The browser check](../experiments/sitting-return.cjs) repeats all seven comparisons through the controls and compares the PNGs on the same machine at departure and four seconds.
+The [recorder](../experiments/relief.cjs) saves the paintings, light and measurements. WATCH selects a half-open screen rectangle by left, top, width and height. If it contains exactly one nominal contact centre, the record includes its individual touches. [The browser check](../checks/sitting-return.cjs) repeats all seven comparisons through the controls and compares the PNGs on the same machine at departure and four seconds.
 
 <details>
 <summary>Count the corrections in a browser</summary>

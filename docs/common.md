@@ -77,7 +77,7 @@ At 640 × 400 in WebKit, one second after preparation, we compared all three sea
 * The public choice remains the historical air with the sea clock at 0.35. I also tried `air=coupled` on all three with the same instant meter. More blue shows between clouds above the grove and in the upper part of Firline, where the pool becomes darker. A single opening does little to tell us how the stand and clouds will move together. Keep the [air trial](weather.md) separable from a change to the hand.
 * [Springs](../site/forest.js) use the parent attachment and tip displacements throughout. Absolute row sums bound the mass-normalised stiffness and damping, with a drag allowance. A conservative linear estimate chooses the number of substeps inside 1/30 s. All three models take one. Strong nonlinear gusts remain outside the estimate.
 * [Waves](../site/sea.js) supply height, slope and energy. The [wash](../site/wash.js) remembers foam and wetness on every near shelf, a 24 × 18 m patch. Crest height, local depth, slope and wave variance drive breaking. These are optical approximations and move no water into the pool.
-* The [bounded solver](../site/pool.js) uses the [generated coast](coasts.md) at each face’s own depth. All three basins run the column and conservation checks. The [formal result](columns.md) concerns the isolated motion. It confers no proof on the surrounding water, weather, light or paint. In a [simulated hour](../experiments/hour.mjs) with Firline’s inlet enabled at seed 61 the pool admitted 75.94 mL. The maximum absolute volume discrepancy was 4.32 × 10⁻¹⁵ m³ or less.
+* The [bounded solver](../site/pool.js) uses the [generated coast](coasts.md) at each face’s own depth. All three basins run the column and conservation checks. The [formal result](columns.md) concerns the isolated motion. It confers no proof on the surrounding water, weather, light or paint. In a [simulated hour](../checks/hour.mjs) with Firline’s inlet enabled at seed 61 the pool admitted 75.94 mL. The maximum absolute volume discrepancy was 4.32 × 10⁻¹⁵ m³ or less.
 
 ### Light
 
@@ -99,27 +99,27 @@ The [Pages workflow](../.github/workflows/pages.yml) requires the numerical and 
 
 ```sh
 deno task style
-node experiments/boundaries.mjs
-node experiments/shared.mjs
-node experiments/compare-check.mjs
-node experiments/tools.mjs
-node experiments/card.mjs
-node experiments/relay.mjs
-node experiments/inshore.mjs --long
-node experiments/pages.mjs
+node checks/boundaries.mjs
+node checks/shared.mjs
+node checks/compare-check.mjs
+node checks/tools.mjs
+node checks/card.mjs
+node checks/relay.mjs
+node checks/inshore.mjs --long
+node tools/pages.mjs
 node experiments/veil.cjs
-node experiments/opposite.cjs
+node checks/opposite.cjs
 node experiments/return.cjs
-node experiments/instruments.cjs --strict
-ENGINE=chromium node experiments/instruments.cjs --strict
-node experiments/entrance.cjs
-ENGINE=chromium node experiments/entrance.cjs
+node checks/instruments.cjs --strict
+ENGINE=chromium node checks/instruments.cjs --strict
+node checks/entrance.cjs
+ENGINE=chromium node checks/entrance.cjs
 ```
 
-* [Boundaries](../experiments/boundaries.mjs) checks resolved module edges, publishing fields, reasons, aliases and the slopes of a neutral plane. [Fields](../experiments/shared.mjs) holds forcing fixed across the three models, crosses an air update in both solvers and checks the basins. The page generator refuses stale HTML.
-* [Replay](../experiments/instruments.cjs) first intercepts the settings requested by Figure 1, the collection, each note and each full view. With the real renderer it takes five preparations and three later exposures from each actual public constructor at 257 × 161. Each of the three recipients sees the exact same eight arrays for that source. The test checks the samples, meter, height, directions, wet and set ingredients, wells, charges, action history, ledger and displayed pixels at every step. It also turns the canvas and replays the resulting bookmark.
+* [Boundaries](../checks/boundaries.mjs) checks resolved module edges, publishing fields, reasons, aliases and the slopes of a neutral plane. [Fields](../checks/shared.mjs) holds forcing fixed across the three models, crosses an air update in both solvers and checks the basins. The page generator refuses stale HTML.
+* [Replay](../checks/instruments.cjs) first intercepts the settings requested by Figure 1, the collection, each note and each full view. With the real renderer it takes five preparations and three later exposures from each actual public constructor at 257 × 161. Each of the three recipients sees the exact same eight arrays for that source. The test checks the samples, meter, height, directions, wet and set ingredients, wells, charges, action history, ledger and displayed pixels at every step. It also turns the canvas and replays the resulting bookmark.
 * The same test reads the shader sources attached to the linked programs. It reruns each set over one neutral shore, including the bed, and compares fifteen buffers. It also checks the diffuse streams at 150 optical cuts against an independent integration. It checks the extent of the shadows, the area carried by the moving layers, and the light returned by white, dark, shaded and submerged surfaces. It checks the zero-droplet limit, a dark source, a change in fog, an offscreen beam on land and an isolated glint. Deliberate errors include a private gain, a second hand, a changed fetch, a missing reason and a concealed cloud multiplier.
-* The check demands equality **within** one engine. With instrument 7 WebKit counted 89,003 strokes on the Firline history and Chromium counted 89,188. Every recipient in the same engine agreed. The [route walkthrough](../experiments/entrance.cjs) uses Metal for headless Chromium on macOS. Use `SOFTWARE=1 ENGINE=chromium` to try that walk. Phone tests resize a browser viewport and rotate it. Native phone throughput remains unmeasured.
+* The check demands equality **within** one engine. With instrument 7 WebKit counted 89,003 strokes on the Firline history and Chromium counted 89,188. Every recipient in the same engine agreed. The [route walkthrough](../checks/entrance.cjs) uses Metal for headless Chromium on macOS. Use `SOFTWARE=1 ENGINE=chromium` to try that walk. Phone tests resize a browser viewport and rotate it. Native phone throughput remains unmeasured.
 
 A human still needs to judge whether a claimed material is defensible and what was lost. A passing test cannot do that.
 
@@ -131,7 +131,7 @@ for id in firline monkeys-birthday the-ledge; do
   for view in oil raw; do
     file="/tmp/redsky-three/$id-$view"
     W=640 H=400 SECONDS_RUN=.4 POSTER="$file.jpg" \
-      node experiments/browser.cjs "profile=$id&$view" "$file.png"
+      node tools/browser.cjs "profile=$id&$view" "$file.png"
   done
 done
 ```

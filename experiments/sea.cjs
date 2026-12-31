@@ -1,4 +1,4 @@
-// Firline, one field of light, two B canvases. Run after node experiments/pages.mjs.
+// Firline, one field of light, two B canvases. Run after node tools/pages.mjs.
 // Nothing about the chosen strip or what counts as a jump reaches either hand.
 const { webkit } = require('playwright');
 const path = require('node:path');

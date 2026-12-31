@@ -41,7 +41,7 @@ The extra 4,494 transfers came from entire histories. Subtracting the two counts
 
 ## Two memories, one service
 
-The [small test](../../experiments/tools.mjs) charges a head from well 31, then aims 22 red counts above its rounded colour. Misses 48 or 88 counts below the aim lead to different requests. Both now permit an eight millisecond lift. Each leaves the charge and tray intact. Without either memory the brush dips.
+The [small test](../../checks/tools.mjs) charges a head from well 31, then aims 22 red counts above its rounded colour. Misses 48 or 88 counts below the aim lead to different requests. Both now permit an eight millisecond lift. Each leaves the charge and tray intact. Without either memory the brush dips.
 
 Can we break that agreement? At looks 15, 45, …, 225 of each recording, make a fresh copy of the studio. Take the first accepted service where another brush's remembered mean will change a requested channel by at least two counts and buy the identical service. Search donors in cyclic brush order. Retain the recipient's weight. Replan with the substitute before actually paying. Only the observer can make this substitution.
 
@@ -85,7 +85,7 @@ The [recording instructions](../remember.md#repeat-the-sitting) include this exp
 
 ```sh
 node experiments/service.mjs "$d/firline" "$d/monkeys-birthday" "$d/the-ledge"
-ALL=1 node experiments/reunion-view.cjs "$d/firline" "$d/monkeys-birthday" "$d/the-ledge"
+ALL=1 node tools/reunion-view.cjs "$d/firline" "$d/monkeys-birthday" "$d/the-ledge"
 ```
 
 Each directory receives the Plain film, the two single-request films and a service record. The observer checks the original gallery studio digest, both closing reference films, the time actually available to each stroke and the material accounts. For the three sessions here, Node 24.22.1 on macOS arm64 used the original WebKit recordings. A repeat gave the same film hashes for all six single-request continuations. Regenerating the light on another engine can change the sample.

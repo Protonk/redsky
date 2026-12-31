@@ -174,10 +174,10 @@ How much of a travelling mark can a loaded brush afford to replace before anothe
 With Playwright and WebKit available, run from the repository root.
 
 ```sh
-node experiments/pages.mjs
-node experiments/bearing.mjs
-node experiments/thread.cjs --all
+node tools/pages.mjs
+node checks/bearing.mjs
+node checks/thread.cjs --all
 STILLS=/tmp/redsky-crossing node experiments/crossing.cjs
 ```
 
-[The rotation check](../experiments/thread.cjs) also compares the study with an independently prepared public canvas after one step. [The crossing](../experiments/crossing.cjs) is an observation. There is no required score for a painting.
+[The rotation check](../checks/thread.cjs) also compares the study with an independently prepared public canvas after one step. [The crossing](../experiments/crossing.cjs) is an observation. There is no required score for a painting.

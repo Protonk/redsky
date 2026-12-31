@@ -104,7 +104,7 @@ A brush may have time, wet paint and a place to go. How tightly are these three 
 
 Try **Rose · a borrowed start**. Five brushes share a [row of 37 sites](../site/compare/rose.js). Compare sites 3 through 6 at exposures 2 and 17. On the earlier visit one brush still owes time for cyan. Its neighbour can spend 36 ms reaching and covering the four sites with the charge it already has. The amount of paint changes by about 21.62 nL across them. Their diffuse RGB stays exactly the same.
 
-At 17 the three hands make **4, 0 and 4 contacts**. What would waiting for a *visible* change have preserved? Switch to 6× to see small departures from the opening. That only changes the display. The [test](../experiments/relay.mjs) also makes the rose wait four seconds to return. All three make four contacts then. This demonstration uses a deliberately long reach and manufactured light.
+At 17 the three hands make **4, 0 and 4 contacts**. What would waiting for a *visible* change have preserved? Switch to 6× to see small departures from the opening. That only changes the display. The [test](../checks/relay.mjs) also makes the rose wait four seconds to return. All three make four contacts then. This demonstration uses a deliberately long reach and manufactured light.
 
 ## A reading that takes paint away
 
@@ -122,7 +122,7 @@ At 17 the three hands make **4, 0 and 4 contacts**. What would waiting for a *vi
 
 Site numbers run from zero at the bottom left, across each row. Pressure runs from 0 to 1000 in thousandths. After the oil rests, before the hand observes its first measured exposure, the sampler touches the chosen site and empties onto a fresh card primed with 5 µm of set white. Add `(every 3)` inside `at card` to repeat at exposures 1, 4, 7 and so on. A card contributes one reading to the room when sighted, including the colour of a blank card if it lifted nothing.
 
-The sampler spends 16 ms of **separate instrument time** per reading for two contacts and two flights of 1 mm each. Both contacts use the oil at the cut. We neglect drying during this procedure and the cost of making the disposable copy. With `pulse` and pressure 500, each live test removes about 0.61 nL. The inventory of a copy stays outside the parent ledger. The [card checks](../experiments/card.mjs) also cover the wet interval during which a previously indistinguishable mixture can be lifted.
+The sampler spends 16 ms of **separate instrument time** per reading for two contacts and two flights of 1 mm each. Both contacts use the oil at the cut. We neglect drying during this procedure and the cost of making the disposable copy. With `pulse` and pressure 500, each live test removes about 0.61 nL. The inventory of a copy stays outside the parent ledger. The [card checks](../checks/card.mjs) also cover the wet interval during which a previously indistinguishable mixture can be lifted.
 
 ## When did the room cool?
 
@@ -155,7 +155,7 @@ End with one `compare` naming two to four painters and one passage. Each gets it
 
 A contact counts as a transfer if either pickup or deposit exceeds 10⁻¹⁰ of a 50 nL unit. `delivered` weights use this same resolution on the delivery channel alone. A resisted contact has exactly zero pickup and deposit. The brush is loaded, the wet layer already meets the target, and the pressure is too low to lift it. [The adversarial sitting](sittings/credit.md) gives runnable examples of both the credit and the wet paint.
 
-A useful trap for an audit is `(when miss)` with `(weighted-by delivered)`. With [an earlier reader](https://github.com/Protonk/redsky/tree/c3ffeae), 127 sub-resolution deposits on the Ledge passage contributed only about 1.25 × 10⁻¹³ nL in total. Dividing a single weighted observation by its own tiny weight gave the colour a full vote. On Node 24, allowing that vote at the next mix changed 6,797 sites in diffuse RGB after four seconds. [The regression](../experiments/tools.mjs) requires zero readings and the same film at every exposure on all three passages.
+A useful trap for an audit is `(when miss)` with `(weighted-by delivered)`. With [an earlier reader](https://github.com/Protonk/redsky/tree/c3ffeae), 127 sub-resolution deposits on the Ledge passage contributed only about 1.25 × 10⁻¹³ nL in total. Dividing a single weighted observation by its own tiny weight gave the colour a full vote. On Node 24, allowing that vote at the next mix changed 6,797 sites in diffuse RGB after four seconds. [The regression](../checks/tools.mjs) requires zero readings and the same film at every exposure on all three passages.
 
 The physical exchange still uses the unrounded quantities. Any positive delivery can set the bearing of a deposit. At exposure 55 of `once` in [the example](compare.lisp), site (133, 24) received 2⁻⁵⁶ coats in Node 24.22.1 and zero in Deno 2.9.10. The direction byte changed from 6 to 180 in Node and remained 6 in Deno. Both recorded a miss. This is one reason to keep the runtime with a receipt.
 
@@ -163,7 +163,7 @@ Try `(compare present proposed (on pulse) (ask (same budget)) (require (same rgb
 
 ## Keep a reading
 
-A link carries the program and uses the current rules. **Accounts at the end** lets you save the program with its readings. **Check a saved comparison** reruns it locally. From the repository root, with Deno 2 or by substituting `node experiments/compare.mjs` on Node 24, run
+A link carries the program and uses the current rules. **Accounts at the end** lets you save the program with its readings. **Check a saved comparison** reruns it locally. From the repository root, with Deno 2 or by substituting `node tools/compare.mjs` on Node 24, run
 
 ```sh
 deno task compare docs/compare.lisp
@@ -179,7 +179,7 @@ Like [Ordinary’s Parley](https://github.com/Protonk/ordinary/tree/main/parley)
 
 `firline`, `monkeys-birthday` and `the-ledge` each supply four seconds at 15 Hz. These are 192 × 128 passages of [recorded brush impressions](hours.md#repeat), after metering and direction sampling. The painter receives RGB and an angle. It paints the passage afresh on a smaller support. Cropping changes the territories and which brushes can arrive from outside. The full painting remains a separate test.
 
-[Extraction](../experiments/passages.mjs) checks each full recording against its Study IX digest before taking the [windows](../site/compare/light.js). To remake them, run `node experiments/passages.mjs "$d/recording"` after the recording step. The reader checks the decoded bytes.
+[Extraction](../tools/passages.mjs) checks each full recording against its Study IX digest before taking the [windows](../site/compare/light.js). To remake them, run `node tools/passages.mjs "$d/recording"` after the recording step. The reader checks the decoded bytes.
 
 The [time account](../site/compare/bench.js) starts at the opening. For every exposure, **new allowance + credit in = service + flight + contact + idle + credit out**. Queueing happens outside the working places. A tick is a third of a microsecond. The exposure hand retains fractional ticks. The balance must close within one tick. Inventory rows include preparation and must balance within a millionth of a 50 nL unit for each pigment and oil.
 
@@ -187,8 +187,8 @@ Format 3 records include the expanded instruments, their activity per exposure, 
 
 On a failed replay with matching inputs and painters, the browser and command line distinguish readings and verdicts, material accounts, final film digests, and studio digests at handover and closing where recorded. The film report identifies the painter and the differing colour, direction or height layer. Agreement within any one group cannot pass verification. [The four rooms](sittings/cooling.md#repeat-the-reading) show how to replay a historical receipt and what differed between two runtimes.
 
-The [memory checks](../experiments/tools.mjs) compare passive, ordinary and active hands on all three passages. They also try to change a second studio through a shared memory. [Lean](../formal/README.md#on-the-brush) checks sampled colour offers, signed balances and the difference between sending a target and lending time. Run `sh formal/check.sh /path/to/a-pulso --painters` at the pinned revision. The proofs cover arithmetic under explicit assumptions. The parser, scheduling decisions, optical history and browser floating point still need independent examination.
+The [memory checks](../checks/tools.mjs) compare passive, ordinary and active hands on all three passages. They also try to change a second studio through a shared memory. [Lean](../formal/README.md#on-the-brush) checks sampled colour offers, signed balances and the difference between sending a target and lending time. Run `sh formal/check.sh /path/to/a-pulso --painters` at the pinned revision. The proofs cover arithmetic under explicit assumptions. The parser, scheduling decisions, optical history and browser floating point still need independent examination.
 
-The [executable checks](../experiments/compare-check.mjs) compare the reader with a gallery film and a Study IX workshop at every exposure on the Ledge passage. They also reverse the comparison, copy a painter, change its ground, test rounding and reject altered readings. The language leaves the oil calculation, attention, optics and new kinds of stroke to the underlying implementations.
+The [executable checks](../checks/compare-check.mjs) compare the reader with a gallery film and a Study IX workshop at every exposure on the Ledge passage. They also reverse the comparison, copy a painter, change its ground, test rounding and reject altered readings. The language leaves the oil calculation, attention, optics and new kinds of stroke to the underlying implementations.
 
-The [handover check](../experiments/handover.mjs) follows an uninterrupted control studio beside the copies, then deliberately lets two painters share one memory. The [Lean check](../experiments/compare-hours.mjs) makes examples out of the reader’s own reports and checks the allowance and verdict on each side of the rounding boundary.
+The [handover check](../checks/handover.mjs) follows an uninterrupted control studio beside the copies, then deliberately lets two painters share one memory. The [Lean check](../checks/compare-hours.mjs) makes examples out of the reader’s own reports and checks the allowance and verdict on each side of the rounding boundary.

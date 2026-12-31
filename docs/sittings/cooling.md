@@ -34,7 +34,7 @@ Opus tried preparing a single studio and giving it to both painters. The differe
 
 In our one follow-up I asked what evidence would suffice if the handover looked right but had lost something. Opus proposed a third participant. Let one studio work straight through, without ever being copied. Let the second take the handover without changing rooms. Only the third gets colder.
 
-Opus reported that losing the brush loads, forgetting where the brushes were, or even giving the two hands a single shared memory could all preserve the sign of the result. We repeated the shared-memory experiment in [the test](../../experiments/handover.mjs). It passed the opening comparison. After sixty exposures the supposedly unchanged painter had a different memory from the uninterrupted one. The faithful copy matched the uninterrupted studio at both ends.
+Opus reported that losing the brush loads, forgetting where the brushes were, or even giving the two hands a single shared memory could all preserve the sign of the result. We repeated the shared-memory experiment in [the test](../../checks/handover.mjs). It passed the opening comparison. After sixty exposures the supposedly unchanged painter had a different memory from the uninterrupted one. The faithful copy matched the uninterrupted studio at both ends.
 
 ## Repeat the reading
 

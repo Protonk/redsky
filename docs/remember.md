@@ -125,14 +125,14 @@ Use the [local dependencies](studio.md#headless-checks-and-stills). [Revision 09
 ```sh
 set -e
 node experiments/windows.mjs
-node experiments/pages.mjs
+node tools/pages.mjs
 d=$(mktemp -d)
 echo "$d"
 for id in firline monkeys-birthday the-ledge; do
-  PAST=16 FUTURE=1 node experiments/reunion-record.cjs "$d/$id" "$id" sea
+  PAST=16 FUTURE=1 node tools/reunion-record.cjs "$d/$id" "$id" sea
   node experiments/remember.mjs "$d/$id"
   node experiments/service.mjs "$d/$id"
-  ALL=1 VERIFY=1 node experiments/reunion-view.cjs "$d/$id"
+  ALL=1 VERIFY=1 node tools/reunion-view.cjs "$d/$id"
   node experiments/paper/replay.mjs "$d/$id"
 done
 ```

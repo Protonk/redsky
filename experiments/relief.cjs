@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { webkit } = require('playwright');
-const { seat } = require('./minute.cjs');
+const { seat } = require('../tools/minute.cjs');
 
 function setup({ fork, attendLater, rules, watch, atLimit, revisionTarget }) {
   const { painter: p, world, optics, gpu } = redsky;

@@ -1,5 +1,5 @@
 // Record exactly what Studio.apply receives. No clock, depth or material
-// information is stored in an impression. Run node experiments/pages.mjs first.
+// information is stored in an impression. Run node tools/pages.mjs first.
 const assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
 const fs = require('node:fs');

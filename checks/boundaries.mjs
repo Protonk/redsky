@@ -3,8 +3,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
-import { particulars } from './particulars.mjs';
-import { notes } from './painting-notes.mjs';
+import { particulars } from '../tools/particulars.mjs';
+import { notes } from '../tools/painting-notes.mjs';
 
 const root = new URL('../site/', import.meta.url);
 const library = {

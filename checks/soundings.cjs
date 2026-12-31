@@ -10,7 +10,7 @@ function checkBuild() {
   for (const file of globSync('**/*.js', { cwd: 'site' })) {
     assert.ok(
       readFileSync('site/' + file).equals(readFileSync('dist/' + file)),
-      'Stale ' + file + '. Run node experiments/pages.mjs',
+      'Stale ' + file + '. Run node tools/pages.mjs',
     );
   }
 }

@@ -2,7 +2,7 @@
 // Run on a fresh directory from reunion-record.cjs. Never write to the archive.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { balance, tape } from '../reunion-tape.mjs';
+import { balance, tape } from '../../tools/reunion-tape.mjs';
 import { oneOffer } from '../service.mjs';
 import { makeFilm } from '../../site/studio.js';
 import { paintStep } from '../../site/simulation.js';

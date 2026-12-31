@@ -42,6 +42,6 @@ python3 -m http.server 8617 --bind 127.0.0.1 --directory site
 
 Open [Red Sky](http://127.0.0.1:8617/) in a browser with WebGL 2 and floating-point render targets. A still from the calculation stands in if initialization fails. There are no runtime packages, network data feeds or server-side computations.
 
-Run the solver tests with `node experiments/check.mjs` on Node 24 or `deno run experiments/check.mjs`. Compare all three seats with `node experiments/shared.mjs` and check their dependencies with `node experiments/boundaries.mjs`. The [required browser replay](docs/common.md#checks) tests every pairing of light history and painter. Run [the JavaScript style checks](docs/studio.md#javascript-and-node) with `deno task style`.
+Run the solver tests with `node checks/check.mjs` on Node 24 or `deno run checks/check.mjs`. Compare all three seats with `node checks/shared.mjs` and check their dependencies with `node checks/boundaries.mjs`. The [required browser replay](docs/common.md#checks) tests every pairing of light history and painter. Run [the JavaScript style checks](docs/studio.md#javascript-and-node) with `deno task style`.
 
 [Working in the studio](docs/README.md#working-in-the-studio) covers the experiments, formal results and making another study.

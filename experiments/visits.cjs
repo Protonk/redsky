@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { webkit } = require('playwright');
-const { seat, frames } = require('./minute.cjs');
+const { seat, frames } = require('../tools/minute.cjs');
 const out = process.argv[2];
 if (!out) throw Error('Supply a new directory outside the site');
 if (process.argv.length > 3 && (process.argv[3] !== '--readings' || process.argv.length > 4)) {

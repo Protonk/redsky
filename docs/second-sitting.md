@@ -73,17 +73,17 @@ The study uses a fixed 640 × 420 view and the common 384 × 252 support, even o
 Use the [browser setup](studio.md#headless-checks-and-stills) from the repository root. For the new reading we used instrument 9 with Playwright WebKit on Apple Silicon.
 
 ```sh
-node experiments/pages.mjs
-node experiments/absence.mjs
-node experiments/shelf.mjs
-node experiments/card.mjs
+node tools/pages.mjs
+node checks/absence.mjs
+node checks/shelf.mjs
+node checks/card.mjs
 d=$(mktemp -d)
 STEPS=60 node experiments/return-visit.cjs "$d" firline
-REFERENCE="$d" PRIVATE=1 node experiments/sitting-return.cjs firline
+REFERENCE="$d" PRIVATE=1 node checks/sitting-return.cjs firline
 ```
 
-[The headless visit](../experiments/return-visit.cjs) runs the public instrument, saving PNGs and readings. Suffixes count exposures after the return. The catalogue plate comes from `$d/firline/past900.png`. Omit `STEPS` to follow the return for three minutes. [The browser check](../experiments/sitting-return.cjs) exercises closing the tab, reopening, switching at a fixed date, rewinding and waiting zero seconds. With the reference directory it also compares the public visit with the study at departure and in both films and light four seconds later. The default browser check runs all three seats. `LIVE=1` uses GitHub Pages. `PRIVATE=1` adds a trial with storage disabled.
+[The headless visit](../experiments/return-visit.cjs) runs the public instrument, saving PNGs and readings. Suffixes count exposures after the return. The catalogue plate comes from `$d/firline/past900.png`. Omit `STEPS` to follow the return for three minutes. [The browser check](../checks/sitting-return.cjs) exercises closing the tab, reopening, switching at a fixed date, rewinding and waiting zero seconds. With the reference directory it also compares the public visit with the study at departure and in both films and light four seconds later. The default browser check runs all three seats. `LIVE=1` uses GitHub Pages. `PRIVATE=1` adds a trial with storage disabled.
 
 [Binding and Return](../formal/README.md#between-sittings) prove a subdivision property and the exact time window for a pressure test on a pair of fixed mixtures. The proofs stop at a single contact. Where the hand will touch next and what a visitor will see there remain experimental questions.
 
-The [test card](../experiments/card.mjs) repeats the pressure test and then separates the cost of disturbing paint from the effect of seeing what came away. On the one-site `pulse` passage at pressure 0.5 the sampler lifts 0.61 nL. A live test changes the relief on the first look, even blind. Sampling a copy leaves the relief alone. In both rooms, giving the colour of the card to the hand changes the painted RGB on the second look. The separate sampler spends 16 ms in each case.
+The [test card](../checks/card.mjs) repeats the pressure test and then separates the cost of disturbing paint from the effect of seeing what came away. On the one-site `pulse` passage at pressure 0.5 the sampler lifts 0.61 nL. A live test changes the relief on the first look, even blind. Sampling a copy leaves the relief alone. In both rooms, giving the colour of the card to the hand changes the painted RGB on the second look. The separate sampler spends 16 ms in each case.

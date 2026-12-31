@@ -76,7 +76,7 @@ One tick is a third of a microsecond. A look occupies exactly 200,000 ticks. Rou
 
 **Available = service + flight + contact + idle.** Waiting counts brushes outside the occupied places. It can exceed the entire allowance. At the next inspection of a request, its site may have ceased to qualify or another stroke may have claimed it. The queue counts those outcomes separately.
 
-[Hours.lean](../formal/Hours.lean) proves the balance, additivity across a cut and the loss of idle time for any sequence of feasible occupations. The proof assumes those occupations fit. The [numerical test](../experiments/hours.mjs) sums the individual durations independently, checks the capacity, and tests a contact that finishes just after a change of light.
+[Hours.lean](../formal/Hours.lean) proves the balance, additivity across a cut and the loss of idle time for any sequence of feasible occupations. The proof assumes those occupations fit. The [numerical test](../checks/hours.mjs) sums the individual durations independently, checks the capacity, and tests a contact that finishes just after a change of light.
 
 Each downloadable record includes the opening conditions, SHA-256 digests of the two tapes and accounts at every displayed date. Ledger durations use ticks. Rows in the raw inventory use units of 50 nL. The displayed volumes are µL. The oil bound in place stays on the support. The four-second accounts show cumulative work and the additional contacts since the cut. The stills are lossless WebP. A fresh browser run recomputes the light and the three workshops locally. Arithmetic can vary between graphics stacks and JavaScript engines.
 
@@ -85,13 +85,13 @@ Each downloadable record includes the opening conditions, SHA-256 digests of the
 Use Node 24, Playwright with WebKit and `cwebp`. Allow about 19 GB of temporary space to repeat the three recordings and keep their intermediate films. The site needs only the plates and accounts. The records below start with the public instrument at [c0c1d35](https://github.com/Protonk/redsky/tree/c0c1d35). After extracting shared brush operations, WebKit still produced identical public PNGs in light and paint at all six dates for every painting.
 
 ~~~sh
-node experiments/pages.mjs
-node experiments/hours.mjs
+node tools/pages.mjs
+node checks/hours.mjs
 d=$(mktemp -d)
 node experiments/hours-record.cjs "$d/recording"
 node experiments/hours-run.mjs "$d/recording" "$d/out"
 node experiments/hours-plates.cjs "$d/recording" "$d/out" "$d/plates"
-FULL=1 node experiments/hours.cjs
+FULL=1 node checks/hours.cjs
 ~~~
 
 The light tape contains 965 consecutive 640 × 420 RGBA float32 frames, bottom row first. The impression tape contains the corresponding 384 × 252 RGBA bytes, with angle in the fourth channel. The first five are preparation. Each `.diffuse` file records 451 RGBA8 films from the opening through the first minute at two-exposure intervals. Each `.display` file holds six uncompressed sets of colour, direction and thickness for the public display shader.

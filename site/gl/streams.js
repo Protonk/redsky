@@ -1,6 +1,6 @@
 // Two diffuse hemispheres and a collimated sun. Radiance is flux / pi.
 // The diffuse streams have |mu| = 1/2. See docs/cut.md for the transfer
-// equation and experiments/cut.mjs for an independent integration.
+// equation and checks/cut.mjs for an independent integration.
 export const albedo = .998, asymmetry = .69;
 export const streams = `
 const float omega=${albedo}, gDrop=${asymmetry};

@@ -49,7 +49,7 @@ By ten minutes **86.6%** of the red that will emerge in the plotted twenty minut
 
 * The [section](../site/studies/section.js) runs from x = −0.65 to 0.95 m at z = 5.225 m. The public opening is seed 137 after 130 world ticks. We sample the [bluff](../site/ledge.js) survey by bilinear interpolation, including its RGB material values. The regular survey pitch here is 31.25 by 25 mm. The stone comes within about 6.5 mm of the mean surface. On the working grid one water cell covers the crown.
 * The [pool](../site/pool.js) supplies the elevation gradient and the displacement of the eight short waves used for the in-plane normal in [the shared water shader](../site/gl/water.js). [A pulso](https://github.com/Protonk/a-pulso/tree/f1e2d3f00cea4cfe21f1516064a7610ccad00d84/examples/Water) supplies the [column evolution and readings](coasts.md) used in that displacement. The tilt is small, at most 0.0052 rad here. Flattening it changes the integrated ten-minute return by about 0.005%. The integral is much less sensitive to that motion than to the resolution of the bed. We keep the face at the mean waterline. There is no draining, newly wetted stone or evolving wave in this exposure.
-* The [record](../site/studies/records/section-sky.json) comes from the 320 by 168 fogged sky texture before metering or paint, at the public opening on a 1120 by 700 view. [The recorder](../experiments/section-sky.cjs) collapses that forward window to 64 planar intervals. Each is an average weighted by solid angle and incidence cosine. We reuse those averages over the whole top edge with planar weights Δsin(θ)/2. This supplies a directional boundary condition from a limited view. It omits the rest of the hemisphere and nearby occluders. The largest sampled direct beam at that height was below 0.00000007 in the simulation’s units, against a minimum sky sample of 0.0265. We omitted the separate beam.
+* The [record](../site/studies/records/section-sky.json) comes from the 320 by 168 fogged sky texture before metering or paint, at the public opening on a 1120 by 700 view. [The recorder](../checks/section-sky.cjs) collapses that forward window to 64 planar intervals. Each is an average weighted by solid angle and incidence cosine. We reuse those averages over the whole top edge with planar weights Δsin(θ)/2. This supplies a directional boundary condition from a limited view. It omits the rest of the hemisphere and nearby occluders. The largest sampled direct beam at that height was below 0.00000007 in the simulation’s units, against a minimum sky sample of 0.0265. We omitted the separate beam.
 * The slowed clock, the initially dark section and the length of the exposure are experimental choices. The 50-second dose is normalised to the same integrated input at each resolution. We display energy per area with an inverse hyperbolic sine response to the band mean. The wedge areas are relative within a single cell. Play interpolates adjacent energies before display. Stepping and seeking use the same numerical evolution.
 
 ## The calculation
@@ -81,8 +81,8 @@ Spatial refinement changes the stair faces, the travel step and the numerical sp
 From the repository root with Node 24, run
 
 ```sh
-node experiments/refraction.mjs
-node experiments/light-field.mjs
+node checks/refraction.mjs
+node checks/light-field.mjs
 node experiments/aperture.mjs
 node experiments/aperture.mjs --air=.15
 node experiments/aperture.mjs --air=.25
@@ -90,4 +90,4 @@ node experiments/aperture.mjs --air=.25
 
 [The aperture calculation](../experiments/aperture.mjs) reconstructs the outgoing flux from the two rows next to the interface using the same angular rule as the solver. It checks the water totals and the delayed component against the stepper. Half-arrivals use the first step at or beyond half of the measured twenty-minute dose in each direction group.
 
-With Playwright and WebKit available, `node experiments/section-sky.cjs` compares a fresh opening to the record. Add `--write` only to replace the record. Use `node experiments/aperture.mjs --write` for the time plot and `node experiments/sluggish.cjs --plate` for the catalogue plate. Run `node experiments/pages.mjs` then `node experiments/sluggish.cjs` to check the packaged replay. Set `LIVE=1` on that last command to visit Pages.
+With Playwright and WebKit available, `node checks/section-sky.cjs` compares a fresh opening to the record. Add `--write` only to replace the record. Use `node experiments/aperture.mjs --write` for the time plot and `node checks/sluggish.cjs --plate` for the catalogue plate. Run `node tools/pages.mjs` then `node checks/sluggish.cjs` to check the packaged replay. Set `LIVE=1` on that last command to visit Pages.

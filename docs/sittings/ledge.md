@@ -36,4 +36,4 @@ In a separate hour of simulated air the fog retained horizontal variation at eve
 
 ## The price of white
 
-The set ground cost about 0.514 mL of flake white on the 960 × 720 trial. Given the same short recording, B and C made identical pictures. C still had white left. With a smaller allowance C ran out, reused over seven times as much mixture and made a different picture. The [browser check](../../experiments/browser.cjs) now looks at the accounts before drawing any conclusion from two identical pictures.
+The set ground cost about 0.514 mL of flake white on the 960 × 720 trial. Given the same short recording, B and C made identical pictures. C still had white left. With a smaller allowance C ran out, reused over seven times as much mixture and made a different picture. The [browser check](../../tools/browser.cjs) now looks at the accounts before drawing any conclusion from two identical pictures.

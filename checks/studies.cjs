@@ -1,4 +1,4 @@
-// Playwright on the packaged studies. Run node experiments/pages.mjs first.
+// Playwright on the packaged studies. Run node tools/pages.mjs first.
 const { webkit, chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const path = require('node:path');

@@ -74,7 +74,7 @@ Use Node 24 and Python 3.9 or newer with its standard library. The browser runs 
 node experiments/precision.mjs
 node experiments/precision.mjs --long
 node experiments/precision.mjs --long --rows > /tmp/faces.jsonl
-node experiments/pages.mjs
+node tools/pages.mjs
 node experiments/precision.mjs --browser --long --history
 ENGINE=chromium node experiments/precision.mjs --browser --long --history
 ```

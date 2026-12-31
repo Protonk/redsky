@@ -119,14 +119,14 @@ In a short WebKit timing on Apple Silicon, the original impression took 2.6–2.
 ## Repeat the reading
 
 ```sh
-node experiments/shear.mjs
-node experiments/bearing.mjs
-node experiments/boundaries.mjs
-node experiments/pages.mjs
-node experiments/thread.cjs --all --work
+node checks/shear.mjs
+node checks/bearing.mjs
+node checks/boundaries.mjs
+node tools/pages.mjs
+node checks/thread.cjs --all --work
 ```
 
-The [shear test](../experiments/shear.mjs) integrates velocity independently and checks the derivative against differences in travel. The [bearing tests](../experiments/bearing.mjs) include equal-brightness colours, crossings, flat fields and mirrored currents. The [browser run](../experiments/thread.cjs) needs Playwright. It checks identical RGB requests and the final light, tests the drained lip and reads both material accounts. With `--all` it compares Bundle against a separate public instance at the first step after preparation. It requires identical light buffers, brush requests, mobile constituent masses, stored directions and displayed pixels. With `--work` it gives the brushes one more minute at the bend. Use `ENGINE=chromium` to switch engines and `LIVE=1` for Pages.
+The [shear test](../checks/shear.mjs) integrates velocity independently and checks the derivative against differences in travel. The [bearing tests](../checks/bearing.mjs) include equal-brightness colours, crossings, flat fields and mirrored currents. The [browser run](../checks/thread.cjs) needs Playwright. It checks identical RGB requests and the final light, tests the drained lip and reads both material accounts. With `--all` it compares Bundle against a separate public instance at the first step after preparation. It requires identical light buffers, brush requests, mobile constituent masses, stored directions and displayed pixels. With `--work` it gives the brushes one more minute at the bend. Use `ENGINE=chromium` to switch engines and `LIVE=1` for Pages.
 
 For a first visit, [one order](https://protonk.github.io/redsky/studies/thread.html?scene=the-ledge&pair=1) and [the other](https://protonk.github.io/redsky/studies/thread.html?scene=the-ledge&pair=2) leave the labels at A and B and hide the measurements. The host can lead with either hand. Order 1 starts with Point.
 

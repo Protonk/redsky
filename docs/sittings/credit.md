@@ -25,7 +25,7 @@ Both studios got another 25.6 brush seconds in exposure two. The gallery booked 
 
 The first passes. The second fails. Open **During exposure 2** and move the slider back one place. The figures are studio totals. Within a studio, one brush can spend saved credit while another sits idle.
 
-[Hours.lean](../../formal/Hours.lean) survived the challenge. Its workshop balances occupied and idle places between events. The gallery's booking in this interval cannot be an occupation of those places. The [reader check](../../experiments/compare-hours.mjs) now puts that very reading to Lean. It checks both the impossibility under the workshop rule and the draw on credit under the gallery rule.
+[Hours.lean](../../formal/Hours.lean) survived the challenge. Its workshop balances occupied and idle places between events. The gallery's booking in this interval cannot be an occupation of those places. The [reader check](../../checks/compare-hours.mjs) now puts that very reading to Lean. It checks both the impossibility under the workshop rule and the draw on credit under the gallery rule.
 
 ## Warming the studio
 
@@ -51,6 +51,6 @@ Change `(from cool)` to `(from proposed)` to begin in a warm room. Each pair get
 
 Warming the room did very little in the time allowed. The brush kept working. On 14,554 of the 14,621 unsuccessful contacts the loaded brush found wet paint already thick enough for its purpose, with a yield threshold it could not overcome at that pressure. Paint that has set can receive a new wet layer. The amount of free oil on the whole support tells us very little about what will happen at the next contact.
 
-The [one-site test](../../experiments/oil.mjs) charges the brush, gives it a wet film twice the requested thickness and tries two pressures. At 0.05 nothing transfers. At 1 the brush lifts paint.
+The [one-site test](../../checks/oil.mjs) charges the brush, gives it a wet film twice the requested thickness and tries two pressures. At 0.05 nothing transfers. At 1 the brush lifts paint.
 
 We kept both hands and their material rules. We added the measurements to the common reader. Neither painter receives them.

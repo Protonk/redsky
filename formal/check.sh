@@ -15,9 +15,9 @@ check_reader() {
   module_file=$1
   reader_file=$2
   if command -v deno >/dev/null; then
-    generated=$(deno run --allow-read "$here/../experiments/$reader_file")
+    generated=$(deno run --allow-read "$here/../checks/$reader_file")
   else
-    generated=$(node "$here/../experiments/$reader_file")
+    generated=$(node "$here/../checks/$reader_file")
   fi
   { cat "$here/$module_file"; printf '\n%s\n' "$generated"; } | lake env lean -DwarningAsError=true --stdin
   echo "Checked $reader_file against $module_file"

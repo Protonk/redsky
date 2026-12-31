@@ -6,7 +6,7 @@ const { mkdirSync, readFileSync, writeFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { execFileSync } = require('node:child_process');
 const { webkit } = require('playwright');
-const { seat } = require('./minute.cjs');
+const { seat } = require('../tools/minute.cjs');
 const { profiles } = require('../site/profiles.js');
 const { choices, width, height } = require('../site/studies/hours-clock.js');
 

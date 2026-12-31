@@ -12,7 +12,7 @@ import { open } from '../site/soundings/index.js';
 import { studioDigest } from '../site/compare/compare.js';
 import { present } from '../site/instrument.js';
 import { Instruments } from '../site/tools.js';
-import { balance, saveFilm, tape } from './reunion-tape.mjs';
+import { balance, saveFilm, tape } from '../tools/reunion-tape.mjs';
 import { gauge, hand, release, steps } from './windows.mjs';
 
 // Deliberately choose faces with a known reversal. The test is about the

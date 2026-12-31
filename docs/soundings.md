@@ -1,6 +1,6 @@
 # Soundings
 
-[Studio](studio.md) · [Source](../site/soundings/) · [Node checks](../experiments/soundings.mjs) · [Browser checks](../experiments/soundings.cjs)
+[Studio](studio.md) · [Source](../site/soundings/) · [Node checks](../checks/soundings.mjs) · [Browser checks](../checks/soundings.cjs)
 
 Open a painting and use its JavaScript console. These links pause the morning at the first prepared canvas. For the 640 × 420 measurements below, add `&viewport&resolution=640` and use a 640 × 420 browser window at device pixel ratio one. [The frame changes the number of brushes](common.md#which-canvas).
 
@@ -167,7 +167,7 @@ In a studio with a [test card](../site/card.js), a live sample carries a share o
 
 - `errorNL` checks conservation of the label. A transfer to the wrong place can still balance.
 - `maxExcessNL` checks at each completed exposure whether any location claims more tagged material than it actually holds of that constituent. `worst` locates the largest positive excess, including round-off. If a well has plenty of untagged white it could conceal misplaced white. This is a necessary check, with that limitation.
-- The independent [limited painter test](../experiments/soundings.mjs) gives one well all 3.84 nL of vermilion in the room and checks the label against actual pigment at each destination over 60 exposures. A negative control deliberately drops a draw from the label history. Its total still balances and the check catches all 3.84 nL at the emptied well.
+- The independent [limited painter test](../checks/soundings.mjs) gives one well all 3.84 nL of vermilion in the room and checks the label against actual pigment at each destination over 60 exposures. A negative control deliberately drops a draw from the label history. Its total still balances and the check catches all 3.84 nL at the emptied well.
 
 ## Time and history
 
@@ -196,4 +196,4 @@ run.close()
 
 The same clocks, controls and numerical steps work without a display. To follow paint in Node, pass `open(morning, { film, samples })` with a `Studio` and a function of relative frame (one-based), width and height returning the next RGBA brush sample grid. A fresh studio starts at its first application. Bring the prepared studio to continue from a particular canvas. A recorded grid is independent of any changes to the water in that run. To see light respond to the intervention, use the browser.
 
-Run `node experiments/soundings.mjs` for the numerical checks. With Playwright installed, run `node experiments/pages.mjs` and `node experiments/soundings.cjs` for all three paintings. Set `ENGINE=chromium` to switch from WebKit, or `LIVE=1` to use Pages.
+Run `node checks/soundings.mjs` for the numerical checks. With Playwright installed, run `node tools/pages.mjs` and `node checks/soundings.cjs` for all three paintings. Set `ENGINE=chromium` to switch from WebKit, or `LIVE=1` to use Pages.

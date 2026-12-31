@@ -15,7 +15,7 @@ import { stride } from '../site/paint.js';
 import { paintStep } from '../site/simulation.js';
 import { makeFilm } from '../site/studio.js';
 import { Instruments } from '../site/tools.js';
-import { balance, saveFilm, tape } from './reunion-tape.mjs';
+import { balance, saveFilm, tape } from '../tools/reunion-tape.mjs';
 import { hand } from './windows.mjs';
 
 const silent = compilePainter(`(instrument heard (at contact) (when miss)

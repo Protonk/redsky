@@ -38,7 +38,7 @@ For distant detail, the [cloud integral](../site/gl/light.js) blends densities c
 
 ## Interventions
 
-Run `node experiments/atmosphere.mjs` for two minutes of solver time or add `--long` to follow clouds for an hour and wind and branches for 420 seconds. The [experiment](../experiments/atmosphere.mjs) uses the ordinary profile seeds. It checks that 120 intermediate queries and a single step reach exactly the same wind. It also checks that the liquid supplied to the optical volume agrees with the atmospheric field.
+Run `node checks/atmosphere.mjs` for two minutes of solver time or add `--long` to follow clouds for an hour and wind and branches for 420 seconds. The [experiment](../checks/atmosphere.mjs) uses the ordinary profile seeds. It checks that 120 intermediate queries and a single step reach exactly the same wind. It also checks that the liquid supplied to the optical volume agrees with the atmospheric field.
 
 ### Hold the resolved wind
 

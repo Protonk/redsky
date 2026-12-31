@@ -25,4 +25,4 @@ jobs:
         with:
           node-version: 24
       - run: node experiments/paper/read.mjs
-      - run: node experiments/boundaries.mjs
+      - run: node checks/boundaries.mjs

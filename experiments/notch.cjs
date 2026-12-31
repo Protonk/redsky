@@ -4,7 +4,7 @@
 const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { webkit } = require('playwright');
-const { seat, frames } = require('./minute.cjs');
+const { seat, frames } = require('../tools/minute.cjs');
 
 function picture() {
   const s = redsky.soundings.current;

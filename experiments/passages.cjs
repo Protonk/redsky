@@ -4,7 +4,7 @@
 // The position of each 50 × 30 px window is its top left in a 640 × 420 view.
 // A name is a landmark for the reader. The code includes everything in the box.
 const assert = require('node:assert/strict');
-const { seat } = require('./minute.cjs');
+const { seat } = require('../tools/minute.cjs');
 const { webkit, chromium } = require('playwright');
 const windows = {
   'the-ledge': {

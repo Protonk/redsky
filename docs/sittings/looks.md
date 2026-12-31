@@ -121,7 +121,7 @@ The first interval gave away a great deal. To find out whether that mattered, we
 The [recorder](../../experiments/diary.cjs) needs Node, Playwright and WebKit. The [operator](../../experiments/visitors.mjs) uses an experimental local app-server interface tested with Codex CLI 0.180.0. Only `visit` invokes a model. Each invocation sends eight pictures and asks one further question, using the local default model and account. The operator refuses a second visit to an occupied seat.
 
 ```sh
-node experiments/pages.mjs
+node tools/pages.mjs
 d=$(mktemp -d)
 node experiments/diary.cjs "$d/film"
 node experiments/visitors.mjs deal "$d/film" "$d/room"

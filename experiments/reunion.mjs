@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { attendLater } from '../site/absence.js';
 import { paintStep } from '../site/simulation.js';
 import { exchange } from './exchange.mjs';
-import { balance, saveFilm, tape } from './reunion-tape.mjs';
+import { balance, saveFilm, tape } from '../tools/reunion-tape.mjs';
 
 const [dir, part = 'none'] = process.argv.slice(2);
 const components = ['film', 'kit', 'mind'];

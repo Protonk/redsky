@@ -1,9 +1,9 @@
-// Build dist with node experiments/pages.mjs. Record one sitting outside the site.
+// Build dist with node tools/pages.mjs. Record one sitting outside the site.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { webkit } = require('playwright');
-const { seat } = require('./minute.cjs');
+const { seat } = require('../tools/minute.cjs');
 
 // One-based looks. A covered display catches up to the current painting on release.
 const full = [1, 2, 3, 4, 5, 6, 7, 8];

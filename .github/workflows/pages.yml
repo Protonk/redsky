@@ -9,6 +9,8 @@ on:
       - '.editorconfig'
       - 'formal/Face.lean'
       - 'experiments/**'
+      - 'tools/**'
+      - 'checks/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -38,28 +40,28 @@ jobs:
       - run: npm install --ignore-scripts --no-save --package-lock=false playwright@1.62.1
       - run: ./node_modules/.bin/playwright install --with-deps --only-shell chromium
       - if: matrix.suite == 'paintings'
-        run: node experiments/instruments.cjs --strict
-      - run: node experiments/pages.mjs
+        run: node checks/instruments.cjs --strict
+      - run: node tools/pages.mjs
       - if: matrix.suite == 'ridge'
         run: node experiments/ridge-browser.cjs
       - if: matrix.suite == 'observers'
-        run: node experiments/opposite.cjs
+        run: node checks/opposite.cjs
       - if: matrix.suite == 'observers'
-        run: node experiments/hours.cjs
+        run: node checks/hours.cjs
       - if: matrix.suite == 'observers'
-        run: node experiments/compare.cjs
+        run: node checks/compare.cjs
       - if: matrix.suite == 'paintings'
-        run: node experiments/soundings.cjs firline
+        run: node checks/soundings.cjs firline
       - if: matrix.suite == 'paintings'
-        run: node experiments/section-sky.cjs
+        run: node checks/section-sky.cjs
       - if: matrix.suite == 'paintings'
-        run: node experiments/sluggish.cjs
+        run: node checks/sluggish.cjs
       - if: matrix.suite == 'paintings'
-        run: node experiments/seam.cjs
+        run: node checks/seam.cjs
       - if: matrix.suite == 'sitting'
-        run: node experiments/sitting-return.cjs firline
+        run: node checks/sitting-return.cjs firline
       - if: matrix.suite == 'direction'
-        run: node experiments/thread.cjs --all
+        run: node checks/thread.cjs --all
 
   build:
     runs-on: ubuntu-latest
@@ -74,45 +76,45 @@ jobs:
         with:
           deno-version: v2.9.10
       - run: deno task style
-      - run: node experiments/boundaries.mjs
-      - run: node experiments/check.mjs
-      - run: node experiments/soundings.mjs
+      - run: node checks/boundaries.mjs
+      - run: node checks/check.mjs
+      - run: node checks/soundings.mjs
       - run: node experiments/precision.mjs
-      - run: node experiments/shared.mjs
-      - run: node experiments/inshore.mjs
-      - run: node experiments/ridge.mjs
-      - run: node experiments/refraction.mjs
-      - run: node experiments/light-field.mjs
+      - run: node checks/shared.mjs
+      - run: node checks/inshore.mjs
+      - run: node checks/ridge.mjs
+      - run: node checks/refraction.mjs
+      - run: node checks/light-field.mjs
       - run: node experiments/aperture.mjs
-      - run: node experiments/immersion.mjs
-      - run: node experiments/lip.mjs
-      - run: node experiments/ledge.mjs
-      - run: node experiments/film.mjs
-      - run: node experiments/historical.mjs
-      - run: node experiments/oil.mjs
+      - run: node checks/immersion.mjs
+      - run: node checks/lip.mjs
+      - run: node checks/ledge.mjs
+      - run: node checks/film.mjs
+      - run: node checks/historical.mjs
+      - run: node checks/oil.mjs
       - run: node experiments/afterimage.mjs
-      - run: node experiments/absence.mjs
-      - run: node experiments/shelf.mjs
-      - run: node experiments/card.mjs
-      - run: node experiments/contact.mjs
+      - run: node checks/absence.mjs
+      - run: node checks/shelf.mjs
+      - run: node checks/card.mjs
+      - run: node checks/contact.mjs
       - run: node experiments/exchange.mjs
-      - run: node experiments/attention.mjs
-      - run: node experiments/hours.mjs
-      - run: node experiments/compare-check.mjs
-      - run: node experiments/tools.mjs
-      - run: node experiments/relay.mjs
-      - run: node experiments/column.mjs
-      - run: node experiments/turn.mjs
+      - run: node checks/attention.mjs
+      - run: node checks/hours.mjs
+      - run: node checks/compare-check.mjs
+      - run: node checks/tools.mjs
+      - run: node checks/relay.mjs
+      - run: node checks/column.mjs
+      - run: node checks/turn.mjs
       - run: node experiments/windows.mjs
-      - run: node experiments/work.mjs
-      - run: node experiments/direction.mjs
-      - run: node experiments/shear.mjs
-      - run: node experiments/bearing.mjs
-      - run: node experiments/atmosphere.mjs
-      - run: node experiments/pollen.mjs
+      - run: node checks/work.mjs
+      - run: node checks/direction.mjs
+      - run: node checks/shear.mjs
+      - run: node checks/bearing.mjs
+      - run: node checks/atmosphere.mjs
+      - run: node checks/pollen.mjs
       - run: node experiments/tracers.mjs
-      - run: node experiments/pollen-grid.mjs
-      - run: node experiments/pages.mjs
+      - run: node checks/pollen-grid.mjs
+      - run: node tools/pages.mjs
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

@@ -2,7 +2,7 @@
 
 [Try the two readings](https://protonk.github.io/redsky/studies/column.html) · [Check the sources](studio.md#lean)
 
-At the end of a viscous step the surface can be moving right even though its net travel was to the left. In the [controlled case](../experiments/pollen.mjs), start with cosine amplitudes $1$ and $-e^{6t}$ for a coast of dimensionless duration $t$. At fraction $r$ of the step the surface speed is $e^{-tr}-e^{6t-9tr}$. The two terms cancel at $r=3/4$. The test checks the signs of the last reading, net travel, ripple drift and actual tracer transfer.
+At the end of a viscous step the surface can be moving right even though its net travel was to the left. In the [controlled case](../checks/pollen.mjs), start with cosine amplitudes $1$ and $-e^{6t}$ for a coast of dimensionless duration $t$. At fraction $r$ of the step the surface speed is $e^{-tr}-e^{6t-9tr}$. The two terms cancel at $r=3/4$. The test checks the signs of the last reading, net travel, ripple drift and actual tracer transfer.
 
 ## Reading the current pin
 
@@ -42,7 +42,7 @@ $$
 
 Each modal factor $W(x)$ becomes $e^{-d} W(x-d)$, even when $x=d$ or $x<d$. We integrate each face on its own viscous clock, divide by its own resting depth, then average the two velocities. A wall counts as zero normal velocity. Earlier instruments averaged the two discharges and divided by the central cell depth. On a slope this could introduce a change of speed even for two equal velocities. The same generated function evaluates all three weights.
 
-In [Travel.lean](../formal/Travel.lean), `fading_discharge` identifies the integral on a face, `discharge` specializes it to zero fade and `memory_step` checks the displacement law for a solution of the stated equation. [Column tests](../experiments/column.mjs) independently integrate the actual cosines with and without memory and exercise equal decay rates. The memory law, its time scale, spatial reconstruction, particle paths and the light that reaches the brush are modelling choices.
+In [Travel.lean](../formal/Travel.lean), `fading_discharge` identifies the integral on a face, `discharge` specializes it to zero fade and `memory_step` checks the displacement law for a solution of the stated equation. [Column tests](../checks/column.mjs) independently integrate the actual cosines with and without memory and exercise equal decay rates. The memory law, its time scale, spatial reconstruction, particle paths and the light that reaches the brush are modelling choices.
 
 ## Finding a turn
 
@@ -56,7 +56,7 @@ At launch the two columns in §2.3 have $(a,b)=(1/2,-1)$ and $q=0$ or $3/17$. Bo
 
 In a general coast the [exported polynomial](../site/vendor/coast.js) evaluates $e^z v(z) = a+(b+3q)y+5qy^3$ at $y=e^{-8z}$. The slow factor never changes the sign. For $q=0$ we can locate the turn directly. Otherwise, unless constant, this polynomial has at most one extremum on the positive axis. [The Sounding](../site/soundings/turn.js) splits there, bisects any sign changes and integrates each leg with the three exponential means, starting each mode at its value at the cut. A step can include **two** reversals even with both endpoint readings positive. Only controlled releases use the extra mode here.
 
-[The numerical test](../experiments/turn.mjs) compares both distances with separate quadratures of the positive and negative parts, including a double root and a two-turn coast. Root isolation and summation use floating point. Near a zero we can lose a very short leg. The [two brush weights](soundings.md#can-the-pool-keep-time-for-a-brush) give a way to ask if cancellation matters. The optional tracer still takes one signed transfer per step. Moving material twice would require choosing donors in time order and checking the outgoing inventory again.
+[The numerical test](../checks/turn.mjs) compares both distances with separate quadratures of the positive and negative parts, including a double root and a two-turn coast. Root isolation and summation use floating point. Near a zero we can lose a very short leg. The [two brush weights](soundings.md#can-the-pool-keep-time-for-a-brush) give a way to ask if cancellation matters. The optional tracer still takes one signed transfer per step. Moving material twice would require choosing donors in time order and checking the outgoing inventory again.
 
 ## Two readings of still water
 
@@ -113,7 +113,7 @@ The first two residuals were below $3\times10^{-20}$ m on Node 24.22.1, macOS ar
 
 ## Two different tests
 
-[Direction](../experiments/direction.mjs) reconstructs both amplitudes independently from the layer integrals at each wet face. It checks the signed mean from the losses of those amplitudes. An endpoint can disagree with the mean. Counting every turn gives a second, larger number. We counted opposite launch and end signs with both speeds above $10^{-10}$ m/s and checked both legs and their signed difference for each such coast. The last column is the largest loss to cancellation $2\min(\text{forward},\text{backward})$ on one of those steps.
+[Direction](../checks/direction.mjs) reconstructs both amplitudes independently from the layer integrals at each wet face. It checks the signed mean from the losses of those amplitudes. An endpoint can disagree with the mean. Counting every turn gives a second, larger number. We counted opposite launch and end signs with both speeds above $10^{-10}$ m/s and checked both legs and their signed difference for each such coast. The last column is the largest loss to cancellation $2\min(\text{forward},\text{backward})$ on one of those steps.
 
 | Pool, 120 s | Moving face updates | End and mean disagree | Turn within step | Largest cancellation |
 | --- | ---: | ---: | ---: | ---: |

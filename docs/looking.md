@@ -11,7 +11,7 @@ From the repository root, use [Node 24 and Playwright WebKit](studio.md#headless
 ```sh
 d=$(mktemp -d)
 echo "$d"
-W=640 H=400 SECONDS_RUN=4 node experiments/browser.cjs 'profile=firline' "$d/first.png"
+W=640 H=400 SECONDS_RUN=4 node tools/browser.cjs 'profile=firline' "$d/first.png"
 ```
 
 Open the PNG with `view_image`. This is four seconds into Firline. To see the unpainted reference at the same instant, repeat with `'profile=firline&raw'` and a second filename. Substitute `monkeys-birthday` or `the-ledge` for `firline`. Keep the printed directory for later commands. If your shells start fresh, set `d` again.
@@ -19,7 +19,7 @@ Open the PNG with `view_image`. This is four seconds into Firline. To see the un
 For a minute at all three seats, give [Visits](../experiments/visits.cjs) a new output directory. Visits and the strip below use the [640 × 420 experimental frame](common.md#which-canvas). Keep that size for comparisons with the diaries and the paper.
 
 ```sh
-node experiments/pages.mjs
+node tools/pages.mjs
 node experiments/visits.cjs "$d/views"
 ```
 
@@ -34,7 +34,7 @@ Then put the images side by side and ask what changed. Keep both accounts. In [s
 
 Every intervening stroke happened. The gaps between your looks vary from under a second to twenty seconds. Report the intervals you compared. These images alone give poor evidence of how fast the motion feels.
 
-Rebuild `dist/` with `pages.mjs` after source changes. Prefix Visits and the strip command below with `LIVE=1` to use GitHub Pages. Keep the browser, dimensions and exposure numbers fixed across comparisons. The public paintings keep their 8∶5 frame even on a phone. Use `node experiments/entrance.cjs` to check how they fit. Changing `W` and `H` on `browser.cjs` changes the experimental frame itself.
+Rebuild `dist/` with `pages.mjs` after source changes. Prefix Visits and the strip command below with `LIVE=1` to use GitHub Pages. Keep the browser, dimensions and exposure numbers fixed across comparisons. The public paintings keep their 8∶5 frame even on a phone. Use `node checks/entrance.cjs` to check how they fit. Changing `W` and `H` on `browser.cjs` changes the experimental frame itself.
 
 If the question concerns playback, open [a running painting with the console enabled](https://protonk.github.io/redsky/firline/?dev). Check `redsky.stats()` twice with the tab visible. Compare `frames` and `lag` with elapsed wall time. A browser can show the fallback still if WebGL fails. The stepped captures above bypass display timing.
 
@@ -42,12 +42,12 @@ If the question concerns playback, open [a running painting with the console ena
 
 Pick two frames and a landmark you can find in both. Include a stable neighbour in the crop. Take evenly spaced looks between the frames, then narrow the interval to consecutive exposures. To claim travel, follow a feature through intermediate positions. If one spot goes out and another lights up, you may have seen two changes in brightness.
 
-This example uses [the same seat as Visits](../experiments/minute.cjs). It puts paint above the unpainted reference at each exposure, enlarged 2× with no smoothing. Both rows come from the same paused canvas. Change the name, exposure numbers and rectangle to follow your own observation. Coordinates start at the upper left of a 640 × 420 picture.
+This example uses [the same seat as Visits](../tools/minute.cjs). It puts paint above the unpainted reference at each exposure, enlarged 2× with no smoothing. Both rows come from the same paused canvas. Change the name, exposure numbers and rectangle to follow your own observation. Coordinates start at the upper left of a 640 × 420 picture.
 
 ```sh
 node - "$d/detail.png" <<'JS'
 const { webkit } = require('playwright');
-const { seat } = require('./experiments/minute.cjs');
+const { seat } = require('./tools/minute.cjs');
 const { writeFileSync } = require('node:fs');
 
 (async () => {

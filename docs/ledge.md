@@ -34,9 +34,9 @@ Before the first exposure the [ground](../site/paint.js) gets one fully set coat
 Run the first command with Node 24. The browser checks also need Playwright with WebKit.
 
 ```sh
-node experiments/ledge.mjs --hour
+node checks/ledge.mjs --hour
 DURATION=112 PAIR=1 PARAM=meter=locked STILLS=/tmp/ledge node experiments/veil.cjs
-W=960 H=720 TAPE=6,2 node experiments/browser.cjs 'profile=the-ledge' /tmp/ledge/visit.png
+W=960 H=720 TAPE=6,2 node tools/browser.cjs 'profile=the-ledge' /tmp/ledge/visit.png
 ```
 
 The first check exercises the connected pool, material bounds, reproducibility and independent weather and wash clocks. The optional hour advances just the air and fog. At each second it checks the least extinction in the three lowest slices and the horizontal standard deviation of the vertical optical depth. The [paired trial](../experiments/veil.cjs) runs twice with a 640 × 480 canvas. Only the marine layer is held at its opening state on the second visit. The same brush continues to work in both. Omit `PARAM=meter=locked` to repeat with the ordinary meter. The last command gives A, B and C one optical recording and saves their material accounts beside the reference. Use `'profile=the-ledge&stock=.305,.37,.095,.12,.053,.22,.19,.105'` to reduce C’s allowance of white. Its oil allowance scales with the total pigment stock.

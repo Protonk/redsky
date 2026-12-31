@@ -1,16 +1,16 @@
 {
   "tasks": {
     "style": "deno fmt --check && deno lint",
-    "compare": "deno run --allow-read experiments/compare.mjs"
+    "compare": "deno run --allow-read tools/compare.mjs"
   },
   "fmt": {
-    "include": ["site/**/*.js", "experiments/**/*js", "deno.json"],
+    "include": ["site/**/*.js", "experiments/**/*js", "tools/**/*js", "checks/**/*js", "deno.json"],
     "exclude": ["site/vendor/"],
     "lineWidth": 110,
     "singleQuote": true
   },
   "lint": {
-    "include": ["site/**/*.js", "experiments/**/*js"],
+    "include": ["site/**/*.js", "experiments/**/*js", "tools/**/*js", "checks/**/*js"],
     "exclude": ["site/vendor/"],
     "rules": {
       "include": [

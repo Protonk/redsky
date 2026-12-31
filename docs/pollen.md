@@ -26,7 +26,7 @@ These are choices for an idealized material. They are uncalibrated. Fixing them 
 
 ## Measurement
 
-Run `node experiments/pollen.mjs` for the small controlled cases, including a surface current opposing the upper half of the water column. Run `node experiments/tracers.mjs --long` for the paired observations below. Omitting `--long` takes readings at 1 and 10 seconds instead. The output is one JSON record per profile and time, including the area accounts.
+Run `node checks/pollen.mjs` for the small controlled cases, including a surface current opposing the upper half of the water column. Run `node experiments/tracers.mjs --long` for the paired observations below. Omitting `--long` takes readings at 1 and 10 seconds instead. The output is one JSON record per profile and time, including the area accounts.
 
 [The trial](../experiments/tracers.mjs) starts with fresh stock and empty air after the world's prehistory. It shares one sequence of landings across all six pools. These comparisons use the final current on every step. A seventh tracer shares the first pool and the same landings, using the [integrated surface current](coasts.md) now used in the application. The artificial rotations define only an endpoint. For the matched control, if the input pair is $d$ and the [A pulso step](columns.md) is $T$, we use $d\,\|T(d)\|/\|d\|$, with zero mapped to zero. We check agreement in kinetic energy on each individual input. Once the height fields diverge, the two pools generally present different inputs and their cumulative energy losses can differ.
 
@@ -68,7 +68,7 @@ Across these readings, absolute area imbalance was below 3 × 10⁻¹³ m² over
 
 ## How much depends on the air mesh?
 
-After seeing the dilute trace, we translated the airborne mesh and its open boundaries by half a cell east, half a cell seaward and then both. The world, wind field, wet grid and water currents stayed fixed. For each run we divided the area in every bin by its own total delivery, then took the total variation distance from the original distribution. Run `node experiments/pollen-grid.mjs --long` to repeat this exploratory check.
+After seeing the dilute trace, we translated the airborne mesh and its open boundaries by half a cell east, half a cell seaward and then both. The world, wind field, wet grid and water currents stayed fixed. For each run we divided the area in every bin by its own total delivery, then took the total variation distance from the original distribution. Run `node checks/pollen-grid.mjs --long` to repeat this exploratory check.
 
 | Profile | Seconds | East | Seaward | Both | Matched damping on original mesh |
 |---|---:|---:|---:|---:|---:|
@@ -91,7 +91,7 @@ The observations above use the historical weather. In a follow-up with the [coup
 
 `redsky.stats().pollen` gives the area account. For a visible basin point, `redsky.inspect(u,v).water` includes `grainCoverage` and `grainRadiance`. The shader weights water light and diffuse grain light by uncovered and covered area. Grains receive the same ambient estimate as the bed above its attenuation, plus direct light on a horizontal surface. Coverage uses a single-precision texture. The ordinary radiance buffer rounds the mixture to half precision. No tracer information crosses the easel.
 
-After the transport trial, we tried removing just the coverage with the rest of each view held still. Run `node experiments/pages.mjs` and `node experiments/pollen-light.cjs --long` with Playwright WebKit. A repeat with coverage restored tests for drift. A separate opaque test exercises the shader. Use the same gain for both observations at each instant and give each set of bristle readings to a fresh looking hand with the original square territories. This tests one lay-in, excluding history and the final display.
+After the transport trial, we tried removing just the coverage with the rest of each view held still. Run `node tools/pages.mjs` and `node experiments/pollen-light.cjs --long` with Playwright WebKit. A repeat with coverage restored tests for drift. A separate opaque test exercises the shader. Use the same gain for both observations at each instant and give each set of bristle readings to a fresh looking hand with the original square territories. This tests one lay-in, excluding history and the final display.
 
 The counts below come from a 960 × 600 WebKit window in firline. RGB columns count locations where any channel differed. The angle is a separate byte. There are 68,724 brush sites.
 

@@ -97,9 +97,9 @@ The [independent section](../site/studies/lip.js) solves the scalar equation by 
 
 ## Repeating the checks
 
-* Run `node experiments/immersion.mjs` for quadrature refinement, reciprocity, changes of scattering and explicit repeated returns.
-* Run `node experiments/lip.mjs` for the material comparison and independent section. It samples both surfaces at each centimetre of eye height and three lateral offsets, and compares the flat four-step solve with bisection at C.
-* After `node experiments/pages.mjs` run `node experiments/seam.cjs` with Playwright. Set `ENGINE=chromium` for the other engine, `LIVE=1` for Pages or `STILLS=/tmp/seam` for the pages with measurements. `--plate` regenerates the catalogue image from source. The stills above are WebKit canvas captures. The measurements precede JPEG compression. Expect small differences in pixel coverage and oil between browsers.
+* Run `node checks/immersion.mjs` for quadrature refinement, reciprocity, changes of scattering and explicit repeated returns.
+* Run `node checks/lip.mjs` for the material comparison and independent section. It samples both surfaces at each centimetre of eye height and three lateral offsets, and compares the flat four-step solve with bisection at C.
+* After `node tools/pages.mjs` run `node checks/seam.cjs` with Playwright. Set `ENGINE=chromium` for the other engine, `LIVE=1` for Pages or `STILLS=/tmp/seam` for the pages with measurements. `--plate` regenerates the catalogue image from source. The stills above are WebKit canvas captures. The measurements precede JPEG compression. Expect small differences in pixel coverage and oil between browsers.
 * Run [the Lean check](../formal/check.sh) with a clean checkout of [the pinned A pulso revision](../formal/a-pulso.rev). It also compares the emitted water modules with the vendored copies.
 
 The shader extraction left the public water program byte for byte unchanged. WebKit opening captures at 1120 × 700 for Firline, Monkey’s birthday and The Ledge Below in light and in oil each matched the corresponding earlier PNG. None of the measurements above depend on giving the three paintings different rules.

@@ -1,10 +1,10 @@
-// node experiments/pages.mjs, then node experiments/return-visit.cjs OUT [profile ...]
+// node tools/pages.mjs, then node experiments/return-visit.cjs OUT [profile ...]
 // STEPS counts exposures on return. PNG suffixes are frame numbers at 15 Hz.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { webkit } = require('playwright');
-const { seat } = require('./minute.cjs');
+const { seat } = require('../tools/minute.cjs');
 
 async function setup(profile) {
   const { painter: p, world, optics, gpu } = redsky, { gl } = gpu;
