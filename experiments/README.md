@@ -50,6 +50,10 @@ Start with [the loose instruction sheet](../docs/workshop/instructions.md) for e
 
 Try [the backwards calculation](paper/stencil.mjs) with `node experiments/paper/stencil.mjs`. Cover the slip, price the next look or choose an exchange before Eve starts. [Which orders can we still fill?](../MIXING.md#iv--send-the-colour-back)
 
+### Does that inch buy any paint?
+
+See [where to put the slip](../docs/workshop/inch-plan.md). Build the local site with `node tools/pages.mjs`. Use WebKit and `node experiments/paper/inch.cjs NEW.json` to [repeat the sitting](paper/inch.cjs) at the three-minute impression. Choose a fresh filename.
+
 ### Can a missed contact matter later?
 
 Run `node experiments/paper/read.mjs`. Find [three misses and two abandoned quotes](../docs/remember.md#where-to-find-a-reading) and follow the first change in colour. [Read the saved records](paper/read.mjs) or [replay new ones](paper/replay.mjs). The measurements follow [the clock](paper/windows.mjs), [the brush](paper/remember.mjs) and [one offer](paper/service.mjs).
