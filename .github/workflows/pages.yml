@@ -82,6 +82,8 @@ jobs:
       - run: deno task style
       - run: node checks/boundaries.mjs
       - run: node checks/workshop-wells.mjs
+      - run: node checks/workshop-stripes.mjs
+      - run: node checks/workshop-specks.mjs
       - run: node checks/workshop-stencil.mjs
       - run: node checks/workshop-deals.mjs
       - run: node checks/mixing-words.mjs

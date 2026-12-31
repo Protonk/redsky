@@ -46,6 +46,14 @@ Run `node experiments/soundings/precision.mjs` with Python 3.9 or newer installe
 
 Start with [the loose instruction sheet](../docs/workshop/instructions.md) for exact amounts, slips, unequal wells, prefixes and the two calculation checks. Then try the [mixing workshop](https://protonk.github.io/redsky/studies/mixing.html).
 
+### Which pattern lasts?
+
+Use [the stripes](paper/stripes.mjs) with `node experiments/paper/stripes.mjs` to put the twenty-four amounts back together, then compare six and twelve stripes on the circle. Try letting the meter read just one more stripe.
+
+### Were the specks in the same room?
+
+Run [the two draws](paper/specks.mjs) with `node experiments/paper/specks.mjs`. Let a coin move the whole palette on just the first turn. Keep the destinations of single specks and count how often pairs arrive together.
+
 ### Where should I have put Dido?
 
 Try [the backwards calculation](paper/stencil.mjs) with `node experiments/paper/stencil.mjs`. Cover the slip, price the next look or choose an exchange before Eve starts. [Which orders can we still fill?](../MIXING.md#iv--send-the-colour-back)
