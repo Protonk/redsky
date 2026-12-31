@@ -10,7 +10,9 @@ Plan for a paper in Red Sky · 30 December 2026
 
 The pin review is complete at [A pulso f1e2d3f](formal/a-pulso.rev). Two signed readings can miss a moving surface. A brush can also receive two very different positive measurements and have exactly the same use for either. At the gallery's current reset, every consultation we saw concerned one look. The missing distinction in the second case is a ratio across looks. [Offers.lean](formal/Offers.lean) gives the exact criterion for two.
 
-Before changing the common hand, ask what ends a miss. At transfer a brush can forget a failed application on a different part of the support by lifting paint. Clearing sooner within a stroke and keeping a colour across services each have consequences. Retain both controls. Keep the extra water gauge in Soundings. Any gallery proposal should work from light, time and the painter's own history at every seat. Require a gain we can identify beyond the mere divergence of two films.
+The [design sitting](docs/sittings/service.md) led us to keep the common hand and the water gauge in Soundings. The gallery still clears at service. A missed colour can buy a cheaper start. Another colour may buy exactly the same service. At the ledge a single changed request left its first difference in colour one millimetre from a missed place, after the brush had already forgotten it.
+
+Next, separate the effect of a brush's own past from the freedom to choose a different recipe. Match a stranger's colour for distance from the aim. Require different recipes affordable at the same price. Follow the missed and receiving places together. The [first 220 interventions](docs/sittings/starts.md) used the intended start as the centre and allowed the service price to vary. They cannot settle this question. Require a gain we can identify beyond the mere divergence of two films.
 
 ## Proposed opening
 

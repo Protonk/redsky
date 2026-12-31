@@ -17,7 +17,9 @@
   img { display: none; height: auto; width: 100% }
   main:has(#fir:checked) .fir, main:has(#island:checked) .island, main:has(#ledge:checked) .ledge,
   main:has(#service:checked) .service, main:has(#transfer:checked) .transfer,
+  main:has(#plain:checked) .plain, main:has(#net:checked) .net, main:has(#travel:checked) .travel,
   main:has(#light:checked) .light { display: block }
+  .once { font-style: italic; align-self: center }
   aside { border-top: 1px solid #c5c0b3; margin-top: .8em; padding-top: .6em; font-size: .9em }
   @media (max-width: 32rem) {
     fieldset { gap: 0 .65rem; font-size: .87rem }
@@ -35,29 +37,48 @@
   <figure class="fir" aria-label="Firline">
     <img class="service" alt="Firline, gallery hand" src="firline/gallery.png" width="640" height="420">
     <img class="transfer" alt="Firline, transfer rule" src="firline/until-transfer.png" width="640" height="420">
+    <img class="plain" alt="Firline without the quarter share" src="firline/plain.png" width="640" height="420">
+    <img class="net" alt="Firline, one request by net displacement" src="firline/single-flow.png" width="640" height="420">
+    <img class="travel" alt="Firline, one request by total travel" src="firline/single-sweep.png" width="640" height="420">
     <img class="light" alt="Firline in light" src="firline/ordinary-light.png" width="640" height="420">
   </figure>
   <figure class="island" aria-label="Monkey’s birthday">
     <img class="service" alt="Monkey’s birthday, gallery hand" src="monkeys-birthday/gallery.png" width="640" height="420">
     <img class="transfer" alt="Monkey’s birthday, transfer rule" src="monkeys-birthday/until-transfer.png" width="640" height="420">
+    <img class="plain" alt="Monkey’s birthday without the quarter share" src="monkeys-birthday/plain.png" width="640" height="420">
+    <img class="net" alt="Monkey’s birthday, one request by net displacement" src="monkeys-birthday/single-flow.png" width="640" height="420">
+    <img class="travel" alt="Monkey’s birthday, one request by total travel" src="monkeys-birthday/single-sweep.png" width="640" height="420">
     <img class="light" alt="Monkey’s birthday in light" src="monkeys-birthday/ordinary-light.png" width="640" height="420">
   </figure>
   <figure class="ledge" aria-label="The Ledge Below">
     <img class="service" alt="The Ledge Below, gallery hand" src="the-ledge/gallery.png" width="640" height="420">
     <img class="transfer" alt="The Ledge Below, transfer rule" src="the-ledge/until-transfer.png" width="640" height="420">
+    <img class="plain" alt="The Ledge Below without the quarter share" src="the-ledge/plain.png" width="640" height="420">
+    <img class="net" alt="The Ledge Below, one request by net displacement" src="the-ledge/single-flow.png" width="640" height="420">
+    <img class="travel" alt="The Ledge Below, one request by total travel" src="the-ledge/single-sweep.png" width="640" height="420">
     <img class="light" alt="The Ledge Below in light" src="the-ledge/ordinary-light.png" width="640" height="420">
   </figure>
   <fieldset aria-label="Reading">
     <label><input name="view" type="radio" id="service" checked>Service</label>
     <label><input name="view" type="radio" id="transfer">Transfer</label>
+    <label><input name="view" type="radio" id="plain">Plain</label>
     <label><input name="view" type="radio" id="light">Light</label>
   </fieldset>
+  <fieldset aria-label="One request measured by water">
+    <span class="once">One request</span>
+    <label><input name="view" type="radio" id="net">Net</label>
+    <label><input name="view" type="radio" id="travel">Travel</label>
+  </fieldset>
   <aside>
-    <p>Each brush remembers the colours it tried to apply when it moved too little paint to register.
-    Both hands weight those colours by the distance the brush travelled.</p>
-    <p><b>Service</b> clears the memory when the brush accepts its next service, as in the gallery.
-    <b>Transfer</b> clears it the next time that brush delivers or picks up a measurable amount.
+    <p>In <b>Service</b> and <b>Transfer</b>, a brush gives a quarter of its request to colours it
+    tried and failed to apply. Each counts in proportion to the distance travelled in contact.</p>
+    <p><b>Service</b> forgets at the next accepted service, as in the gallery.
+    <b>Transfer</b> forgets the next time that brush delivers or picks up a measurable amount.
+    <b>Plain</b> leaves the request entirely to the current aim.
     <b>Light</b> shows the common unpainted view.</p>
+    <p>For one request only, take the misses still held under the transfer rule. Weight them by the
+    current in the pool, counting reversals against one another in <b>Net</b> and adding both
+    directions in <b>Travel</b>. Every other decision follows the gallery rule.</p>
   </aside>
 </main>
 </html>

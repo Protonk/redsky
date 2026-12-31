@@ -1,10 +1,12 @@
 # When does the brush forget?
 
-[Working paper](../MIXING.md) · [The water calculation](coasts.md) · [The painter language](compare.md) · [Soundings](soundings.md#can-the-pool-keep-time-for-a-brush)
+[Working paper](../MIXING.md) · [Design sitting](sittings/service.md) · [The water calculation](coasts.md) · [The painter language](compare.md) · [Soundings](soundings.md#can-the-pool-keep-time-for-a-brush)
 
 ## The plates
 
 From a checkout, open [the comparison](stills/remember/index.html) directly in a browser. Switch between **Service** and **Transfer** without moving the image. Both hands weight their misses by millimetres travelled in contact. Only the event that clears the brush's memory changes. **Light** is the displayed unpainted reference at the same date. These plates are stills.
+
+The [second sitting](sittings/service.md#one-request) adds **Plain**, which leaves out the quarter share, and a second pair. **Net** and **Travel** substitute one request measured by water. Start with Service and Transfer for the experiment below.
 
 | After 240 looks | Clear at service | Clear at transfer | Common light | Record |
 | --- | --- | --- | --- | --- |
@@ -84,13 +86,13 @@ Three further hands received just the first two weights from the [isolated relea
 
 Here the distance-weighted transfer hand made its own choices. At each transfer by a brush with a nonempty register, check its location against **every** miss still held by that brush. Near includes the same site and its eight immediate neighbours. A pickup alone means a registered pickup with no registered delivery. Open registers at the end have yet to encounter a clearing transfer.
 
-| Seat | Clears | Same site | Near | Pickup alone | Pickup alone outside neighbourhood | Open at end |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Firline | 23,958 | 418 | 5,009 | 12,868 | 9,885 | 524 |
-| Monkey’s birthday | 18,927 | 89 | 3,246 | 6,632 | 5,327 | 296 |
-| The Ledge Below | 35,235 | 8 | 4,993 | 14,352 | 12,286 | 303 |
+| Seat | Clears | Could consider returning | Same site | Near | Pickup alone | Pickup alone outside neighbourhood | Open at end |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Firline | 23,958 | 1,165 | 418 | 5,009 | 12,868 | 9,885 | 524 |
+| Monkey’s birthday | 18,927 | 246 | 89 | 3,246 | 6,632 | 5,327 | 296 |
+| The Ledge Below | 35,235 | 52 | 8 | 4,993 | 14,352 | 12,286 | 303 |
 
-Travel, the distribution of sites among brushes and the wait before attempting a site again all affect these counts. A brush might return later, and another brush can have worked there in the meantime. The question here is what triggered erasure.
+The second count is an **upper bound** on opportunities. At the beginning of this brush's work on some later look through the clearing look, at least one site still in memory must have positive score and be unvisited on that look. Scores are fixed for the look and visited sites stay visited. In particular a brush cannot return during the look in which it missed. We ignore reach, flight, order of starts and the budget. Every observed same-site return passed the test. Another brush may have worked there in the meantime.
 
 ## Check the deal from the archived readings
 
@@ -127,7 +129,7 @@ JS
 
 ## Repeat the sitting
 
-Use the [experiment revision](https://github.com/Protonk/redsky/tree/060a5a24e6dbd4b39826d6e7dfdb5ecdb84514a7) and [local dependencies](studio.md#headless-checks-and-stills). The first command needs only Node 24. The rest also need Playwright WebKit. Allow about 750 MB for the three recordings and films. The existing reunion recorder generates a held past and short future as well. The experiment consumes only `prep` and `ordinary`.
+Use the [experiment revision](https://github.com/Protonk/redsky/tree/dbce675627cecedff137055a38ccbc4f894b84e3) and [local dependencies](studio.md#headless-checks-and-stills). The first command needs only Node 24. The rest also need Playwright WebKit. Allow about 750 MB for the three recordings and films. The existing reunion recorder generates a held past and short future as well. The experiment consumes only `prep` and `ordinary`.
 
 ```sh
 node experiments/windows.mjs
@@ -137,11 +139,12 @@ echo "$d"
 for id in firline monkeys-birthday the-ledge; do
   PAST=16 FUTURE=1 node experiments/reunion-record.cjs "$d/$id" "$id" sea
   node experiments/remember.mjs "$d/$id"
+  node experiments/service.mjs "$d/$id"
   ALL=1 VERIFY=1 node experiments/reunion-view.cjs "$d/$id"
 done
 ```
 
-Each record keeps the settings, input digests, weights per look, passive results, first differences, diffuse RGB counts at looks 1, 2, 15, 60, 120 and 240 and a material check per hand. The saved film hash covers colour, direction and height in that order. In `first`, `mass` compares all nine constituents of the mobile coat. A missing key means no difference through the last exposure. The `listening` witness gives the service look, brush number and first and last represented looks. No raw tapes are committed.
+Each `remember.json` keeps the settings, input digests, weights per look, passive results, first differences, diffuse RGB counts at looks 1, 2, 15, 60, 120 and 240 and a material check per hand. The saved film hash covers colour, direction and height in that order. In `first`, `mass` compares all nine constituents of the mobile coat. A missing key means no difference through the last exposure. The `listening` witness gives the service look, brush number and first and last represented looks. The [second sitting](sittings/service.md) explains the additional `service.json` and three new films per seat. No raw tapes are committed.
 
 The duplicate gallery matched all four observed arrays at every exposure and the complete [studio digest](../site/compare/compare.js) at closing after disconnecting the listeners. The largest absolute ledger residual was under $6\times10^{-7}$ nL. A second Node replay reproduced the common arms and their receipts.
 
@@ -195,57 +198,19 @@ play('ordinary', (v, i) => { if (i <= 67) f.apply(v, paintStep); });
 JS
 ```
 
+All three missed places are assigned to brush 618 as potential starts after the initial exchange of sites. At look 66 their waits have 4.606, 1.312 and 4.477 seconds left. Each has zero score and a difference between current aim and face large enough to warrant work if awake. A sufficient change of face or aim can end the wait early.
+
 In the archived run, service at look 66 gave the two earlier colours **zero** influence under the gallery rule. With a transfer reset on those same contacts and brush distance still in use, the three misses would have had equal weight. The red request would have been 155.58. The water proposals in the paper change the measure too.
 
 ### Repeat the location count
 
-Run this from the root in the same shell after recording. This observer verifies its list of pending sites against the real register after every contact, and the displayed film arrays against the unobserved run at closing.
+The [service replay](../experiments/service.mjs) above now performs the location count. It checks the list of pending sites against the actual register after every contact, verifies every same-site return met the eligibility condition and checks the gallery and transfer films against the original run. To inspect the result without the raw tapes, run
 
 ```sh
-node --input-type=module - "$d/firline" "$d/monkeys-birthday" "$d/the-ledge" <<'JS'
-import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { tape, balance } from './experiments/reunion-tape.mjs';
-import { hand } from './experiments/windows.mjs';
-import { makeFilm } from './site/studio.js';
-import { paintStep } from './site/simulation.js';
-
-for (const dir of process.argv.slice(2)) {
-  const { info, play } = tape(dir);
-  const { grid, mark: { settings: s } } = info;
-  const { books } = JSON.parse(readFileSync(join(dir, 'remember.json')));
-  const f = makeFilm(...grid, s.mode, s.budget, s.hand, s.studioTemperature, s.reach, s.prime);
-  play('prep', (v, i) => f.apply(v, paintStep, i - 1));
-  f.equip(hand('distance', 'on-transfer'));
-  const t = f.tools, { contact } = t, [w] = grid;
-  const missed = f.surface.heads.map(() => new Set());
-  let clears = 0, here = 0, near = 0, lifts = 0, awayLift = 0;
-  t.contact = function (i, moved, give, take, mm) {
-    const sites = missed[t.current];
-    if (moved && sites.size) {
-      clears++;
-      if (sites.has(i)) here++;
-      const close = [...sites].some(j => Math.abs(j % w - i % w) <= 1 &&
-        Math.abs(Math.floor(j / w) - Math.floor(i / w)) <= 1);
-      if (close) near++;
-      if (!give && take) {
-        lifts++;
-        if (!close) awayLift++;
-      }
-      sites.clear();
-    }
-    if (!moved) sites.add(i);
-    contact.call(this, i, moved, give, take, mm);
-    assert.equal(t.slots[0].memory[t.current * 4 + 3] > 0, sites.size > 0);
-  };
-  play('ordinary', v => f.apply(v, paintStep));
-  const hash = createHash('sha256');
-  for (const a of [f.color, f.direction, f.height]) hash.update(a);
-  assert.equal(hash.digest('hex'), books['until-transfer'].sha256);
-  assert.equal(balance(f).contacts, books['until-transfer'].contacts);
-  console.log(s.profile, { clears, here, near, lifts, awayLift, open: missed.filter(m => m.size).length });
+node <<'JS'
+for (const id of ['firline', 'monkeys-birthday', 'the-ledge']) {
+  const { returns } = require('./docs/stills/remember/' + id + '/service.json');
+  console.log(id, returns);
 }
 JS
 ```

@@ -1,0 +1,594 @@
+{
+  "seat": "monkeys-birthday",
+  "runtime": [
+    "v24.22.1",
+    "darwin",
+    "arm64"
+  ],
+  "inputs": {
+    "count": 240,
+    "sha256": "146f0665553ffbfcb676ab41538c896da0144365be29d209f66a00dd45bb181b"
+  },
+  "gallery": {
+    "first": {
+      "same": 9657,
+      "recipe": 9442,
+      "cheaper": 4778,
+      "dearer": 2445
+    },
+    "starts": {
+      "neither": 18595,
+      "share": 899,
+      "plain": 467,
+      "both": 6361
+    },
+    "saving": {
+      "keep": 170,
+      "wipe": 228,
+      "tint": 501
+    },
+    "bought": {
+      "same": 9586,
+      "recipe": 9163,
+      "cheaper": 5113,
+      "dearer": 2344
+    },
+    "pending": 116,
+    "transfers": 142819,
+    "misses": 28785,
+    "resisted": 28338,
+    "water": {
+      "gaps": {
+        "same": 23,
+        "recipe": 7,
+        "cheaper": 3,
+        "dearer": 2
+      },
+      "starts": {
+        "neither": 3,
+        "flow": 1,
+        "sweep": 0,
+        "both": 31
+      },
+      "largest": {
+        "look": 16,
+        "brush": 1085,
+        "site": 68973,
+        "aim": [
+          134,
+          141,
+          116
+        ],
+        "gap": 3.7303672168920343,
+        "actual": {
+          "seconds": 0.043,
+          "wipe": null,
+          "base": 135,
+          "tint": 101,
+          "cut": 0.125
+        },
+        "flow": {
+          "request": [
+            126.1106372380133,
+            134.584527997211,
+            106.10606767428199
+          ],
+          "seconds": 0.043,
+          "wipe": null,
+          "base": 135,
+          "tint": 94,
+          "cut": 0.25
+        },
+        "sweep": {
+          "request": [
+            129.3477327568039,
+            137.26669285563753,
+            109.83643489117402
+          ],
+          "seconds": 0.043,
+          "wipe": null,
+          "base": 135,
+          "tint": 104,
+          "cut": 0.125
+        }
+      }
+    },
+    "film": {
+      "time": 623.7333333333462,
+      "strokes": 241951,
+      "contacts": 338958,
+      "residual": 2.2459971660282463e-7,
+      "sha256": "d55134294f586546afc46ce7b5ba743c218b6675d5c9587d94cc7f934058a4a3"
+    }
+  },
+  "plain": {
+    "first": {
+      "same": 9631,
+      "recipe": 9299,
+      "cheaper": 4929,
+      "dearer": 2558
+    },
+    "starts": {
+      "neither": 18687,
+      "share": 852,
+      "plain": 469,
+      "both": 6409
+    },
+    "saving": {
+      "keep": 146,
+      "wipe": 252,
+      "tint": 454
+    },
+    "bought": {
+      "same": 9623,
+      "recipe": 9121,
+      "cheaper": 4763,
+      "dearer": 2804
+    },
+    "pending": 106,
+    "transfers": 142081,
+    "misses": 28888,
+    "resisted": 28430,
+    "film": {
+      "time": 623.7333333333462,
+      "strokes": 241334,
+      "contacts": 338323,
+      "residual": 2.2217392370293965e-7,
+      "sha256": "b14e9df7aed3c735d874e0f651a8fb77fe25095abe951e1767c90fd44baa379b"
+    }
+  },
+  "single": {
+    "look": 16,
+    "flow": {
+      "accepted": true,
+      "contacts": [
+        {
+          "site": 68973,
+          "give": 0.03443792033938563,
+          "take": 0.06770668885385502
+        }
+      ]
+    },
+    "sweep": {
+      "accepted": true,
+      "contacts": [
+        {
+          "site": 68973,
+          "give": 0.03443792033938563,
+          "take": 0.06770668885385502
+        }
+      ]
+    },
+    "first": {
+      "mass": 16,
+      "color": 16,
+      "height": 18,
+      "direction": 33
+    },
+    "counts": {
+      "16": 1,
+      "17": 1,
+      "21": 1,
+      "31": 14,
+      "240": 22405
+    },
+    "mass": {
+      "peak": 0.0005496467098704966,
+      "site": 68591,
+      "brush": 1085
+    },
+    "example": {
+      "look": 16,
+      "site": 68591,
+      "brush": 1085,
+      "flow": [
+        122,
+        130,
+        102
+      ],
+      "sweep": [
+        123,
+        131,
+        103
+      ]
+    },
+    "closing": [
+      {
+        "time": 623.7333333333462,
+        "strokes": 242032,
+        "contacts": 339044,
+        "residual": 2.295635681548447e-7,
+        "sha256": "22a28f1530a03038b976cda52c34e3428cd9fe378aa26d685d5e97b4868ee382"
+      },
+      {
+        "time": 623.7333333333462,
+        "strokes": 241890,
+        "contacts": 339024,
+        "residual": 2.2367174778992194e-7,
+        "sha256": "fd0bdbe87cb5b3042bd2ff15a91c74f2b6637920f84b21031395ac7a91d8c236"
+      }
+    ]
+  },
+  "gallerySwaps": [
+    {
+      "look": 15,
+      "brush": 340,
+      "donor": 490,
+      "site": 22694,
+      "before": [
+        165.75,
+        185.25,
+        187.25
+      ],
+      "after": [
+        169.75,
+        187.5,
+        189.25
+      ],
+      "order": {
+        "seconds": 0.043,
+        "wipe": null,
+        "base": 168,
+        "tint": 148,
+        "cut": 0.25
+      }
+    },
+    {
+      "look": 45,
+      "brush": 151,
+      "donor": 513,
+      "site": 9275,
+      "before": [
+        68.75,
+        62.5,
+        48
+      ],
+      "after": [
+        67.5,
+        63,
+        45.5
+      ],
+      "order": {
+        "seconds": 0.043,
+        "wipe": null,
+        "base": 132,
+        "tint": 121,
+        "cut": 0.5
+      }
+    },
+    {
+      "look": 75,
+      "brush": 3,
+      "donor": 17,
+      "site": 1570,
+      "before": [
+        61,
+        54.5,
+        45
+      ],
+      "after": [
+        58.25,
+        52.5,
+        42.75
+      ],
+      "order": {
+        "seconds": 0.043,
+        "wipe": null,
+        "base": 142,
+        "tint": 31,
+        "cut": 0.25
+      }
+    },
+    {
+      "look": 105,
+      "brush": 63,
+      "donor": 112,
+      "site": 5497,
+      "before": [
+        67.75,
+        62.75,
+        46.5
+      ],
+      "after": [
+        65.25,
+        60.5,
+        45.25
+      ],
+      "order": {
+        "seconds": 0.008,
+        "wipe": null,
+        "base": null,
+        "tint": null,
+        "cut": 0
+      }
+    },
+    {
+      "look": 135,
+      "brush": 103,
+      "donor": 147,
+      "site": 7743,
+      "before": [
+        86.25,
+        79.25,
+        56.5
+      ],
+      "after": [
+        82.75,
+        76.25,
+        54
+      ],
+      "order": {
+        "seconds": 0.025,
+        "wipe": null,
+        "base": 122,
+        "tint": null,
+        "cut": 0
+      }
+    },
+    {
+      "look": 165,
+      "brush": 5,
+      "donor": 6,
+      "site": 50,
+      "before": [
+        47.75,
+        42.25,
+        35.75
+      ],
+      "after": [
+        52,
+        46.5,
+        38.25
+      ],
+      "order": {
+        "seconds": 0.008,
+        "wipe": null,
+        "base": null,
+        "tint": null,
+        "cut": 0
+      }
+    },
+    {
+      "look": 195,
+      "brush": 144,
+      "donor": 555,
+      "site": 9992,
+      "before": [
+        67.75,
+        62.25,
+        46.5
+      ],
+      "after": [
+        66.25,
+        65.5,
+        45.5
+      ],
+      "order": {
+        "seconds": 0.043,
+        "wipe": null,
+        "base": 132,
+        "tint": 31,
+        "cut": 0.125
+      }
+    },
+    {
+      "look": 225,
+      "brush": 6,
+      "donor": 9,
+      "site": 437,
+      "before": [
+        47.75,
+        41.75,
+        36.5
+      ],
+      "after": [
+        54.25,
+        48,
+        40.25
+      ],
+      "order": {
+        "seconds": 0.008,
+        "wipe": null,
+        "base": null,
+        "tint": null,
+        "cut": 0
+      }
+    }
+  ],
+  "until-transferSwaps": [
+    {
+      "look": 15,
+      "brush": 340,
+      "donor": 490,
+      "site": 22694,
+      "before": [
+        165.75,
+        185.25,
+        187.25
+      ],
+      "after": [
+        169.75,
+        187.5,
+        189.25
+      ],
+      "order": {
+        "seconds": 0.043,
+        "wipe": null,
+        "base": 168,
+        "tint": 148,
+        "cut": 0.25
+      }
+    },
+    {
+      "look": 45,
+      "brush": 228,
+      "donor": 245,
+      "site": 15647,
+      "before": [
+        171.5,
+        166.5,
+        160.25
+      ],
+      "after": [
+        169,
+        164.8,
+        159.7
+      ],
+      "order": {
+        "seconds": 0.043,
+        "wipe": null,
+        "base": 8,
+        "tint": 126,
+        "cut": 0.125
+      }
+    },
+    {
+      "look": 75,
+      "brush": 3,
+      "donor": 17,
+      "site": 1570,
+      "before": [
+        57.625,
+        51.375,
+        42.875
+      ],
+      "after": [
+        59.91666666666667,
+        54,
+        44
+      ],
+      "order": {
+        "seconds": 0.043,
+        "wipe": null,
+        "base": 142,
+        "tint": 31,
+        "cut": 0.25
+      }
+    },
+    {
+      "look": 105,
+      "brush": 20,
+      "donor": 197,
+      "site": 1695,
+      "before": [
+        164,
+        159.25,
+        152.5
+      ],
+      "after": [
+        161.5,
+        157,
+        151
+      ],
+      "order": {
+        "seconds": 0.043,
+        "wipe": null,
+        "base": 147,
+        "tint": 37,
+        "cut": 0.25
+      }
+    },
+    {
+      "look": 135,
+      "brush": 103,
+      "donor": 111,
+      "site": 7743,
+      "before": [
+        86.25,
+        79.25,
+        56.5
+      ],
+      "after": [
+        83.75,
+        77.125,
+        55
+      ],
+      "order": {
+        "seconds": 0.025,
+        "wipe": null,
+        "base": 122,
+        "tint": null,
+        "cut": 0
+      }
+    },
+    {
+      "look": 165,
+      "brush": 5,
+      "donor": 6,
+      "site": 50,
+      "before": [
+        47.75,
+        42.25,
+        35.75
+      ],
+      "after": [
+        52,
+        46.5,
+        38.25
+      ],
+      "order": {
+        "seconds": 0.008,
+        "wipe": null,
+        "base": null,
+        "tint": null,
+        "cut": 0
+      }
+    },
+    {
+      "look": 195,
+      "brush": 197,
+      "donor": 200,
+      "site": 12716,
+      "before": [
+        163.75,
+        158.625,
+        154.375
+      ],
+      "after": [
+        161.5,
+        156,
+        151.5
+      ],
+      "order": {
+        "seconds": 0.043,
+        "wipe": null,
+        "base": 147,
+        "tint": 37,
+        "cut": 0.25
+      },
+      "firstDifference": 199
+    },
+    {
+      "look": 225,
+      "brush": 5,
+      "donor": 9,
+      "site": 1197,
+      "before": [
+        48.125,
+        43.125,
+        35.625
+      ],
+      "after": [
+        54.25,
+        48.75,
+        39.5
+      ],
+      "order": {
+        "seconds": 0.008,
+        "wipe": null,
+        "base": null,
+        "tint": null,
+        "cut": 0
+      }
+    }
+  ],
+  "returns": {
+    "clears": 18927,
+    "possible": 246,
+    "same": 89,
+    "near": 3246,
+    "pickup": 6632,
+    "awayPickup": 5327,
+    "open": 296
+  }
+}

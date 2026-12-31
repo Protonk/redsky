@@ -8,7 +8,7 @@ Working paper · First section · 30 December 2026
 
 ## When does the brush forget?
 
-Four and two-fifths seconds into [The Ledge Below](https://protonk.github.io/redsky/the-ledge/), brush 618 asks for paint. Its present aim, in red, green and blue, is $(164,122,69)$. What else can enter the request?
+Four and two-fifths seconds into [The Ledge Below](https://protonk.github.io/redsky/the-ledge/), brush 618 can finally afford to start at $(338,103)$. Its present aim, in red, green and blue, is $(164,122,69)$. What else can enter the request?
 
 ![The Ledge Below at sixteen seconds under the gallery hand](docs/stills/remember/the-ledge/gallery.png)
 
@@ -24,7 +24,7 @@ Here are the last three misses before the request. Each cost one millimetre of w
 | 63 | 336, 104 | 168, 126, 72 | The brush accepts service on look 64 |
 | 64 | 343, 95 | 51, 45, 20 | Its next service comes on look 66 |
 
-The gallery brush remembers just the last, dark colour. The two lighter colours have already had their say. The brush requests $(135.75,102.75,56.75)$.
+The gallery brush remembers just the last, dark colour. The two lighter colours have already had their say. The brush requests $(135.75,102.75,56.75)$. It priced this start on looks 64 and 65 too. Neither inquiry spent the memory.
 
 Suppose instead that **a request leaves the memory intact until the brush moves paint**. All three misses now have a say. For the moment we will keep the actual contacts and their dates fixed. We can ask what another rule would have proposed at this service without needing the brush to find its way back here.
 
@@ -89,6 +89,38 @@ We listened to every accepted service in the first sixteen seconds of each paint
 
 The middle rule made a distinction available at 330 services. Keeping the whole past gave it fewer opportunities to matter at that scale. Many services can consult the same memory. The rows describe three particular mornings, and the half count is a reporting choice. A smaller change could still send a brush to a different well.
 
+### What did the brush buy?
+
+We took the two requests at each of those 330 services to the actual paint box, just before the brush paid. At 228 of them the box offered exactly the same thing twice. At 56 it offered a different recipe for the same price. At the other 46 even the price changed. We are still listening to the gallery history. The brush might have had to wait for a more expensive service.
+
+Go back to brush 618 on look 66. This time **let just that one request through**. Give one copy of the studio the request from $F$, the other the request from $S$, using the three misses in each. From the next decision onwards both use the gallery rule.
+
+Both brushes pay 63 milliseconds. Both wipe into well 121. One draws three parts from well 124 to one from 125. The other draws one part from 124 to three from 125. They touch the canvas at $(338,103)$.
+
+Neither gives up or takes up any paint.
+
+By the end of that look the two canvases already differ in the amount of mobile pigment or oil. The largest difference in a single constituent, about $4.47\times10^{-9}$ of a coat, is at $(120,121)$. Brush **734** worked there. It drew from the same box. Every stored colour still agrees.
+
+On look 67 a single site differs in colour. Brush 618 has taken a little more paint without wiping. It leaves $(133,99,65)$ in one studio and $(136,102,67)$ in the other. That happened at $(343,96)$, **one millimetre from the dark miss**. The dark place itself is still $(48,48,45)$ in both.
+
+By look 240 we can distinguish 23,040 sites by diffuse RGB. We chose this request for its unusually large gap. Looking at the [two plates](docs/sittings/service.md#one-request) I would have trouble identifying which well supplied the larger share.
+
+### The price of a colour
+
+The brush can also buy the right to go on with the paint already on its hairs. A service of this kind costs eight milliseconds. Two different memories can both recommend it. The gallery brush spends either memory at that instant, without drawing a drop.
+
+Put the current aim at the origin. Write $L$ for the colour of the load relative to the aim and $M$ for the remembered colour relative to it. The box weights squared differences in red, green and blue by $0.9,1.2,1$. In that inner product the quarter share brings the request closer to the load exactly when
+
+$$
+\langle L,M\rangle > \tfrac18\langle M,M\rangle.
+$$
+
+For a memory distinct from the aim, the load's projection along the line from aim to memory must lie beyond the midpoint between the two requests. [The calculation](formal/Offers.lean) concerns distance. To keep a load, the brush must have enough paint left and be close enough in absolute terms.
+
+Count the first request with a nonempty memory, including the requests the brush cannot afford. Hold its destination, paint and time fixed and price the start twice. On the gallery histories the quarter share made **4,506** starts affordable and put **1,804** out of reach. Keeping the load explains only 1,553 of those 4,506 gains. The brush could also save a wipe or dispense with a second well. We repeated the test on [histories made without the quarter share](docs/sittings/service.md#the-first-price). The imbalance held at all three seats.
+
+Does the extra start help? We tried [changing the share for one service](docs/sittings/starts.md) at a time. In 45 of the trials only the brush with the share could afford the first start. A second later, measured against the common aim across the whole film, it was closer in 14 cases and further away in 24. Seven were ties. The chance to paint and the chance to make a correction can come apart.
+
 ### A difficulty at zero
 
 An empty register leaves the request at $u$. That gives a zero reading powers an arbitrarily small positive reading lacks.
@@ -123,12 +155,14 @@ We let each rule work from the same prepared studio on the same recorded light. 
 | Monkey’s birthday | none | 0 | 14 | 24,907 |
 | The Ledge Below | none | 0 | 17 | 37,846 |
 
-There is no reason to expect those thousands of differences to tell a visitor which way the current ran. Even the first change in the oil occurs before the service we reconstructed at the ledge. The example at brush 618 belongs to the fixed history.
+There is no reason to expect those thousands of differences to tell a visitor which way the current ran. Even the first change in the oil occurs before the service we reconstructed at the ledge. In this experiment the two studios are already different when look 66 comes around.
 
 We can take the gauge away. Restore the gallery's own measure, the distance each brush travels in contact. Compare clearing at service with clearing at transfer. [The paired plates](docs/remember.md#the-plates) show that comparison. At the ledge I can follow the pale band along the pool in both. I need to switch between the plates to see several small orange marks change in the dark growth.
 
-What did the brush do to discharge its obligation? On the new rule at the ledge, **35,235 transfers** cleared a nonempty memory. Eight took place at any of the sites whose misses the brush still remembered. In 12,286 cases the brush only picked up paint, beyond the immediate neighbourhood of every one of those sites.
+On the transfer rule at the ledge, **35,235 transfers** cleared a nonempty memory. Eight took place at any of the sites whose misses the brush still remembered. In 12,286 cases the brush only picked up paint, beyond the immediate neighbourhood of every one of those sites.
 
-The distinction between the two looks survived long enough to alter a mixture. The brush could then forget them both by taking paint away somewhere else.
+How often could it have gone back? The place has a memory too. It records the attempt, the intended and observed colours and how much harder to press next time. It usually asks for a wait. In only **52** of those 35,235 cases did even one remembered place have a positive score and remain unvisited when the brush came to work on a later look before erasure. Travel time and the choice of a starting place could rule out some of those 52 as well.
+
+The brush can forget a colour while the place still remembers the attempt. The place can refuse paint while the brush carries the consequence of its refusal a millimetre away.
 
 **What should count as finishing the work of a missed contact?**

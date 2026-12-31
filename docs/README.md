@@ -6,7 +6,7 @@ These notes keep the paintings, observations and conditions of each visit togeth
 
 ## When does the brush forget?
 
-[The paper](../MIXING.md) · [Three pairs of plates and the experiment](remember.md) · [A common factor](../formal/Offers.lean)
+[The paper](../MIXING.md) · [Plates and experiment](remember.md) · [What did the brush buy?](sittings/service.md) · [A common factor](../formal/Offers.lean)
 
 A brush fails to move paint twice on one look and once on another. When can the current in the pool influence its next mixture?
 
