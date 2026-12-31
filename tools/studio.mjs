@@ -65,6 +65,9 @@ function request(line) {
   const id = args.shift(), studio = paintings.get(id);
   check(studio, 'Unknown studio');
   const f = studio.surface;
+  if (op === 'rest' || op === 'step') {
+    check(Number.isFinite(f.time + args[0]), 'Invalid elapsed time');
+  }
   switch (op) {
     case 'fork':
       count(0);

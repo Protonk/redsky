@@ -46,6 +46,8 @@ next. Replies begin with `ok` followed by numeric fields, or `error`
 followed by a message (OCaml raises `Redsky_studio.Error`). Close stdin
 to finish. Handles live in one process. Numbers are nonnegative and
 finite, sites are zero-based in row-major order, time is in seconds.
+An interval that would overflow the studio clock is rejected before the
+brush or film changes.
 Each coat is 50 nL on 1 mm².
 
 | Command after version | Result after ok |

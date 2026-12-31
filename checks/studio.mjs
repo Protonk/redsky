@@ -80,3 +80,18 @@ assert.equal(raw, 'ok 0 ' + film.loaded + ' 0 0 0 ' + film.loaded);
 assert.equal(raw, replay);
 assert.equal(before, after);
 assert.notEqual(before, spent);
+
+// A finite duration can still overflow the clock. Reject before painting.
+const [, rested, initial, overflowRest, overflowStep, final] = run([
+  '1 blank 2 1',
+  '1 rest 1 1e308',
+  '1 inspect 1 0',
+  '1 rest 1 1e308',
+  '1 step 1 1e308 ' + grid,
+  '1 inspect 1 0',
+]);
+assert.equal(rested, 'ok');
+assert.match(initial, /^ok 1e\+308 /);
+assert.match(overflowRest, /^error /);
+assert.match(overflowStep, /^error /);
+assert.equal(final, initial);
