@@ -47,3 +47,4 @@ for (let i = 5; i < count; i++) {
 }
 assert.ok(isDeepStrictEqual(warm.studio, control));
 assert.notDeepEqual(bad.studio.mind, control.mind);
+console.log('Checked handover recovery and replay');

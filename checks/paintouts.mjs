@@ -5,7 +5,11 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 const file = process.argv[2];
-if (!file) throw Error('Supply the original paintouts_reflectance.csv from OSF pgn28');
+if (!file) {
+  throw Error(
+    'Supply the original paintouts_reflectance.csv from OSF pgn28 (download link in docs/materials.md)',
+  );
+}
 const data = readFileSync(file);
 assert.equal(
   createHash('sha256').update(data).digest('hex'),

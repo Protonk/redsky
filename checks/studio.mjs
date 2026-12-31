@@ -95,3 +95,9 @@ assert.match(initial, /^ok 1e\+308 /);
 assert.match(overflowRest, /^error /);
 assert.match(overflowStep, /^error /);
 assert.equal(final, initial);
+
+assert.deepEqual(run(['1 blank 1 1', '1 rest 1', '1 step 1 1', '1 rest 1 0x10']).slice(1), [
+  'error Expected 2 arguments for rest',
+  'error Expected 6 arguments for step',
+  'error Expected nonnegative finite numbers',
+]);

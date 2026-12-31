@@ -42,11 +42,14 @@ function request(line) {
   check(version === '1', 'Expected protocol 1');
   const args = fields.map((word) => {
     const value = Number(word);
-    check(Number.isFinite(value) && value >= 0, 'Expected nonnegative finite numbers');
+    check(
+      !/^0[xob]/i.test(word) && Number.isFinite(value) && value >= 0,
+      'Expected nonnegative finite numbers',
+    );
     return value;
   });
   function count(n) {
-    check(args.length === n, 'Expected ' + n + ' arguments for ' + op);
+    check(fields.length === n, 'Expected ' + n + ' arguments for ' + op);
   }
   if (op === 'blank') {
     count(2);
@@ -66,28 +69,28 @@ function request(line) {
   check(studio, 'Unknown studio');
   const f = studio.surface;
   if (op === 'rest' || op === 'step') {
+    count(op === 'rest' ? 2 : 2 + 4 * f.n);
     check(Number.isFinite(f.time + args[0]), 'Invalid elapsed time');
   }
   switch (op) {
     case 'fork':
-      count(0);
+      count(1);
       return keep(fork(studio));
     case 'drop':
-      count(0);
+      count(1);
       paintings.delete(id);
       return [];
     case 'inspect': {
-      count(1);
+      count(2);
       const [i] = args;
       const { mobileNL, setNL, freeOilNL } = f.inspect(i);
       return [f.time, ...f.color.subarray(4 * i, 4 * i + 3), freeOilNL, ...mobileNL, ...setNL];
     }
     case 'rest':
-      count(1);
       f.rest(args[0]);
       return [];
     case 'dip': {
-      count(10);
+      count(11);
       const [volume, ratio, ...parts] = args;
       const total = parts.reduce((sum, part) => sum + part, 0);
       check(total > 0 && Number.isFinite(total), 'Invalid pigment sum');
@@ -95,14 +98,13 @@ function request(line) {
       return [f.loaded];
     }
     case 'contact':
-      count(5);
+      count(6);
       return contact(f, args);
     case 'lift':
-      count(0);
+      count(1);
       f.lift();
       return [];
     case 'step': {
-      count(1 + 4 * f.n);
       check(!f.loaded, 'Lift the manual brush before stepping');
       const dt = args.shift();
       check(args.every((v) => Number.isInteger(v) && v <= 255), 'Expected light bytes');

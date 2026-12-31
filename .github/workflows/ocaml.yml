@@ -2,7 +2,7 @@ name: OCaml libraries
 on:
   push:
     branches: [main]
-    paths:
+    paths: &library_paths
       - 'ocaml/**'
       - 'examples/ocaml/**'
       - 'examples/borrow/**'
@@ -17,20 +17,7 @@ on:
       - 'package.json'
       - '.github/workflows/ocaml.yml'
   pull_request:
-    paths:
-      - 'ocaml/**'
-      - 'examples/ocaml/**'
-      - 'examples/borrow/**'
-      - 'checks/ocaml.sh'
-      - 'checks/studio.mjs'
-      - 'tools/studio.mjs'
-      - 'tools/specimens.mjs'
-      - 'site/*.js'
-      - 'site/lib/**'
-      - 'site/vendor/**'
-      - 'site/compare/forms.js'
-      - 'package.json'
-      - '.github/workflows/ocaml.yml'
+    paths: *library_paths
   workflow_dispatch:
 
 permissions:

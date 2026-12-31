@@ -7,6 +7,13 @@ import { presentSource } from '../site/instrument.js';
 import { proposal } from '../site/compare/program.js';
 
 async function main(args) {
+  if (args[0] === '--help' || args[0] === '-h') {
+    console.log(`Usage: node tools/compare.mjs [--json] [--verify receipt] [comparison]
+       node tools/compare.mjs --painters
+Supply a comparison file, an inline expression or - for stdin.
+With no comparison, use the receipt text or the first example.`);
+    return 0;
+  }
   const json = args[0] === '--json' && args.shift();
   let prior;
   if (args[0] === '--verify') {

@@ -5,14 +5,18 @@ cd "$here/.."
 root=$PWD
 expected=$(cat "$here/a-pulso.rev")
 upstream=$root/.lake/packages/a_pulso
+usage='usage: sh formal/check.sh [path/to/a-pulso] [--painters|--emit]'
 case "${1:-}" in
+  -h|--help) echo "$usage"; exit 0 ;;
   ""|--painters|--emit) ;;
+  -*) echo "$usage" >&2; exit 2 ;;
   *) upstream=$(CDPATH='' cd "$1" && pwd); shift ;;
 esac
+if [ "$#" -gt 1 ]; then echo "$usage" >&2; exit 2; fi
 mode=${1:-}
 case "$mode" in
   ""|--painters|--emit) ;;
-  *) echo 'usage: sh formal/check.sh [path/to/a-pulso] [--painters|--emit]' >&2; exit 2 ;;
+  *) echo "$usage" >&2; exit 2 ;;
 esac
 
 # A supplied checkout can still provide the entire environment offline.
