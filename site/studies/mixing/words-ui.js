@@ -1,4 +1,5 @@
 import { ask, beach, bluePassage, blueRuns } from './words.js';
+import { another, trialNote } from './another.js';
 
 const questions = {
   heldBlue: ['fromFour'],
@@ -17,16 +18,35 @@ const verdict = {
 
 function evidence(edges) {
   return edges.map(({ relation, conditions, source }) => {
-    const href = source.startsWith('https:') ? source : './mixing/' + source.split('/').pop();
-    return `<li>${relation} <span class="small">${conditions} <a href="${href}">Source ↗</a></span></li>`;
+    const href = source.startsWith('https:')
+      ? source
+      : source.startsWith('docs/')
+      ? `https://github.com/Protonk/redsky/blob/main/${source}`
+      : source === 'MIXING-WORKSHOP-PLAN.md'
+      ? `https://github.com/Protonk/redsky/blob/main/${source}`
+      : source.includes('/')
+      ? './mixing/' + source.split('/').pop()
+      : null;
+    const label = source === 'Robo Ludens, RED-SKY.md' ? 'Editors at Robo Ludens · RED-SKY.md' : 'Source ↗';
+    return `<li>${relation} <span class="small">${conditions}${
+      href ? ` <a href="${href}">${label}</a>` : ` <span class="source">${label}</span>`
+    }</span></li>`;
   }).join('');
 }
 
 function showAnswer(desk, graph, query) {
   const { status, paths } = ask(graph, query);
   const runs = query.question === 'more' ? blueRuns(query) : [];
-  const answers = paths.map((path, i) => {
-    const label = paths.length > 1 ? (i === 0 ? 'Slip arrived' : 'Slip lost') : verdict[status];
+  const cards = graph === another
+    ? [...new Set(paths.map((path) => path.reading))].map((id) => paths.filter((path) => path.reading === id))
+    : paths.map((path) => [path]);
+  const answers = cards.map((group, i) => {
+    const [path] = group;
+    const label = graph === another
+      ? graph.readings[path.reading]
+      : paths.length > 1
+      ? graph === bluePassage ? (i === 0 ? 'Slip arrived' : 'Slip lost') : graph.readings[path.reading]
+      : verdict[status];
     const amount = runs.length
       ? `${runs[i].order.fresh} fresh blue`
       : query.question === 'crown' && path.value !== null
@@ -34,13 +54,15 @@ function showAnswer(desk, graph, query) {
       : '';
     return `<div>
       <strong>${label}</strong> ${amount}
-      <p>${path.english}</p>
-      <details><summary>Follow the evidence</summary><ol>${evidence(path.edges)}</ol></details>
+      ${group.map((item) => `<p>${item.english}</p>`).join('')}
+      <details><summary>Follow the evidence</summary><ol>${
+      evidence([...new Set(group.flatMap((item) => item.edges))])
+    }</ol></details>
     </div>`;
   });
   desk.querySelector('[role=status]').innerHTML = `
-    ${paths.length > 1 ? `<strong>${verdict[status]}</strong>` : ''}
-    <div class="${paths.length > 1 ? 'grid' : ''}">${answers.join('')}</div>`;
+    ${graph !== another && paths.length > 1 ? `<strong>${verdict[status]}</strong>` : ''}
+    <div class="${cards.length > 1 ? 'grid' : ''}">${answers.join('')}</div>`;
 }
 
 function point(desk, initial, change) {
@@ -152,12 +174,113 @@ function picture(desk) {
   });
 }
 
+function anotherInch(desk) {
+  desk.id = 'another-inch';
+  desk.innerHTML = `
+    <h3>Another inch</h3>
+    <p class="intro">Two leaves and captions from the editors at Robo Ludens. Choose an underlined word. Try changing the moves or the fate of the slip.</p>
+    <div class="leaf-picker" role="group" aria-label="Printed leaf">
+      <button type="button" data-leaf="I" aria-pressed="true">Leaf I · slip arrived</button>
+      <button type="button" data-leaf="II" aria-pressed="false">Leaf II · slip lost · both orders</button>
+    </div>
+    <div class="passage another-passage"></div>
+    <div class="controls another-controls">
+      <label>Trial order <select name="anotherFirst"><option value="">Both orders</option><option value="13" selected>13, then 15</option><option value="15">15, then 13</option></select></label>
+      <label>Trial slip <select name="anotherSlip"><option value="yes">Arrived</option><option value="no">Lost</option></select></label>
+    </div>
+    <p class="small trial-note"></p>
+    <label class="ask">Ask <select name="anotherQuestion"></select></label>
+    <label class="ask">Reading <select name="anotherReading"></select></label>
+    <div role="status" aria-live="polite"></div>`;
+  const passage = desk.querySelector('.another-passage');
+  const first = desk.querySelector('[name=anotherFirst]');
+  const slip = desk.querySelector('[name=anotherSlip]');
+  const question = desk.querySelector('[name=anotherQuestion]');
+  const reading = desk.querySelector('[name=anotherReading]');
+  const buttons = desk.querySelectorAll('[data-leaf]');
+  let leaf = 'I', word = 'same';
+  function render() {
+    const data = another.leaves[leaf];
+    passage.classList.toggle('short-cut', leaf === 'I');
+    const available = ['same', 'please', 'inch', ...(data.caption.includes('by then') ? ['byThen'] : [])];
+    if (!available.includes(word)) word = 'same';
+    for (const button of buttons) button.setAttribute('aria-pressed', button.dataset.leaf === leaf);
+    const oldQuestion = question.value;
+    const oldReading = reading.value;
+    const short = leaf === 'I';
+    const alt = short
+      ? 'The upper trees and foliage at the right edge of the cut.'
+      : 'Below the trees a little stone casts its shadow on the beach.';
+    const plate = `<figure>
+      <div class="paper-cut"><img src="./plates/grove-180-oil.jpg" width="640" height="420" alt="${alt}"></div>
+      <figcaption class="small">Monkey’s birthday · oil at three minutes · upper ${
+      short ? 'two' : 'three'
+    } inches
+        <a href="https://github.com/Protonk/redsky/blob/1834947cfb48c893ae82d7cf0d922d44c6ce5ad0/docs/stills/return/grove-180-oil.jpg">Full plate ↗</a>
+      </figcaption>
+    </figure>`;
+    passage.innerHTML = `<p>${data.passage}</p>${plate}<p>${data.caption}</p>`
+      .replace(
+        'same, please.',
+        '<button data-word="same">same</button>, <button data-word="please">please</button>.',
+      )
+      .replace('by then.', '<button data-word="byThen">by then</button>.')
+      .replace(/\binch\b/, '<button data-word="inch">inch</button>');
+    const wordButtons = passage.querySelectorAll('[data-word]');
+    for (const button of wordButtons) button.setAttribute('aria-pressed', button.dataset.word === word);
+    const questionIds = another.words[word].questions;
+    question.replaceChildren(...questionIds.map((id) => new Option(another.questions[id], id)));
+    question.value = questionIds.includes(oldQuestion) ? oldQuestion : questionIds[0];
+    const readingIds = another.words[word].readings;
+    reading.replaceChildren(
+      new Option('All readings', ''),
+      ...readingIds.map((id) => new Option(another.readings[id], id)),
+    );
+    reading.closest('label').hidden = readingIds.length === 1;
+    reading.value = readingIds.includes(oldReading) ? oldReading : '';
+    const trial = {
+      leaf,
+      first: first.value === '' ? null : Number(first.value),
+      delivered: slip.value === 'yes',
+    };
+    desk.querySelector('.trial-note').textContent = trialNote(trial);
+    showAnswer(desk, another, {
+      ...trial,
+      word,
+      reading: reading.value || undefined,
+      question: question.value,
+    });
+    for (const button of wordButtons) {
+      button.onclick = () => {
+        word = button.dataset.word;
+        render();
+      };
+    }
+  }
+  for (const button of buttons) {
+    button.onclick = () => {
+      leaf = button.dataset.leaf;
+      first.value = another.leaves[leaf].first === null ? '' : another.leaves[leaf].first;
+      slip.value = another.leaves[leaf].delivered ? 'yes' : 'no';
+      render();
+    };
+  }
+  first.onchange = render;
+  slip.onchange = render;
+  question.onchange = render;
+  reading.onchange = render;
+  render();
+}
+
 export function mountWords(section) {
   section.innerHTML = `
     <div class="tag">Graphs of words</div>
     <h2>More of that blue</h2>
+    <p class="desk-link"><a href="#another-inch">Continue to Another inch ↓</a></p>
+    <article></article>
     <article></article>
     <article></article>`;
   palette(section.querySelector('article'));
-  picture(section.lastElementChild);
+  picture(section.querySelectorAll('article')[1]);
+  anotherInch(section.lastElementChild);
 }

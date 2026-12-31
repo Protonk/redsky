@@ -87,6 +87,8 @@ jobs:
       - run: node checks/workshop-stencil.mjs
       - run: node checks/workshop-deals.mjs
       - run: node checks/mixing-words.mjs
+      - run: node checks/another-inch.mjs
+      - run: node checks/workshop-binding.mjs
       - run: node checks/check.mjs
       - run: node checks/soundings.mjs
       - run: node experiments/soundings/precision.mjs
