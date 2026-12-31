@@ -26,7 +26,7 @@ function contact(f, [site, angle, pressure, amount, travel]) {
   };
   try {
     const moved = f.contact(site, angle, pressure, amount, travel, {
-      contact(_, transferred, out, back) {
+      contact(_, _transferred, out, back) {
         delivered = out;
         picked = back;
       },
@@ -51,8 +51,10 @@ function request(line) {
   if (op === 'blank') {
     count(2);
     const [w, h] = args;
-    check(Number.isInteger(w) && Number.isInteger(h) && w && h && w * h <= 262144,
-      'Expected positive dimensions up to 262144 sites');
+    check(
+      Number.isInteger(w) && Number.isInteger(h) && w && h && w * h <= 262144,
+      'Expected positive dimensions up to 262144 sites',
+    );
     const { mode, hand, studioTemperature, reach, prime } = instrument;
     return keep(makeFilm(w, h, mode, undefined, hand, studioTemperature, reach, prime));
   }

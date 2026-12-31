@@ -16,27 +16,33 @@ function run(lines) {
 }
 
 const grid = '220 90 40 20 55 90 120 128';
-const [version, size, blank, dip, busy, press, rest, short, step, copy, a, b, left, right, drop, gone] =
-  run([
-    '0 early',
-    '1 blank 0 2',
-    '1 blank 2 1',
-    '1 dip 1 1 .55 0 0 1 0 0 0 0 0',
-    '1 step 1 1 ' + grid,
-    '1 contact 1 0 128 0 1 1',
-    '1 rest 1 2',
-    '1 step 1 1 255',
-    '1 step 1 1 ' + grid,
-    '1 fork 1',
-    '1 step 1 .1 ' + grid,
-    '1 step 2 .1 ' + grid,
-    '1 inspect 1 1',
-    '1 inspect 2 1',
-    '1 drop 2',
-    '1 inspect 2 1',
-  ]);
+const [version, size, blank, dip, busy, press, rest, short, step, copy, a, b, left, right, drop, gone] = run([
+  '0 early',
+  '1 blank 0 2',
+  '1 blank 2 1',
+  '1 dip 1 1 .55 0 0 1 0 0 0 0 0',
+  '1 step 1 1 ' + grid,
+  '1 contact 1 0 128 0 1 1',
+  '1 rest 1 2',
+  '1 step 1 1 255',
+  '1 step 1 1 ' + grid,
+  '1 fork 1',
+  '1 step 1 .1 ' + grid,
+  '1 step 2 .1 ' + grid,
+  '1 inspect 1 1',
+  '1 inspect 2 1',
+  '1 drop 2',
+  '1 inspect 2 1',
+]);
 for (const error of [version, size, busy, short, gone]) assert.match(error, /^error /);
-assert.deepEqual([blank, dip, press, rest, copy, drop], ['ok 1', 'ok 1', 'ok 1 0 1 0 1 0', 'ok', 'ok 2', 'ok']);
+assert.deepEqual([blank, dip, press, rest, copy, drop], [
+  'ok 1',
+  'ok 1',
+  'ok 1 0 1 0 1 0',
+  'ok',
+  'ok 2',
+  'ok',
+]);
 assert.match(step, /^ok 3 /);
 assert.match(a, /^ok 3.1 /);
 assert.equal(a, b);

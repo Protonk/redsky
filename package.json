@@ -1,0 +1,25 @@
+{
+  "name": "@protonk/redsky",
+  "version": "0.1.0",
+  "description": "DOM-free physical and painting layers from Red Sky",
+  "type": "module",
+  "exports": {
+    ".": "./site/lib/index.js",
+    "./water": "./site/lib/water.js",
+    "./air": "./site/lib/air.js",
+    "./light": "./site/lib/light.js",
+    "./oil": "./site/lib/oil.js",
+    "./observation": "./site/lib/observation.js",
+    "./hand": "./site/lib/hand.js",
+    "./studio": "./site/lib/studio.js",
+    "./generated": "./site/lib/generated.js",
+    "./generated/motion": "./site/vendor/motion.js",
+    "./generated/reading": "./site/vendor/reading.js",
+    "./generated/coast": "./site/vendor/coast.js"
+  },
+  "files": [
+    "site/lib/",
+    "site/vendor/"
+  ],
+  "license": "MIT"
+}

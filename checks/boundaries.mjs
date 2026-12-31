@@ -16,12 +16,18 @@ assert.deepEqual(new Set(listed), new Set(programs), 'Update experiments/README.
 
 const root = new URL('../site/', import.meta.url);
 const library = {
-  base: ['math', 'fork', 'gl/screen', 'vendor/motion', 'vendor/reading', 'vendor/coast'],
+  entry: ['lib/index'],
+  observation: ['lib/observation'],
+  light: ['lib/light'],
+  base: ['lib/generated', 'math', 'fork', 'gl/screen', 'vendor/motion', 'vendor/reading', 'vendor/coast'],
   policy: ['instrument', 'compare/forms'],
   transport: ['refraction', 'light-field', 'immersion'],
   material: ['survey'],
   models: ['firs', 'shore', 'island', 'ledge'],
   motion: [
+    'lib/world',
+    'lib/air',
+    'lib/water',
     'air-grid',
     'circulation',
     'gusts',
@@ -48,6 +54,9 @@ const library = {
     'optics',
   ],
   film: [
+    'lib/oil',
+    'lib/studio',
+    'lib/hand',
     'absence',
     'attention',
     'bearing',
@@ -70,14 +79,41 @@ const library = {
     'studies/hours-clock',
   ],
 };
-const allowed = { models: ['material'], optics: ['motion', 'transport'], film: ['policy'] };
+const allowed = {
+  entry: ['motion', 'light', 'observation', 'film'],
+  observation: ['film', 'motion', 'policy'],
+  light: ['transport', 'motion'],
+  models: ['material'],
+  optics: ['motion', 'transport'],
+  film: ['policy'],
+};
 const modules = new Map();
+// The old browser URLs and their implementations obey the same constraints.
+const implementations = new Map();
+for (const file of globSync('lib/*/*.js', { cwd: root })) {
+  const name = file.replaceAll('\\', '/').slice(0, -3);
+  const leaf = name.split('/').pop();
+  implementations.set(leaf === 'forms' ? 'compare/forms' : leaf, name);
+}
+implementations.set('simulation', 'lib/simulation');
 for (const [group, files] of Object.entries(library)) {
-  for (const file of files) modules.set(new URL(file + '.js', root).href, group);
+  for (const file of files) {
+    modules.set(new URL(file + '.js', root).href, group);
+    if (implementations.has(file)) modules.set(new URL(implementations.get(file) + '.js', root).href, group);
+  }
+}
+for (const file of globSync('lib/**/*.js', { cwd: root })) {
+  assert.ok(modules.has(new URL(file, root).href), 'Classify ' + file);
 }
 function accepts(parent, child) {
   const group = modules.get(parent);
   const next = modules.get(child);
+  if (parent.startsWith(new URL('lib/', root).href)) {
+    assert.ok(
+      child.startsWith(new URL('lib/', root).href) || child.startsWith(new URL('vendor/', root).href),
+      'Unpackaged dependency ' + parent + ' → ' + child,
+    );
+  }
   assert.ok(
     next === 'base' || group === next || allowed[group]?.includes(next),
     'Forbidden dependency ' + parent + ' → ' + child,
@@ -115,6 +151,15 @@ assert.throws(
 assert.throws(
   () => accepts(new URL('gl/light.js', root).href, new URL('profiles.js', root).href),
   /Forbidden dependency/,
+);
+
+assert.throws(
+  () => accepts(new URL('lib/hand/attention.js', root).href, new URL('lib/air/weather.js', root).href),
+  /Forbidden dependency/,
+);
+assert.throws(
+  () => accepts(new URL('lib/air/weather.js', root).href, new URL('math.js', root).href),
+  /Unpackaged dependency/,
 );
 
 const { profiles, getProfile } = await import('../site/profiles.js');
