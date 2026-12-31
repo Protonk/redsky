@@ -13,6 +13,7 @@
 | Did the two portions travel together? | Joint distributions and variance | [Two specks](../../MIXING.md#iii--two-specks) |
 | I have the final picture. Where should I have looked earlier? | The adjoint of a move | [Dido’s stencil](../../MIXING.md#where-to-look), [the two slips](../../MIXING.md#keep-the-slip) and [a choice that changes the next move](../../MIXING.md#let-eve-look) |
 | Can I fill the order without knowing the history? | Common actions and the price of an observation | [Buy a look](../../MIXING.md#buy-a-look) |
+| Does that inch buy any paint? | Weighted geometric means and the exposure response | [Give the meter another inch](../../MIXING.md#give-the-meter-another-inch) and [follow the order](inch.md) |
 | Can seven studios predict the eighth? | Alternating sums | [Leave one card face down](../../MIXING.md#vi--leave-one-card-face-down) |
 
 ## A first run
@@ -121,3 +122,32 @@ JS
 Read across for card count and the gaps in old, fresh and total blue. Eight and sixteen cards both give `0 1/32 1/32`. Reading four twice gives three zeros.
 
 Try [the word crossing](./crossing.md) with delivery unknown. In `words.js`, `blueRuns({ delivered: null })` keeps both possibilities. Set `delivered` to `false` to settle the loss.
+
+## Another inch
+
+> More of the same, please.
+
+The editors at Robo Ludens sent us [two leaves](https://protonk.github.io/redsky/studies/mixing.html#another-inch) with these five words in exactly the same place. Select a leaf. Then change the trial underneath it. The print stays put.
+
+On I the half on the slip settles the order of the moves. Try fifteen first, with the slip delivered. We can still say *please*. Can we say we got the eighth of a measure of fresh blue we got in I? On II keep both orders. How much can you say about the reading on a slip the hand lost?
+
+```sh
+node --input-type=module <<'JS'
+import { ask } from './site/studies/mixing/words.js'
+import { another } from './site/studies/mixing/another.js'
+for (const question of [
+  { leaf: 'I', word: 'got', question: 'amount', first: 15, claim: '1/8' },
+  { leaf: 'II', word: 'same', question: 'proportion', reading: 'sameAsDido' },
+  { leaf: 'II', word: 'got', question: 'amount' },
+  { leaf: 'I', word: 'byThen', question: 'oil' },
+  { leaf: 'I', word: 'inch', question: 'buyPaint' },
+]) {
+  const { status, paths } = ask(another, question)
+  console.log(status, paths.map(p => p.english))
+}
+JS
+```
+
+The first claim fails. On II both a half and zero fit the missing slip. The hand gets `1/16` of a measure of fresh blue either way. The amount of the sand’s return we can claim for the oil stays open. At *inch* the two paths part again. A cut in the finished plate leaves every purchase alone. A change of the meter’s field makes a [different order](inch.md).
+
+Each path has `edges`. Read each edge’s `relation`, `conditions` and `source` before taking the sentence home. [The third graph](https://github.com/Protonk/redsky/blob/1671bf8/site/studies/mixing/another.js) keeps both leaves with their captions. Run `node checks/another-inch.mjs` to compare its answer with the recorded purchase.

@@ -24,6 +24,8 @@ How far can a brush carry a little blue? What can we learn about a current by wa
 
 [When is a mixture mixed?](MIXING.md) is a working paper. [Follow the blue](https://protonk.github.io/redsky/studies/mixing.html) from one well through a brush to eight cards. Lose a slip that says zero. [What will the hand buy now?](docs/workshop/instructions.md)
 
+The editors at Robo Ludens found a second use for the slip. [Slide it down an inch](https://protonk.github.io/redsky/studies/mixing.html#another-inch) on *Monkey’s birthday*. [Does that inch buy any paint?](docs/workshop/inch.md)
+
 [Leave one studio face down](https://protonk.github.io/redsky/studies/eighth.html) and predict its painting from seven others. Follow [one impression](docs/eighth.md) into the oil, then [compare the paintings](docs/remember.md#the-plates) when a brush forgets at service and when it waits for paint to move.
 
 With Node 24, run `node checks/eighth.mjs` to [check the sixteen continuations](docs/eighth.md#repeat-the-sitting) and `node experiments/paper/read.mjs` to [check the missed contacts](docs/remember.md#check-the-deal-from-the-archived-readings).
