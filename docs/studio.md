@@ -242,7 +242,7 @@ node tools/pages.mjs
 node checks/entrance.cjs
 node checks/studies.cjs
 node checks/thread.cjs --all
-STILLS=/tmp/redsky-crossing node experiments/crossing.cjs
+STILLS=/tmp/redsky-crossing node experiments/soundings/crossing.cjs
 node checks/atmosphere.mjs --long
 node checks/work.mjs --long
 node checks/direction.mjs --long

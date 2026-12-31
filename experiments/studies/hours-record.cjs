@@ -6,7 +6,7 @@ const path = require('node:path');
 const { webkit } = require('playwright');
 const { createServer } = require('node:http');
 const { randomUUID } = require('node:crypto');
-const { profiles } = require('../site/profiles.js');
+const { profiles } = require('../../site/profiles.js');
 
 async function record(browser, id, root) {
   const dest = path.join(root, id);

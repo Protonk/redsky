@@ -4,7 +4,7 @@
 
 An observer can notice something between our instruments. In [six visits](https://github.com/Protonk/redsky/blob/13713a47876b8eeec84f505fe189aba436d3afec/docs/sittings/soundings.md) we offered sequences of seven stills, with readings available immediately, after an initial account or never. One visitor who had readings available opened none. Another, returning after a first account, picked out a dimming and recovery over the bluff and wondered whether the numbers had suggested it. We cannot infer the effect of the readings from six accounts.
 
-Keep the initial report before offering a measurement. Record what the visitor actually opened. In [the recorder](../experiments/visits.cjs), the pictures, the key and a 10 × 6 grid of optional readings are separate. Only the pictures need to enter the room. An image point measures a direction and the deposit near it measures a place in the paint. Neither tells us what a visitor followed between pictures.
+Keep the initial report before offering a measurement. Record what the visitor actually opened. In [the recorder](../experiments/soundings/visits.cjs), the pictures, the key and a 10 × 6 grid of optional readings are separate. Only the pictures need to enter the room. An image point measures a direction and the deposit near it measures a place in the paint. Neither tells us what a visitor followed between pictures.
 
 The [original measurements](https://github.com/Protonk/redsky/blob/13713a47876b8eeec84f505fe189aba436d3afec/docs/minute.md) use instrument 7. The view has since changed.
 
@@ -40,7 +40,7 @@ Two details can change by about the same amount for different reasons. Try holdi
 | Adjacent wash | 11.17 | 1.31 | 0.79 | 0.51 | 0.10 |
 | Pool | 0.90 | 0.60 | 0.91 | 0.61 | 0.10 |
 
-[Passages](../experiments/passages.cjs) takes the root mean square of one-second differences at the same sites and RGB channels. Counts are on a 0–255 scale. The brush column is the exposed, spatially sampled RGB entering the painter. The oil column is the diffuse colour of the film before the display renders texture and relief. These numbers measure change in recorded colour. A fast small displacement and a slow change in illumination might give the same number.
+[Passages](../experiments/soundings/passages.cjs) takes the root mean square of one-second differences at the same sites and RGB channels. Counts are on a 0–255 scale. The brush column is the exposed, spatially sampled RGB entering the painter. The oil column is the diffuse colour of the film before the display renders texture and relief. These numbers measure change in recorded colour. A fast small displacement and a slow change in illumination might give the same number.
 
 For the last column we forked the prepared painter, kept the entire opening brush impression constant, including orientation, and continued the ordinary work of the hand. Oil can still change under that condition. The columns cannot be subtracted to assign independent shares to the wind, waves and painter.
 
@@ -53,11 +53,11 @@ Use Node 24 with [Playwright WebKit](studio.md#headless-checks-and-stills). The 
 ```sh
 node tools/pages.mjs
 d=$(mktemp -d)
-node experiments/visits.cjs "$d/views"
-node experiments/visits.cjs "$d/views" --readings
+node experiments/soundings/visits.cjs "$d/views"
+node experiments/soundings/visits.cjs "$d/views" --readings
 MASTER="$d/views/the-ledge.json" node experiments/notch.cjs
-DURATION=60 node experiments/passages.cjs
-HOLD=sea SEAT=the-ledge DURATION=60 node experiments/passages.cjs
+DURATION=60 node experiments/soundings/passages.cjs
+HOLD=sea SEAT=the-ledge DURATION=60 node experiments/soundings/passages.cjs
 ```
 
 `LIVE=1` selects the deployed site. `DETAIL=1` gives per-ray data in the notch script. In its report, `#` marks solid, `~` marks a sea sample with foam weight above one half, and `.` marks the remaining sea samples.

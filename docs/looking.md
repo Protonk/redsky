@@ -16,11 +16,11 @@ W=640 H=400 SECONDS_RUN=4 node tools/browser.cjs 'profile=firline' "$d/first.png
 
 Open the PNG with `view_image`. This is four seconds into Firline. To see the unpainted reference at the same instant, repeat with `'profile=firline&raw'` and a second filename. Substitute `monkeys-birthday` or `the-ledge` for `firline`. Keep the printed directory for later commands. If your shells start fresh, set `d` again.
 
-For a minute at all three seats, give [Visits](../experiments/visits.cjs) a new output directory. Visits and the strip below use the [640 × 420 experimental frame](common.md#which-canvas). Keep that size for comparisons with the diaries and the paper.
+For a minute at all three seats, give [Visits](../experiments/soundings/visits.cjs) a new output directory. Visits and the strip below use the [640 × 420 experimental frame](common.md#which-canvas). Keep that size for comparisons with the diaries and the paper.
 
 ```sh
 node tools/pages.mjs
-node experiments/visits.cjs "$d/views"
+node experiments/soundings/visits.cjs "$d/views"
 ```
 
 It saves `1.png` through `7.png` in each of `$d/views/firline/`, `$d/views/monkeys-birthday/` and `$d/views/the-ledge/`. Open them in order, one painting at a time. Write one line about what held your attention before opening the next image. Leave the JSON closed.
@@ -116,8 +116,8 @@ A ray samples linear light. The reference shows metered light. A brush samples a
 For a control, try [Passages](minute.md#compare-causes-as-well-as-amounts) at The Ledge Below.
 
 ```sh
-SEAT=the-ledge DURATION=16 node experiments/passages.cjs > "$d/normal.json"
-SEAT=the-ledge DURATION=16 HOLD=sea node experiments/passages.cjs > "$d/held.json"
+SEAT=the-ledge DURATION=16 node experiments/soundings/passages.cjs > "$d/normal.json"
+SEAT=the-ledge DURATION=16 HOLD=sea node experiments/soundings/passages.cjs > "$d/held.json"
 ```
 
 Compare `secondHalf.foot.seconds["1"]` in both files. The rectangle covers the foot of the offshore rock. Over seconds 8–16 this gives one-second RGB changes at the brush (`sample`), in diffuse paint (`oil`) and in a second painting whose hand keeps working on the opening impression (`fixed`). The hand can change the film even under constant light. RMS measures the size of changes. For direction, see [the space–time strips](bundle.md#where-the-crossing-fades).

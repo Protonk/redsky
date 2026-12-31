@@ -32,7 +32,7 @@ Let Δ be the difference between the two arrays of diffuse RGB counts, ordinary 
 
 At The Ledge Below the final separation was almost exactly as large as the first. It had almost no component along the first. There may be another way to recover which sea each hand saw.
 
-We also [exchanged parts of the two studios](../experiments/exchange.mjs) at the join. We continued all eight combinations of three choices.
+We also [exchanged parts of the two studios](../experiments/paper/exchange.mjs) at the join. We continued all eight combinations of three choices.
 
 * The **canvas** carries its support, wet paint, set layers, free oil and local history.
 * The **kit** carries the paint on the brushes and in the box, including the state of the wells.
@@ -79,7 +79,7 @@ The table gives the mean of the even packet minus the mean of the odd packet, pr
 | 60 | +0.015175 | +0.002973 |
 | 600 | +0.002202 | +0.001974 |
 
-How can we know this without the eight films? Take the signed projections in the [saved report](stills/reunion/ledge-results.json). From the ordinary AAA minus BBB reading subtract the three mean changes for canvas, kit and hand. Each change is the average of four A minus B comparisons. Expanding the subtraction gives weight +¼ to each even studio and −¼ to each odd one. The [reporting code](../experiments/reunion-report.mjs) also gives RMS distances, which lose the signs.
+How can we know this without the eight films? Take the signed projections in the [saved report](stills/reunion/ledge-results.json). From the ordinary AAA minus BBB reading subtract the three mean changes for canvas, kit and hand. Each change is the average of four A minus B comparisons. Expanding the subtraction gives weight +¼ to each even studio and −¼ to each odd one. The [reporting code](../experiments/paper/reunion-report.mjs) also gives RMS distances, which lose the signs.
 
 Any sum of readings that each use at most two origins gives equal packet means. To predict AAA on those terms, fill its place so the two totals agree. The error in that prediction is four times the packet difference. At sixty seconds, relative to BBB at the foot of the rock, the prediction was **−0.044082** and the reading **+0.016616**. Over the whole film both signs were positive.
 
@@ -87,7 +87,7 @@ The visitor picked that minute after seeing all ten dates. This is arithmetic on
 
 ## One number under the paint
 
-Setting and drying both worked during the minute away. To isolate a single cause, [at the bench](../experiments/afterimage.mjs) we laid down 16 nL of vermilion paint at second 1 or second 166, then another 5 nL at second 181 in both cases. At 182 we could check the entire pair of studios for equality. They agreed down to the unrounded reflectance and the last time of transfer. One number differed. A single square millimetre of the older deposit held 2.58 nL of free oil, the younger 5.63.
+Setting and drying both worked during the minute away. To isolate a single cause, [at the bench](../experiments/paper/afterimage.mjs) we laid down 16 nL of vermilion paint at second 1 or second 166, then another 5 nL at second 181 in both cases. At 182 we could check the entire pair of studios for equality. They agreed down to the unrounded reflectance and the last time of transfer. One number differed. A single square millimetre of the older deposit held 2.58 nL of free oil, the younger 5.63.
 
 At pressure 0.36 both brushes released 10 nL of white. One picked up nothing. The other lifted 3.13 nL of the red mixture and laid it down on the next square. At pressure 0.20 neither lifted anything. Waiting a further 1,000 seconds for both to set also extinguished the difference. With the ordinary hand choosing its own first pass across the prepared pair, even the resulting heights agreed, while the colour of the neighbouring square differed.
 
@@ -106,14 +106,14 @@ node tools/pages.mjs
 d=$(mktemp -d)
 node tools/reunion-record.cjs "$d/ledge" the-ledge sea
 for part in none film kit mind rest; do
-  node experiments/reunion.mjs "$d/ledge" "$part"
+  node experiments/paper/reunion.mjs "$d/ledge" "$part"
 done
-node experiments/reunion-report.mjs "$d/ledge" 451 167
+node experiments/paper/reunion-report.mjs "$d/ledge" 451 167
 VERIFY=1 node tools/reunion-view.cjs "$d/ledge"
-node experiments/afterimage.mjs
-node experiments/exchange.mjs
+node experiments/paper/afterimage.mjs
+node experiments/paper/exchange.mjs
 ```
 
 For a quick check set `PAST=1 FUTURE=2` on the recorder. With instrument 9 we ran this short check on the bluff through the exchanges and rendered sixteen saved surfaces in WebKit. The ten-minute observations above are from instrument 7. In the earlier sitting we also ran the short check on Firline and Monkey’s birthday. Set `ALL=1` on the viewer to render all the exchanges.
 
-We [continued each hand](../experiments/reunion.mjs) in Node, [measured](../experiments/reunion-report.mjs) the saved surfaces there and used [WebKit for display](../tools/reunion-view.cjs). With instrument 7, switching the hand to Node made small differences at the join, with a displayed RGB RMS of 0.034 counts at The Ledge Below. We kept the same engine on both sides of every comparison. A different runtime or GPU can give a different morning.
+We [continued each hand](../experiments/paper/reunion.mjs) in Node, [measured](../experiments/paper/reunion-report.mjs) the saved surfaces there and used [WebKit for display](../tools/reunion-view.cjs). With instrument 7, switching the hand to Node made small differences at the join, with a displayed RGB RMS of 0.034 counts at The Ledge Below. We kept the same engine on both sides of every comparison. A different runtime or GPU can give a different morning.

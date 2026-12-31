@@ -35,7 +35,7 @@ At 450 seconds in the revised island painting, the crescent beside the crown loo
 
 ## Repetition
 
-Run `node checks/historical.mjs` on Node 24 for the CPU control against [the old painter](https://github.com/Protonk/redsky/tree/a6fb358). With Playwright WebKit installed, `node experiments/clearing.cjs --long` repeats the full paired run and both controls. The shorter invocation checks the wiring. Add `--record` to replace the plates and deposit inventories. Local WebGL precision may change counts. The browser can also reconstruct an individual trial and inspect any deposit. No data from the plates enters a calculation.
+Run `node checks/historical.mjs` on Node 24 for the CPU control against [the old painter](https://github.com/Protonk/redsky/tree/a6fb358). With Playwright WebKit installed, `node experiments/studies/clearing.cjs --long` repeats the full paired run and both controls. The shorter invocation checks the wiring. Add `--record` to replace the plates and deposit inventories. Local WebGL precision may change counts. The browser can also reconstruct an individual trial and inspect any deposit. No data from the plates enters a calculation.
 
 Each archive record holds frame, grid dimensions, contacts, count of sites exchanging paint and 441 rows in scan order from the bottom. A row contains the index, contacts since the prior observation, last transfer frame, last three-count change in the brush sample, free oil, nine mobile volumes and nine set volumes in 50 nL units, rounded to five decimal places. Oil is last. Frame zero indicates preparation. The monitored light starts at the hand's prepared memory. Counts cover 30–60, 60–120 and 120–450 seconds. Last transfer dates the most recent exchange, not every particle in a mixture.
 

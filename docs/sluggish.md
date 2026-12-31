@@ -83,11 +83,11 @@ From the repository root with Node 24, run
 ```sh
 node checks/refraction.mjs
 node checks/light-field.mjs
-node experiments/aperture.mjs
-node experiments/aperture.mjs --air=.15
-node experiments/aperture.mjs --air=.25
+node experiments/studies/aperture.mjs
+node experiments/studies/aperture.mjs --air=.15
+node experiments/studies/aperture.mjs --air=.25
 ```
 
-[The aperture calculation](../experiments/aperture.mjs) reconstructs the outgoing flux from the two rows next to the interface using the same angular rule as the solver. It checks the water totals and the delayed component against the stepper. Half-arrivals use the first step at or beyond half of the measured twenty-minute dose in each direction group.
+[The aperture calculation](../experiments/studies/aperture.mjs) reconstructs the outgoing flux from the two rows next to the interface using the same angular rule as the solver. It checks the water totals and the delayed component against the stepper. Half-arrivals use the first step at or beyond half of the measured twenty-minute dose in each direction group.
 
-With Playwright and WebKit available, `node checks/section-sky.cjs` compares a fresh opening to the record. Add `--write` only to replace the record. Use `node experiments/aperture.mjs --write` for the time plot and `node checks/sluggish.cjs --plate` for the catalogue plate. Run `node tools/pages.mjs` then `node checks/sluggish.cjs` to check the packaged replay. Set `LIVE=1` on that last command to visit Pages.
+With Playwright and WebKit available, `node checks/section-sky.cjs` compares a fresh opening to the record. Add `--write` only to replace the record. Use `node experiments/studies/aperture.mjs --write` for the time plot and `node checks/sluggish.cjs --plate` for the catalogue plate. Run `node tools/pages.mjs` then `node checks/sluggish.cjs` to check the packaged replay. Set `LIVE=1` on that last command to visit Pages.

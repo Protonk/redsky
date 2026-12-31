@@ -1,10 +1,10 @@
-// node tools/pages.mjs, then node experiments/return-visit.cjs OUT [profile ...]
+// node tools/pages.mjs, then node experiments/studies/return-visit.cjs OUT [profile ...]
 // STEPS counts exposures on return. PNG suffixes are frame numbers at 15 Hz.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { webkit } = require('playwright');
-const { seat } = require('../tools/minute.cjs');
+const { seat } = require('../../tools/minute.cjs');
 
 async function setup(profile) {
   const { painter: p, world, optics, gpu } = redsky, { gl } = gpu;
@@ -130,7 +130,7 @@ async function main() {
   const steps = Number(process.env.STEPS ?? 2700);
   if (!out) throw Error('Supply OUT [profile ...]');
   if (!profiles.length) profiles.push('firline');
-  const { profiles: catalogue } = await import('../site/profiles.js');
+  const { profiles: catalogue } = await import('../../site/profiles.js');
   assert.ok(profiles.every((id) => Object.hasOwn(catalogue, id)));
   assert.ok(Number.isInteger(steps) && steps >= 0 && steps <= 2700, 'STEPS must be 0 to 2700');
   fs.mkdirSync(out, { recursive: true });

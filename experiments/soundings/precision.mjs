@@ -1,4 +1,4 @@
-// node experiments/precision.mjs [--long] [--seed=0x51e7] [--browser [--history]] [--rows]
+// node experiments/soundings/precision.mjs [--long] [--seed=0x51e7] [--browser [--history]] [--rows]
 // Requires Python ≥3.9 (standard library). See docs/precision.md.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -22,27 +22,31 @@ async function browserTrials(options) {
     await page.route('**/*', (route) => {
       const { origin: host, pathname } = new URL(route.request().url());
       if (host !== origin) return route.abort();
-      if (['/experiments/face-trials.mjs', '/experiments/prehistory.mjs'].includes(pathname)) {
+      if (
+        ['/experiments/soundings/face-trials.mjs', '/experiments/soundings/prehistory.mjs'].includes(pathname)
+      ) {
         return route.fulfill({
-          path: path(pathname.slice('/experiments/'.length)),
+          path: path(pathname.slice('/experiments/soundings/'.length)),
           contentType: 'text/javascript',
         });
       }
       if (!pathname.startsWith('/site/')) return route.abort();
       return route.fulfill({
-        path: path('../dist/' + pathname.slice(6) + (pathname.endsWith('/') ? 'index.html' : '')),
+        path: path('../../dist/' + pathname.slice(6) + (pathname.endsWith('/') ? 'index.html' : '')),
       });
     });
     await page.goto(origin + '/site/firline/?dev&paused&viewport&resolution=640');
     await page.waitForFunction(() => !!globalThis.redsky?.soundings);
     const result = await page.evaluate(async (options) => {
-      const { cases, crossing } = await import(new URL('/experiments/face-trials.mjs', location.href).href);
+      const { cases, crossing } = await import(
+        new URL('/experiments/soundings/face-trials.mjs', location.href).href
+      );
       return { samples: [...cases(options)], pair: crossing() };
     }, options);
     if (values.history) {
       const { exchange } = await import('./prehistory.mjs');
       const inputs = await page.evaluate(async () => {
-        const { record } = await import(new URL('/experiments/prehistory.mjs', location.href).href);
+        const { record } = await import(new URL('/experiments/soundings/prehistory.mjs', location.href).href);
         return record();
       });
       result.history = exchange(assert, inputs, result.pair, crossing());

@@ -2,9 +2,9 @@
 // We choose when and where to put down two measured charges, then either
 // specify a probe stroke or let the ordinary hand make its first pass.
 import assert from 'node:assert/strict';
-import { instrument } from '../site/instrument.js';
-import { oil, stride } from '../site/paint.js';
-import { makeFilm } from '../site/studio.js';
+import { instrument } from '../../site/instrument.js';
+import { oil, stride } from '../../site/paint.js';
+import { makeFilm } from '../../site/studio.js';
 
 const site = 20, next = site + 1;
 const unit = 50; // nL in a unit coat on 1 mm²

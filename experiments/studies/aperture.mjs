@@ -3,10 +3,12 @@
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { interfaceRows } from '../site/refraction.js';
-import { left, opening, sitting } from '../site/studies/section.js';
+import { interfaceRows } from '../../site/refraction.js';
+import { left, opening, sitting } from '../../site/studies/section.js';
 
-const record = JSON.parse(readFileSync(new URL('../site/studies/records/section-sky.json', import.meta.url)));
+const record = JSON.parse(
+  readFileSync(new URL('../../site/studies/records/section-sky.json', import.meta.url)),
+);
 const air = Number(process.argv.find((arg) => arg.startsWith('--air='))?.slice(6) ?? .2);
 assert.ok(air >= .1375 && air <= .5, 'Enter the sky height in metres above the highest rock');
 const { field: f, step, cut, seconds } = sitting(opening(), record, { air });

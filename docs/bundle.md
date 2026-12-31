@@ -177,7 +177,7 @@ With Playwright and WebKit available, run from the repository root.
 node tools/pages.mjs
 node checks/bearing.mjs
 node checks/thread.cjs --all
-STILLS=/tmp/redsky-crossing node experiments/crossing.cjs
+STILLS=/tmp/redsky-crossing node experiments/soundings/crossing.cjs
 ```
 
-[The rotation check](../checks/thread.cjs) also compares the study with an independently prepared public canvas after one step. [The crossing](../experiments/crossing.cjs) is an observation. There is no required score for a painting.
+[The rotation check](../checks/thread.cjs) also compares the study with an independently prepared public canvas after one step. [The crossing](../experiments/soundings/crossing.cjs) is an observation. There is no required score for a painting.

@@ -80,7 +80,7 @@ We also changed only the reset rule of the gallery hand, keeping brush travel as
 | Monkey’s birthday | 26,359 | 26,537 | 26,505 |
 | The Ledge Below | 41,895 | 41,166 | 43,138 |
 
-Three further hands received just the first two weights from the [isolated release](../experiments/windows.mjs) tuned to a painter's clock, then ones. These arms clear at service. The exact zeros (`zero`) were supplied by construction, without a numerical cutoff. The absolute computed net (`residue`) and total travel (`legs`) both agreed with unit weights in the four arrays checked at all 240 dates. Exact zeros first changed the film at look two. At that look the RGB differences occupied 13, 13 and 90 sites respectively. A water reading arbitrarily close to zero can be the whole weight of a register. This trial supplies no physical resolution for a water gauge.
+Three further hands received just the first two weights from the [isolated release](../experiments/paper/windows.mjs) tuned to a painter's clock, then ones. These arms clear at service. The exact zeros (`zero`) were supplied by construction, without a numerical cutoff. The absolute computed net (`residue`) and total travel (`legs`) both agreed with unit weights in the four arrays checked at all 240 dates. Exact zeros first changed the film at look two. At that look the RGB differences occupied 13, 13 and 90 sites respectively. A water reading arbitrarily close to zero can be the whole weight of a register. This trial supplies no physical resolution for a water gauge.
 
 ### Where did the brush move paint?
 
@@ -115,7 +115,7 @@ The [records](stills/remember/) are grouped by painting. Each `remember.json` gi
 | [Every accepted service](../MIXING.md#what-can-a-reading-change) | `remember.listening.results` and `service.gallery.water.gaps` | Sum over seats by clearing rule. Split the 330 gaps by recipe and price. |
 | [One actual purchase](../MIXING.md#what-did-the-brush-buy) | `service.single` and `contact.following` | Check the site of the first mass difference, the first colour difference and the colour one millimetre away. |
 | [The extra start](../MIXING.md#the-price-of-a-colour) | `service.gallery` and `service.plain` · `starts`, `saving` and [the trial rows](sittings/starts.md#selection-and-readings) | Count affordable starts on a fixed history separately from the effect of intervening. |
-| [Zero](../MIXING.md#a-difficulty-at-zero) | `remember.opening` and `remember.comparisons` | The records hold the first two computed weights. Run `node experiments/windows.mjs` for both isolated profiles and the third window. [Windows.lean](../formal/Windows.lean) gives the exact result. |
+| [Zero](../MIXING.md#a-difficulty-at-zero) | `remember.opening` and `remember.comparisons` | The records hold the first two computed weights. Run `node experiments/paper/windows.mjs` for both isolated profiles and the third window. [Windows.lean](../formal/Windows.lean) gives the exact result. |
 | [The closing films](../MIXING.md#let-the-request-choose-the-next-contact) | `remember.comparisons` · `first.mass` and `dates[240].changed`, then `service.returns` | Compare the two measures under each rule. Restore brush distance for returns to the missed sites. |
 
 ## Repeat the sitting
@@ -124,14 +124,14 @@ Use the [local dependencies](studio.md#headless-checks-and-stills). [Revision 09
 
 ```sh
 set -e
-node experiments/windows.mjs
+node experiments/paper/windows.mjs
 node tools/pages.mjs
 d=$(mktemp -d)
 echo "$d"
 for id in firline monkeys-birthday the-ledge; do
   PAST=16 FUTURE=1 node tools/reunion-record.cjs "$d/$id" "$id" sea
-  node experiments/remember.mjs "$d/$id"
-  node experiments/service.mjs "$d/$id"
+  node experiments/paper/remember.mjs "$d/$id"
+  node experiments/paper/service.mjs "$d/$id"
   ALL=1 VERIFY=1 node tools/reunion-view.cjs "$d/$id"
   node experiments/paper/replay.mjs "$d/$id"
 done
@@ -181,4 +181,4 @@ In the archived run, service at look 66 gave the two earlier colours **zero** in
 
 ### Repeat the location count
 
-The [service replay](../experiments/service.mjs) above now performs the location count. It checks the list of pending sites against the actual register after every contact, verifies every same-site return met the eligibility condition and checks the gallery and transfer films against the original run. The [reader](#check-the-deal-from-the-archived-readings) prints `returns` for all three seats. For the passage in the paper compare `clears` with `same`, `awayPickup` and `possible` at The Ledge Below.
+The [service replay](../experiments/paper/service.mjs) above now performs the location count. It checks the list of pending sites against the actual register after every contact, verifies every same-site return met the eligibility condition and checks the gallery and transfer films against the original run. The [reader](#check-the-deal-from-the-archived-readings) prints `returns` for all three seats. For the passage in the paper compare `clears` with `same`, `awayPickup` and `possible` at The Ledge Below.

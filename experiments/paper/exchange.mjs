@@ -2,9 +2,9 @@
 // studios. No original state is returned or mutated. Purchases stay on the
 // books of the studio that made them, so use audit() after the intervention.
 import assert from 'node:assert/strict';
-import { capacity, oil, stride } from '../site/paint.js';
-import { makeFilm, Studio } from '../site/studio.js';
-import { fork } from '../site/soundings/state.js';
+import { capacity, oil, stride } from '../../site/paint.js';
+import { makeFilm, Studio } from '../../site/studio.js';
+import { fork } from '../../site/soundings/state.js';
 
 const film = [
   'tooth',

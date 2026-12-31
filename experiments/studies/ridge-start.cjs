@@ -79,7 +79,7 @@ async function start() {
     const p = await b.newPage();
     await p.route(
       '**/*',
-      (r) => r.fulfill({ path: path.join(__dirname, '../site', new URL(r.request().url()).pathname) }),
+      (r) => r.fulfill({ path: path.join(__dirname, '../../site', new URL(r.request().url()).pathname) }),
     );
     await p.goto('https://redsky.test/studies/index.html');
     const [control, ...trials] = await p.evaluate(trace);

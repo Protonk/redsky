@@ -1,7 +1,7 @@
 // Keep the paired light, account and bed readings. Omit the individual
 // brush cards and the high-cloud ray marched at the probe.
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dates, labels } from '../site/studies/ridge-lab.js';
+import { dates, labels } from '../../site/studies/ridge-lab.js';
 
 const src = process.argv[2], dest = 'site/studies/records/ridge';
 const read = (name) => JSON.parse(readFileSync(src + '/' + name + '.json', 'utf8'));

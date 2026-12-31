@@ -6,9 +6,9 @@ const { mkdirSync, readFileSync, writeFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { execFileSync } = require('node:child_process');
 const { webkit } = require('playwright');
-const { seat } = require('../tools/minute.cjs');
-const { profiles } = require('../site/profiles.js');
-const { choices, width, height } = require('../site/studies/hours-clock.js');
+const { seat } = require('../../tools/minute.cjs');
+const { profiles } = require('../../site/profiles.js');
+const { choices, width, height } = require('../../site/studies/hours-clock.js');
 
 const [source, work, output] = process.argv.slice(2);
 const times = [0, 10, 20, 40, 60, 64];

@@ -1,13 +1,13 @@
 // Exchange stress and column decay histories independently on the way
 // to the two Firline offsets. The only browser operation is record().
-import { columnRate, nx, Pool, poolStep } from '../site/pool.js';
-import { getProfile } from '../site/profiles.js';
-import { settingsFrom } from '../site/settings.js';
-import { coast } from '../site/shore.js';
-import { fork } from '../site/soundings/state.js';
-import { clock } from '../site/vendor/motion.js';
-import { Weather } from '../site/weather.js';
-import { tick } from '../site/world.js';
+import { columnRate, nx, Pool, poolStep } from '../../site/pool.js';
+import { getProfile } from '../../site/profiles.js';
+import { settingsFrom } from '../../site/settings.js';
+import { coast } from '../../site/shore.js';
+import { fork } from '../../site/soundings/state.js';
+import { clock } from '../../site/vendor/motion.js';
+import { Weather } from '../../site/weather.js';
+import { tick } from '../../site/world.js';
 import { shift } from './face-trials.mjs';
 
 const profile = getProfile('firline');

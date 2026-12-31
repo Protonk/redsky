@@ -1,14 +1,14 @@
 // RedSky.detects in formal/Face.lean. Fork the pool before an actual
 // accepted step. Change one contrast discharge, never its neighbours.
 // The fork closes before pressure can reply on the next step.
-import { crossWeight, fast, slow } from '../site/vendor/motion.js';
-import { random } from '../site/math.js';
-import { coastFace, ds, nx, poolStep } from '../site/pool.js';
-import { getProfile } from '../site/profiles.js';
-import { settingsFrom } from '../site/settings.js';
-import { fork, recorder } from '../site/soundings/state.js';
-import { watches } from '../site/soundings/watch.js';
-import { World } from '../site/world.js';
+import { crossWeight, fast, slow } from '../../site/vendor/motion.js';
+import { random } from '../../site/math.js';
+import { coastFace, ds, nx, poolStep } from '../../site/pool.js';
+import { getProfile } from '../../site/profiles.js';
+import { settingsFrom } from '../../site/settings.js';
+import { fork, recorder } from '../../site/soundings/state.js';
+import { watches } from '../../site/soundings/watch.js';
+import { World } from '../../site/world.js';
 
 const seats = ['firline', 'monkeys-birthday', 'the-ledge'];
 const ratio = poolStep / ds;

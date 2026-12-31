@@ -5,10 +5,10 @@ import { createHash } from 'node:crypto';
 import { createReadStream, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { isMainThread, Worker, workerData } from 'node:worker_threads';
-import { choices, height, Sitting, width } from '../site/studies/hours-clock.js';
-import { second } from '../site/studies/workshop.js';
-import { profiles } from '../site/profiles.js';
-import { instrument } from '../site/instrument.js';
+import { choices, height, Sitting, width } from '../../site/studies/hours-clock.js';
+import { second } from '../../site/studies/workshop.js';
+import { profiles } from '../../site/profiles.js';
+import { instrument } from '../../site/instrument.js';
 
 const stride = width * height * 4;
 const digest = (b) => createHash('sha256').update(b).digest('hex');

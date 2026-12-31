@@ -78,11 +78,11 @@ node checks/absence.mjs
 node checks/shelf.mjs
 node checks/card.mjs
 d=$(mktemp -d)
-STEPS=60 node experiments/return-visit.cjs "$d" firline
+STEPS=60 node experiments/studies/return-visit.cjs "$d" firline
 REFERENCE="$d" PRIVATE=1 node checks/sitting-return.cjs firline
 ```
 
-[The headless visit](../experiments/return-visit.cjs) runs the public instrument, saving PNGs and readings. Suffixes count exposures after the return. The catalogue plate comes from `$d/firline/past900.png`. Omit `STEPS` to follow the return for three minutes. [The browser check](../checks/sitting-return.cjs) exercises closing the tab, reopening, switching at a fixed date, rewinding and waiting zero seconds. With the reference directory it also compares the public visit with the study at departure and in both films and light four seconds later. The default browser check runs all three seats. `LIVE=1` uses GitHub Pages. `PRIVATE=1` adds a trial with storage disabled.
+[The headless visit](../experiments/studies/return-visit.cjs) runs the public instrument, saving PNGs and readings. Suffixes count exposures after the return. The catalogue plate comes from `$d/firline/past900.png`. Omit `STEPS` to follow the return for three minutes. [The browser check](../checks/sitting-return.cjs) exercises closing the tab, reopening, switching at a fixed date, rewinding and waiting zero seconds. With the reference directory it also compares the public visit with the study at departure and in both films and light four seconds later. The default browser check runs all three seats. `LIVE=1` uses GitHub Pages. `PRIVATE=1` adds a trial with storage disabled.
 
 [Binding and Return](../formal/README.md#between-sittings) prove a subdivision property and the exact time window for a pressure test on a pair of fixed mixtures. The proofs stop at a single contact. Where the hand will touch next and what a visitor will see there remain experimental questions.
 

@@ -1,13 +1,13 @@
 // Two possible clocks for RedSky.Windows. Run directly for the controls.
 // The same gauge is used on forced rows in remember.mjs.
 import assert from 'node:assert/strict';
-import { compilePainter } from '../site/compare/program.js';
-import { present } from '../site/instrument.js';
-import { clock, slowMean as W } from '../site/vendor/motion.js';
-import { coastFace, columnRate, poolStep } from '../site/pool.js';
-import { paintStep } from '../site/simulation.js';
-import { travelParts } from '../site/soundings/turn.js';
-import { Studio } from '../site/studio.js';
+import { compilePainter } from '../../site/compare/program.js';
+import { present } from '../../site/instrument.js';
+import { clock, slowMean as W } from '../../site/vendor/motion.js';
+import { coastFace, columnRate, poolStep } from '../../site/pool.js';
+import { paintStep } from '../../site/simulation.js';
+import { travelParts } from '../../site/soundings/turn.js';
+import { Studio } from '../../site/studio.js';
 
 export const steps = paintStep / poolStep;
 export function gauge(rows) {

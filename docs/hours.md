@@ -58,7 +58,7 @@ I chose rectangles after seeing the pictures. The lower-left brush coordinates a
 
 ## A look and a stroke
 
-The [recorder](../experiments/hours-record.cjs) retains the linear optical buffer and the complete brush impressions independently. The [clock](../site/studies/hours-clock.js) starts after the same five preparatory impressions. All studios use painter B, the common meter, oil, following hand, 384 × 252 support and the same 19 °C room. Looking across the whole field is free.
+The [recorder](../experiments/studies/hours-record.cjs) retains the linear optical buffer and the complete brush impressions independently. The [clock](../site/studies/hours-clock.js) starts after the same five preparatory impressions. All studios use painter B, the common meter, oil, following hand, 384 × 252 support and the same 19 °C room. Looking across the whole field is free.
 
 A studio takes fifteen looks a second. At look number `j` starting at zero, a studio with `T` seconds receives source exposure `floor(60 j / T)`. Exposure zero is the last prepared view. The short studio skips alternate exposures. The long ones can reconsider the latest available light. Nobody sees tomorrow’s sample. All receive exposures 900 through 959 on return. The light plate shows the view at the displayed boundary. The public hand takes its sample at the end of each interval.
 
@@ -88,9 +88,9 @@ Use Node 24, Playwright with WebKit and `cwebp`. Allow about 19 GB of temporary 
 node tools/pages.mjs
 node checks/hours.mjs
 d=$(mktemp -d)
-node experiments/hours-record.cjs "$d/recording"
-node experiments/hours-run.mjs "$d/recording" "$d/out"
-node experiments/hours-plates.cjs "$d/recording" "$d/out" "$d/plates"
+node experiments/studies/hours-record.cjs "$d/recording"
+node experiments/studies/hours-run.mjs "$d/recording" "$d/out"
+node experiments/studies/hours-plates.cjs "$d/recording" "$d/out" "$d/plates"
 FULL=1 node checks/hours.cjs
 ~~~
 

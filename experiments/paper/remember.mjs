@@ -1,18 +1,18 @@
-// node experiments/remember.mjs RECORD [RECORD ...]
+// node experiments/paper/remember.mjs RECORD [RECORD ...]
 // Each directory is a 16-second ordinary tape from reunion-record.cjs.
 // Only the observer sees the location, the clocks and the other rooms.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { paintStep, World } from '../site/world.js';
-import { makeFilm } from '../site/studio.js';
-import { fork } from '../site/fork.js';
-import { open } from '../site/soundings/index.js';
-import { studioDigest } from '../site/compare/compare.js';
-import { present } from '../site/instrument.js';
-import { Instruments } from '../site/tools.js';
-import { balance, saveFilm, tape } from '../tools/reunion-tape.mjs';
+import { paintStep, World } from '../../site/world.js';
+import { makeFilm } from '../../site/studio.js';
+import { fork } from '../../site/fork.js';
+import { open } from '../../site/soundings/index.js';
+import { studioDigest } from '../../site/compare/compare.js';
+import { present } from '../../site/instrument.js';
+import { Instruments } from '../../site/tools.js';
+import { balance, saveFilm, tape } from '../../tools/reunion-tape.mjs';
 import { gauge, hand, release, steps } from './windows.mjs';
 
 // Deliberately choose faces with a known reversal. The test is about the

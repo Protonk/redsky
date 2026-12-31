@@ -112,7 +112,7 @@ async function main() {
     const page = await browser.newPage();
     await page.route(
       '**/*',
-      (r) => r.fulfill({ path: path.join(__dirname, '../site', new URL(r.request().url()).pathname) }),
+      (r) => r.fulfill({ path: path.join(__dirname, '../../site', new URL(r.request().url()).pathname) }),
     );
     await page.goto('https://redsky.test/studies/index.html');
     const dates = await page.evaluate(setup, { record: !!RECORD });

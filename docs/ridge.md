@@ -81,13 +81,13 @@ Use Node 24, Playwright with WebKit and the WebP command-line tools. The last tw
 ```sh
 node checks/ridge.mjs
 node experiments/ridge-sun.mjs
-node experiments/ridge-browser.cjs
-node experiments/ridge-sweep.cjs --wind
+node experiments/studies/ridge-browser.cjs
+node experiments/studies/ridge-sweep.cjs --wind
 d=$(mktemp -d)
-RECORD="$d" node experiments/ridge-browser.cjs
-node experiments/ridge-sweep.cjs > "$d/sweep.json"
-node experiments/ridge-start.cjs > "$d/start.json"
-node experiments/ridge-pack.mjs "$d"
+RECORD="$d" node experiments/studies/ridge-browser.cjs
+node experiments/studies/ridge-sweep.cjs > "$d/sweep.json"
+node experiments/studies/ridge-start.cjs > "$d/start.json"
+node experiments/studies/ridge-pack.mjs "$d"
 node tools/pages.mjs
 ```
 

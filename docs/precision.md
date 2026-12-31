@@ -1,6 +1,6 @@
 # One more step at a wet face
 
-[Soundings](soundings.md) · [Lean](../formal/Face.lean) · [Sampler](../experiments/face-trials.mjs) · [Run the comparison](../experiments/precision.mjs)
+[Soundings](soundings.md) · [Lean](../formal/Face.lean) · [Sampler](../experiments/soundings/face-trials.mjs) · [Run the comparison](../experiments/soundings/precision.mjs)
 
 Take the Firline face (10, 17, z) just after 0.4 seconds. On the next pool step change the initial contrast discharge by 9,003 representable numbers towards positive infinity. In Node, both receiving cells finish at exactly the same height. Go one number farther and the two heights are neighbours.
 
@@ -30,8 +30,8 @@ $$
 * Prepare each of the three wet basins with public settings. Alternate face directions, start with shallow and deep faces, then draw from wet connections. Leave one to five pool steps between trials. The seed sets the trial choices. Each painting retains its own weather seed.
 * At the start of the selected pool step, copy the basin and change one contrast in the copy. Try positive and negative powers of two in representable steps, reversals, and changes in contrast velocity of ±2⁻⁸ through ±2⁻⁴² m/s. Run both whole pools through that step. The untouched run supplies the next trial. No inlet or fifth mode participates.
 * Use [Watch](../site/soundings/watch.js) before and after each step. Verify common inputs and neighbours and reproduce the discharges, contrasts, surface readings and receiver elevations in their actual arithmetic order. Keep the first equality along the route from the kicked contrast through its weighted contribution, mean discharge, divergence, increment and height. Reject nonfinite readings. Each equality test is exact. The replay checks the wiring of shared code. Only discharge and elevation receive independent numerical references.
-* Supply the **measured binary64 inputs** to a [decimal calculation](../experiments/face_reference.py). That includes the clock, pressure, stress, grid ratio and other three discharges. A modal expansion and the two by two matrix must agree to 60 relative decimal places, increasing precision when needed. Also check the signal by subtraction.
-* Independently [enclose the real values](../experiments/face_bounds.py) with rational intervals. Bound the exponentials by alternating series on this depth range ($0<9t<1$) and $\sqrt{2}$ by integer square root. Require both endpoints of each enclosure to round to the same binary64 number as the decimal calculation. Do this for two flows, two heights and their two differences. Apply the Lean margin with the largest possible errors in those intervals and the smallest possible signal.
+* Supply the **measured binary64 inputs** to a [decimal calculation](../experiments/soundings/face_reference.py). That includes the clock, pressure, stress, grid ratio and other three discharges. A modal expansion and the two by two matrix must agree to 60 relative decimal places, increasing precision when needed. Also check the signal by subtraction.
+* Independently [enclose the real values](../experiments/soundings/face_bounds.py) with rational intervals. Bound the exponentials by alternating series on this depth range ($0<9t<1$) and $\sqrt{2}$ by integer square root. Require both endpoints of each enclosure to round to the same binary64 number as the decimal calculation. Do this for two flows, two heights and their two differences. Apply the Lean margin with the largest possible errors in those intervals and the smallest possible signal.
 
 This checks a translation of a real calculation on sampled inputs. The mathematical library does not prove Python, JavaScript, the enclosures, the upstream calculation of the inputs, or a later pool step in which the neighbours answer. A tie here is far below a visible change in the painting.
 
@@ -53,7 +53,7 @@ In Node the first equality fell at the wind kick twice, the weighted contributio
 
 ## How did the water get there?
 
-For the two Firline offsets we [replayed the preparation](../experiments/prehistory.mjs) as well. Every engine had the same depths. We took both stress arrays on each of 143 weather ticks, from the first tick of preparation up to and including the stress for step 25. Each of the 286 arrays differed somewhere from its Node counterpart in both browsers. We also recorded the two exponential decay factors at every active face. Of 3,622 distinct arguments, WebKit gave a different last value from Node at 53, Chromium at 44.
+For the two Firline offsets we [replayed the preparation](../experiments/soundings/prehistory.mjs) as well. Every engine had the same depths. We took both stress arrays on each of 143 weather ticks, from the first tick of preparation up to and including the stress for step 25. Each of the 286 arrays differed somewhere from its Node counterpart in both browsers. We also recorded the two exponential decay factors at every active face. Of 3,622 distinct arguments, WebKit gave a different last value from Node at 53, Chromium at 44.
 
 In the table each entry describes offsets 9,003 and 9,004 in that order. A **step** is a difference of one representable height. Each run starts from rest and uses the same Node basin code. The offset is relative to the contrast reached in that run.
 
@@ -71,12 +71,12 @@ The replay reads the stored wind fields in place of new forcing. During the sync
 Use Node 24 and Python 3.9 or newer with its standard library. The browser runs additionally use the [studio Playwright setup](studio.md).
 
 ```sh
-node experiments/precision.mjs
-node experiments/precision.mjs --long
-node experiments/precision.mjs --long --rows > /tmp/faces.jsonl
+node experiments/soundings/precision.mjs
+node experiments/soundings/precision.mjs --long
+node experiments/soundings/precision.mjs --long --rows > /tmp/faces.jsonl
 node tools/pages.mjs
-node experiments/precision.mjs --browser --long --history
-ENGINE=chromium node experiments/precision.mjs --browser --long --history
+node experiments/soundings/precision.mjs --browser --long --history
+ENGINE=chromium node experiments/soundings/precision.mjs --browser --long --history
 ```
 
 The short check on each build takes the first 48 trials per seat plus the two offsets. Pass `--seed=1228` for another draw. With `--rows` each line retains the full pair and inputs. In Node, `shrink(row)` from the sampler bisects just the contrast distance, preserving the first collision by default. A reduced witness need not be minimal. Use the originating engine for a collision that depends on its arithmetic.

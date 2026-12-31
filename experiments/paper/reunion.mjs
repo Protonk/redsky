@@ -1,13 +1,13 @@
-// node experiments/reunion.mjs RECORD [none|film|kit|mind|rest]
+// node experiments/paper/reunion.mjs RECORD [none|film|kit|mind|rest]
 // The three letters on a snapshot give the origins of the film, kit and
 // mind respectively. A saw the ordinary past. B saw one clock held still.
 import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { attendLater } from '../site/absence.js';
-import { paintStep } from '../site/simulation.js';
+import { attendLater } from '../../site/absence.js';
+import { paintStep } from '../../site/simulation.js';
 import { exchange } from './exchange.mjs';
-import { balance, saveFilm, tape } from '../tools/reunion-tape.mjs';
+import { balance, saveFilm, tape } from '../../tools/reunion-tape.mjs';
 
 const [dir, part = 'none'] = process.argv.slice(2);
 const components = ['film', 'kit', 'mind'];

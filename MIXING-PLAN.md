@@ -42,7 +42,7 @@ $$
 
 The error, observed minus predicted, is $R_n$. At the join, all eight pictures are copies of just two canvases. **The sea has left a visible difference and $R_0$ is exactly zero.**
 
-The [archive](docs/stills/reunion/ledge-results.json) preserves signed projections. Set $d=Y_{AAA}(0)-Y_{BBB}(0)$. Measure each picture relative to the contemporary BBB along $d$, dividing the dot product by $\langle d,d\rangle$. The resulting scalar contrast is $S_n=\langle R_n,d\rangle/\langle d,d\rangle$. With the [reporter's](experiments/reunion-report.mjs) diagonal projection $D$ and four-edge means $C,K,H$ for canvas, kit and hand,
+The [archive](docs/stills/reunion/ledge-results.json) preserves signed projections. Set $d=Y_{AAA}(0)-Y_{BBB}(0)$. Measure each picture relative to the contemporary BBB along $d$, dividing the dot product by $\langle d,d\rangle$. The resulting scalar contrast is $S_n=\langle R_n,d\rangle/\langle d,d\rangle$. With the [reporter's](experiments/paper/reunion-report.mjs) diagonal projection $D$ and four-edge means $C,K,H$ for canvas, kit and hand,
 
 $$
 S_n=4(D-C-K-H).
@@ -87,7 +87,7 @@ Unequal means distinguish two distributions. Equal means can hide different dist
 ## The next exchange · Change one impression
 
 1. **Check the reader.** Give it synthetic films containing only single and pair effects, then add a known $xyz$ term. Test all eight omissions, reversing the labels and changing the window. Compute the missing vector directly from the seven before opening the eighth. Hold out AAA at the test date. The opening axis can be made from ABB and BAA at the join. Use signed floating point predictions throughout, including values outside the paint gamut.
-2. **Rebuild the exchange with the present hand.** Use the [recorder](tools/reunion-record.cjs), [tape](tools/reunion-tape.mjs) and [exchange](experiments/exchange.mjs). Start with five preparatory looks and two 900-look pasts. Keep every clock, the meter and the gallery's [painter declaration](site/instrument.js) common except for holding sea and wash in B. Keep the memory of unsuccessful contacts with the hand and record the clearing rule alongside the instrument version. Keep the historical result alongside this new run.
+2. **Rebuild the exchange with the present hand.** Use the [recorder](tools/reunion-record.cjs), [tape](tools/reunion-tape.mjs) and [exchange](experiments/paper/exchange.mjs). Start with five preparatory looks and two 900-look pasts. Keep every clock, the meter and the gallery's [painter declaration](site/instrument.js) common except for holding sea and wash in B. Keep the memory of unsuccessful contacts with the hand and record the clearing rule alongside the instrument version. Keep the historical result alongside this new run.
 3. **Make two copies of each of the eight studios at the join.** Give the first set the ordinary world's next impression. Give the second set the next impression from B with its sea clock released. From the second look onward both sets receive the very same ordinary tape. Archive both candidate first impressions and their difference. If the alternatives coincide, record a null intervention.
 4. **Deal the first look too.** Append A or B for the source of that impression. Sort the sixteen continuations by the parity of all four letters. Each packet now contains every complete studio once, four copies of each first look and the same future. Every choice of three letters has the same distribution in both packets. Only the assignment of light to studios differs.
 
@@ -107,7 +107,7 @@ Then exploit the identity $R_n=\sum_{j=1}^{n}(R_j-R_{j-1})$. Record the incremen
 
 ### Fix the readings before running
 
-Use 640 × 420 views and the 384 × 252 contact grid for continuity with the [brush recordings](docs/remember.md#where-to-find-a-reading). This fixes the supply of labour at 1,536 brushes. A repeat in the [gallery frame](docs/common.md#which-canvas) with 1,440 brushes would also change what the painter sees. Give it its own controls and measurements. The following 50 × 30 rectangles start at the indicated top-left display pixel. They extend the [earlier passages](experiments/passages.cjs). They belong exclusively to the observer.
+Use 640 × 420 views and the 384 × 252 contact grid for continuity with the [brush recordings](docs/remember.md#where-to-find-a-reading). This fixes the supply of labour at 1,536 brushes. A repeat in the [gallery frame](docs/common.md#which-canvas) with 1,440 brushes would also change what the painter sees. Give it its own controls and measurements. The following 50 × 30 rectangles start at the indicated top-left display pixel. They extend the [earlier passages](experiments/soundings/passages.cjs). They belong exclusively to the observer.
 
 | Seat | First passage | Second passage | Comparison |
 | --- | --- | --- | --- |

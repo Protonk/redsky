@@ -43,7 +43,7 @@ jobs:
         run: node checks/instruments.cjs --strict
       - run: node tools/pages.mjs
       - if: matrix.suite == 'ridge'
-        run: node experiments/ridge-browser.cjs
+        run: node experiments/studies/ridge-browser.cjs
       - if: matrix.suite == 'observers'
         run: node checks/opposite.cjs
       - if: matrix.suite == 'observers'
@@ -79,25 +79,25 @@ jobs:
       - run: node checks/boundaries.mjs
       - run: node checks/check.mjs
       - run: node checks/soundings.mjs
-      - run: node experiments/precision.mjs
+      - run: node experiments/soundings/precision.mjs
       - run: node checks/shared.mjs
       - run: node checks/inshore.mjs
       - run: node checks/ridge.mjs
       - run: node checks/refraction.mjs
       - run: node checks/light-field.mjs
-      - run: node experiments/aperture.mjs
+      - run: node experiments/studies/aperture.mjs
       - run: node checks/immersion.mjs
       - run: node checks/lip.mjs
       - run: node checks/ledge.mjs
       - run: node checks/film.mjs
       - run: node checks/historical.mjs
       - run: node checks/oil.mjs
-      - run: node experiments/afterimage.mjs
+      - run: node experiments/paper/afterimage.mjs
       - run: node checks/absence.mjs
       - run: node checks/shelf.mjs
       - run: node checks/card.mjs
       - run: node checks/contact.mjs
-      - run: node experiments/exchange.mjs
+      - run: node experiments/paper/exchange.mjs
       - run: node checks/attention.mjs
       - run: node checks/hours.mjs
       - run: node checks/compare-check.mjs
@@ -105,7 +105,7 @@ jobs:
       - run: node checks/relay.mjs
       - run: node checks/column.mjs
       - run: node checks/turn.mjs
-      - run: node experiments/windows.mjs
+      - run: node experiments/paper/windows.mjs
       - run: node checks/work.mjs
       - run: node checks/direction.mjs
       - run: node checks/shear.mjs

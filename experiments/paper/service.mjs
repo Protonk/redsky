@@ -1,21 +1,21 @@
-// node experiments/service.mjs RECORD ...   after remember.mjs
+// node experiments/paper/service.mjs RECORD ...   after remember.mjs
 // Use the running brush's own load, wells, planner and travel rule. The
 // observers below are for the gallery schedule only (no relay or prepay).
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { speed } from '../site/attention.js';
-import { liftSeconds } from '../site/box.js';
-import { studioDigest } from '../site/compare/compare.js';
-import { compilePainter } from '../site/compare/program.js';
-import { fork } from '../site/fork.js';
-import { present } from '../site/instrument.js';
-import { stride } from '../site/paint.js';
-import { paintStep } from '../site/simulation.js';
-import { makeFilm } from '../site/studio.js';
-import { Instruments } from '../site/tools.js';
-import { balance, saveFilm, tape } from '../tools/reunion-tape.mjs';
+import { speed } from '../../site/attention.js';
+import { liftSeconds } from '../../site/box.js';
+import { studioDigest } from '../../site/compare/compare.js';
+import { compilePainter } from '../../site/compare/program.js';
+import { fork } from '../../site/fork.js';
+import { present } from '../../site/instrument.js';
+import { stride } from '../../site/paint.js';
+import { paintStep } from '../../site/simulation.js';
+import { makeFilm } from '../../site/studio.js';
+import { Instruments } from '../../site/tools.js';
+import { balance, saveFilm, tape } from '../../tools/reunion-tape.mjs';
 import { hand } from './windows.mjs';
 
 const silent = compilePainter(`(instrument heard (at contact) (when miss)

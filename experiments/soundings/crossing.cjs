@@ -158,7 +158,7 @@ async function run() {
       await page.route('**/*', (r) => {
         const url = r.request().url();
         if (!url.startsWith(root)) return r.abort();
-        return r.fulfill({ path: path.join(__dirname, '../dist', url.slice(root.length).split('?')[0]) });
+        return r.fulfill({ path: path.join(__dirname, '../../dist', url.slice(root.length).split('?')[0]) });
       });
     }
     page.on('pageerror', (err) => console.error(err));
