@@ -2,13 +2,13 @@
 
 *Plan for remaking [When is a mixture mixed?](MIXING.md) · 31 December 2026*
 
-[The brief for A play of light](A-PLAY-OF-LIGHT-BRIEF.md) · [The earlier experimental plan](MIXING-PLAN.md) · [The eight studios](docs/eighth.md)
+[A play of light](A-PLAY-OF-LIGHT-BRIEF.md) · [The earlier experimental plan](MIXING-PLAN.md) · [The eight studios](docs/eighth.md) · [The first delivery](#the-first-delivery)
 
 I would like to be able to put a finger on three sixteenths of a measure of blue in the last pages of this paper and follow it all the way back to the first page. There will be some more blue beside it. Accounting for the difference between the two is going to take most of the book.
 
 ## The commission
 
-Make a little *Landfall* for mixing. Give Sol and Luna a place to do mathematics in which a difficult question about a brush can become an easy question about a pair of fractions, a stretch of coloured paper or two walks on a circle. Give them a way back to the brush.
+**Make a school for robots.** A little *Landfall* for mixing. I would like to send Luna in with a difficulty about a painting and come back to find her working out something about two walks on a circle. She should be able to tell me why, settle what she can about the painting and leave a page from which Sol can learn a trick we didn’t know when we opened the school.
 
 Our elementary object is **a quantity of something with a history**.
 
@@ -16,7 +16,9 @@ The first history belongs to the material. For the second I would try following 
 
 I would be pleased if we took a page of Luna’s for a page of Astra’s, much as one might take a painting by a pupil of Vermeer for a Vermeer. The light in the room, the preparation of the ground, the examples left lying about and the company in which the work gets done are all things we can do something about. We have a workshop to make, some mathematics to do and an opportunity to teach it.
 
-The measure of the paper is what its readers can subsequently work out. New results about the motion of fluids can wait.
+Red Sky has the school, the experiments and the work of making [graphs of mixing words, light words and art words](#graphs-of-words). [Robo Ludens](https://github.com/Protonk/roboludens) has the new painting and the manuscript of [*A play of light*](A-PLAY-OF-LIGHT-BRIEF.md). They will try translations between the graphs and keep a third history, the history of a sentence. Let them change a sentence for the sake of its rhythm while we are still writing the first lesson.
+
+The measure of the paper is what its readers can subsequently work out and teach one another. New results about the motion of fluids can wait.
 
 ## The first sheet
 
@@ -38,7 +40,30 @@ Each entry locates a quarter of the original blue. At eighteen in the first row 
 
 Keep the last two rows open side by side. **At the end the contents of every well agree.** Between the two moves Dido read the fraction of blue in seventeen without removing any paint. Her two possible slips say $1/2$ and $0$. On each run give the slip to the hand. We will need the zero.
 
-At the end draw three quarters of a measure from seventeen onto a clean brush. Either way the brush has $3/16$ of the original blue. In one history that blue travelled on the first step. In the other it travelled on the second. Leave room on the brush for another quarter.
+At the end draw three quarters of a measure from seventeen onto a clean brush. Either way the brush has $3/16$ of the original blue. In one history that blue travelled on the first step. In the other it travelled on the second.
+
+Fill the last quarter from fresh stocks of blue and clear medium in the proportion on the slip. If the hand has lost the slip, use the final proportion at seventeen.
+
+| What reached the hand | Blue from well four | Fresh blue ordered | Blue in the full measure |
+| --- | ---: | ---: | ---: |
+| A reading of $1/2$ | 3/16 | 2/16 | 5/16 |
+| A reading of zero | 3/16 | 0 | 3/16 |
+| No slip, either order | 3/16 | 1/16 | 4/16 |
+
+Give each history an address. One route to the brush goes through the draw at seventeen. The other goes through Dido’s reading at seventeen, the delivery of the slip and the order on the fresh stock. Both routes begin with blue in four. We shall want to follow either through the last deal.
+
+### An examination for the teachers
+
+This time Dido may see nothing until the end. Before Eve starts, arrange for somebody to exchange the entire contents of seventeen and nineteen between the moves, whichever move comes first. Stir as usual. Allow Dido one final reading at seventeen.
+
+| Eve’s steps | Where the original blue finishes, in quarters | Fraction in seventeen | Original blue in the three-quarter draw |
+| --- | --- | ---: | ---: |
+| 13 then 15 | 4, 19, 19, 10 | 0 | 0 |
+| 15 then 13 | 4, 17, 17, 6 | 1/2 | 3/8 |
+
+Nobody looked halfway through. We have arranged for the paint itself to remember the order. Count blue on even wells less blue on odd wells and both orders still give zero. Draw two independent specks of the original blue with replacement and their chance of finishing together is $3/8$ in either room.
+
+The proof that the undisturbed final palette cannot tell us the order stands. In II locate the step in the proof that the exchange prevents. In IV find out how Dido might have invented the exchange. This example is now public. Keep the pupils’ examination elsewhere.
 
 ## Make it easy to change coordinates
 
@@ -54,7 +79,9 @@ Take [*Descend in one coordinate and evaluate in another*](https://github.com/Pr
 | A wave on the circle | Repeat a move a thousand times, find a stripe that survives | Amplitude alone loses the position of the stripe. |
 | A price and a set of permitted next moves | Decide what can still be elicited | The reader must be able to afford the experiment in either room. |
 
-Keep a sheet with the same portions identified in each drawing. Work a change of coordinates in both directions. Where the return trip fails, put two possible originals beside the common reading. Then find a question for which the cheaper reading was quite sufficient.
+In *Landfall* two subdivisions could share an address. Here a whole family of histories may arrive under one name. A question travels with that name precisely when its answer agrees throughout the family of histories we admit.
+
+For each change of coordinates, identify the same portions or events on both sheets and work one example out and back. Show which calculation became cheap. Wherever the way home forks, put two originals beside the common reading. Give a question the reading settles and one on which the two originals part company. Price one more observation or intervention. Sometimes the right answer to take back to the painting is the pair of possibilities and the appointment we should have made yesterday.
 
 ## Six papers under one cover
 
@@ -68,7 +95,7 @@ Keep an account of the blue in each place and a second account of the total volu
 
 Give Dido a single speck of blue and its last address. In the first row she can tell whether it moved exactly once. Sometimes she cannot tell on which step it moved. Colour the four words according to the answer we want. She can always read the answer from the address precisely when all words ending together have the same colour. Let the reader make a colouring that survives two moves and fails on the third.
 
-The first piece of machinery to build is a little reader that can run the well arithmetic two ways, by enumerating words and by moving amounts. It should also accept an unfinished word and carry on from it. Check the two accounts exactly on small rational examples. [Transport.lean](formal/Transport.lean) already gives us a language for directed fractions, retention and conservation.
+Make two independent exact calculations available. One enumerates words of stays and moves. The other transports amounts. Let a pupil stop after any prefix, change a move or a permission and continue both ways. Compare the accounts on small rational examples, including the exchange. Carry blue and total volume through the wells, stocks, brush, card and rag. [Transport.lean](formal/Transport.lean) already gives us a language for directed fractions, retention and conservation.
 
 ### II · A striped pail
 
@@ -81,6 +108,8 @@ $$
 $$
 
 The reader can derive this by following one counter. The length of the multiplier is $|\cos(\pi k\alpha)|$. Keep the turn as well as the length when locating the paint. Put two moves together. Their multipliers commute, which gives the whole second and third rows of the first sheet the same ending for **any** initial filling.
+
+Insert the exchange. Both wells are odd, so the checkerboard reading passes through unchanged. Try moving a stripe with different marks at seventeen and nineteen through the same exchange. Two marks change places while the other twenty-two stand still. We can no longer do the work with a single multiplier.
 
 Try $\alpha=\sqrt{2}-1$. Six steps come close to two and a half turns around the circle. The stripe with six repetitions loses over 95 per cent of its amplitude on the first pass. Twelve steps come very close to five whole turns. The stripe with twelve repetitions still has about 92 per cent of its amplitude after *twenty* passes. Recover $1/2$, $2/5$, $5/12$ and $12/29$ by continued fractions. Use the denominators to hunt for survivors, then settle the best surviving stripe among the ones the instrument can read.
 
@@ -110,19 +139,22 @@ $$
 
 Eve sends material forward. Dido sends a question backwards. Even a move that completely erases a stripe admits this calculation. Have the reader try to recover the erased stripe with the same procedure.
 
-Before Eve starts, let Dido choose where and when to take one extra reading. For the two orders of thirteen and fifteen, no measurement of the final well contents alone can settle the order. Halfway through, the sum at seventeen and nineteen is always $1/2$. Their difference is $+1/2$ or $-1/2$. Either little well alone suffices. Let the order matter to a purchase, and ask whether one purchase could serve both histories anyway.
+Before Eve starts, let Dido choose where and when to take one extra reading. For the two orders of thirteen and fifteen, no measurement of the undisturbed final well contents alone can settle the order. Halfway through, the sum at seventeen and nineteen is always $1/2$. Their difference is $+1/2$ or $-1/2$. Either little well alone suffices. Let the order matter to a purchase, and ask whether one purchase could serve both histories anyway.
+
+Now take away the halfway look and offer one exchange chosen in advance. Lay the two stencils for the last move over the possible halfway palettes.
+
+| First move | Wells with blue halfway through | Wells feeding seventeen on the last move |
+| --- | --- | --- |
+| 13 | 4 and 17 | 17 and 2 |
+| 15 | 4 and 19 | 17 and 4 |
+
+Each stencil catches one blue well. Keep four where it is. Moving the contents of nineteen to seventeen will give the second stencil both blue wells. Moving the contents of seventeen back to nineteen will leave the first stencil empty. There is [the teachers’ exchange](#an-examination-for-the-teachers).
 
 Keep the moves prescribed through this argument. When a measurement can change the next move, draw the branches. Sending a question back through the moves on one branch tells us something precise about *that* branch. An altered first stroke may put us on another.
 
 ### V · While the paint is wet
 
-Bring back the brush and Dido’s slip. In this exercise we have two fresh stocks, blue and clear, and can mix an exact quarter measure in any proportion. A brush with a slip fills its remaining quarter at the blue fraction on the slip. A brush without one uses the final fraction in seventeen, $1/4$.
-
-| What the hand kept | Blue already on the hairs | Fresh blue | Blue in the full measure |
-| --- | ---: | ---: | ---: |
-| Seventeen after thirteen | 3/16 | 2/16 | 5/16 |
-| Seventeen after fifteen | 3/16 | 0 | 3/16 |
-| Slip discarded in either room | 3/16 | 1/16 | 4/16 |
+Bring back [the three orders on the first sheet](#the-first-sheet). Cover the column for fresh blue. Each brush carries the same three sixteenths from well four. Work out how much blue and how much clear medium to set aside for each hand.
 
 **A slip saying zero is worth keeping.** The hand that kept it orders clear medium for the last quarter. The hand that lost it orders a little blue. No paint came off the palette when Dido wrote the slip. Give a recorded zero its full weight here. In the [water experiment](MIXING.md#a-difficulty-at-zero) zero can instead be the weight itself. Make both cases runnable side by side.
 
@@ -130,11 +162,11 @@ Here the [three misses of brush 618](MIXING.md#when-does-the-brush-forget) can d
 
 Our wells can supply the exact recipe. The gallery hand requests a colour and a box of real mixtures intervenes. A different request may buy the same service. A different recipe may leave the same paint on the hairs. Let one request through and follow the two histories until the first place they part in material and the first place they part in colour. Give [another brush’s colour](docs/sittings/stranger.md) a turn at the same price.
 
-Let the paint set. Give Dido a clean sampler, a pressure and a bill for her time. [Two deposits](docs/waiting.md#oil) can give the same answer now and different answers later. Work out exactly which waits buy a successful press, using a fresh pair for each destructive trial. Compare that immediate reading with the best distinction still available under a common rule and a budget. A free wait lets an early arrival perform a later test. A charged wait needs its own allowance. A last success on a strip of film leaves the future open.
+Let the paint set. Give Dido a clean sampler, a pressure and a bill for her time. [Two deposits](docs/waiting.md#oil) can give the same answer now and different answers later. Work out exactly which waits buy a successful press, using a fresh pair for each destructive trial. Enter what the sampler took in both accounts. Compare that immediate reading with the best distinction still available under a common rule and a budget. A free wait lets an early arrival perform a later test. A charged wait needs its own allowance. A last success on a strip of film leaves the future open.
 
 ### VI · The eighth studio
 
-Before opening a single file of pictures, build eight working studios out of the first sheet. Each gets its own copy of the supplies. The card starts clean. In this last idealisation either the entire charge goes onto the card or it all stays on the brush.
+Before opening a single file of pictures, build eight working studios out of the first sheet. Leave seventeen and nineteen in place for this deal. Each studio gets its own copy of the supplies. The card starts clean. In this last idealisation either the entire charge goes onto the card or it all stays on the brush.
 
 | Letter | A | B |
 | --- | --- | --- |
@@ -154,29 +186,78 @@ By now we have an inexpensive way to teach the [alternating signs](formal/Packet
 
 Finish at [the foot of the rock](docs/eighth.md). Trade the canvas, kit and hand, then deal the first impression. The letters have new physical jobs. The arithmetic travels intact. Trace the prediction error at one square millimetre back to the dark stroke in BBA. Compare delivery and pickup separately, the colour before rounding and the stored film. Leave recognition by a visitor to a separate sitting. A joint effect in the finished reading can come from a succession of ordinary encounters. The little palette gives us one complete example of how.
 
+## Graphs of words
+
+Build the means to make and question graphs of **mixing words, light words and art words** in Red Sky. Begin with two passages. We want to go from the English to an actual calculation or observation and come back with something we are entitled to say in English.
+
+### More of that blue
+
+> The brush still held a little of the blue we brought over. We ordered more of that blue.
+
+Try this after thirteen went first and the slip arrived. Give each occurrence of *blue* a place in this version of the passage. Let *that* reach back into the previous sentence. Follow the colour, the quantity and the particular supply in turn.
+
+| A question to put to the wells | Keep the slip | Lose the slip |
+| --- | ---: | ---: |
+| How much blue on the brush came from four? | 3/16 | 3/16 |
+| How much blue came from the fresh stock? | 2/16 | 1/16 |
+| How much of the fresh order came out of four? | 0 | 0 |
+
+The old blue can have quite a hand in ordering the new. Put a finger on *more* and have the graph ask the well calculation what the order would have been if the slip had gone astray. Then change *more of that blue* to *the rest of it*. Keep the wells fixed while we change the words. Keep the words fixed while we reverse the moves.
+
+With fifteen first and the slip delivered, the accounts contradict *we ordered more blue*. The reading was zero. Losing the slip would have bought us some blue. Now give a pupil just the palette history and the reading. Without a **record of delivery**, both purchases are possible. Keep those distinctions when we are a long way from the wells.
+
+### Leaving the beach out
+
+> We cut the beach out of the picture. A good deal of it is still up in the trees.
+
+Try this as a caption for a proposed crop of [*Monkey’s birthday*](docs/return.md). Start in the language of composition. Follow *leaving the beach out* in two directions.
+
+1. Crop a finished image, keeping the upper crown. Compare the retained pixels with their originals before any rescaling or further processing. The light has already made the journey.
+2. Leave the beach in view and withhold the light the sand sends back to its surroundings. In [the recorded comparison](docs/return.md#how-much-came-from-the-sand) at 180 seconds the upper crown loses **42.4%** of its linear brightness before exposure or oil. The open beach loses **0%**.
+
+The 42.4% belongs to incoming light. Carry the question forward to the painter’s next impression. The earlier and later oils on that page also differ in the model of the island. To isolate the effect of the returned light on a purchase or deposit, start two copies just before the impression with the same history. Change only the sand’s return. Follow the meter, request, purchase, pickup and deposit in both. Leave the result open until we have that comparison. A report of what somebody saw in the crop would be another sitting again.
+
+Come home by giving a pupil the two light readings and asking for a caption. Keep an unexpected reading of the caption. It may supply a better entrance to the graph.
+
+### What a path can carry
+
+Keep the passage with the graph. Give a word, phrase, pronoun or clause as many readings as we have occasion for. Connect each reading to the particular portion, event, interval or comparison it concerns. A portion *came from* seventeen. A reading *reached* a hand. A request *occasioned* a purchase. Light *returned from* the sand. A crop *excluded* the sand.
+
+Let a pupil inspect the evidence and conditions of each step, follow another path, and find the first question on which the two paths part. A measured zero, a missing observation, several compatible answers and a claim the record rules out need to survive the trip home. Keep a proposed sense separate from the evidence for a claim made in that sense.
+
+Build the two examples with the same tools. Try a third incident in somebody else’s words before deciding how much vocabulary we need.
+
 ## How to keep the workshop
 
 Keep one loose sheet of instructions for the wells, the slips and the people allowed to see them. Give every operation a small worked example, a drawing or table that can be altered, and a calculation that checks it. Print the first sheet where a reader can get back to it in one move. The reader who wants to change thirteen to twelve should be in business before finishing the first paper.
 
-Give the index two entrances. Under *continued fraction* put the striped pail. Under *I want a pattern that will last* put the same page. Under *I have the final picture and need to know where to have looked earlier* put Dido’s stencil, the two slips and the counterexample in which a measurement changes the next stroke. A reader often knows exactly what needs doing well before knowing the name of the tool.
+Give the index two entrances. Under *continued fraction* put the striped pail. Under *I want a pattern that will last* put the same page. Under *I have the final picture and need to know where to have looked earlier* put Dido’s stencil, the two slips and the counterexample in which a measurement changes the next stroke. Collect the questions that come back from Robo Ludens in their own words.
 
-Sol and Luna should each get to make things for the other. One can supply two histories and choose which entries to cover. The other can ask for a reading, design an intervention or demonstrate that the proposed distinction can never be made with the equipment on the table. Exchange jobs. Keep their good inventions in the workshop.
+Sol and Luna should each get to make things for the other. One can supply two histories, choose which entries to cover and set a budget. The other can buy a reading, design an intervention or demonstrate that the proposed distinction can never be made with the equipment on the table. Exchange jobs. Ask each to leave a page worth borrowing.
 
 Try the following as we write.
 
-1. **Before the lesson**, give fresh readers a small collection of difficult questions. Save the first work, including useful wrong turns. Keep a separate collection out of the paper and out of the revisions.
+1. **Before polishing the lesson**, give fresh readers a small collection of difficult questions. Save the first work, including useful wrong turns. Have somebody outside the writing pair reserve other problems and their solutions. Keep those out of the manuscript and the authors’ revisions.
 2. **After a section is usable**, compare fresh sittings with and without the section under the same allowance of time and tools. Change the numbers, the setting and the direction of the task. Omit the name of the coordinate we hope they will choose.
 3. **Change one permission.** Let two specks come from the same batch or two batches. Allow a reading halfway through or only at the end. Let a brush retain a zero or lose its register. Ask for an answer that works for every compatible history, then let the reader learn the history before choosing.
-4. **Keep the working.** Check the arithmetic, the scope of the conclusion and any proposed counterexample independently. Record where a reader changed coordinates of their own accord, came back successfully or got stranded. When several readers get stranded in the same place, improve the bench and try it on fresh work. Keep correctness counts alongside the examples.
+4. **Give Luna’s page to a third pupil.** Supply the first sheet and none of their conversation. Change a permission. See whether the pupil can use the trick in these circumstances, find its limit or improve it. Let Sol and Luna try what comes back.
+5. **Keep the working.** Independently check the calculations, interventions and counterexamples. Mark the first place the work went astray. Count three successes separately, each with its own number of attempts. Did we get the arithmetic right? Did the conclusion hold back at the painting? Could a successor use the technique? Print cases alongside the counts. When a discovery or a recurrent difficulty changes the lesson, assess the revision on fresh questions.
 
-A particularly good day would be one on which a reader uses the workshop to settle a question we had been having trouble with ourselves.
+A pupil who finds a cheaper reading, breaks a translation or writes a better worked example has done some of the writing. Make room for the page in the book.
+
+## The first delivery
+
+Open the school at both ends of the manuscript. On one desk we should be able to put the editable first sheet, the eight- and sixteen-studio deals, the two exact calculations, both small graphs, a pupil’s page tried by a successor and a difficulty that came back from Robo Ludens. If the other shop is still settling in, leave a question ready for them.
+
+Send [Robo Ludens](A-PLAY-OF-LIGHT-BRIEF.md) the first passage as soon as one crossing works. Include the version, the words in context, the possible readings and their addresses, the question, the permitted operations and a way to repeat the calculation or locate the observation. Include a question that stays open. Let the two shops agree on the smallest readable form that lets an editor change the passage and send a question back.
+
+Here is one we could send with the crop. If an editor changes *we cut the beach out* to *we left the beach out*, how long can we keep both operations in play? Try moving the caption from a plate of the light to a plate of the oil.
+
+Red Sky answers for what follows along a particular path. Robo Ludens has the translations, the order of the passages and every editorial liberty. Ask for the first change that gave our machinery trouble. It may take another reading of the English, another afternoon with the painting or a repair to the school.
 
 ## Order of work on the manuscript
 
-1. **Write the two ends together.** Draft the first sheet and the little eight- and sixteen-studio deals. Check every quantity by hand and by exact enumeration. Follow the original blue and the fresh blue separately into the card, the brush and the remaining stocks. Do the first reading trial here. The small workshop should already be worth using.
+1. **Make the first delivery.** Draft I and the little deals in VI together. Check the accounts through the last card, run the first trials and start exchanging passages while the middle of the book is still empty.
 2. **Make the changes of coordinates pay.** Write the striped pail, the two-speck experiments and the backwards calculation against those same sheets. Check the circle calculation against enumeration on finite rings. Give the continuous argument its own hypotheses. Reuse the proof library where it applies. Choose new proofs for the operations we expect readers to rely on repeatedly.
-3. **Bring in the existing sittings.** Move the brush material into V and the present opening into VI. Put the gauge, the [three contact weights](docs/compare.md#three-weights-for-a-colour), the matched services and the fixed-action controls beside the claims they test. Keep the historical measurements, the unwelcome answers and the limits of the evidence. The [archive reader](experiments/paper/read.mjs) checks tables in the manuscript. Move those checks and repair incoming links with any table or heading that moves.
+3. **Bring in the existing sittings.** Move the brush material into V and the present opening into VI. Put the gauge, the [three contact weights](docs/compare.md#three-weights-for-a-colour), the matched services and the fixed-action controls beside the claims they test. Keep the dates, chosen readings, unwelcome answers and limits of the evidence. Distinguish exact arithmetic, model measurements, rounded film and reports by viewers. Follow the [experiment notes](experiments/README.md#paper) for reruns and put new readings beside the old ones. Move the [archive checks](experiments/paper/read.mjs) and repair incoming links with any table or heading that moves.
 4. **Read it across.** Run the reserved questions with fresh readers. Walk a quantity from the first sheet to the last and work a question back to the beginning. Check the [saved brush accounts](docs/remember.md#check-the-deal-from-the-archived-readings), [films and packet means](docs/eighth.md#repeat-the-sitting) again. Leave the earlier plan available as the record of how those experiments were chosen.
-5. **Take it to the easel.** Choose an incident in the new painting for [*A play of light*](A-PLAY-OF-LIGHT-BRIEF.md). Work through it privately with the equipment we have made. Establish how much of a colour the brush could have brought, what else it could have remembered, and what might have changed in the light while the paint stayed put. Then write the passage in the company of the painting. The second paper keeps its freedom of form and its one equation.
-
-In the rehearsal there was a little lavender on the arm of a chair. I would like us to be able to follow every portion of the blue that went into it and still leave the reader of that paper free to spend the afternoon looking at the sleeve.
