@@ -20,6 +20,10 @@ two pressures straddling the brush's detection threshold. It runs entirely
 in OCaml. [Press](Press.ml) uses `(libraries redsky.studio)` and
 `Redsky_studio` to repeat a pickup on independent copies of a wet painting.
 Pass the absolute path to the checkout's worker as shown above.
+The last trial drops a copy even when the callback raises and checks
+that the parent still answers after an invalid request. A missing Node
+executable raises `Unix.Unix_error`. A worker that closes its output or
+rejects a command raises `Redsky_studio.Error` in the client.
 
 For a permanent install in an active opam switch, run
 `dune install --root ocaml` after building from the checkout.

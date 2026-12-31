@@ -28,4 +28,15 @@ let () =
     let replay = show p in
     assert (a = replay && before = inspect seed 20);
     assert (a.taken > 0. && a.picked = 0. && not a.moved);
-    assert (b.taken > a.taken && b.taken = b.picked && b.moved))
+    assert (b.taken > a.taken && b.taken = b.picked && b.moved));
+
+  (* An abandoned copy and a refused command leave the parent usable. *)
+  with_studio ?worker (Blank (4, 4)) (fun seed ->
+    (try with_copy seed (fun copy -> rest copy 1.; raise Exit)
+     with Exit -> ());
+    assert ((inspect seed 0).seconds = 0.);
+    let expired = with_copy seed Fun.id in
+    (try ignore (inspect expired 0); assert false with Error _ -> ());
+    (try ignore (inspect seed 16); assert false with Error _ -> ());
+    rest seed 2.;
+    assert ((inspect seed 0).seconds = 2.))
