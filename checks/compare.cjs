@@ -127,12 +127,23 @@ async function run() {
     assert.match(await page.textContent('#status'), /format 1, instrument 9.*revision/);
     await replay(custom);
     assert.match(await page.textContent('#status'), /Verified/);
-    custom.evidence.reports[0].film.direction = 'changed';
-    await replay(custom);
+    const changed = structuredClone(custom);
+    changed.evidence.reports[0].film.direction = 'changed';
+    await replay(changed);
     assert.match(await page.textContent('#status'), /direction/);
     await page.fill('#study', '(compare present missing (on pulse))');
     await page.click('#run');
     assert.match(await page.textContent('#status'), /Unknown painter/);
+    assert.equal(await page.isVisible('#result'), false);
+    // Follow another shared comparison without opening a new document.
+    await page.evaluate((text) => location.hash = encodeURIComponent(text), flash.text);
+    await page.waitForSelector('#result:visible');
+    assert.equal(await page.inputValue('#study'), flash.text);
+    assert.deepEqual((await done('fragment')).evidence, flash.evidence);
+    await page.evaluate(() => location.hash = '%ff');
+    await page.waitForFunction(() =>
+      document.querySelector('#status').textContent === 'Invalid comparison link'
+    );
     assert.equal(await page.isVisible('#result'), false);
     assert.deepEqual(errors, []);
     console.log(ENGINE, root, 'passages, program, evidence, replay, invalid name and narrow view passed');

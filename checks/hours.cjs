@@ -83,6 +83,7 @@ async function check(browser) {
     document.getElementById('status').textContent.includes('stopped')
   );
   assert.equal(await p.locator('#status').textContent(), '');
+  assert.equal(await p.evaluate(() => document.activeElement.id), 'play');
   // A software WebGL frame can outlast the pointer actionability check.
   await p.locator('#play').evaluate((b) => b.click());
   await p.waitForSelector('#step:enabled');
@@ -107,6 +108,7 @@ async function check(browser) {
     }
   }
   await click('#stop');
+  assert.equal(await p.evaluate(() => document.activeElement.id), 'run');
   for (const id of ['monkeys-birthday', 'the-ledge']) {
     await p.selectOption('#painting', id);
     await picture();

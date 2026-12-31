@@ -275,6 +275,9 @@ el('replay').onchange = (event) => {
   if (file) start(file);
   event.target.value = '';
 };
+// A second link can arrive while the previous comparison is still painting.
+// Start with a clean desk. Our own replaceState never fires hashchange.
+addEventListener('hashchange', () => location.reload());
 try {
   editor.value = decodeURIComponent(location.hash.slice(1)) || pick.value;
   pick.value = Object.values(examples).includes(editor.value) ? editor.value : '';

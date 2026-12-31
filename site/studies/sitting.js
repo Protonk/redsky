@@ -155,6 +155,7 @@ async function leave() {
     }
   }
   away();
+  get('duration').focus();
 }
 
 function resume(duration, side, selection = pair) {
@@ -213,6 +214,7 @@ async function reset() {
     }
   }
   await start();
+  get('play').focus();
 }
 
 for (const button of views) button.onclick = () => setView(button.dataset.view);
@@ -230,6 +232,7 @@ get('leave').onclick = () => leave().catch(fail);
 get('return').onclick = () => {
   const value = get('duration').value;
   resume(value === 'clock' ? elapsed() : Number(value), 'one');
+  get('play').focus();
 };
 get('replay').onclick = () => resume(room.receipt.seconds, view === 'two' ? 'two' : 'one');
 get('try').onclick = () => {
@@ -237,7 +240,10 @@ get('try').onclick = () => {
   get('play').focus({ preventScroll: true });
   canvas.scrollIntoView({ block: 'nearest' });
 };
-get('again').onclick = away;
+get('again').onclick = () => {
+  away();
+  get('duration').focus();
+};
 get('erase').onclick = () => reset().catch(fail);
 document.addEventListener('visibilitychange', () => {
   last = 0;

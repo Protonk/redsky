@@ -52,6 +52,7 @@ async function visit(browser, profile, width, remember) {
   async function resume(value) {
     await p.selectOption('#duration', value);
     await p.click('#return');
+    assert.equal(await p.evaluate(() => document.activeElement.id), 'play');
     await p.waitForSelector('#views');
   }
   const go = (count) =>
@@ -74,6 +75,7 @@ async function visit(browser, profile, width, remember) {
   const original = await still();
   await p.click('#leave');
   await p.waitForSelector('#away');
+  assert.equal(await p.evaluate(() => document.activeElement.id), 'duration');
   console.log(profile, await p.textContent('#hint'), await p.textContent('#status'));
   assert.ok((await still()) === original, 'Changed on leaving');
   await snap('away');

@@ -278,13 +278,17 @@ el('run').onclick = async () => {
     label();
     draw();
     play(true);
+    el('play').focus();
   } catch (e) {
     stop(e);
   } finally {
     el('run').disabled = false;
   }
 };
-el('stop').onclick = () => stop();
+el('stop').onclick = () => {
+  stop();
+  el('run').focus();
+};
 el('step').onclick = proceed;
 el('play').onclick = () => {
   play(!playing);
