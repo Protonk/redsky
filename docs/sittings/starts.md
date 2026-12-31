@@ -2,6 +2,8 @@
 
 [The sitting](service.md) · [Firline](../stills/remember/firline/trials.json) · [Monkey’s birthday](../stills/remember/monkeys-birthday/trials.json) · [The Ledge Below](../stills/remember/the-ledge/trials.json)
 
+In [a second experiment](stranger.md) we match the distance from the aim and the service price, then follow the missed place and the receiving stroke separately.
+
 At a single brush's first quote with a nonempty memory, fork the whole room. Change whether that brush gives a quarter of its next request to the colours it missed. Keep the change until the first accepted service, including any retries, then restore the usual rule for the room. In a gallery history this takes away the quarter. In a Plain history it gives the quarter to a brush which has so far only listened. No other brush gets a change of rule. The wells and canvas remain common to all brushes within each copy.
 
 We tried this 110 times on each history. Here a win means **less squared error with the share**. The first two columns of numbers reverse their order twice over a single second.

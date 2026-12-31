@@ -46,9 +46,17 @@ Run `node experiments/soundings/precision.mjs` with Python 3.9 or newer installe
 
 Run `node experiments/paper/read.mjs`. Find [three misses and two abandoned quotes](../docs/remember.md#where-to-find-a-reading) and follow the first change in colour. [Read the saved records](paper/read.mjs) or [replay new ones](paper/replay.mjs). The measurements follow [the clock](paper/windows.mjs), [the brush](paper/remember.mjs) and [one offer](paper/service.mjs).
 
+### Can a stranger’s memory help?
+
+Give the brush [two requests at equal distance and price](../docs/sittings/stranger.md). Run `node experiments/paper/stranger.mjs --saved` to [compare the missed and receiving places](paper/stranger.mjs).
+
 ### Can seven studios predict the eighth?
 
 Run `node experiments/paper/reunion-report.mjs --saved --omit AAA`. At sixty seconds, compare the sign at the foot of the rock with the sign over the whole film. The saved averages support [a reconstruction](../MIXING-PLAN.md#check-the-historical-arithmetic). To withhold an actual film, [record a new passage](../docs/reunion.md#repeat-the-sitting), [exchange the parts](paper/exchange.mjs), [continue the eight studios](paper/reunion.mjs) and [read the result](paper/reunion-report.mjs).
+
+### What can one impression change?
+
+[Leave a studio face down](https://protonk.github.io/redsky/studies/eighth.html). Check [the first exposure](paper/first-look.mjs), then [continue each pair](paper/continue.mjs) and [compare the packets](paper/deal.mjs). The [field notes](../docs/eighth.md) give the readings and the commands to repeat the exchange.
 
 ### Can waiting make two equal readings disagree?
 

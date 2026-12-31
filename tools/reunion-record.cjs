@@ -28,14 +28,26 @@ async function setup(hold) {
   const held = fork(world);
   if (!(held.rates[hold] > 0)) throw Error('Missing clock ' + hold);
   held.rates[hold] = 0;
+  let first;
   const bytes = 4 * painter.w * painter.h;
   return {
     info: { mark, hold, grid: [painter.w, painter.h], bytes, prep: warm.length },
     block(part, start, n, picture) {
-      const w = part === 'held' ? held : world;
+      const w = part === 'held' || part === 'released' ? held : world;
+      if (part === 'released') {
+        for (const key in world.clocks) {
+          if (key !== hold && held.clocks[key] !== world.clocks[key]) throw Error('Clocks disagree');
+        }
+        held.rates[hold] = world.rates[hold];
+      }
       const block = new Uint8Array(bytes * n);
       for (let j = 0; j < n; j++) {
-        const v = part === 'prep' ? warm[start + j] : sample(w, w.exposure());
+        const v = part === 'prep'
+          ? warm[start + j]
+          : first && part === 'future' && start + j === 0
+          ? first
+          : sample(w, w.exposure());
+        if (part === 'first') first = v.slice();
         block.set(v, j * bytes);
       }
       let png;
@@ -50,7 +62,8 @@ async function setup(hold) {
 }
 
 async function main() {
-  const [out, id = 'firline', hold = 'trees'] = process.argv.slice(2);
+  const [out, id = 'firline', hold = 'trees', option] = process.argv.slice(2);
+  assert.ok(!option || option === '--deal');
   const past = Number(process.env.PAST || 60), future = Number(process.env.FUTURE || 600);
   if (!out || !['trees', 'sea', 'weather'].includes(hold)) {
     throw Error('Specify new OUT [profile] [trees|sea|weather]');
@@ -62,6 +75,18 @@ async function main() {
     const { page, finish } = await seat(browser, id);
     const machine = await page.evaluateHandle(setup, hold);
     const info = await machine.evaluate((m) => m.info);
+    if (option) {
+      info.runtime = {
+        node: process.version,
+        webkit: browser.version(),
+        playwright: require('playwright/package.json').version,
+        platform: process.platform,
+        arch: process.arch,
+      };
+      info.revision = require('node:child_process').execFileSync('git', ['rev-parse', 'HEAD:site'], {
+        encoding: 'utf8',
+      }).trim();
+    }
     assert.deepEqual(info.grid, [384, 252]);
     assert.equal(info.prep, 5);
     const receipts = {};
@@ -70,6 +95,7 @@ async function main() {
         prep: info.prep,
         held: past * 15,
         ordinary: past * 15,
+        ...(option ? { released: 1, first: 1 } : {}),
         future: future * 15,
       })
     ) {
