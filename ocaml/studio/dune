@@ -1,0 +1,4 @@
+(library
+ (name redsky_studio)
+ (public_name redsky.studio)
+ (libraries unix))

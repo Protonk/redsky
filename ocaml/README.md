@@ -12,15 +12,15 @@ dune runtest --root ocaml
 
 Install to your current switch with `dune install --root ocaml` or choose a
 prefix with `--prefix`. Add `(libraries redsky)` to a Dune executable and
-use `open Redsky`. For a local checkout, run [Residue](../examples/ocaml/Residue.ml)
-without installing by loading the bytecode library
-
-```sh
-ocaml -I ocaml/_build/default/.redsky.objs/byte ocaml/_build/default/redsky.cma examples/ocaml/Residue.ml
-```
+use `open Redsky`. See the [standalone Dune project](../examples/ocaml/README.md)
+for both clients. Run `checks/ocaml.sh` with Node 24 for the native tests,
+JavaScript comparison, temporary installation and both client runs.
 
 Residue asks how much material a clean brush carries just before it
 can feel the pickup. Each pressure acts on the same rested layer.
+
+For the full JavaScript painter, [redsky.studio](studio/README.md) runs
+a local Node process and tests pressure on independent copies of a wet film.
 
 ## Following the calculation
 
@@ -47,10 +47,10 @@ These local calculations use floating point. The Lean results concern
 the corresponding real formulas. The caller supplies neighbouring faces,
 incident illumination or the brush path as needed.
 
-Run the comparison against the site's JavaScript with Deno from the root
+Run the comparison against the site's JavaScript with Node 24 from the root
 
 ```sh
-dune exec --root ocaml ./test/check.exe -- --samples | deno run ocaml/test/reference.mjs
+dune exec --root ocaml ./test/check.exe -- --samples | node ocaml/test/reference.mjs
 ```
 
 The native tests check split intervals, fixed points and conservation.

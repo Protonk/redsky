@@ -1,0 +1,9 @@
+(executable
+ (name residue)
+ (modules Residue)
+ (libraries redsky))
+
+(executable
+ (name press)
+ (modules Press)
+ (libraries redsky.studio))

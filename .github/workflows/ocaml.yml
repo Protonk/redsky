@@ -1,0 +1,52 @@
+name: OCaml libraries
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ocaml/**'
+      - 'examples/ocaml/**'
+      - 'checks/ocaml.sh'
+      - 'checks/studio.mjs'
+      - 'tools/studio.mjs'
+      - 'tools/specimens.mjs'
+      - 'site/*.js'
+      - 'site/lib/**'
+      - 'site/vendor/**'
+      - 'site/compare/forms.js'
+      - 'package.json'
+      - '.github/workflows/ocaml.yml'
+  pull_request:
+    paths:
+      - 'ocaml/**'
+      - 'examples/ocaml/**'
+      - 'checks/ocaml.sh'
+      - 'checks/studio.mjs'
+      - 'tools/studio.mjs'
+      - 'tools/specimens.mjs'
+      - 'site/*.js'
+      - 'site/lib/**'
+      - 'site/vendor/**'
+      - 'site/compare/forms.js'
+      - 'package.json'
+      - '.github/workflows/ocaml.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  libraries:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: '5.3'
+      - run: opam install -y dune
+      - run: opam exec -- checks/ocaml.sh
