@@ -22,6 +22,8 @@ can feel the pickup. Each pressure acts on the same rested layer.
 For the full JavaScript painter, [redsky.studio](studio/README.md) runs
 a local Node process and tests pressure on independent copies of a wet film.
 
+[The second stroke](../examples/borrow/mark.md) uses both routes in a [new project](../examples/borrow/README.md). [When the brush says zero](../docs/correspondence.md) names the quantities shared with Lean and JavaScript.
+
 ## Following the calculation
 
 - [Water](water.mli) takes one signed face from [the pool](../site/lib/water/pool.js).

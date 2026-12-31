@@ -24,6 +24,10 @@ Before and after the change, `deno task test` passed all 17 tests. We ran `deno 
 
 On the vermilion spot in the working studio, [Press](../examples/ocaml/Press.ml) found a pressure of 0.4564197509753285. The clean brush took about 1.60 × 10⁻¹³ coats. The hand registered zero. Another millionth of pressure on a fresh copy gave a reading of 3.61 × 10⁻⁷ coats. A third copy reproduced the first result. The [protocol](../ocaml/studio/README.md#local-line-protocol-v1) lets another program choose the next pressure from either measurement.
 
+[The second stroke](correspondence.md) puts both decisions in one small painting. The [three-language client](../examples/borrow/README.md) also takes a signed face and the return from a submerged bed through all three libraries.
+
+In the outside project Lake fetched [90b9f19](https://github.com/Protonk/redsky/tree/90b9f19132c0fb3efcb884a315fef5eb79743abc) and its pinned dependencies. On a 16 GB Mac we stopped the first build under memory pressure. We checked both upstream revisions, reused the compiled Toromi and A pulso modules for those exact revisions and resumed with two Lean threads. The two proofs checked and the installed clients reproduced the panel pixels. Raising the gentle pressure by changing its increment from 10⁻¹¹ to 10⁻⁹ changed only the right panel.
+
 ## The gallery after the move
 
 We kept [the earlier tree](https://github.com/Protonk/redsky/tree/d1a780054d1acf3bca738116c4e5c7e852076d56) alongside the new one. All 25 HTML paths survived. Four links in the HTML changed destination, two for the Lean sources and two for the paper. The old module addresses re-export the moved calculations. [The boundary check](../checks/boundaries.mjs) follows the resolved imports through both routes.
@@ -40,6 +44,18 @@ All 24 local files matched across the move. So did the frame counts, sun angles,
 
 A fresh [move of the slip](https://protonk.github.io/redsky/studies/mixing.html#another-inch) from [Paddlewheel](https://github.com/Protonk/paddlewheel/tree/535b3df1298abeafab1853ad807cd54b926a4b64) reproduced every field in the saved reading except the source revision. At impression 2,700 the longer look drew 301.7327 nL less paint. The replay of the [two marks](https://github.com/Protonk/paddlewheel/blob/main/docs/workshop/roll.md) passed on the fresh tape.
 
+## After the binding change
+
+The [repair to uninterrupted rests](correspondence.md#can-you-stop-halfway) and the new optical checks landed together at [894652d](https://github.com/Protonk/redsky/commit/894652d). We repeated the four exposures in both views on the same machine. All twelve light PNGs and the oil PNGs at impressions 1 and 60 were identical. So were frame and stroke counts, studio times, material row counts, sun angles and water errors at all dates.
+
+| Painting | Oil pixels changed at 300 | Oil pixels changed at 900 | Largest channel change at 900, out of 255 |
+| --- | ---: | ---: | ---: |
+| Firline | 544 | 4,391 | 4 |
+| Monkey’s birthday | 884 | 4,434 | 14 |
+| The Ledge Below | 413 | 1,819 | 13 |
+
+We counted each changed pixel once in a 640 × 420 frame. Comparing the one-minute oil views side by side, I could still pick out the pink opening underneath the trees in Firline, the stone and its short shadow on the pale beach, and the bright tongue of water behind the ledge. I could find no lost passage. The differences were easier to measure than to see. Keep [the six revised hashes](stills/binding.json) alongside the original readings.
+
 <details>
 <summary>Repeat the comparison</summary>
 
@@ -53,6 +69,7 @@ const { createHash } = require('node:crypto')
 const { webkit } = require('playwright')
 const { seat } = require('./tools/minute.cjs')
 const record = require('./docs/stills/borrowing.json')
+const afterBinding = require('./docs/stills/binding.json')
 
 async function compare() {
   const browser = await webkit.launch()
@@ -77,7 +94,7 @@ async function compare() {
             }
           }, mode === 'light')
           const sha256 = createHash('sha256').update(png, 'base64').digest('hex')
-          assert.equal(sha256, expected.sha256, expected.file)
+          assert.equal(sha256, afterBinding[expected.file] ?? expected.sha256, expected.file)
           for (const key of Object.keys(readings)) assert.equal(readings[key], expected[key], key)
         }
         console.log(id, exposure, 'light and oil agree with the reference')

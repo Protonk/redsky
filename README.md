@@ -10,12 +10,16 @@
 
 Use Red Sky in a painting of your own. Clone with `git clone https://github.com/Protonk/redsky.git` and work from the checkout root. Record `git rev-parse HEAD` with a study so you can come back to the same painter.
 
+[Make a painting with Lean, OCaml and JavaScript together](examples/borrow/README.md). From a published checkout, `sh examples/borrow/start.sh ../my-painting` builds a separate project pinned to that revision. [When the brush says zero](docs/correspondence.md) follows the same observation through all three languages.
+
 | Start with | Try | Take into your project |
 | --- | --- | --- |
 | [Lean](lean/README.md) | `lake build` then `lake env lean examples/lean/Afterimage.lean` | [Import one result](examples/lean/README.md) about two films that look alike. |
 | [OCaml](ocaml/README.md) | `dune build --root ocaml @install` | [Install the Dune libraries](examples/ocaml/README.md). Use water, light and oil calculations directly with `redsky`. |
 | [The working studio](ocaml/studio/README.md) | `node tools/studio.mjs` | Send light or touch the paint on a copy. Use `redsky.studio` from OCaml or the [line protocol](ocaml/studio/README.md#local-line-protocol-v1) from another language. |
 | [JavaScript](site/lib/README.md) | `npm pack` | [Paint Last ferry](examples/javascript/README.md) using the same light and oil as the gallery. |
+
+Inside the npm archive, begin with the [JavaScript library guide](site/lib/README.md). The other links here describe the [full checkout](https://github.com/Protonk/redsky).
 
 The gallery lives in [site](site/). Its shared calculation is in [site/lib](site/lib/). [Experiments](experiments/README.md) are repeatable sittings. [Notes](docs/README.md) keep what we saw. [Checks](checks/) test the results and [tools](tools/) record and publish them.
 
