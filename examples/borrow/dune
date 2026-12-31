@@ -1,0 +1,9 @@
+(executable
+ (name coast)
+ (modules Coast)
+ (libraries redsky))
+
+(executable
+ (name mark)
+ (modules Mark)
+ (libraries redsky redsky.studio))

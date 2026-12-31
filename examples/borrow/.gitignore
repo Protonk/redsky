@@ -1,0 +1,7 @@
+/.lake/
+/_build/
+/_install/
+/node_modules/
+/protonk-redsky-*.tgz
+/mark.txt
+/coast.txt
