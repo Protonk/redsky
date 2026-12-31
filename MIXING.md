@@ -8,7 +8,7 @@ Working paper · 31 December 2026
 
 [The editable sheet](https://protonk.github.io/redsky/studies/mixing.html#sheet) · [The deals](https://protonk.github.io/redsky/studies/mixing.html#deals) · [The words](https://protonk.github.io/redsky/studies/mixing.html#words) · [Crossing](docs/workshop/crossing.md) · [Instructions](docs/workshop/instructions.md) · [Sittings](docs/workshop/sittings.md)
 
-We’re writing from both ends. We drafted I and VI together to follow the same blue from the first well to the last card. Papers II through V are still to come.
+We’re writing from both ends. We drafted I and VI together to follow the same blue from the first well to the last card. We opened [IV](#iv--send-the-colour-back) when a request came back from the editors at Robo Ludens. II, III and V are still to come.
 
 ## I · Leave half behind
 
@@ -85,6 +85,80 @@ Wipe a third of well one into the rag. The rag takes $1/3$ measure including $1/
 Now draw $5/8$ of a measure from well one onto an empty brush that holds one measure. How much blue have you taken? How much paint can you still buy?
 
 The draw carries $5/32$ of blue. The whole $5/8$ takes up room on the brush, leaving $3/8$ to buy. Keep a column for volume beside the one for blue.
+
+## IV · Send the colour back
+
+> More of the same, please.
+
+The editors at Robo Ludens put that request to us twice in *Another inch*.
+
+The brush is three quarters full. Point to *same* and put your finger on the hairs. They hold three sixteenths of blue in twelve sixteenths of paint. To keep that proportion, buy one sixteenth of blue and three of clear.
+
+Now put your finger on Dido’s slip. She took her reading at seventeen between the two moves. If she wrote a half, buy two sixteenths of blue and two of clear. If she wrote zero, buy four sixteenths of clear.
+
+Lose the slip. The hand can still honour the first instruction. It can even tell you how much of the original blue it has on the brush. Can it honour the second?
+
+Try writing a single order that will serve in both rooms. For the hairs there is one. For the slip it would have to buy both a clear quarter and a quarter of half blue. Suppose we may pay for one more look. Where should we have been standing?
+
+### Where to look
+
+Give Dido a sheet of tracing paper. Lay it over the finished circle. Write a one at seventeen and a zero everywhere else. We want the amount of blue at seventeen.
+
+Take the last move first. Suppose it was fifteen. A spoonful at two sent half a spoonful to seventeen. A spoonful at seventeen kept half a spoonful there. Give each of those wells a half on the tracing paper. Rub out the one.
+
+Try a spoonful anywhere. It earns half the mark where it stays and half the mark where it goes. To go back through a move of $a$, write on a clean sheet at each well the mean of its mark and the mark $a$ places ahead.
+
+| Eve’s moves | Half marks halfway back | Quarter marks at the start |
+| --- | --- | --- |
+| 13 then 15 | 17 and 2 | 2, 4, 13 and 17 |
+| 15 then 13 | 17 and 4 | 2, 4, 13 and 17 |
+
+Lay either stencil over the starting wells. Multiply each mark by the amount of blue underneath it and add. Four alone has blue. It earns a quarter. Try starting with a whole measure of blue at two as well. How much reaches seventeen? Can any choice of filling tell the two orders apart at seventeen?
+
+Write $m$ for the amounts, $f$ for the marks and $\langle f,m\rangle$ for the sum of those products. Call Eve’s move $T$ and Dido’s pass back through it $T^*$. We counted the earnings of the same spoonful at its two destinations and at its departure.
+
+$
+\langle f,Tm\rangle=\langle T^*f,m\rangle.
+$
+
+Put a plus one at every even well and a minus one at every odd well. Make a move of thirteen. Every spoonful earns zero. Try to get the stripe back by sending those zeros the other way.
+
+### Buy a look
+
+Give the hand a penny. It must fill the brush according to Dido’s reading even if her slip goes astray. Book the extra look before Eve starts. Let the hand keep its own copy.
+
+The whole final palette is free. You can move the one on Dido’s paper to any final well and the two starting stencils will still agree. Try sliding both sheets round together.
+
+Halfway through, the sum of the blue at seventeen and nineteen is also free. It comes to half a measure either way. For twopence you may take the amount at seventeen less the amount at nineteen. That gives $+1/2$ or $-1/2$. For a penny you may read either well alone. Try buying nineteen. Which reading there orders a quarter measure of clear?
+
+### Buy a change
+
+Close the workshop to visitors between moves. For a penny Eve will trade the contents of two wells while the door is shut. Leave the numbers with her before she starts. You may still read seventeen at the end. Put the two halfway sheets over Eve’s paint.
+
+| First move | Half measures of blue | Half marks feeding seventeen |
+| --- | --- | --- |
+| 13 | 4 and 17 | 17 and 2 |
+| 15 | 4 and 19 | 17 and 4 |
+
+Each sheet catches one half measure. Keep four where it is. In the second row we’d like to bring the blue at nineteen under the mark at seventeen. What will that cost the first row?
+
+Exchange seventeen and nineteen. The first sheet misses both halves. The second catches both. We can now read zero or a half at the end. We’ve changed the draw too. Look again at [the brush in I](#try-the-exchange).
+
+Try keeping seventeen where it is. Find an exchange that gives the half measure to the first row. How much further apart could you get the two answers with a single exchange? Each sheet has just two half marks to spend on two half measures.
+
+### Let Eve look
+
+Give Eve thirteen then fifteen. Ask her to exchange seventeen and nineteen only if she sees some blue at seventeen halfway through. Read seventeen at the end.
+
+Try blue at four alone. Try blue at nineteen alone. Each time the answer is zero. Now start with a measure of blue at each of them. Before you stir, guess what the two zeros will add up to.
+
+The blue from four calls for the exchange. The blue that stayed at nineteen comes across to seventeen and leaves half its share there. A quarter measure gets through.
+
+Keep the stencil from the sitting with four alone. Lay it over the filling with nineteen alone. It promises a quarter. Run your finger back to the place where Eve looked. Who was there to ask her to make the exchange?
+
+The stencil answers for a given list of moves. On the other side of Eve’s decision we need another sheet. [Put the slip in front of just the meter](docs/workshop/inch-plan.md) and we shall have to let the hand choose again too.
+
+[Try another filling](experiments/paper/stencil.mjs) · [Check the three sittings](checks/workshop-stencil.mjs)
 
 ## VI · Leave one card face down
 
