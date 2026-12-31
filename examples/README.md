@@ -12,6 +12,8 @@ You can hear about a painting from the brush. A clean brush touches a red patch 
 
 To take just the generated motion functions, import `@protonk/redsky/generated/motion` from the [installed package](javascript/README.md). A static study can also copy [motion.js](../site/vendor/motion.js) and [its licence](../site/vendor/LICENSE) together. [The other layers](../site/lib/README.md) include a pool you can disturb and replay.
 
+[Read the trial with Grainstacks](../docs/borrowing.md) to see how the same import worked in another project.
+
 Keep a record of the Red Sky commit with the light, the initial conditions and your hand. For the full studio, keep the worker and the site from that same checkout together.
 
 <!-- After the reorganisation, come back to the opening line and see whether the examples still need it. -->

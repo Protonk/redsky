@@ -194,16 +194,18 @@ Use the same recording. Copy the gallery just before look 66 and let one request
 We repeated this service on 31 December 2026. The [box](../site/lib/hand/box.js) wipes 96.5 per cent into well 121. The [material account](../site/lib/oil/paint.js) uses a coat of 50 nL as its unit. Let the replay finish to check both input receipts.
 
 ```sh
+(
+cd /path/to/paddlewheel || exit 1
 node --input-type=module - "$d/the-ledge" <<'JS'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { tape } from './tools/reunion-tape.mjs'
+import { tape } from './redsky/tools/reunion-tape.mjs'
 import { oneOffer } from './experiments/paper/service.mjs'
-import { makeFilm } from './site/studio.js'
-import { paintStep } from './site/simulation.js'
-import { fork } from './site/fork.js'
+import { makeFilm } from './redsky/site/studio.js'
+import { paintStep } from './redsky/site/simulation.js'
+import { fork } from './redsky/site/fork.js'
 
-const read = name => JSON.parse(readFileSync('docs/stills/remember/the-ledge/' + name + '.json'))
+const read = name => JSON.parse(readFileSync('redsky/docs/stills/remember/the-ledge/' + name + '.json'))
 const { info, play } = tape(process.argv[2]), s = info.mark.settings
 const service = read('service'), target = service.gallery.water.largest
 assert.deepEqual(info, read('remember').info)
@@ -235,6 +237,7 @@ play('ordinary', (v, k) => {
   gallery.apply(v, paintStep)
 })
 JS
+)
 ```
 
 ### Repeat the location count

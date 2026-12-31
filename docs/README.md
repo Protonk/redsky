@@ -123,4 +123,6 @@ These archived first-sitting painters saw the same nineteen exposures through an
 
 ## Working in the studio
 
+[What travels with a painting?](borrowing.md) follows a water calculation into Grainstacks and compares all three seats before and after the move.
+
 [Controls, replay and browser measurements](studio.md) · [Soundings](soundings.md) · [Working with the three views](views.md) · [Checking Lean statements](studio.md#lean) · [Serving the site locally](../README.md#local-viewing)
