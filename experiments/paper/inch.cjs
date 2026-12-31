@@ -62,6 +62,7 @@ async function sitting() {
   }
 
   // All receipts are cumulative, but retain event lists only for the current look.
+  const nextContact = new WeakMap();
   function ledger(film) {
     const { brush, mind, tools, surface: f } = film;
     const { box } = brush;
@@ -143,7 +144,9 @@ async function sitting() {
       const out = f.loaded ? give / f.loaded : 0, back = f.mobile[site] ? take / f.mobile[site] : 0;
       const deposit = portion(f.load, 0, f.loadFree, out);
       const pickup = portion(f.mass, site * stride, f.free[site], back);
-      events.contacts.push({ head: tools.current, site, moved, pressure, give, take, deposit, pickup });
+      const contact = { head: tools.current, site, moved, pressure, give, take, deposit, pickup };
+      events.contacts.push(contact);
+      if (order?.head === tools.current && !nextContact.has(order)) nextContact.set(order, contact);
       totals.contacts++;
       if (moved) totals.moved++;
       add(totals.give, deposit);
@@ -153,6 +156,7 @@ async function sitting() {
       events,
       totals,
       clear() {
+        order = null;
         for (const a of Object.values(events)) a.length = 0;
       },
       detach() {
@@ -203,6 +207,24 @@ async function sitting() {
   }
 
   const first = {};
+  // On the masked look, scan paid services in two's order. Match the same
+  // brush, service ordinal, destination and incoming charge. Require positive,
+  // unequal issues and unequal deposits on the first press at a common site.
+  function followDip(frame, head, ordinal, two, three) {
+    if (frame !== 2700 || first.dip || !two || !three || two.site !== three.site) return;
+    const same = (a, b) => a.every((v, i) => v === b[i]);
+    if (!same(two.before, three.before)) return;
+    const [a, b] = [two, three].map((order) => nextContact.get(order));
+    if (!a || !b || a.site !== b.site || !a.give || !b.give || same(a.deposit, b.deposit)) return;
+    const issued = (order) => {
+      const mass = vector();
+      for (const draw of order.draws) add(mass, draw.mass);
+      return mass.slice(0, stride);
+    };
+    const x = issued(two), y = issued(three);
+    if (!x.some(Boolean) || !y.some(Boolean) || same(x, y)) return;
+    first.dip = { frame, head, ordinal, two: { ...two, contact: a }, three: { ...three, contact: b } };
+  }
   function compare(frame, a, b) {
     // Pair within each head and look. A skipped service cannot shift the
     // apparent match for every subsequent brush.
@@ -221,6 +243,7 @@ async function sitting() {
           };
           if (kind === 'quotes') witness('request', two?.request, three?.request);
           if (kind === 'services') {
+            followDip(frame, head, i, two, three);
             witness('service', two?.recipe, three?.recipe);
             witness('charge', two?.after, three?.after);
             witness(

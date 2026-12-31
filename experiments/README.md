@@ -60,7 +60,7 @@ Try [the backwards calculation](paper/stencil.mjs) with `node experiments/paper/
 
 ### Does that inch buy any paint?
 
-See [where to put the slip](../docs/workshop/inch-plan.md). Build the local site with `node tools/pages.mjs`. Use WebKit and `node experiments/paper/inch.cjs NEW.json` to [repeat the sitting](paper/inch.cjs) at the three-minute impression. Choose a fresh filename.
+See [where to put the slip](../docs/workshop/inch-plan.md). Follow [brush 8 at three minutes](../docs/workshop/inch.md) and run `node checks/workshop-inch.mjs` to check the accounts. Build the local site with `node tools/pages.mjs`. Use WebKit and `node experiments/paper/inch.cjs NEW.json` to [repeat the sitting](paper/inch.cjs) at the three-minute impression. Choose a fresh filename.
 
 ### Can a missed contact matter later?
 

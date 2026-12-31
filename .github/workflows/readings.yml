@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'MIXING.md'
+      - 'docs/workshop/inch.json'
+      - 'checks/workshop-inch.mjs'
       - 'docs/common.md'
       - 'docs/sittings/starts.md'
       - 'docs/stills/remember/**/*.json'
@@ -26,6 +28,7 @@ jobs:
         with:
           node-version: 24
       - run: node experiments/paper/read.mjs
+      - run: node checks/workshop-inch.mjs
       - run: node experiments/paper/reunion-report.mjs --saved
       - run: node experiments/paper/stranger.mjs --saved
       - run: node experiments/paper/weights.mjs

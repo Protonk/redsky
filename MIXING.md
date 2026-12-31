@@ -321,6 +321,30 @@ The stencil answers for a given list of moves. On the other side of Eve’s deci
 
 [Try another filling](experiments/paper/stencil.mjs) · [Check the three sittings](checks/workshop-stencil.mjs)
 
+### Give the meter another inch
+
+Put your slip across *Monkey’s birthday* at two inches from the top. Slide it down an inch. The stone comes in with its shadow. Let the sand go on lighting the trees. Give the hand the whole painting both times. Only the meter has to mind the slip.
+
+We set the scale at 120 pixels to the inch, enough to bring in the stone with that third inch. Each little patch of the meter measures 32 pixels across and 30 down. Twenty patches across, four rows to the inch. Each patch takes sixteen readings of the light and writes down the mean of their logarithms.
+
+Call the geometric mean over the first two inches $M_2$. Give the third inch a slip of its own and write its geometric mean $B$ on it. Lay out three equal slips. Two carry $\log M_2$ apiece and one carries $\log B$. Here are [the unequal pails of I](#a-recipe-has-a-size) again, filled this time with logarithms. Average the three and undo the logarithm.
+
+$$
+M_3^3=M_2^2 B.
+$$
+
+At three minutes we read $0.02310$ for the first two inches together and $0.04413$ for the new inch. Try the cube root. We got $0.02867$. The hand takes a quarter of the change in stops. For a reading $M$ it multiplies the light by
+
+$$
+E(M)=\frac{0.20}{M}\left(\frac{M}{0.001}\right)^{1/4}.
+$$
+
+The multiplier fell from 18.98 to 16.14. Brush zero asked for three quarters of a point less red. With the shorter view brush two paid for a dip in well 94 and drew nothing. It already had enough on the hairs.
+
+**Did the extra inch buy any blue?**
+
+[Open the box at three minutes](docs/workshop/inch.md)
+
 ## VI · Leave one card face down
 
 Return to the two orders of thirteen and fifteen. Leave out the exchange and draw three quarters from seventeen as before. Give each studio fresh supplies, a clean card and a brush that can either empty its whole charge onto the card or keep it. Make the first three choices below. A takes the left instruction and B the right.
