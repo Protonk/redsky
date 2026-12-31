@@ -20,7 +20,9 @@ type rest = { mobile : t; set : t }
 val rest : temperature:float -> dt:float -> t -> rest
 (** After dt seconds, any layer at or below 5% free fraction of total
     binder sets in full. Add [set] to the backing in order and carry
-    [mobile] to the next contact. *)
+    [mobile] to the next contact. While temperature and material stay
+    fixed, decay uses the accumulated seconds since the last change.
+    Distinct sums of floating point seconds can still straddle the cutoff. *)
 
 val threshold : t -> float
 (** Yield pressure for a nonempty layer. An empty layer gives up zero

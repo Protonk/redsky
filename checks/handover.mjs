@@ -31,6 +31,9 @@ for (let i = 0; i < expected.length; i++) {
 // Compare through the brush's own reference to the same surface as well.
 const cooled = fork(control);
 Object.assign(cooled.surface, { temperature: 12, thermal, rate: cold.studio.surface.rate });
+// Cooling starts a fresh interval with precisely the oil still free.
+cooled.surface.initialFree.set(control.surface.free);
+cooled.surface.elapsed.fill(0);
 assert.ok(isDeepStrictEqual(cold.studio, cooled));
 
 // A shared mind passes the opening comparison but lets the second painter alter the first.

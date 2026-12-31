@@ -3,6 +3,7 @@ import { Easel, Oil } from '../site/oil.js';
 import { makeFilm } from '../site/studio.js';
 import { Brushes } from '../site/box.js';
 import { drawdowns } from '../site/studies/swatch.js';
+import { fork } from '../site/lib/base/fork.js';
 
 const white = [1, 0, 0, 0, 0, 0, 0, 0], black = [0, 1, 0, 0, 0, 0, 0, 0];
 const put = (f, i, m, v) => {
@@ -76,6 +77,37 @@ assert.equal(moved.free[0], opening);
 assert.equal(moved.rate[0], cool.rate[0]);
 moved.rest(1);
 assert.equal(moved.free[0], opening * Math.exp(-cool.rate[0]));
+// One rounding step at the cutoff used to change whether a brush could lift oil.
+const edge = new Oil(1, 1, 'B', undefined, 20);
+edge.mass[8] = edge.mobile[0] = 1;
+edge.free[0] = .05021824496197296;
+edge.read(0);
+const split = fork(edge);
+edge.rest(1);
+split.rest(.5);
+assert.equal(split.contact(0, 128, 0, 0), false);
+split.rest(.5);
+assert.deepEqual(split.inspect(0), edge.inspect(0));
+assert.equal(split.movable(0, 1), edge.movable(0, 1));
+const cutoff = new Oil(1, 1, 'B', undefined, 20);
+cutoff.mass[8] = cutoff.mobile[0] = 1;
+cutoff.free[0] = .05;
+cutoff.read(0);
+cutoff.rest(0);
+assert.equal(cutoff.dry[0], 1);
+
+// Fork a working coat made entirely through brush operations.
+const untouched = new Oil(1, 1, 'B', undefined, 20);
+put(untouched, 0, white, 1);
+const initial = untouched.free[0], warmRate = untouched.rate[0];
+untouched.rest(1.5);
+const painted = fork(untouched);
+put(painted, 0, black, .2);
+const mixed = painted.free[0];
+painted.rest(10);
+assert.equal(painted.free[0], mixed * Math.exp(-10 * painted.rate[0]));
+untouched.rest(1.5);
+assert.equal(untouched.free[0], initial * Math.exp(-3 * warmRate));
 f.rest(350);
 assert.ok(f.dry[0] && f.mobile[3]);
 f.rest(1500);

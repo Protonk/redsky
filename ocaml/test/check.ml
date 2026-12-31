@@ -22,6 +22,22 @@ let water q dt =
   sample "water" [q; dt; r.state.m; r.state.s; r.state.q; r.top; r.fading]
 
 let light =
+  let gap = 2. ** (-53.) in
+  let cavity sky = Light.{sky; back = 1. -. gap} in
+  (match Light.bed_return (cavity (2. ** (-40.))) ~rock:1. with
+   | exception Invalid_argument _ -> ()
+   | _ -> assert false);
+  near (Light.bed_return (cavity (gap /. 2.)) ~rock:1.) 0.5;
+  let rounded = cavity (gap *. (1. +. 1e-13)) in
+  assert (Light.bed_return rounded ~rock:1. = 1.);
+  assert (Light.step rounded ~rock:1. 0. = gap);
+  let clear = Light.hemisphere ~index:1e5 () ~depth:1. ~extinction:0. in
+  assert (Light.bed_return clear ~rock:1. = 1.);
+  let grazing = Light.hemisphere ~index:(1. +. Float.epsilon) () in
+  List.iter (fun (cavity : Light.cavity) ->
+    near (cavity.sky +. cavity.back) 1.;
+    near (Light.bed_return cavity ~rock:1.) 1.)
+    [grazing ~depth:0. ~extinction:1.; grazing ~depth:1. ~extinction:0.];
   let path = Light.hemisphere () in
   fun depth ->
     let cavity = path ~depth ~extinction:0.44 in
@@ -29,6 +45,22 @@ let light =
     let x = Light.bed_return cavity ~rock in
     near x (Light.step cavity ~rock x);
     sample "light" [depth; cavity.sky; cavity.back; x]
+
+let () =
+  let binder free = Oil.make ~pigments:(Array.make 8 0.) ~binder:1. ~free in
+  let rest dt layer = (Oil.rest ~temperature:20. ~dt layer).mobile in
+  assert (Oil.volume (rest 0. (binder 0.05)) = 0.);
+  let edge = binder 0.05021824496197296 in
+  let half = rest 0.5 edge in
+  let still = Oil.contact ~brush:Oil.empty ~pressure:0. ~amount:0. half in
+  let whole = rest 1. edge and split = rest 0.5 still.layer in
+  let pickup = Oil.pickup ~room:1. ~pressure:1. in
+  assert (Oil.volume whole = Oil.volume split && Oil.free whole = Oil.free split);
+  assert (pickup whole = pickup split);
+  let cold = Oil.rest ~temperature:8. ~dt:0.5 half in
+  near (Oil.free cold.mobile) (Oil.free half *. exp (-0.5 *. Oil.rate ~temperature:8. half));
+  let mixed = (Oil.contact ~brush:(binder 1.) ~pressure:0. ~amount:0.2 half).layer in
+  near (Oil.free (rest 1. mixed)) (Oil.free mixed *. exp (-. Oil.rate ~temperature:20. mixed))
 
 let oil dt pressure =
   let pigments = [|0.3; 0.1; 0.; 0.; 0.; 0.; 0.; 0.|] in

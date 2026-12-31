@@ -74,10 +74,13 @@ function prepare(mode, when) {
 export function twins(mode = 'B') {
   const early = prepare(mode, 1), late = prepare(mode, 166);
   assert.ok(early.surface.free[site] > 0 && early.surface.free[site] < late.surface.free[site]);
-  // Remove this one number only in disposable copies. Everything else,
+  // Remove free oil and its starting value only in disposable copies. Everything else,
   // including unrounded reflectance, relief, kit and memory, must agree.
   const copies = [early, late].map((s) => structuredClone(s));
-  for (const c of copies) c.surface.free[site] = 0;
+  for (const c of copies) {
+    c.surface.free[site] = 0;
+    c.surface.initialFree[site] = 0;
+  }
   assert.deepEqual(...copies);
   return [early, late];
 }

@@ -7,7 +7,17 @@ const test = hemisphere(), fine = hemisphere(4096);
 assert.throws(() => test(-1, 1), RangeError);
 assert.throws(() => scatteringRatio(2), RangeError);
 assert.throws(() => bedReturn(1, { sky: 0, back: 1 }), RangeError);
+const gap = 2 ** -53;
+assert.throws(() => bedReturn(1, { sky: 2 ** -40, back: 1 - gap }), RangeError);
+assert.equal(bedReturn(1, { sky: gap / 2, back: 1 - gap }), .5);
+assert.equal(bedReturn(1, { sky: gap * (1 + 1e-13), back: 1 - gap }), 1);
+assert.equal(bedReturn(1, hemisphere(128, 1e5)(1, 0)), 1);
 close(hemisphere(8, 1)(0, 0).sky, 1);
+const grazing = hemisphere(128, 1 + Number.EPSILON);
+for (const cavity of [grazing(0, 1), grazing(1, 0)]) {
+  close(cavity.sky + cavity.back, 1);
+  close(bedReturn(1, cavity), 1);
+}
 const clear = test(0, .34);
 close(clear.sky + clear.back, 1);
 close(bedReturn(1, clear), 1);

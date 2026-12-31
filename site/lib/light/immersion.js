@@ -39,7 +39,9 @@ export function hemisphere(count = 128, n = waterIndex) {
     for (let i = 0; i < count; i++) {
       const s = lo + (i + .5) * width;
       const t = passage(n, 1, n * Math.sqrt(s));
-      terms.push({ inward: width * t, turn: width * (1 - t), secant: 1 / Math.sqrt(1 - s) });
+      // A grazing midpoint can round to one when the index is close to one.
+      const cosineSquared = s < 1 ? 1 - s : (1 - hi) + (count - i - .5) * width;
+      terms.push({ inward: width * t, turn: width * (1 - t), secant: 1 / Math.sqrt(cosineSquared) });
     }
   }
   return (depth, extinction) => {
@@ -52,6 +54,12 @@ export function hemisphere(count = 128, n = waterIndex) {
       sky += inward * a;
       back += turn * a * a;
     }
+    // With no absorption all light escapes or returns. Match the escape
+    // fraction to the precision of the stored return coefficient.
+    if (depth === 0 || extinction === 0) {
+      back = Math.max(0, 1 - sky);
+      if (back < 1) sky = 1 - back;
+    }
     return { sky, back };
   };
 }
@@ -59,8 +67,9 @@ export function hemisphere(count = 128, n = waterIndex) {
 // Response at the bed in radiance divided by n², relative to the sky.
 // A final directional transmission is still required to reach the eye.
 export function bedReturn(r, { sky, back }) {
-  if (!(r >= 0 && r <= 1 && sky >= 0 && back >= 0 && back < 1 && sky + back <= 1 + 1e-12)) {
+  const escape = 1 - back;
+  if (!(r >= 0 && r <= 1 && sky >= 0 && back >= 0 && back < 1 && sky <= escape * (1 + 1e-12))) {
     throw RangeError('Invalid return');
   }
-  return r * sky / (1 - r * back);
+  return r * Math.min(sky, escape) / (1 - r * back);
 }

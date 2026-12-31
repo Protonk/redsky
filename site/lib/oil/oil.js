@@ -19,11 +19,15 @@ export class Oil extends Film {
     this.rate = new Float64Array(this.n);
     this.lastSet = new Float64Array(this.n).fill(-Infinity);
     this.lastMove = new Float64Array(this.n).fill(-Infinity);
+    this.initialFree = new Float64Array(this.n);
+    this.elapsed = new Float64Array(this.n);
     this.resetRelief();
   }
   resetRelief() {
     this.height.set(this.dry);
     this.rate.fill(0);
+    this.initialFree.fill(0);
+    this.elapsed.fill(0);
     this.lastMove.fill(-Infinity);
     this.lastSet.fill(this.dry[0] > 0 ? 0 : -Infinity);
     this.drySpots = this.dry[0] > 0 ? this.n : 0;
@@ -47,8 +51,19 @@ export class Oil extends Film {
     const h = this.mobile[i];
     this.height[i] = h + this.dry[i];
     if (h) this.updateRate(i);
+    else this.anchor(i);
+  }
+  // Measure an uninterrupted rest from the mixture at its last change.
+  anchor(i) {
+    this.initialFree[i] = this.free[i];
+    this.elapsed[i] = 0;
+  }
+  setFilm(i, k) {
+    super.setFilm(i, k);
+    this.anchor(i);
   }
   updateRate(i) {
+    this.anchor(i);
     const h = this.mobile[i];
     let weight = 0;
     const k = i * stride;
@@ -71,7 +86,8 @@ export class Oil extends Film {
   }
   // The caller has advanced the clock to the end of this interval.
   bindSite(i, dt) {
-    this.free[i] *= Math.exp(-dt * this.rate[i]);
+    this.elapsed[i] += dt;
+    this.free[i] = this.initialFree[i] * Math.exp(-this.elapsed[i] * this.rate[i]);
     if (this.free[i] > .05 * this.mass[stride * i + oil]) return;
     if (!this.dry[i]) this.drySpots++;
     this.setFilm(i);

@@ -1,9 +1,10 @@
-type t = { mass : float array; h : float; free : float }
+type t = { mass : float array; h : float; free : float; start : float; elapsed : float; temp : float option }
 
 let volume layer = layer.h
 let free layer = layer.free
 let amounts layer = Array.copy layer.mass
-let mixture mass free = { mass; h = Array.fold_left (+.) 0. mass; free }
+let mixture mass free =
+  { mass; h = Array.fold_left (+.) 0. mass; free; start = free; elapsed = 0.; temp = None }
 
 let make ~pigments ~binder ~free =
   let valid x = Float.is_finite x && x >= 0. in
@@ -34,9 +35,15 @@ type rest = { mobile : t; set : t }
 
 let rest ~temperature ~dt layer =
   if not (Float.is_finite dt && dt >= 0.) then invalid_arg "Oil.rest";
-  let free = layer.free *. exp (-.dt *. rate ~temperature layer) in
-  if free > 0.05 *. layer.mass.(8) then { mobile = { layer with free }; set = empty }
-  else { mobile = empty; set = { layer with free = 0. } }
+  (* Reevaluate decay at the accumulated time. Rounding the remaining oil
+     at each pause can put two halves on the wrong side of the cutoff. *)
+  let start, elapsed =
+    if Some temperature = layer.temp then layer.start, layer.elapsed +. dt
+    else layer.free, dt in
+  let free = start *. exp (-.elapsed *. rate ~temperature layer) in
+  if free > 0.05 *. layer.mass.(8) then
+    { mobile = { layer with free; start; elapsed; temp = Some temperature }; set = empty }
+  else { mobile = empty; set = mixture layer.mass 0. }
 
 let clip x = min 1. (max 0. x)
 let available {h; free; _} = if h = 0. then 0. else clip (free /. (0.35 *. h))
@@ -63,7 +70,9 @@ let contact ~brush ~pressure ~amount layer =
     let mix x y = x *. (1. -. out) +. y *. back in
     mixture (Array.map2 mix a.mass b.mass) (mix a.free b.free)
   in
-  let out = share given brush.h and back = share taken layer.h in
-  { layer = exchange layer back brush out;
-    brush = exchange brush out layer back;
-    given; taken; seen = if taken > 1e-10 then taken else 0. }
+  if given = 0. && taken = 0. then { layer; brush; given; taken; seen = 0. }
+  else
+    let out = share given brush.h and back = share taken layer.h in
+    { layer = exchange layer back brush out;
+      brush = exchange brush out layer back;
+      given; taken; seen = if taken > 1e-10 then taken else 0. }
