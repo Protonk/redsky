@@ -50,6 +50,10 @@ Run `node experiments/paper/read.mjs`. Find [three misses and two abandoned quot
 
 Give the brush [two requests at equal distance and price](../docs/sittings/stranger.md). Run `node experiments/paper/stranger.mjs --saved` to [compare the missed and receiving places](paper/stranger.mjs).
 
+### What should a brush count?
+
+Run `node experiments/paper/weights.mjs` to [compare travel, delivery and pickup](paper/weights.mjs) at the very same services, then give each a vote in the next request. Try the three weights in [Compare painters](https://protonk.github.io/redsky/compare/).
+
 ### Can seven studios predict the eighth?
 
 Run `node experiments/paper/reunion-report.mjs --saved --omit AAA`. At sixty seconds, compare the sign at the foot of the rock with the sign over the whole film. The saved averages support [a reconstruction](../MIXING-PLAN.md#check-the-historical-arithmetic). To withhold an actual film, [record a new passage](../docs/reunion.md#repeat-the-sitting), [exchange the parts](paper/exchange.mjs), [continue the eight studios](paper/reunion.mjs) and [read the result](paper/reunion-report.mjs).

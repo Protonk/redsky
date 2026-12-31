@@ -79,7 +79,7 @@ The [declaration](../site/instrument.js) is what the gallery runs. Preparation u
 | `at contact` | Use the face and light from the latest look and the transfer receipt of the current press. |
 | `when` | `always` by default, or `miss`, `transfer`, `delivery`, `pickup`. One press can deliver and pick up. |
 | `remember` | `aim` is the intended colour at the touched site. `face` is the easel’s observation before work this look. `light` is the following hand’s integrated light. |
-| `weighted-by` | `count` by default, `distance` in mm of contact, `delivered` in nL, `elapsed` in seconds of this exposure, or the water readings `flow` and `sweep` in metres. Zero weight adds no reading. |
+| `weighted-by` | `count` by default, `distance` in mm of contact, `delivered` or `pickup` in nL, `elapsed` in seconds of this exposure, or the water readings `flow` and `sweep` in metres. Zero weight adds no reading. |
 | `scope` | `brush` by default. In `room` the next brush can use another’s reading. |
 | `offer` | Omit it or use `none` to observe. `mean-colour` requires `(at next-mix)`. Shares are 1 by default, 1/2, 1/4, 1/8 or 1/16. |
 | `forget` | `on-load` by default, `on-look`, `on-delivery`, `on-transfer` or `never`. A delivery or transfer clears before the current reading enters. |
@@ -89,6 +89,30 @@ A brush can price a mixture several times and walk away. Only accepting a servic
 Declare a tool before use. A painter inherits its parent’s tools. `(tools first second)` replaces them, with the second taking the result of the first as its aim. Use up to four distinct names, including at most one test card. `(tools none)` removes them all. The committed workshop has its own schedule. Start it from `plain` or `proposed`. The reader rejects an attempt to take exposure tools into it.
 
 The elapsed, flow and sweep increments are common to every eligible contact in a look. A busy look can contribute many times. A factor common to all readings cancels from their mean. To study an effect of varying flow, let the brush accumulate across looks. [Soundings](soundings.md) can supply the magnitude of net surface travel (`flow`) or the sum of both directions (`sweep`) at one chosen pool face during the look. The sum includes turns within a solver step. This is an explicit additional input on a parked copy. The gallery only receives its ordinary optical history. The comparison reader refuses both weights on a recorded strip.
+
+## Three weights for a colour
+
+How often can a brush remember the same passage three ways? Choose **The Ledge Below · three weights** in [the editor](https://protonk.github.io/redsky/compare/). The three instruments listen at every contact and remember the aim. Weight it by the distance travelled, the volume delivered or the volume picked up. At the next service give the mean a quarter of the request and clear the register.
+
+First keep the hand at `plain`. Let all three instruments listen on this one history with `(offer none)`. Count paid services at which each has a nonempty register. Where all three have something to say, ask how often their proposed requests would differ by at least half a count in any channel. This takes a spread of two counts in the means. The passive film must agree with `plain` after every look.
+
+| Seat | Travel | Delivery | Pickup | All three | Half a count among those |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Firline | 12,664 | 5,410 | 6,756 | 3,570 | 294 |
+| Monkey’s birthday | 14,870 | 9,286 | 9,023 | 5,912 | 773 |
+| The Ledge Below | 17,130 | 10,521 | 7,209 | 4,763 | 522 |
+
+Now give each instrument its own hand. The editor example does this part. Also try `(compare plain present (from plain) (on the-ledge) (require (same budget)) (ask (same rgb)))`. The gallery’s `present` uses travel only on a miss. A weight of delivery or pickup on a miss would always be zero.
+
+In all twelve comparisons with `plain`, the first RGB difference came on **look two**. Each entry gives the first differing site in storage order, then the number of sites with different colours after four seconds. Count from the lower left of the 192 × 128 [comparison strip](../site/compare/light.js). The [minute-long preparations](eighth.md) use a different frame.
+
+| Seat | Travel | Delivery | Pickup | Gallery |
+| --- | --- | --- | --- | --- |
+| Firline | (127, 10) · 3,536 | (189, 10) · 3,401 | (127, 10) · 3,200 | (123, 58) · 3,075 |
+| Monkey’s birthday | (139, 5) · 7,889 | (139, 5) · 7,624 | (78, 65) · 7,162 | (104, 10) · 6,819 |
+| The Ledge Below | (44, 0) · 9,268 | (44, 0) · 9,008 | (49, 42) · 8,229 | (164, 5) · 8,408 |
+
+Run [the comparison](../experiments/paper/weights.mjs) with `node experiments/paper/weights.mjs`. These counts tell us where the films parted. For a test of improvement at a particular place, see [another brush’s colour](sittings/stranger.md).
 
 ## Who pays for the next touch?
 
@@ -155,7 +179,7 @@ End with one `compare` naming two to four painters and one passage. Each gets it
 * The same comparisons work for `samples` (positive-weight readings), `uses` (accepted offers), `grants` (relayed starts), `debt` (seconds still owed, summed over debtors), `probes`, `card-nl` (live removals) and `sampler-seconds`. The sampler has its own account. Equal brush budgets alone say nothing about its cost.
 * `within budget` checks **every exposure** for both members of a pair. It fails at the first exposure where either studio books at least one tick more work than its fresh allowance. The test sums work across the studio. It cannot rule out an individual brush spending earlier credit.
 
-A contact counts as a transfer if either pickup or deposit exceeds 10⁻¹⁰ of a 50 nL unit. `delivered` weights use this same resolution on the delivery channel alone. A resisted contact has exactly zero pickup and deposit. The brush is loaded, the wet layer already meets the target, and the pressure is too low to lift it. [The adversarial sitting](sittings/credit.md) gives runnable examples of both the credit and the wet paint.
+A contact counts as a transfer if either pickup or deposit exceeds 10⁻¹⁰ of a 50 nL unit. The weights `delivered` and `pickup` use this resolution on each channel separately. A resisted contact has exactly zero pickup and deposit. The brush is loaded, the wet layer already meets the target, and the pressure is too low to lift it. [The adversarial sitting](sittings/credit.md) gives runnable examples of both the credit and the wet paint.
 
 A useful trap for an audit is `(when miss)` with `(weighted-by delivered)`. With [an earlier reader](https://github.com/Protonk/redsky/tree/c3ffeae), 127 sub-resolution deposits on the Ledge passage contributed only about 1.25 × 10⁻¹³ nL in total. Dividing a single weighted observation by its own tiny weight gave the colour a full vote. On Node 24, allowing that vote at the next mix changed 6,797 sites in diffuse RGB after four seconds. [The regression](../checks/tools.mjs) requires zero readings and the same film at every exposure on all three passages.
 

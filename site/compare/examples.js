@@ -82,4 +82,18 @@ export const examples = {
   (ask (more card-nl))
   (ask (same rgb)))`,
   ].join('\n'),
+  'The Ledge Below · three weights': [
+    ...['distance', 'delivered', 'pickup'].map((weight) =>
+      `(instrument by-${weight}
+  (at contact) (when always)
+  (remember aim (weighted-by ${weight}))
+  (offer mean-colour (at next-mix) (share 1/4))
+  (forget on-load))
+(painter ${weight} plain (tools by-${weight}))`
+    ),
+    `(compare plain distance delivered pickup
+  (from plain) (on the-ledge)
+  (require (same budget))
+  (ask (same rgb)))`,
+  ].join('\n'),
 };

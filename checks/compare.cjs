@@ -85,6 +85,11 @@ async function run() {
     await page.fill('#frame', '1');
     assert.match(await page.innerText('#exposure-table'), /Card RGB/);
     await page.click('#exposure-label');
+    await page.selectOption('#examples', { label: 'The Ledge Below · three weights' });
+    const weights = await done('weights');
+    assert.ok(weights.passed);
+    assert.equal(weights.evidence.reports[3].rule.tools[0].weight, 'pickup');
+    assert.ok(weights.evidence.reports[3].totals.uses > 0);
     await page.selectOption('#examples', { label: 'Monkey’s birthday · cool at opening' });
     const shared = await done('shared');
     assert.equal(shared.evidence.from.name, 'proposed');

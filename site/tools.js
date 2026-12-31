@@ -134,6 +134,8 @@ export class Instruments {
         ? mm
         : def.weight === 'delivered'
         ? 50 * give
+        : def.weight === 'pickup'
+        ? 50 * take
         : def.weight === 'elapsed'
         ? this.time
         : usesWater(def)

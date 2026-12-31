@@ -54,7 +54,7 @@ assert.notDeepEqual(unaided.mass, near.mass);
   const { surface: f, brush: { box } } = studio;
   studio.equip(compilePainter(`(instrument deposit (at contact)
     (remember aim (weighted-by delivered)))
-    (instrument back (at contact) (when pickup) (remember face))
+    (instrument back (at contact) (when pickup) (remember face (weighted-by pickup)))
     (painter test plain (tools deposit back))`));
   const t = studio.tools, [out, back] = t.slots;
   box.draw(box.wells[31], 1);
@@ -67,6 +67,8 @@ assert.notDeepEqual(unaided.mass, near.mass);
   assert.equal(out.weight, 5);
   assert.equal(f.contact(0, 180, 1, residue, 1, t), true);
   assert.equal(back.samples, 1);
+  assert.ok(Math.abs(back.weight - 50 * f.picked) < 1e-12);
+  assert.ok(back.weight > 0);
   assert.equal(out.weight, 5);
   assert.equal(out.samples, 1);
 }
@@ -81,7 +83,9 @@ for (const site of Object.keys(strips)) {
   const ghost = await compare(
     `(instrument trace (at contact) (when miss)
     (remember aim (weighted-by delivered)) (offer mean-colour (at next-mix)))
-    (painter observer plain (tools trace))
+    (instrument lift (at contact) (when miss)
+    (remember aim (weighted-by pickup)) (offer mean-colour (at next-mix)))
+    (painter observer plain (tools trace lift))
     (compare plain observer (from plain) (on ${site})
       (require (same rgb)) (require (same direction)) (require (same height))
       (require (same samples)) (require (same uses)))`,

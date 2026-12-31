@@ -101,7 +101,7 @@ function tool([, id, ...args]) {
   const weight = value(
     options,
     'weighted-by',
-    ['distance', 'count', 'delivered', 'elapsed', ...waterWeights],
+    ['distance', 'count', 'delivered', 'pickup', 'elapsed', ...waterWeights],
     'count',
   );
   return Object.freeze({ ...common, when, weight });

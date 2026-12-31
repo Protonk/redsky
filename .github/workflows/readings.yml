@@ -28,4 +28,5 @@ jobs:
       - run: node experiments/paper/read.mjs
       - run: node experiments/paper/reunion-report.mjs --saved
       - run: node experiments/paper/stranger.mjs --saved
+      - run: node experiments/paper/weights.mjs
       - run: node checks/boundaries.mjs
