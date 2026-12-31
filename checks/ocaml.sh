@@ -21,3 +21,8 @@ cd "$tmp/client"
 export OCAMLPATH="$tmp/prefix/lib${OCAMLPATH:+:$OCAMLPATH}"
 dune exec ./residue.exe
 dune exec ./press.exe -- "$root/tools/studio.mjs"
+
+# The Lean workflow checks the two proofs that accompany these clients.
+cp -R "$root/examples/borrow" "$tmp/borrow"
+cd "$tmp/borrow"
+sh paint.sh "$root"

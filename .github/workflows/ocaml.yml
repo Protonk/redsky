@@ -5,6 +5,7 @@ on:
     paths:
       - 'ocaml/**'
       - 'examples/ocaml/**'
+      - 'examples/borrow/**'
       - 'checks/ocaml.sh'
       - 'checks/studio.mjs'
       - 'tools/studio.mjs'
@@ -19,6 +20,7 @@ on:
     paths:
       - 'ocaml/**'
       - 'examples/ocaml/**'
+      - 'examples/borrow/**'
       - 'checks/ocaml.sh'
       - 'checks/studio.mjs'
       - 'tools/studio.mjs'

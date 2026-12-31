@@ -76,7 +76,9 @@ else
 fi
 
 if [ "$mode" != "--emit" ]; then
-  lean -DwarningAsError=true "$root/examples/lean/Afterimage.lean"
+  for client in lean/Afterimage borrow/Coast borrow/Mark; do
+    lean -DwarningAsError=true "$root/examples/$client.lean"
+  done
 fi
 # A pulso distributes this printer as an example outside its Lake libraries.
 lean -R "$upstream/examples" -DwarningAsError=true -o "$out/EmitWater.olean" "$upstream/examples/EmitWater.lean"
