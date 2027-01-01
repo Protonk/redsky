@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { accessSync, cpSync, globSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
+import { scatteringRatio, soaked } from '../site/lib/light.js';
 import { profiles } from '../site/profiles.js';
 import { particulars } from './particulars.mjs';
 import { notes } from './painting-notes.mjs';
@@ -119,10 +120,20 @@ ${
 }
 
 const front = readFileSync('site/index.html', 'utf8');
-const excerpt = front.match(/<pre><code>(.*?)<\/code><\/pre>/s)[1].replaceAll('&lt;', '<');
+const reuse = front.match(/<section id="reuse">.*?<\/section>/s)?.[0];
+const dry = 0.4;
+const wet = soaked(dry, scatteringRatio(1));
+assert.equal(
+  reuse?.match(/<pre><code>(.*?)<\/code><\/pre>/s)?.[1],
+  `const { soaked, scatteringRatio } =
+  await import('./lib/light.js');
+
+soaked(${dry}, scatteringRatio(1))`,
+  'Check the front page example against the light library',
+);
 assert.ok(
-  readFileSync('lean/RedSky/Water/Face.lean', 'utf8').includes(excerpt),
-  'The front page example must match Face.lean',
+  reuse.includes(`${100 * dry}%`) && reuse.includes(`${Math.round(100 * wet)}%`),
+  'Check the dry and wet reflectances on the front page',
 );
 assert.ok(
   !readFileSync('site/studies/index.html', 'utf8').includes('<script'),

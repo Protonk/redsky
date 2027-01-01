@@ -6,7 +6,7 @@
 
 The [Lean library](../lean/README.md) builds with `lake build`. [Afterimage](../examples/lean/Afterimage.lean) imports the window theorem to calculate when two films can be told apart.
 
-Start with `RedSky.hidden` in [Face.lean](../lean/RedSky/Water/Face.lean). On a single face between wet cells, two initial profiles agree in the two layer averages and in kinetic energy. The theorem gives conditions under which the next receiving heights differ. The example immediately below it is the one on the [front page](https://protonk.github.io/redsky/#lean).
+Start with `RedSky.hidden` in [Face.lean](../lean/RedSky/Water/Face.lean). On a single face between wet cells, two initial profiles agree in the two layer averages and in kinetic energy. The theorem gives conditions under which the next receiving heights differ. The example immediately below it uses unit depth and ratio with zero background rise.
 
 The column motion comes from [A pulso](https://github.com/Protonk/a-pulso/tree/f1e2d3f/examples/Water). The [release experiment](../docs/studies.md#ii--an-extra-cosine) follows the difference into light and paint. Those later observations depend on the numerical model, the renderer and the hand.
 

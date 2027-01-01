@@ -86,7 +86,7 @@ theorem hidden (a b h ratio other t : ℝ) (hb : b ≠ 0) (hh : 0 < h)
   simp only [ne_eq, add_right_inj, mul_right_inj' hn, detected a b _ _ ht]
   simp [reflect, hb]
 
--- The example on the front page, with unit h and ratio and zero background rise.
+-- An example with unit depth and ratio and zero background rise.
 example (a b t : ℝ)
     (hb : b ≠ 0) (ht : 0 < t) :
     let u := adjusted a b (reflect b)
